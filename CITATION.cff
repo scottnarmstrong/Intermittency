@@ -1,0 +1,80 @@
+cff-version: 1.2.0
+message: >-
+  If you use the papers or the formalization, please cite the paper and this repository.
+title: "Intermittency: anomalous scaling in self-similar random incompressible flows, with Lean 4 formalizations"
+type: software
+authors:
+  - family-names: Armstrong
+    given-names: Scott
+    affiliation: "CNRS and Laboratoire Jacques-Louis Lions, Sorbonne Université; Courant Institute of Mathematical Sciences, New York University"
+  - family-names: Zahedi
+    given-names: Shayan
+    affiliation: "Département de mathématiques, CNRS, École Polytechnique, Institut Polytechnique de Paris; Laboratoire Jacques-Louis Lions, Sorbonne Université"
+abstract: >-
+  Six papers on a passive scalar in a self-similar random incompressible flow, a guide to each of them, and
+  formalizations in Lean 4 and Mathlib. The main paper is formalized with its entire proof. The scalar is
+  intermittent: the moments of its increments grow with anomalous exponents, which are computed to leading
+  order in the Hurst exponent of the flow. The companion papers treat the joint law of the gradient in
+  several cells, the dissipation and the observations of a diffusing particle, the products of random
+  matrices behind the exponents, the limit of zero viscosity in a single realization of the flow, and the
+  multifractal structure of the scalar. The proofs rest on the coarse-graining of the diffusion operator,
+  scale by scale.
+keywords:
+  - intermittency
+  - anomalous scaling
+  - structure functions
+  - passive scalar
+  - random incompressible flow
+  - homogenization
+  - renormalization group
+  - multifractality
+  - multiplicative chaos
+  - Lean
+  - mathlib
+  - formal verification
+license: Apache-2.0
+repository-code: "https://github.com/scottnarmstrong/Intermittency"
+preferred-citation:
+  type: article
+  title: "Anomalous scaling of structure functions in self-similar random incompressible flows"
+  authors:
+    - family-names: Armstrong
+      given-names: Scott
+    - family-names: Zahedi
+      given-names: Shayan
+  year: 2026
+  url: "https://github.com/scottnarmstrong/Intermittency"
+references:
+  - type: article
+    title: "The intermittent field of a self-similar random incompressible flow"
+    authors:
+      - family-names: Armstrong
+        given-names: Scott
+      - family-names: Zahedi
+        given-names: Shayan
+    year: 2026
+    notes: "papers/intermittent-field/intermittent-field.pdf"
+  - type: article
+    title: "Lagrangian intermittency and refined similarity in self-similar random incompressible flows"
+    authors:
+      - name: "AI agents"
+    year: 2026
+    notes: "papers/lagrangian-intermittency/lagrangian-intermittency.pdf"
+  - type: article
+    title: "Non-symmetric matrix multiplicative chaos and isotropic stochastic flows"
+    authors:
+      - name: "AI agents"
+    year: 2026
+    notes: "papers/matrix-chaos/matrix-chaos.pdf"
+  - type: article
+    title: "Quenched intermittency"
+    authors:
+      - name: "AI agents"
+    year: 2026
+    notes: "papers/quenched-intermittency/quenched-intermittency.pdf"
+  - type: article
+    title: "The multifractal structure of a scalar in a self-similar random incompressible flow"
+    authors:
+      - name: "AI agents"
+    year: 2026
+    notes: "papers/multifractal-structure/multifractal-structure.pdf"

@@ -1,0 +1,50 @@
+
+\section{The setting}\label{s.setting}
+
+We use the model and the notation of~\Pq{Section~2}, which are those of~\cite{AZ} and~\Pthree{Section~2}, and the inviscid objects and the thresholds of~\Pq{Section~3}, and recall only what the statements below use.
+
+\paragraph{The model.} The \emph{data} are~$d\geq2$, $\cstar\in(0,\nf32]$ and~$\kappa\in(\nf23,1)$, a \emph{law} is a law of the shells as in~\Pq{Definition~2.1}, of intensity~$\cgamma\in(0,\nf14]$, and~$h\coloneqq\lceil\kappa|\log_3\cgamma|\rceil$, $A_d(p)\coloneqq p(p+d)/(2(d+2))$. The cubes~$\cu_m$, $D\coloneqq\cu_0$, $A_*\coloneqq\cu_{-2}$, the cells, the sets~$\mathcal C_n(I)$, the solutions~$u_m[\xi]$ at a viscosity~$\nu>0$, the cell matrices~$\bB_Q$, the energy tensors~$\bY_Q$, the structure function~$\cS_p(m;n)$ and the molecular condition~$\varrho_{n+2}\leq C_{\rm mol}/h$ are those of~\Pq{Definition~2.2 and Section~2.1}. The formula~\Pq{(2.4)} for~$\cS_p(m;n)$ makes sense for every real~$p>0$, and we use it so.
+
+\paragraph{Zero viscosity.} Let~$\cgamma_A$, $\cgamma_B$ and~$c_{\rm rg}$ be the thresholds and the constant of~\Pq{Theorems~3.1 and~3.4}, and~$p_*\coloneqq c_{\rm rg}(\cgamma h)^{-1/2}$. For~$\cgamma\leq\cgamma_A$ the inviscid solutions~$u^0_m[\xi]$, the diffusivities~$\shom_m(0)$, the cell matrices~$\bB_Q$ at~$\nu=0$, the energy measures~$\Mg$ and~$\mathcal M_{\cgamma,m}$, the energy tensors~$\bY_Q$ and the structure function~$\cS^0_p(N)$ are those of~\Pq{Theorem~3.1 and Definition~3.2}; again~$\cS^0_p(N)$ is defined for every real~$p>0$. Except in Sections~\ref{s.paths} and~\ref{s.forced}, and where a viscosity is shown, the outer scale is~$m=0$ and the viscosity is~$\nu=0$. For~$\xi\in\Sph$ we write~$u_\xi\coloneqq u^0_0[\xi]$, and
+\begin{equation}\label{e.setting.measures}
+\tau\coloneqq\tr\Mg\,,\qquad\mu_\xi\coloneqq\xi\cdot\Mg\xi\,,\qquad\mu_{\rm tr}\coloneqq\tau|_{\overline{A_*}}\,;
+\end{equation}
+these are the \emph{energy measures}. Almost surely the boundaries of all cells are null for~$\Mg$, and~$\tau(D)>0$ \Pq{Theorem~3.1(d)}. Let~$\cgamma_{\rm q}\in(0,\cgamma_B]$, $c_\flat$ and~$\pflat\coloneqq c_\flat(\cgamma h)^{-1/2}\leq p_*$ be as in~\Pq{Theorems~4.1 and~4.3}.
+
+\paragraph{Exponents.} For~$p\in[2,p_*]$ and~$q\in[1,\nf{p_*}2]$ the exponents~$\xi_p$ and~$\mu_q=\xi_{2q}-\cgamma q$ are those of~\Pq{Theorem~3.4(b),(d)}. For~$1<p<2$, $\xi_p$ is the limit of~$N^{-1}\log_3\cS^0_p(N)$ given by Theorem~\ref{t.pressure}, at the intensities allowed there; we use~$\xi_p$ only where its existence is stated. We put
+\begin{equation}\label{e.setting.T}
+\zeta_p\coloneqq p-\xi_p\,,\qquad T(q)\coloneqq d(q-1)-\mu_q\,,\qquad a\coloneqq\frac{2\cgamma}{d+2}\,,\qquad g(t)\coloneqq1-\frac\cgamma2+\frac{t-d}2\,,
+\end{equation}
+\begin{equation}\label{e.setting.T0}
+T_0(q)\coloneqq d(q-1)-a\,q(q-1)\,,\qquad F_0(\alpha)\coloneqq\inf_{q\in\R}\bigl(q\alpha-T_0(q)\bigr)=d-\frac{(d+a-\alpha)^2}{4a}\,.
+\end{equation}
+The function~$T$ is the \emph{pressure}; it is concave where it is defined, and~$T'_\pm$ and~$\mu'_\pm$ denote the one-sided derivatives of~$T$ and of~$q\mapsto\mu_q$, so that~$T'_+(q)\leq T'_-(q)$. By~\Pq{(3.16)}, $T_0$ is~$T$ to leading order on~$[1,\nf{p_*}2]$, and~$F_0$ is the Legendre transform of~$T_0$.
+
+\paragraph{One realization.} For a finite measure~$\mu$ on~$\overline D$, a cell~$V\subseteq D$ or~$V=D$, an integer~$N\geq1$ such that~$\mathcal C_{-N}(V)\neq\varnothing$, and a real~$q\neq0$,
+\begin{equation}\label{e.setting.Z}
+T_N(q;\mu,V)\coloneqq-\frac1N\log_3\sum_{Q\in\mathcal C_{-N}(V)}\mu(Q)^q\,,\qquad s_N(\mu,V)\coloneqq\max_{Q\in\mathcal C_{-N}(V)}\Bigl(-\frac1N\log_3\mu(Q)\Bigr)\,,
+\end{equation}
+where~$0^q\coloneqq0$ for~$q>0$ and~$0^q\coloneqq+\infty$ for~$q<0$; $\underline T(q;\mu,V)$ and~$\overline T(q;\mu,V)$ are the lower and upper limits of~$T_N(q;\mu,V)$ as~$N\to\infty$. For~$\mu\in\{\tau\}\cup\{\mu_\xi:\xi\in\Sph\}$, the vector~$B_Q\coloneqq\bB_Q\xi$ if~$\mu=\mu_\xi$ and the matrix~$B_Q\coloneqq\bB_Q$ with the Frobenius norm if~$\mu=\tau$, the scalar~$u\coloneqq u_\xi$ if~$\mu=\mu_\xi$ and~$u\coloneqq(u_{e_1},\dots,u_{e_d})$ if~$\mu=\tau$, and~$p=2q>0$, we put
+\begin{equation}\label{e.setting.EGJ}
+\begin{gathered}
+E_N(q)\coloneqq\avsum_{Q\in\mathcal C_{-N}(A_*)}\Bigl(\frac{\mu(Q)}{|Q|}\Bigr)^q,\qquad G_N(p)\coloneqq\avsum_{Q\in\mathcal C_{-N}(A_*)}|B_Q|^p,\\
+J_N(p)\coloneqq\avsum_{Q\in\mathcal C_{-N}(A_*)}\fint_{9Q}\fint_{9Q}\frac{|u(x)-u(x')|^p}{\ell(9Q)^p}\,dx\,dx',
+\end{gathered}
+\end{equation}
+where, for~$\lambda>0$, $\lambda Q$ is the cube with the centre of~$Q$ and~$\lambda$ times its side~$\ell(Q)$.
+
+\paragraph{Dimensions.} As in~\Pq{Section~4.6}, $B(x,r)\coloneqq x+(-r,r)^d$, and~$\dimloc(\mu,x)$ and~$\Dimloc(\mu,x)$ are the lower and upper limits of~$\log\mu(B(x,r))/\log r$ as~$r\downarrow0$; throughout, $\log0\coloneqq-\infty$. For an open set~$V$ and~$t\in\R$ the \emph{exact level set} is
+\begin{equation}\label{e.setting.level}
+E_\mu(t;V)\coloneqq\bigl\{x\in V:\dimloc(\mu,x)=\Dimloc(\mu,x)=t\bigr\}\,.
+\end{equation}
+The lower and upper Hausdorff dimensions of a nonzero measure~$\mu$ are~$\underline\dim_H\mu\coloneqq\inf\{\dim_HE:\mu(E)>0\}$ and~$\overline\dim_H\mu\coloneqq\inf\{\dim_HE:\mu(E^c)=0\}$, over Borel sets~$E$, and~$\underline\dim_P\mu$ and~$\overline\dim_P\mu$ are defined in the same way with the packing dimension~$\dim_P$; $\mu$ is \emph{exact dimensional} of dimension~$s$ if~$\dimloc(\mu,x)=\Dimloc(\mu,x)=s$ at~$\mu$-almost every~$x$. We put~$\dim_H\varnothing=\dim_P\varnothing\coloneqq-\infty$, so that a dimension formula with a nonnegative value asserts that the set is not empty.
+
+\paragraph{The scalar at a point.} For~$\xi\in\Sph$ and~$x\in D$, $H^-_\xi(x)$ and~$H^+_\xi(x)$ are the lower and upper limits, as~$r\downarrow0$, of~$\log\osc_{B(x,r)}u_\xi/\log r$, where~$\osc_B u\coloneqq\sup_Bu-\inf_Bu$; they are~$+\infty$ if~$u_\xi$ is constant near~$x$, and~$H^-_\xi(x)$ is the pointwise H\"older exponent of~$u_\xi$ at~$x$, without the subtraction of a polynomial. The mean-square exponents~$\vartheta^\pm_\xi(x)$ are those of~\Pq{Section~4.6}, defined with~$\|u_\xi-(u_\xi)_{B(x,r)}\|_{\ULtwo(B(x,r))}$ in place of the oscillation. By~\Qdim, if~$\cgamma\leq\cgamma_B$, then almost surely, for every~$\xi\in\Sph$ and~$x\in D$,
+\begin{equation}\label{e.setting.Qdim}
+\vartheta^-_\xi(x)=g\bigl(\dimloc(\mu_\xi,x)\bigr)\,,\qquad\vartheta^+_\xi(x)=g\bigl(\Dimloc(\mu_\xi,x)\bigr)\,.
+\end{equation}
+For an open set~$V\subseteq D$ and~$z\in\R$ let~$D_{\xi,V}(z)\coloneqq\dim_H\{x\in V:H^-_\xi(x)=z\}$; this is the \emph{spectrum of the H\"older exponent}.
+
+\paragraph{Classes of laws.} The property~(AN) is that of~\Pq{Definition~4.5}; it holds for the Gaussian shells and for the other laws of~\Pq{Proposition~4.6}. A law has a \emph{Gaussian component} of strength~$\cG>0$ if, as in~\Pq{Theorem~4.10}, on a product probability space~$\mathbf j_k=\mathbf g_k+\mathbf r_k$ for every~$k\in\Z$, where the sequences~$(\mathbf g_k)$ and~$(\mathbf r_k)$ are independent and~$(\mathbf g_k)$ is centred Gaussian and satisfies~\cite[Assumptions~1.1 and~1.2]{AZ} with~$\cgamma$ and with~$\cG$ in place of~$\cstar$; no condition is put on~$(\mathbf r_k)$.
+
+\paragraph{Conventions.} Unless other dependence is indicated, $C$ and~$c$ depend only on the data. The uniform probability measure on~$\Sph$ is~$\sigma$. A statement \emph{almost surely} is for the given law and intensity; there is no coupling of different intensities. Each statement says on which parameters its threshold on~$\cgamma$ depends, and whether its event of probability one depends on the order, the slope or a direction.

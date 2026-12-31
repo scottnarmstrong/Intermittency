@@ -1,0 +1,61 @@
+\input{preamble}
+
+\newcommand{\sectionfile}[1]{\IfFileExists{sections/#1.tex}{\input{sections/#1}}{}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study two random fields of $d\times d$ matrices on~$\R^d$ in which the contributions of a Gaussian noise at the different scales are multiplied in their order, the finer scales on the left: the composition chaos, the transposed derivative of the inverse of an isotropic volume-preserving stochastic flow, and the separable ordered chaos, which solves at each point a linear matrix equation in the scale, with a noise of decaying spatial correlation. As the intensity~$\gamma$ tends to zero, with~$\gamma$ times the logarithms of the inverse cutoff lengths and of the inverse distances (cut off at these lengths) converging, the values of the composition chaos at finitely many points converge jointly to a Brownian motion on $\mathrm{SL}(d)$ indexed by a tree; the main step is a coupling with the Jacobian at a frozen position. The separable chaos has the same limit if its noise has, at each point, the covariance of the gradient noise of the composition chaos; with this covariance and a kernel which is the autocorrelation of a smooth nonnegative function of compact support, the laws of the two fields differ. For the separable chaos with such a kernel at fixed intensity, we find the mean-square phase and show that in this phase, for nonzero coupling, the limit is a Radon measure on no open set. In a range beyond this phase, for that covariance and a radial such kernel, the normalized field converges stably to a deterministic multiple of a matrix white noise whose rows are, conditionally on the noise, independent Gaussian vectors with covariance given by the limiting energy measure; we find the thresholds of this measure and show that its density with respect to its trace has rank one almost everywhere. Neither field is the chaos of symmetric matrices of Chevillard, Rhodes and Vargas, and for the separable chaos this holds also for symmetric noise: on skew-symmetric tests, the limits of the composition chaos and, for nonzero coupling in the mean-square phase, of the separable chaos are nonzero with positive probability. Moreover, the second moments of the energy measure on small balls differ from the limits, as the cutoff vanishes, of those of the approximations of that chaos.
+\end{abstract}
+
+\tableofcontents
+
+\part{Results}
+
+\section{Introduction}
+\label{s.intro}
+\sectionfile{00-introduction}
+
+\input{sections/01-statements}
+
+\input{sections/05-ideas}
+
+\clearpage
+\part{Proofs}
+
+\section{Covariances, Brownian motions and trees}
+\label{s.pf.bm}
+\sectionfile{06-pf-brownian}
+
+\section{The composition chaos: the signed field and the double limit}
+\label{s.pf.comp}
+\sectionfile{07-pf-composition}
+
+\section{The separable chaos: second moments and the double limit}
+\label{s.pf.sep}
+\sectionfile{08-pf-separable}
+
+\section{The energy measure}
+\label{s.pf.energy}
+\sectionfile{09-pf-energy}
+
+\section{The white-noise limit}
+\label{s.pf.noise}
+\sectionfile{10-pf-noise}
+
+\section{Comparisons}
+\label{s.pf.cmp}
+\sectionfile{11-pf-comparisons}
+
+\section{The spectra of the energy measure}\label{s.spectra}
+\sectionfile{12-spectra}
+
+{\footnotesize
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\oldthebibliography{#1}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}}
+\bibliographystyle{alpha}
+\bibliography{refs}
+}
+
+\end{document}

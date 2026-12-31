@@ -1,0 +1,27 @@
+{
+  "challenge_module": "MatrixChaosChallenges.«MC-SEP-B».Challenge",
+  "solution_module": "MatrixChaosChallenges.«MC-SEP-B».Solution",
+  "theorem_names": [
+    "MatrixChaosChallenge.MatrixChaos.existsUnique_tendstoInL2_sepChaos",
+    "MatrixChaosChallenge.MatrixChaos.noiseConst_pos",
+    "MatrixChaosChallenge.MatrixChaos.tendsto_integral_mul_sepM_stable",
+    "MatrixChaosChallenge.MatrixChaos.not_isTightMeasureSet_sepM",
+    "MatrixChaosChallenge.MatrixChaos.tendstoInMeasure_sepM",
+    "MatrixChaosChallenge.MatrixChaos.existsUnique_tendstoInL2_eulerProductRight",
+    "MatrixChaosChallenge.MatrixChaos.tendsto_integral_sepChaos_tree",
+    "MatrixChaosChallenge.MatrixChaos.exists_satisfiesK2",
+    "MatrixChaosChallenge.MatrixChaos.exists_isSepNoise",
+    "MatrixChaosChallenge.MatrixChaos.exists_isJointVersion_sepChaos",
+    "MatrixChaosChallenge.MatrixChaos.exists_isContJointVersion_sepChaos",
+    "MatrixChaosChallenge.MatrixChaos.exists_isSlBrownian",
+    "MatrixChaosChallenge.MatrixChaos.exists_isEdgeFamily",
+    "MatrixChaosChallenge.MatrixChaos.exists_isEnergyLimit"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

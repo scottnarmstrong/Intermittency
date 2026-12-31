@@ -1,0 +1,184 @@
+
+This section proves Theorem~\ref{t.oneblock}. Over one block, the cell matrices of a child are multiplied on the right by the fresh factor~$\Id+\mathbf T_z$, which is independent of them and has the covariance~$\log(S_m/S_L)\,\Chat$ up to~$O(\cgamma)$; this gives the generator~$\mathcal L$. The mean of the correction~$\Sigma_i$ and the change of the normalization~$b_s$ are each bounded only by~$C\cgamma h^4$, which cannot be summed over the~$(\cgamma h)^{-1}$ blocks of a unit of height. Evaluated in the lagged cube, both multiply the mean of the same derivative of the test function, and Theorem~\ref{t.block}(5) makes them cancel up to~$O(\cgamma)$. The error of one block is then~$O(\cgamma)$ and its gain of height is at least~$\cgamma h\log3/(1+R)$, so the errors over a bounded interval of heights add up to~$O(h^{-1})$. We work with test functions whose derivative of order~$l$ decays like~$|\mathbf V|_{\rm F}^{-l}$: this class contains the functions of Theorem~\ref{t.oneblock}(1), requires only second moments of the cell matrices, and is preserved by the semigroup of~$F$, with which the blocks are summed.
+
+\subsection{Blocks and designs}\label{ss.prop.blocks}
+
+In Sections~\ref{ss.prop.blocks}--\ref{ss.prop.step} the hypotheses of Theorem~\ref{t.block} are in force, and a design with~$n_\flat\leq n_j$, $n_*\leq m-2-j_1h$ and marginal constant~$K$ is given; we put~$M_s(\vec n)\coloneqq\sum_{j=1}^rM_s(n_j)$. The matrices~$\mathbf T_z$, $P_i$ and~$\Sigma_i$ of Theorem~\ref{t.block} are those of its proof in Section~\ref{s.block}: the fresh matrix and the lagged factor of~\cite[Definition~3.10]{AZ} and the coarse slope of~\cite[Definition~3.11]{AZ}, for the block with the scales~$m$, $L$ and~$L'$. By Lemma~\ref{l.blk.sym}(2), for every~$x\in\R^d$ the family~$(\bB_{x+V,x+Q})$, indexed by the cubes~$V$ and the cubes~$Q\subseteq V$, has the law of~$(\bB_{V,Q})$; we refer to this as stationarity. By stationarity, Lemma~\ref{l.blk.sym}(3) and Theorem~\ref{t.block}(7), for every cube~$V=x+\cu_s$ with~$x\in3^{s-2}\Z^d$, every integer~$n\leq s-2$ and every unit vector~$e$,
+\begin{equation}\label{e.prop.rows}
+\E\Bigl[\avsum_{Q\in\mathcal C_n(x+\cu_{s-2})}\bigl|\bB_{V,Q}^te\bigr|^2\Bigr]=M_s(n)\geq b_s^2\geq\frac9{16}\,.
+\end{equation}
+
+Let~$N\in\{1,2\}$. We consider~$N$ independent copies of the shells and a tuple~$\vec Q$ which is independent of them; the objects of the copy~$\iota$ carry the superscript~$\iota$. Elements of~$(\R^{d\times d})^{rN}$ are written~$\mathbf U=(U^\iota_j)_{j\leq r,\,\iota\leq N}$, with~$\mathbf U^\iota\coloneqq(U^\iota_j)_{j\leq r}$. For~$\vec A=(A^1,\dots,A^N)\in(\R^{d\times d})^N$ we put~$\mathbf U\cdot\vec A\coloneqq(U^\iota_jA^\iota)_{j,\iota}$ and~$|\vec A|\coloneqq\max_\iota|A^\iota|$, and~$\Id$ also denotes~$(\Id,\dots,\Id)$. For~$f$ on~$(\R^{d\times d})^{rN}$ and~$s\geq n_*+2$, the definitions~\eqref{e.blocks.average} and~\eqref{e.blocks.generator} become
+\begin{equation}\label{e.prop.copies}
+\langle f\rangle_s\coloneqq\E\Bigl[\int f\bigl((b_s^{-1}\bB^\iota_{\cu_s,Q_j})_{j,\iota}\bigr)\,d\pi_{\cu_{s-2}}(\vec Q)\Bigr]\,,\qquad
+\mathcal Lf(\mathbf U)\coloneqq\frac12\,\E\bigl[D^2f(\mathbf U)[\mathbf U\cdot\vec G,\mathbf U\cdot\vec G]\bigr]\,,
+\end{equation}
+where~$\vec G=(G^1,\dots,G^N)$ consists of independent copies of~$G_1$; for~$N=1$ these are the objects of Definition~\ref{d.blocks}. We write~$D^lf(\mathbf V)[\mathbf H]^l$ for the $l$th derivative on~$l$ copies of~$\mathbf H$, and~$|D^lf(\mathbf V)|$ for its norm as a multilinear form with respect to~$|\cdot|_{\rm F}$. For~$f\in C^4((\R^{d\times d})^{rN})$ let
+\begin{equation}\label{e.prop.norm}
+\|f\|_*\coloneqq\max_{0\leq l\leq4}\,\sup_{\mathbf V}\,\bigl(1+|\mathbf V|_{\rm F}\bigr)^l\,\bigl|D^lf(\mathbf V)\bigr|\,.
+\end{equation}
+
+\begin{lemma}[Designs in subcells]\label{l.prop.cells}
+Let~$I$ be a cell of scale~$a$ and~$n_*\leq a'\leq a$, and let~$\vec Q$ be chosen by the design in~$I$. The cell~$I'\in\mathcal C_{a'}(I)$ which contains~$Q_1$ is uniform in~$\mathcal C_{a'}(I)$, and given~$I'$ the tuple~$\vec Q$ has the law~$\pi_{I'}$. For every~$j$ and every function~$\varphi\geq0$ on~$\mathcal C_{n_j}(I)$,
+\begin{equation}\label{e.prop.marginal}
+\int\varphi(Q_j)\,d\pi_I(\vec Q)\leq K\avsum_{Q\in\mathcal C_{n_j}(I)}\varphi(Q)\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The ambient cell~$x+\cu_{n_*}$ of the tuple is uniform in~$\mathcal C_{n_*}(I)$, and~$\vec Q-x$ is independent of it and has the law~$\pi$. Each cell of~$\mathcal C_{a'}(I)$ contains the same number of ambient cells, which gives the first assertion. A cell~$Q\in\mathcal C_{n_j}(I)$ lies in exactly one ambient cell~$x+\cu_{n_*}$, so~$\pi_I\{Q_j=Q\}=3^{-d(a-n_*)}\,\pi\{Q_j=Q-x\}\leq K\,3^{-d(a-n_j)}$ by~\eqref{e.blocks.marginal}, which is~\eqref{e.prop.marginal}.
+\end{proof}
+
+By Lemma~\ref{l.prop.cells} with~$I=\cu_{m-2}$ and~$a'=L'-2\geq n_*$, a tuple is chosen by the design in~$\cu_{m-2}$ by choosing a pair~$i=(z,z')$ uniformly and then~$\vec Q$ with the law~$\pi_{I'_i}$. For a quantity~$g$ which depends on~$i$, $\vec Q$ and the shells we write
+\begin{equation}\label{e.prop.pair}
+\langle\!\langle g\rangle\!\rangle\coloneqq\E\Bigl[\avsum_i\int g\,d\pi_{I'_i}(\vec Q)\Bigr]\,.
+\end{equation}
+For a pair~$i$ and a tuple~$\vec Q$ in~$I'_i$, the child, lagged and parent tuples are
+\begin{equation}\label{e.prop.tuples}
+\mathbf X\coloneqq b_L^{-1}\bigl(\bB^\iota_{V_z,Q_j}\bigr)_{j,\iota}\,,\qquad
+\mathbf U\coloneqq b_L^{-1}\bigl(\bB^\iota_{V'_i,Q_j}\bigr)_{j,\iota}\,,\qquad
+\mathbf Z\coloneqq b_m^{-1}\bigl(\bB^\iota_{\cu_m,Q_j}\bigr)_{j,\iota}\,,
+\end{equation}
+and we put~$\vec T_z\coloneqq(\mathbf T^\iota_z)_\iota$, $\vec P_i\coloneqq(P^\iota_i)_\iota$, $\vec\Sigma_i\coloneqq(\Sigma^\iota_i)_\iota$, $\mathbf R^v\coloneqq b_L^{-1}(R^{v,\iota}_{i,Q_j})_{j,\iota}$ and~$\mathbf R^d\coloneqq b_L^{-1}(R^{d,\iota}_{i,Q_j})_{j,\iota}$. With~$\delta\coloneqq1-b_L/b_m$, the definitions~\eqref{e.block.remainders} read
+\begin{equation}\label{e.prop.decomp}
+\mathbf W\coloneqq\mathbf X\cdot(\Id+\vec T_z)=\mathbf U\cdot\vec P_i+\mathbf R^v\,,\qquad
+\mathbf Z=\mathbf W+\boldsymbol\Delta\,,\qquad
+\boldsymbol\Delta\coloneqq-\delta\,\mathbf W+(1-\delta)\bigl(\mathbf U\cdot\vec\Sigma_i+\mathbf R^d\bigr)\,.
+\end{equation}
+By Theorem~\ref{t.block}(1) and the independence of the copies, $\vec T_z$ is independent of~$\mathbf X$, and~$\vec P_i$ of~$\mathbf U$.
+
+\begin{lemma}[Sizes across one block]\label{l.prop.sizes}
+We have~$|\delta|\leq C\sqrt\cgamma$, and~$\langle\!\langle g(\mathbf Z)\rangle\!\rangle=\langle g\rangle_m$ and~$\langle\!\langle g(\mathbf X)\rangle\!\rangle=\langle g\rangle_L$ for every bounded Borel function~$g$ on~$(\R^{d\times d})^{rN}$. Moreover,
+\begin{equation}\label{e.prop.sizes}
+\begin{gathered}
+\langle\!\langle|\mathbf X|_{\rm F}^2+|\mathbf W|_{\rm F}^2\rangle\!\rangle\leq CKM_L(\vec n)\,,\qquad
+\langle\!\langle|\mathbf U|_{\rm F}^2\rangle\!\rangle\leq CKM_{L'}(\vec n)\,,\qquad
+\langle\!\langle|\mathbf R^d|_{\rm F}^2\rangle\!\rangle\leq CK\cgamma^2M_{L'}(\vec n)\,,\\
+\langle\!\langle|\mathbf R^v|_{\rm F}^2+|\mathbf U\cdot\vec\Sigma_i|_{\rm F}^2\rangle\!\rangle\leq CK\cgamma M_{L'}(\vec n)\,,\qquad
+\langle\!\langle|\boldsymbol\Delta|_{\rm F}^2\rangle\!\rangle\leq CK\cgamma\bigl(M_L(\vec n)+M_{L'}(\vec n)\bigr)\,.
+\end{gathered}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The bound on~$\delta$ follows from Theorem~\ref{t.block}(7), and the identity for~$\mathbf Z$ is the remark before~\eqref{e.prop.pair}. By Lemma~\ref{l.prop.cells} with~$a'=L-2$, given the child~$z$ the tuple has the law~$\pi_{I_z}$, which is the image of~$\pi_{\cu_{L-2}}$ under the translation by~$z$; by stationarity, the mean of~$g(\mathbf X)$ given~$z$ is~$\langle g\rangle_L$.
+
+By~\eqref{e.prop.marginal} in~$I_z$, the mean of~$|\mathbf X|_{\rm F}^2$ is at most~$NKb_L^{-2}$ times the sum over~$j$ of the means of~$\avsum_{Q\in\mathcal C_{n_j}(I_z)}|\bB_{V_z,Q}|_{\rm F}^2$, which are equal to~$d\,M_L(n_j)$ by~\eqref{e.prop.rows} for the coordinate vectors; as~$b_L\geq\nf34$, this is the bound for~$\mathbf X$. The bound for~$\mathbf U$ is proved in the same way in the cubes~$I'_i$, and the bounds for~$\mathbf R^v$, $\mathbf U\cdot\vec\Sigma_i$ and~$\mathbf R^d$ follow from~\eqref{e.prop.marginal} in~$I'_i$ and Theorem~\ref{t.block}(4). Since~$\vec T_z$ is independent of~$\mathbf X$ and~$\E[|\mathbf T_z|^2]\leq C\cgamma h\leq C$ by Theorem~\ref{t.block}(2), the mean of~$|\mathbf W|_{\rm F}^2$ is at most~$C$ times that of~$|\mathbf X|_{\rm F}^2$. The bound for~$\boldsymbol\Delta$ follows from its definition in~\eqref{e.prop.decomp} and~$|\delta|\leq C\sqrt\cgamma$.
+\end{proof}
+
+\subsection{Decoupling for a general design}\label{ss.prop.decoupling}
+
+Theorem~\ref{t.block}(6) is stated for uniform designs and one test map. Theorem~\ref{t.oneblock}(2) needs it for every design and, with two copies of the shells, for maps which depend on the pair, the tuple and the other copy. The argument is that of~\cite[Theorem~3.18]{AZ}; the design enters only through~\eqref{e.prop.marginal}.
+
+\begin{lemma}[Decoupling]\label{l.prop.decoupling}
+There exist~$C<\infty$ and~$\cgamma_1\in(0,\cgamma_0]$, depending only on the data, such that the following holds if~$\cgamma\leq\cgamma_1$ and~$N=1$. For each pair~$i$ and each tuple~$\vec Q$ let~$\Theta_{i,\vec Q}:(\R^{d\times d})^r\times\R^{d\times d}\to(\R^{d\times d})^r$ be a Borel map with~$|\Theta_{i,\vec Q}|_{\rm F}\leq A_\Theta$ and~$|\Theta_{i,\vec Q}(\mathbf V,A)-\Theta_{i,\vec Q}(\mathbf V,A')|_{\rm F}\leq L_\Theta|\mathbf V|_{\rm F}|A-A'|$. Then
+\begin{equation}\label{e.prop.decoupling}
+\Bigl|\langle\!\langle\Theta_{i,\vec Q}(\mathbf U,P_i):\bigl(\mathbf U\cdot(\Sigma_i-\E[\Sigma_i])\bigr)\rangle\!\rangle\Bigr|\leq CK\cgamma\,(A_\Theta+L_\Theta)\,M_{L'}(\vec n)\,.
+\end{equation}
+The same holds if the maps depend measurably on a random element independent of the shells.
+\end{lemma}
+
+\begin{proof}
+The last assertion follows from the first by Fubini's theorem. We use the notation of~\cite[Definitions~3.3 and~3.10--3.12]{AZ}: $\mathcal F_{\leq l}(U)$ is the completed $\sigma$-algebra generated by the values in~$U$ of the shells of scales at most~$l$, and~$\mathcal F_{\leq l}\coloneqq\mathcal F_{\leq l}(\R^d)$; $X_i\coloneqq\E[\Sigma_i\,|\,\mathcal F_{\leq L'}]$; for~$L'<k\leq m$, $\Delta_kP_i$ is the difference of~$P_i$ and its value with~$\mathbf j_k$ replaced by zero, and~$\Sigma_i^{(k)}$ is~$\Sigma_i$ computed with~$\mathbf j_k$ replaced by an independent copy; and~$\mathcal G_i\coloneqq\mathcal F_{\leq L'}(\{x:\operatorname{dist}(x,V'_i)\geq2\sqrt d\,3^{L'}\})$.
+
+Fix a pair~$i$, a slot~$j$ and a coordinate vector~$e_\alpha$. Since~$m\geq n_j+2+j_1h$, the scale~$m$ is that of a step~$b\geq j_1$ of a residue for the cells of scale~$n_j$, and~$\varrho_{n_j+2}\leq R$. If~$\cgamma_1$ is small, Proposition~\ref{p.cross}(1), at~$p=2$ and with~$n_j$ and~$e_\alpha$ in the place of~$n$ and~$e'$, therefore gives the condition~$\mathcal H_2(b-1)$ of~\cite[Definition~3.3]{AZ}, and~\cite[Propositions~3.13(b) and~3.16(b) and Theorem~3.17]{AZ} apply with~$p=2$, the cells of scale~$n_j$ and~$e_\alpha$ in the place of~$e'$; by~\eqref{e.prop.rows}, their structure function is~$M_{L'}(n_j)$. By~\cite[Proposition~3.13(a)]{AZ}, $P_i$ and~$\Delta_kP_i$ are measurable with respect to the shells of scales in~$(L',m]$, hence independent of~$\mathcal F_{\leq L'}$, and~$\mathbf U$ is $\mathcal F_{\leq L'}(V'_i)$-measurable for every~$\vec Q$. By~\eqref{e.prop.marginal},
+\begin{equation}\label{e.prop.weight}
+\int|U_j^te_\alpha|^2\,d\pi_{I'_i}(\vec Q)\leq Kb_L^{-2}\,w_{j,\alpha}\,,\qquad\text{where}\qquad w_{j,\alpha}\coloneqq\avsum_{Q\in\mathcal C_{n_j}(I'_i)}\bigl|\bB_{V'_i,Q}^te_\alpha\bigr|^2\,.
+\end{equation}
+Moreover~$\E[w_{j,\alpha}]=M_{L'}(n_j)$ by~\eqref{e.prop.rows}. We write~$\Theta$ for~$\Theta_{i,\vec Q}$, and we treat the two parts of~$\Sigma_i-\E[\Sigma_i]=(\Sigma_i-X_i)+(X_i-\E[X_i])$ separately.
+
+\emph{Step 1: The shells of scales in~$(L',m]$.} For~$L'<k\leq m$ let~$d_k\coloneqq\E[\Sigma_i\,|\,\mathcal F_{\leq k}]-\E[\Sigma_i\,|\,\mathcal F_{\leq k-1}]$, so that~$\Sigma_i-X_i=\sum_kd_k$. Fix~$\vec Q$ and~$k$. Then~$\mathbf U$ and~$\Theta(\mathbf U,P_i-\Delta_kP_i)$ are measurable with respect to the $\sigma$-algebra~$\mathcal A_k$ generated by~$\mathcal F_{\leq k-1}$ and the shells of scales larger than~$k$. Since~$d_k$ is $\mathcal F_{\leq k}$-measurable and the shells are independent, $\E[d_k\,|\,\mathcal A_k]=\E[d_k\,|\,\mathcal F_{\leq k-1}]=0$. Hence the pairing of~$\Theta(\mathbf U,P_i-\Delta_kP_i)$ with~$\mathbf U\cdot d_k$ has mean zero, and by the Lipschitz bound~$|\E[\Theta(\mathbf U,P_i):(\mathbf U\cdot d_k)]|\leq L_\Theta\,\E[|\mathbf U|_{\rm F}^2\,|\Delta_kP_i|\,|d_k|]$. Integrating over the copy of~$\mathbf j_k$ shows that~$d_k=\E[\Sigma_i-\Sigma_i^{(k)}\,|\,\mathcal F_{\leq k}]$, so~$\E[|d_k|^4\,|\,\mathcal F_{\leq L'}]\leq\E[|\Sigma_i-\Sigma_i^{(k)}|^4\,|\,\mathcal F_{\leq L'}]$ by Jensen's inequality. As~$\Delta_kP_i$ is independent of~$\mathcal F_{\leq L'}$ and~$\E[|\Delta_kP_i|^4]^{1/4}\leq C\sqrt\cgamma$ \cite[Proposition~3.13(b)]{AZ}, H\"older's inequality given~$\mathcal F_{\leq L'}$ and the sum over~$k$ yield
+\begin{equation*}
+\bigl|\E\bigl[\Theta(\mathbf U,P_i):(\mathbf U\cdot(\Sigma_i-X_i))\bigr]\bigr|\leq CL_\Theta\,\E\bigl[|\mathbf U|_{\rm F}^2\,\Xi_i\bigr]\,,\qquad
+\Xi_i\coloneqq\sum_{L'<k\leq m}\sqrt\cgamma\,\E\bigl[|\Sigma_i-\Sigma_i^{(k)}|^4\bigm|\mathcal F_{\leq L'}\bigr]^{1/4}\,.
+\end{equation*}
+The variable~$\Xi_i$ does not depend on~$\vec Q$, and~$\E[w_{j,\alpha}\Xi_i]\leq C\cgamma M_{L'}(n_j)$ by~\cite[Proposition~3.16(b)]{AZ}. Integrating over~$\vec Q$ by~\eqref{e.prop.weight} and summing over~$j$ and~$\alpha$ bounds the contribution of~$\Sigma_i-X_i$ to~\eqref{e.prop.decoupling} by~$CKL_\Theta\cgamma M_{L'}(\vec n)$.
+
+\emph{Step 2: The shells of scales at most~$L'$.} Let~$\overline\Theta(\mathbf V)\coloneqq\E[\Theta(\mathbf V,P_i)]$. Since~$P_i$ is independent of~$\mathcal F_{\leq L'}$, and~$\mathbf U$ and~$X_i$ are $\mathcal F_{\leq L'}$-measurable, the mean of~$\Theta(\mathbf U,P_i):(\mathbf U\cdot(X_i-\E[X_i]))$ is the sum over~$j$ and~$\alpha$ of~$\E[\zeta_{j,\alpha}\cdot(X_i-\E[X_i])\,\vartheta_{j,\alpha}]$, where the vectors~$\zeta_{j,\alpha}\coloneqq U_j^te_\alpha$ and~$\vartheta_{j,\alpha}\coloneqq\overline\Theta_j(\mathbf U)^te_\alpha$ are $\mathcal F_{\leq L'}(V'_i)$-measurable and~$|\vartheta_{j,\alpha}|\leq A_\Theta$. By~\cite[Theorem~3.17]{AZ} there is a $\mathcal G_i$-measurable integrable matrix~$\widetilde X$, which may depend on~$j$ and~$\alpha$, such that~$\E[(M_{L'}(n_j)+w_{j,\alpha})\,|X_i-\widetilde X|]\leq C\cgamma M_{L'}(n_j)$. The shells of scales at most~$L'$ have independent values on sets at distance at least~$\sqrt d\,3^{L'}$, so~$\mathcal G_i$ is independent of~$\mathcal F_{\leq L'}(V'_i)$, and~$\E[\zeta_{j,\alpha}\cdot(\widetilde X-\E[\widetilde X])\,\vartheta_{j,\alpha}]=0$. With~$|\zeta_{j,\alpha}|\leq1+|\zeta_{j,\alpha}|^2$ it follows that
+\begin{equation*}
+\bigl|\E\bigl[\zeta_{j,\alpha}\cdot(X_i-\E[X_i])\,\vartheta_{j,\alpha}\bigr]\bigr|\leq A_\Theta\,\E\bigl[(1+|\zeta_{j,\alpha}|^2)\,|X_i-\widetilde X|\bigr]+A_\Theta\,\E\bigl[1+|\zeta_{j,\alpha}|^2\bigr]\,\E\bigl[|X_i-\widetilde X|\bigr]\,.
+\end{equation*}
+By~\eqref{e.prop.weight}, the integral of the right side over~$\vec Q$ is at most~$CKA_\Theta$ times~$\E[(1+w_{j,\alpha})|X_i-\widetilde X|]+(1+M_{L'}(n_j))\,\E[|X_i-\widetilde X|]$, which is at most~$C\cgamma M_{L'}(n_j)$ because~$M_{L'}(n_j)\geq\nf9{16}$. Summing over~$j$ and~$\alpha$ and averaging over the pairs completes the proof.
+\end{proof}
+
+\subsection{One step}\label{ss.prop.step}
+
+\begin{proposition}[One step]\label{p.prop.step}
+There exists~$C<\infty$, depending only on the data, such that for~$N\in\{1,2\}$ and every~$f\in C^4((\R^{d\times d})^{rN})$ with~$\|f\|_*<\infty$,
+\begin{equation}\label{e.prop.step}
+\Bigl|\langle f\rangle_m-\langle f\rangle_L-\log\frac{S_m}{S_L}\,\langle\mathcal Lf\rangle_L\Bigr|\leq CK\,\|f\|_*\,\cgamma\,\bigl(M_L(\vec n)+M_{L'}(\vec n)\bigr)\,,
+\end{equation}
+provided that~$\cgamma\leq\cgamma_1$, or that~$N=1$ and the design is uniform.
+\end{proposition}
+
+\begin{proof}
+We expand~$f(\mathbf Z)$ at the product~$\mathbf W$ of~\eqref{e.prop.decomp}, and we use that~$\sqrt\cgamma\,h^4\leq C$, because~$h\leq|\log_3\cgamma|+1$. Put~$\Phi(\mathbf V)\coloneqq Df(\mathbf V)[\mathbf V]$, and write~$Df(\mathbf V)[\mathbf H]=\nabla f(\mathbf V):\mathbf H$. The increments below are of the form~$\mathbf V\cdot\vec E$, and the weights in~\eqref{e.prop.norm} compensate the factor~$|\mathbf V|_{\rm F}$. For~$1\leq q\leq4$ and a function~$g$ of class~$C^q$ on~$(\R^{d\times d})^{rN}$ with values in a Euclidean space, let~$[g]_q\coloneqq\max_{0\leq l\leq q}\sup_{\mathbf V}|\mathbf V|_{\rm F}^l\,|D^lg(\mathbf V)|$. Then, for all~$\mathbf V$ and~$\vec E$,
+\begin{equation}\label{e.prop.taylor}
+\Bigl|g\bigl(\mathbf V\cdot(\Id+\vec E)\bigr)-\sum_{l<q}\frac1{l!}D^lg(\mathbf V)[\mathbf V\cdot\vec E]^l\Bigr|\leq2^{q+2}\,[g]_q\,|\vec E|^q\,.
+\end{equation}
+Indeed, if~$|\vec E|\leq\nf12$, then~$|\mathbf V|_{\rm F}\leq2|\mathbf V\cdot(\Id+t\vec E)|_{\rm F}$ for~$t\in[0,1]$, and Taylor's formula bounds the left side by~$2^q[g]_q|\vec E|^q$; if~$|\vec E|>\nf12$, the first term is at most~$[g]_q\leq2^q[g]_q|\vec E|^q$ and the term of order~$l$ at most~$[g]_q|\vec E|^l\leq2^{q-l}[g]_q|\vec E|^q$. Moreover, $[f]_4\leq\|f\|_*$, $[\nabla f]_2\leq\|f\|_*$, $[\Phi]_2\leq3\|f\|_*$ and~$\sup|D\Phi|\leq2\|f\|_*$.
+
+\emph{Step 1: Reduction to the lagged cube.} By Lemma~\ref{l.prop.sizes} and Taylor's formula, $\langle f\rangle_m$ differs from~$\langle\!\langle f(\mathbf W)+Df(\mathbf W)[\boldsymbol\Delta]\rangle\!\rangle$ by at most~$\frac12\|f\|_*\langle\!\langle|\boldsymbol\Delta|_{\rm F}^2\rangle\!\rangle$, and by~\eqref{e.prop.decomp} we have~$Df(\mathbf W)[\boldsymbol\Delta]=-\delta\,\Phi(\mathbf W)+(1-\delta)\,Df(\mathbf W)[\mathbf U\cdot\vec\Sigma_i]+(1-\delta)\,Df(\mathbf W)[\mathbf R^d]$. The last term is at most~$2\|f\|_*|\mathbf R^d|_{\rm F}$. In the first two terms we replace~$\mathbf W$ by~$\mathbf U\cdot\vec P_i=\mathbf W-\mathbf R^v$, which changes them by at most~$2|\delta|\,\|f\|_*|\mathbf R^v|_{\rm F}$ and~$2\|f\|_*|\mathbf R^v|_{\rm F}|\mathbf U\cdot\vec\Sigma_i|_{\rm F}$. By~\eqref{e.prop.sizes}, the Cauchy--Schwarz inequality, $|\delta|\leq C\sqrt\cgamma$ and~$KM_{L'}(\vec n)\geq\nf9{16}$,
+\begin{equation}\label{e.prop.first}
+\langle f\rangle_m=\langle\!\langle f(\mathbf W)\rangle\!\rangle-\delta\,\langle\!\langle\Phi(\mathbf U\cdot\vec P_i)\rangle\!\rangle+(1-\delta)\,\langle\!\langle Df(\mathbf U\cdot\vec P_i)[\mathbf U\cdot\vec\Sigma_i]\rangle\!\rangle+e_1\,,
+\end{equation}
+with~$|e_1|\leq CK\|f\|_*\cgamma\,(M_L(\vec n)+M_{L'}(\vec n))$.
+
+\emph{Step 2: The normalization.} We apply~\eqref{e.prop.taylor} to~$\Phi$ with~$q=2$, $\mathbf V=\mathbf U$ and~$\vec E=\vec P_i-\Id$. Here~$\vec P_i$ is independent of~$\mathbf U$, and~$\E[\vec P_i]=\Id$ and~$\E[|\vec P_i-\Id|^2]\leq C\cgamma h$ by Theorem~\ref{t.block}(3). The linear term, which is bounded by~$2\|f\|_*|\vec P_i-\Id|$, has mean zero, and since~$|\delta|\leq C\sqrt\cgamma$, the second term on the right of~\eqref{e.prop.first} is~$-\delta\,\Psi+e_2$, where~$\Psi\coloneqq\langle\!\langle\Phi(\mathbf U)\rangle\!\rangle$ and~$|e_2|\leq C\|f\|_*\cgamma$.
+
+\emph{Step 3: The correction.} We split~$\vec\Sigma_i$ into~$\vec\Sigma_i-\E[\vec\Sigma_i]$ and~$\E[\vec\Sigma_i]=(\E[\Sigma_i],\dots,\E[\Sigma_i])$. The first part contributes the sum over~$\iota$ of~$\langle\!\langle\nabla_\iota f(\mathbf U\cdot\vec P_i):(\mathbf U^\iota\cdot(\Sigma^\iota_i-\E[\Sigma_i]))\rangle\!\rangle$, where~$\nabla_\iota f$ is the gradient in the variables of the copy~$\iota$. As a function of~$\mathbf U^\iota$ and~$P^\iota_i$, with the other copy fixed, $\nabla_\iota f(\mathbf U\cdot\vec P_i)$ is bounded by~$\|f\|_*$ and satisfies the Lipschitz condition of Lemma~\ref{l.prop.decoupling} with~$L_\Theta=\|f\|_*$. The other copy is independent of the copy~$\iota$, so Lemma~\ref{l.prop.decoupling}, or Theorem~\ref{t.block}(6) if~$N=1$ and the design is uniform, bounds this contribution by~$CK\|f\|_*\cgamma M_{L'}(\vec n)$.
+
+For the second part, the bound~\eqref{e.prop.taylor} for~$\nabla f$ with~$q=2$ shows that, for fixed~$i$ and~$\vec Q$, the number~$Df(\mathbf U\cdot\vec P_i)[\mathbf U\cdot\E\vec\Sigma_i]$ differs from~$Df(\mathbf U)[\mathbf U\cdot\E\vec\Sigma_i]+D^2f(\mathbf U)[\mathbf U\cdot(\vec P_i-\Id),\mathbf U\cdot\E\vec\Sigma_i]$ by at most~$C\|f\|_*|\vec P_i-\Id|^2|\mathbf U|_{\rm F}|\E\Sigma_i|$. The term with~$D^2f$ has mean zero, as in Step~2, and by Theorem~\ref{t.block}(3) and~(5) the mean of the error is at most~$C\|f\|_*\cgamma h\cdot\cgamma h^4\,\E[|\mathbf U|_{\rm F}]$. By stationarity, the number~$\Psi_\iota(A)\coloneqq\E[\int\nabla_\iota f(\mathbf U):(\mathbf U^\iota\cdot A)\,d\pi_{I'_i}(\vec Q)]$, which is linear in~$A\in\R^{d\times d}$, does not depend on~$i$, and~$\sum_\iota\Psi_\iota(\Id)=\Psi$. Hence~$\avsum_i\sum_\iota\Psi_\iota(\E[\Sigma_i])=\mu\Psi$ by Theorem~\ref{t.block}(5), and the third term on the right of~\eqref{e.prop.first} is~$(1-\delta)\,\mu\Psi+e_3$ with~$|e_3|\leq CK\|f\|_*\cgamma M_{L'}(\vec n)$.
+
+\emph{Step 4: The cancellation.} Since~$\delta=(b_m-b_L)/b_m$ and~$|\Psi|\leq\|f\|_*$,
+\begin{equation}\label{e.prop.cancel}
+\bigl|-\delta\Psi+(1-\delta)\mu\Psi\bigr|=\frac{|\Psi|}{b_m}\,\bigl|b_{L'}\mu-(b_m-b_L)+(b_L-b_{L'})\mu\bigr|\leq C\|f\|_*\cgamma\,,
+\end{equation}
+because~$|b_{L'}\mu-(b_m-b_L)|\leq C\cgamma$ and~$|\mu|\leq C\cgamma h^4$ by Theorem~\ref{t.block}(5), which is~\cite[Theorem~3.15]{AZ} for this block, and~$|b_L-b_{L'}|\leq C\sqrt\cgamma$ by Theorem~\ref{t.block}(7).
+
+\emph{Step 5: The fresh factor.} We apply~\eqref{e.prop.taylor} to~$f$ with~$q=4$, $\mathbf V=\mathbf X$ and~$\vec E=\vec T_z$. Here~$\vec T_z$ is independent of~$\mathbf X$, by Theorem~\ref{t.block}(1); its components are independent, since they are built from the independent copies of the shells; and each component~$-\mathbf T^\iota_z$ has the law of~$\mathbf T^\iota_z$, by Theorem~\ref{t.block}(2), so that~$-\vec T_z$ has the law of~$\vec T_z$. So the terms of orders one and three have mean zero, and the mean of the remainder is at most~$C\|f\|_*\E[|\vec T_z|^4]\leq C\|f\|_*(\cgamma h)^2\leq C\|f\|_*\cgamma$. Given~$\mathbf X$, the term of order two has the mean~$\frac12\E[D^2f(\mathbf X)[\mathbf X\cdot\vec T_z,\mathbf X\cdot\vec T_z]\,|\,\mathbf X]$, which is a linear function of the covariance of~$\vec T_z$. The components of~$\vec T_z$ are independent and centred, as are those of~$\vec G$, and~$G_1$ has the covariance~$\Chat$. Replacing the covariance of each component of~$\vec T_z$ by~$\log(S_m/S_L)\,\Chat$ therefore gives~$\log(S_m/S_L)\,\mathcal Lf(\mathbf X)$, with an error of at most~$C\cgamma|\mathbf X|_{\rm F}^2|D^2f(\mathbf X)|\leq C\|f\|_*\cgamma$ by Theorem~\ref{t.block}(2). By Lemma~\ref{l.prop.sizes}, the first term on the right of~\eqref{e.prop.first} is therefore~$\langle f\rangle_L+\log(S_m/S_L)\,\langle\mathcal Lf\rangle_L+e_4$ with~$|e_4|\leq C\|f\|_*\cgamma$. As~$KM_L(\vec n)\geq\nf9{16}$, this gives~\eqref{e.prop.step} by~\eqref{e.prop.first} and Steps~2--4.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.oneblock}(1)]
+If~$f\in C^4_c((\R^{d\times d})^r)$ vanishes outside~$\{|\mathbf U|_{\rm F}\leq M_0\}$, then~$\|f\|_*\leq16M_0^4\max_{0\leq l\leq4}\sup|D^lf|$, and~\eqref{e.oneblock} is~\eqref{e.prop.step} for~$N=1$ and a uniform design.
+\end{proof}
+
+\subsection{Propagation}\label{ss.prop.propagation}
+
+Let~$\vec F_u=(F^1_u,\dots,F^N_u)$, $u\geq0$, consist of independent copies of the Brownian motion on~$\SL$, and for a bounded Borel function~$f$ on~$(\R^{d\times d})^{rN}$ let~$\mathcal P_uf(\mathbf V)\coloneqq\E[f(\mathbf V\cdot\vec F_u)]$.
+
+\begin{lemma}[The semigroup]\label{l.prop.semigroup}
+We have~$\mathcal P_{u+v}=\mathcal P_u\mathcal P_v$ for~$u,v\geq0$. For every~$T<\infty$ there is~$C_T<\infty$, depending only on~$d$ and~$T$, such that for every~$f\in C^4((\R^{d\times d})^{rN})$ with~$\|f\|_*<\infty$ and every~$u\in[0,T]$, the function~$\mathcal P_uf$ is of class~$C^4$ and
+\begin{equation}\label{e.prop.semigroup}
+\|\mathcal P_uf\|_*\leq C_T\|f\|_*\,,\qquad\sup|\mathcal Lf|\leq C_T\|f\|_*\,,\qquad\sup\bigl|\mathcal P_uf-f-u\,\mathcal Lf\bigr|\leq C_Tu^2\|f\|_*\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{p.inputs}(1), $F_{u+v}=F_u(F_u^{-1}F_{u+v})$ is the product of~$F_u$ and an independent matrix with the law of~$F_v$, which gives the first assertion. Since~$\E[|\vec F_u|^q]<\infty$ for every~$q$, we may differentiate under the expectation: $\mathcal P_uf$ is of class~$C^4$ and~$|D^l\mathcal P_uf(\mathbf V)|\leq\E[|D^lf(\mathbf V\cdot\vec F_u)|\,|\vec F_u|^l]$ for~$0\leq l\leq4$. The singular values of a matrix~$F\in\SL$ have the product one, so~$1\leq|F^{-1}|\leq|F|^{d-1}$, and therefore~$1+|\mathbf V|_{\rm F}\leq(1+|\mathbf V\cdot\vec F_u|_{\rm F})\,|\vec F_u|^{d-1}$. Hence~$(1+|\mathbf V|_{\rm F})^l|D^l\mathcal P_uf(\mathbf V)|\leq\|f\|_*\,\E[|\vec F_u|^{ld}]$, which gives the first bound in~\eqref{e.prop.semigroup} by Proposition~\ref{p.inputs}(1).
+
+Differentiating~\eqref{e.prop.copies} under the expectation, we obtain~$|\mathcal Lf(\mathbf V)|+|\mathbf V|_{\rm F}|D\mathcal Lf(\mathbf V)|+|\mathcal L^2f(\mathbf V)|\leq C\|f\|_*$. Since~$d(\mathbf V\cdot\vec F_u)=(\mathbf V\cdot\vec F_u)\cdot d\vec G_u$ by~\eqref{e.tree.F}, It\^o's formula shows that~$f(\mathbf V\cdot\vec F_u)-f(\mathbf V)-\int_0^u\mathcal Lf(\mathbf V\cdot\vec F_v)\,dv$ is the stochastic integral of~$Df(\mathbf V\cdot\vec F_v)[(\mathbf V\cdot\vec F_v)\cdot d\vec G_v]$, whose integrand is bounded by~$\|f\|_*$. Taking expectations, $\mathcal P_uf=f+\int_0^u\mathcal P_v\mathcal Lf\,dv$. The same argument for~$\mathcal Lf$, which is of class~$C^2$, gives~$\mathcal P_v\mathcal Lf=\mathcal Lf+\int_0^v\mathcal P_w\mathcal L^2f\,dw$, and the last bound in~\eqref{e.prop.semigroup} follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.oneblock}(2)]
+A sequence of models is as defined in Section~\ref{ss.results.C}: the data are fixed, $\cgamma\to0$, and~$r$, $K$ and~$R$ do not depend on the term. Let~$N=1$ or~$N=2$, with~$\vec F_u=F_u$ or~$\vec F_u=(F_u,F'_u)$. For~$N=2$, $\pi_0$ denotes the limiting law at~$m_0$ of the pair~$(b_{m_0}^{-1}\bB^\iota_{\cu_{m_0},Q_j})_{j\leq r,\,\iota\leq2}$, that of~$(\mathbf A^1,\mathbf A^2)$; its existence is a hypothesis, which does not follow from the convergence for one copy, because the two copies have the tuple in common. Let~$T$ bound the heights~$H_m(n_j)$. As~$\cgamma\to0$, and hence~$h\to\infty$, we may assume that~$\cgamma\leq\cgamma_1$ and~$h\geq H_*(1+R)$.
+
+\emph{Step 1: Moments.} Let~$p\geq2$ and~$n_*+2\leq s\leq m$. Then~$H_s(n_j)\leq H_m(n_j)\leq T$ and~$\varrho_{n_j+2}\leq R$, so for all but finitely many terms Proposition~\ref{p.cross}(2), with each coordinate vector in the place of~$e'$, bounds~$\E[\avsum_{Q\in\mathcal C_{n_j}(\cu_{s-2})}|\bB_{\cu_s,Q}|_{\rm F}^p]$ by~$d^{p/2}\exp(Cp\sqrt\cgamma+\frac32A_d(p)T)$. By~\eqref{e.prop.marginal} and~$b_s\geq\nf34$,
+\begin{equation}\label{e.prop.moments}
+\bigl\langle|\mathbf V|_{\rm F}^p\bigr\rangle_s+M_s(\vec n)\leq C_p\qquad(n_*+2\leq s\leq m)\,,
+\end{equation}
+where~$\langle|\mathbf V|_{\rm F}^p\rangle_s$ is~\eqref{e.prop.copies} for the function~$\mathbf V\mapsto|\mathbf V|_{\rm F}^p$, and~$C_p$ depends only on the data, $p$, $r$, $K$ and~$T$.
+
+\emph{Step 2: The sum over the blocks.} Let~$s_k\coloneqq m_0+kh$ for~$0\leq k\leq k_*\coloneqq(m-m_0)/h$, and~$\tau_k\coloneqq\log(S_m/S_{s_k})$, so that~$\tau_{k_*}=0$ and~$\tau_0\to t$. By Lemma~\ref{l.height}(1), with~$s_k$ and~$s_{k-1}-2$ in the place of~$m$ and~$l$, and by~$\varrho_{s_{k-1}}\leq\varrho_{n_\flat+2}\leq R$, the increments~$\tau_{k-1}-\tau_k=\log(S_{s_k}/S_{s_{k-1}})$, $1\leq k\leq k_*$, lie between~$\cgamma h\log3/(1+R)$ and~$\cgamma h\log3$. In particular~$k_*\leq(1+R)\tau_0/(\cgamma h\log3)$, and~$\tau_0\leq H_m(n_j)\leq T$ because~$m_0\geq n_j+2$. Let~$f\in C^\infty_c((\R^{d\times d})^{rN})$ and~$f_k\coloneqq\mathcal P_{\tau_k}f$, so that~$f_{k_*}=f$ and, by Lemma~\ref{l.prop.semigroup}, $f_{k-1}=\mathcal P_{\tau_{k-1}-\tau_k}f_k$ and~$\|f_k\|_*\leq C_T\|f\|_*$. If~$k_*\geq1$, then~$m_0\geq n_*+2+(j_1-1)h$ and~$s_k\geq n_*+2+j_1h$ for~$k\geq1$, so Proposition~\ref{p.prop.step} applies with~$s_k$, $s_{k-1}$ and~$s_{k-1}-j_0h\geq n_*+2$ in the place of~$m$, $L$ and~$L'$. By~\eqref{e.prop.semigroup} and~\eqref{e.prop.moments},
+\begin{align*}
+\bigl|\langle f_k\rangle_{s_k}-\langle f_{k-1}\rangle_{s_{k-1}}\bigr|
+&\leq\bigl|\langle f_k\rangle_{s_k}-\langle f_k\rangle_{s_{k-1}}-(\tau_{k-1}-\tau_k)\langle\mathcal Lf_k\rangle_{s_{k-1}}\bigr|+C_T(\tau_{k-1}-\tau_k)^2\|f_k\|_*\\
+&\leq C\|f\|_*\bigl(\cgamma+(\cgamma h)^2\bigr)\,,
+\end{align*}
+where~$C$ depends only on the data, $r$, $K$ and~$T$. Summing over~$k$, we obtain
+\begin{equation}\label{e.prop.sum}
+\bigl|\langle f\rangle_m-\langle\mathcal P_{\tau_0}f\rangle_{m_0}\bigr|\leq Ck_*\|f\|_*\bigl(\cgamma+(\cgamma h)^2\bigr)\leq C(1+R)\,T\,\|f\|_*\bigl(h^{-1}+\cgamma h\bigr)\longrightarrow0\,.
+\end{equation}
+
+\emph{Step 3: The limit.} By the proof of Lemma~\ref{l.prop.semigroup}, $\sup|\mathcal P_{\tau_0}f-\mathcal P_tf|\leq|\tau_0-t|\sup|\mathcal Lf|\to0$, and~$\mathcal P_tf$ is bounded and continuous. The hypothesis on the laws at~$m_0$ and~\eqref{e.prop.sum} therefore give~$\langle f\rangle_m\to\int\mathcal P_tf\,d\pi_0=\E[f(\mathbf A\cdot\vec F_t)]$, where~$\mathbf A$ has the law~$\pi_0$ and is independent of~$\vec F$. By~\eqref{e.prop.moments} with~$p=2$, the laws of the normalized tuples at~$m$ are tight, and a probability measure is determined by its integrals of the functions in~$C^\infty_c$; hence these laws converge weakly to the law of~$\mathbf A\cdot\vec F_t$. For a continuous function~$g$ with~$|g(\mathbf V)|\leq C(1+|\mathbf V|_{\rm F}^q)$, the bound~\eqref{e.prop.moments} with~$p=q+2$ gives the uniform integrability, and the expectations converge.
+\end{proof}

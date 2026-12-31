@@ -1,0 +1,19 @@
+{
+  "challenge_module": "QuenchedIntermittencyChallenges.AZC.Challenge",
+  "solution_module": "QuenchedIntermittencyChallenges.AZC.Solution",
+  "theorem_names": [
+    "IntermittencyChallenge.AZC.exists_isShellModel",
+    "IntermittencyChallenge.AZC.ae_summable_shells",
+    "IntermittencyChallenge.AZC.solution_wellPosed",
+    "IntermittencyChallenge.AZC.fixed_p_growth",
+    "IntermittencyChallenge.AZC.increments",
+    "IntermittencyChallenge.AZC.as_upper"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,30 @@
+{
+  "challenge_module": "QuenchedIntermittencyChallenges.\u00abIF-F\u00bb.Challenge",
+  "solution_module": "QuenchedIntermittencyChallenges.\u00abIF-F\u00bb.Solution",
+  "theorem_names": [
+    "IntermittencyChallenge.exists_isShellModel",
+    "IntermittencyChallenge.exists_fixed_law",
+    "IntermittencyChallenge.ae_summable_shells",
+    "IntermittencyChallenge.solution_wellPosed",
+    "IntermittencyChallenge.effectiveDiffusivity_wellPosed",
+    "IntermittencyChallenge.responseGrad_wellPosed",
+    "IntermittencyChallenge.responseC1_wellPosed",
+    "IntermittencyChallenge.sepChaos_wellPosed",
+    "IntermittencyChallenge.secondVariation_rate",
+    "IntermittencyChallenge.tendsto_secondVariation",
+    "IntermittencyChallenge.tendsto_composition_signedDerivative",
+    "IntermittencyChallenge.coefficient_difference",
+    "IntermittencyChallenge.markedMoment_witness",
+    "IntermittencyChallenge.exists_markedMoment_ne",
+    "IntermittencyChallenge.tendsto_markedMoment_gradMatrix",
+    "IntermittencyChallenge.tendsto_markedMoment_composition",
+    "IntermittencyChallenge.not_separableChaos"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

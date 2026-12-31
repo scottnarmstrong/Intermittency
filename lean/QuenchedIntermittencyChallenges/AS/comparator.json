@@ -1,0 +1,19 @@
+{
+  "challenge_module": "QuenchedIntermittencyChallenges.AS.Challenge",
+  "solution_module": "QuenchedIntermittencyChallenges.AS.Solution",
+  "theorem_names": [
+    "IntermittencyChallenge.compactSpace_orthogonalGroup",
+    "IntermittencyChallenge.exists_isShellModel",
+    "IntermittencyChallenge.ae_summable_shells",
+    "IntermittencyChallenge.solution_wellPosed",
+    "IntermittencyChallenge.fixed_p_growth",
+    "IntermittencyChallenge.as_upper"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

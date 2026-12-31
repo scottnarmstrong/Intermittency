@@ -1,0 +1,577 @@
+\section{Brownian motion on \texorpdfstring{$\SL$}{SL(d)} and its trees}
+\label{s.bm}
+
+We collect what the two chaoses share: isotropic covariances; the Brownian motion~$\bF$, their one-point law for~$\Chat$; and its versions on trees, which describe them in the double limit~\eqref{e.double.hyp}.
+
+
+\subsection{Notation}
+\label{ss.notation}
+
+Throughout, $d\geq 2$ is an integer: the dimension of the space~$\R^d$ and the size of the matrices. For $v,w\in\R^d$, $|v|$ is the Euclidean norm, $\Sph$ is the unit sphere and $v\otimes w$ is the matrix with entries~$v_iw_j$. For $M,N\in\R^{d\times d}$ we write $M^t$ for the transpose, $|M|$ for the operator norm, $M:N\coloneqq\tr(M^tN)$ and $|M|_\F\coloneqq(M:M)^{\nf12}$. We denote by~$\mfp$ the space of symmetric matrices of trace zero, by~$\so$ the space of skew-symmetric matrices and by $\sld=\mfp\oplus\so$ the space of matrices of trace zero; every matrix is the orthogonal sum $M=d^{-1}(\tr M)\,\Id+S_M+\Omega_M$ with $S_M\in\mfp$ and $\Omega_M\in\so$. We write $\Sym(d)$ for the symmetric matrices and $\Sym_+(d)$, $\Sym_{++}(d)$ for the nonnegative and the positive definite ones. For a map~$f$ into~$\R^d$ we put $(Df)_{ij}\coloneqq\partial_jf_i$, and for a matrix field~$\Phi$ we put $(\div\Phi)_j\coloneqq\sum_i\partial_i\Phi_{ij}$. A centred random matrix~$G$ \emph{has covariance}~$T=(T_{ijkl})$ if $\E[G_{ij}G_{kl}]=T_{ijkl}$ for all $1\leq i,j,k,l\leq d$. We write $\cN(m,v)$ for the Gaussian law on~$\R$ with mean~$m$ and variance~$v$, $\cN(0,\Sigma)$ for the centred Gaussian law on~$\R^d$ with covariance matrix~$\Sigma$, and $X\eqlaw Y$ if~$X$ and~$Y$ have the same law; $r\vee s$ and $r\wedge s$ are the maximum and the minimum, and $\log_+r\coloneqq(\log r)\vee0$.
+
+We denote by $\cD'(\R^d;\R^{d\times d})$ the distributions with values in the matrices and by $\langle\Phi,M\rangle$ the pairing with $\Phi\in C_c^\infty(\R^d;\R^{d\times d})$, which is $\int\Phi(x):M(x)\,dx$ if~$M$ is a locally integrable function; for a vector field~$v$ and $e\in\R^d$ we write $\langle v,Me\rangle\coloneqq\langle v\otimes e,M\rangle$. A \emph{random distribution} is a map~$M$ from the probability space to $\cD'(\R^d;\R^{d\times d})$ such that every $\langle\Phi,M\rangle$ is a random variable. For $s>0$ we put $\|u\|_{H^{-s}}^2\coloneqq(2\pi)^{-d}\int_{\R^d}(1+|\xi|^2)^{-s}\,|\widehat u(\xi)|_\F^2\,d\xi$, with~$\widehat u$ the Fourier transform.
+
+\subsection{Isotropic covariances}
+\label{ss.tensor}
+
+\begin{definition}[The tensors $\Cs$ and $\Chat$]
+\label{d.tensor}
+For $\sigma_S^2,\sigma_\Omega^2\geq0$ we let $\Cs=\Cs(\sigma_S^2,\sigma_\Omega^2)$ be the tensor with entries
+\begin{equation}
+\label{e.tensor}
+\Cs_{ijkl}\coloneqq\frac{\lambda_S+\lambda_\Omega}{2}\,\delta_{ik}\delta_{jl}+\frac{\lambda_S-\lambda_\Omega}{2}\,\delta_{il}\delta_{jk}-\frac{\lambda_S}{d}\,\delta_{ij}\delta_{kl}\,,\qquad \lambda_S\coloneqq\frac{2d\,\sigma_S^2}{(d-1)(d+2)}\,,\quad \lambda_\Omega\coloneqq\frac{2\,\sigma_\Omega^2}{d-1}\,,
+\end{equation}
+and we put $c(\Cs)\coloneqq\sigma_S^2+\sigma_\Omega^2$, $h(\Cs)\coloneqq\sigma_S^2-\sigma_\Omega^2$, $b(\Cs)\coloneqq2\sigma_S^2/(d+2)$, $a(\Cs)\coloneqq\tfrac12c(\Cs)-b(\Cs)$ and $A_{\Cs}(p)\coloneqq a(\Cs)\,p+\tfrac12b(\Cs)\,p^2$. The tensor $\Chat\coloneqq\Cs(\nf12,\nf12)$ is
+\begin{equation}
+\label{e.chat}
+\Chat_{ijkl}=\frac{(d+1)\,\delta_{ik}\delta_{jl}-\delta_{il}\delta_{jk}-\delta_{ij}\delta_{kl}}{(d-1)(d+2)}\,.
+\end{equation}
+For it $c(\Chat)=1$ and $h(\Chat)=0$, and we write $a\coloneqq a(\Chat)=d/(2(d+2))$, $b\coloneqq b(\Chat)=1/(d+2)$, $A_d(p)\coloneqq A_{\Chat}(p)=p(p+d)/(2(d+2))$ and, for $0\leq k\leq d$,
+\begin{equation}
+\label{e.akbk}
+a_k\coloneqq\frac{dk(d-k)}{2(d-1)(d+2)}\,,\qquad b_k\coloneqq\frac{k(d-k)}{(d-1)(d+2)}\,,\qquad A_d^{(k)}(p)\coloneqq a_k\,p+\frac{b_k}{2}\,p^2=\frac{k(d-k)}{d-1}\,A_d(p)\,.
+\end{equation}
+\end{definition}
+
+\begin{lemma}[Isotropic covariances]
+\label{l.tensor}
+Let $\sigma_S^2,\sigma_\Omega^2\geq0$ and $\Cs=\Cs(\sigma_S^2,\sigma_\Omega^2)$.
+\begin{enumerate}[label=\textup{(\roman*)},ref=\textup{(\roman*)}]
+\item \label{l.tensor.form} For every $M\in\R^{d\times d}$,
+\begin{equation}
+\label{e.tensor.form}
+\sum_{i,j,k,l=1}^dM_{ij}M_{kl}\,\Cs_{ijkl}=\lambda_S\,|S_M|_\F^2+\lambda_\Omega\,|\Omega_M|_\F^2\,.
+\end{equation}
+Consequently there is a centred Gaussian random matrix~$G$ with covariance~$\Cs$. It satisfies $\tr G=0$ almost surely, the matrices~$S_G$ and~$\Omega_G$ are independent, and $RGR^t$ and~$G^t$ have the law of~$G$ for every $R\in\Od$.
+\item \label{l.tensor.moments} If~$G$ is a centred random matrix with covariance~$\Cs$, then $\E[G^2]=h(\Cs)\,\Id$, $\E[G^tG]=\E[GG^t]=c(\Cs)\,\Id$, and $\E[(e\cdot Ge)^2]=b(\Cs)$ and $\E[|Ge|^2]=c(\Cs)$ for every $e\in\Sph$.
+\item \label{l.tensor.chat} The tensor~$\Chat$ satisfies
+\begin{equation}
+\label{e.chat.contract}
+\sum_{i=1}^d\Chat_{iikl}=0\,,\qquad \sum_{j=1}^d\Chat_{ijjl}=0\,,\qquad \sum_{i=1}^d\Chat_{ijil}=\delta_{jl}\,,\qquad \sum_{j=1}^d\Chat_{ijkj}=\delta_{ik}\,,
+\end{equation}
+and if~$G$ is a centred random matrix with covariance~$\Chat$, then, for every $e\in\R^d$,
+\begin{equation}
+\label{e.chat.column}
+\E\bigl[(Ge)\otimes(Ge)\bigr]=\frac{(d+1)\,|e|^2\,\Id-2\,e\otimes e}{(d-1)(d+2)}\,.
+\end{equation}
+\item \label{l.tensor.class} Let~$G'$ be a centred random matrix with finite second moments such that $\tr G'=0$ almost surely and such that $RG'R^t$ has the covariance of~$G'$ for every $R\in\Od$. Then the covariance of~$G'$ is $\Cs(\sigma_S^2,\sigma_\Omega^2)$ for exactly one pair $\sigma_S^2,\sigma_\Omega^2\geq0$. If in addition $\E[(G')^2]=0$ and $\E[|G'e|^2]=|e|^2$ for every $e\in\R^d$, then the covariance of~$G'$ is~$\Chat$.
+\end{enumerate}
+\end{lemma}
+
+A random vector field~$\psi$ on~$\R^d$ is \emph{stationary} if $\psi(\cdot+z)$ has the law of~$\psi$ for every $z\in\R^d$, and \emph{isotropic} if $R\,\psi(R^t\,\cdot)$ has the law of~$\psi$ for every $R\in\Od$.
+
+\begin{lemma}[Gradient of an isotropic divergence-free field]
+\label{l.gradcov}
+Let~$\psi$ be a centred, stationary and isotropic Gaussian vector field on~$\R^d$ with sample paths of class~$C^2$ and $\div\psi=0$. Then the number $\theta\coloneqq\E[|D\psi(0)e|^2]$ is the same for every $e\in\Sph$, the matrix $(D\psi(0))^t$ has the law of~$D\psi(0)$, and
+\begin{equation}
+\label{e.gradcov}
+\E\bigl[\partial_j\psi_i(0)\,\partial_l\psi_k(0)\bigr]=\theta\,\Chat_{ijkl}\qquad\text{for all } 1\leq i,j,k,l\leq d\,.
+\end{equation}
+\end{lemma}
+
+\subsection{Brownian motions}
+\label{ss.bm}
+
+\begin{definition}[Brownian motions on $\sld$ and on $\SL$]
+\label{d.bm}
+Let $\Cs=\Cs(\sigma_S^2,\sigma_\Omega^2)$ with $(\sigma_S^2,\sigma_\Omega^2)\neq(0,0)$. A \emph{Brownian motion on~$\sld$ with covariance~$\Cs$} is a continuous centred Gaussian process $(\bG_t)_{t\geq0}$ with values in~$\sld$ and independent increments such that $\bG_0=0$ and $\bG_t$ has covariance~$t\,\Cs$ for every $t\geq0$. The \emph{Brownian motion on~$\SL$} is the solution $(\bF_t)_{t\geq0}$ of the first of the It\^o equations
+\begin{equation}
+\label{e.bm}
+d\bF_t=\bF_t\,d\bG_t\,,\quad \bF_0=\Id\,,\qquad\qquad d\bH_t=\beta\,d\bG_t\,\bH_t\,,\quad \bH_0=\Id\,,
+\end{equation}
+in which~$\bG$ is a Brownian motion on~$\sld$ with covariance~$\Chat$. For $\beta\in\R$, the \emph{left Brownian motion with covariance~$\Cs$ and coupling~$\beta$} is the solution $(\bH_t)_{t\geq0}$ of the second equation, in which~$\bG$ denotes, in place of the former, a Brownian motion on~$\sld$ with covariance~$\Cs$.
+\end{definition}
+
+\begin{proposition}[Properties of the Brownian motions]
+\label{p.bm}
+Let~$\bF$ and~$\bH$ be as in Definition~\ref{d.bm}; in each item, $\bG$ is the Brownian motion on~$\sld$ in the equation of the process considered.
+\begin{enumerate}[label=\textup{(\roman*)},ref=\textup{(\roman*)}]
+\item \label{p.bm.sde} The equation for~$\bF$ has a unique strong solution, and it coincides with the solution of the Stratonovich equation $d\bF_t=\bF_t\circ d\bG_t$. Almost surely $\det\bF_t=1$ for every $t\geq0$. Moreover $\E[\bF_t]=\Id$,
+\begin{equation}
+\label{e.bm.moments}
+\E\bigl[|\bF_t|_\F^q\bigr]\leq d^{\nf q2}\,e^{q(q-1)t/2}\ \ \text{for } q\geq2,\ t\geq0\,,\qquad \E\Bigl[\,\sup_{0\leq s\leq t}\bigl(|\bF_s|^q+|\bF_s^{-1}|^q\bigr)\Bigr]<\infty\ \ \text{for } q,t<\infty\,.
+\end{equation}
+\item \label{p.bm.sym} For every $R\in\Od$ the process $(R\bF_tR^t)_{t\geq0}$ has the law of $(\bF_t)_{t\geq0}$. For all $s,t\geq0$ the matrix $\bF_t^{-1}\bF_{t+s}$ is independent of $(\bF_u)_{0\leq u\leq t}$ and has the law of~$\bF_s$. The process $(\bF_t^t)_{t\geq0}$ solves $d\bF^t_t=d\bG^t_t\,\bF^t_t$, $\bF^t_0=\Id$, in which~$\bG^t$ is a Brownian motion on~$\sld$ with covariance~$\Chat$, so that it is a left Brownian motion with covariance~$\Chat$ and coupling~$1$; and for each fixed $t\geq0$ the matrix~$\bF_t^t$ has the law of~$\bF_t$.
+\item \label{p.bm.left} The equation for~$\bH$ has a unique strong solution, and $\sup_{t\leq T}\E[|\bH_t|_\F^q]<\infty$ for all $q,T<\infty$. If~$\bH^{\circ}$ is the solution of the Stratonovich equation $d\bH^\circ_t=\beta\,d\bG_t\circ\bH^\circ_t$, $\bH^\circ_0=\Id$, then almost surely $\bH_t=\exp(-\tfrac12\beta^2h(\Cs)\,t)\,\bH^\circ_t$ and $\det\bH^\circ_t=1$ for every $t\geq0$. Moreover $\E[\bH_t]=\Id$ and $\E[\bH_t\bH_t^t]=e^{\beta^2c(\Cs)t}\,\Id$. If $\Cs=\Chat$, then $(\bH_t)_{t\geq0}$ has the law of $(\bF^t_{\beta^2t})_{t\geq0}$; in particular $\bH_t\eqlaw\bF_{\beta^2t}$ for each fixed $t\geq0$.
+\item \label{p.bm.mesh} For $T>0$ and an integer $N\geq1$ put $\delta\coloneqq T/N$, $\Delta_j\coloneqq\bG_{(j+1)\delta}-\bG_{j\delta}$ and $m_\delta\coloneqq d^{-1}\,\E[\tr e^{\beta\bG_\delta}]$, with~$\bG$ the Brownian motion in the equation for~$\bH$. Then $m_\delta\neq0$ for~$N$ large, and, as $N\to\infty$, in~$L^2(\P)$,
+\begin{equation}
+\label{e.bm.mesh}
+(\Id+\beta\Delta_{N-1})\cdots(\Id+\beta\Delta_{1})(\Id+\beta\Delta_{0})\longrightarrow\bH_T\quad\text{and}\quad m_\delta^{-N}\,e^{\beta\Delta_{N-1}}\cdots e^{\beta\Delta_{1}}e^{\beta\Delta_{0}}\longrightarrow\bH_T\,.
+\end{equation}
+By~\ref{p.bm.sym}, the same holds for~$\bF_T$, with $\beta=1$, the increments of the Brownian motion in the equation for~$\bF$, and the factors in the opposite order.
+\end{enumerate}
+\end{proposition}
+
+For the tensor~$\Chat$, the laws in the next proposition are those of the derivative of an isotropic Brownian flow, due to Le~Jan~\cite{LeJ85} and to Baxendale and Harris~\cite{BH86}.
+
+\begin{proposition}[Lengths, volumes and exponents]
+\label{p.bm.lengths}
+Let~$\bF$ and~$\bH$ be as in Definition~\ref{d.bm}.
+\begin{enumerate}[label=\textup{(\roman*)},ref=\textup{(\roman*)}]
+\item \label{p.bm.lengths.left} For every $e\in\Sph$ there is a standard Brownian motion~$B$ such that, almost surely, $\log|\bH_te|=\beta^2a(\Cs)\,t+\beta\,b(\Cs)^{\nf12}B_t$ for every $t\geq0$. In particular $\E[|\bH_te|^p]=\exp(\beta^2A_{\Cs}(p)\,t)$ for $p\in\R$.
+\item \label{p.bm.lengths.wedge} Let $1\leq k\leq d$ and let $e_1,\ldots,e_k\in\R^d$ be orthonormal. Almost surely, for every $t\geq0$,
+\begin{equation}
+\label{e.bm.wedge}
+\log\bigl|\bF_t^te_1\wedge\cdots\wedge\bF_t^te_k\bigr|=a_k\,t+N_t\,,
+\end{equation}
+where~$N$ is a continuous martingale with quadratic variation $\langle N\rangle_t=b_k\,t$. For each fixed $t\geq0$, $\log|\bF_te_1\wedge\cdots\wedge\bF_te_k|$ has the law $\cN(a_kt,b_kt)$, and $\E[|\bF_te_1\wedge\cdots\wedge\bF_te_k|^p]=\exp(A_d^{(k)}(p)\,t)$ for $p\in\R$. In particular, for $e\in\Sph$, $\log|\bF_te|$ has the law $\cN(at,bt)$ and $\E[|\bF_te|^p]=e^{A_d(p)t}$.
+\item \label{p.bm.lengths.lyap} Almost surely, the singular values $s_1(\bF_t)\geq\cdots\geq s_d(\bF_t)$ of~$\bF_t$ satisfy, for every $1\leq k\leq d$,
+\begin{equation}
+\label{e.bm.lyap}
+\lim_{t\to\infty}\frac1t\,\log s_k(\bF_t)=a_k-a_{k-1}=\frac{d(d-2k+1)}{2(d-1)(d+2)}\,.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\subsection{Trees}
+\label{ss.tree}
+
+A rooted metric tree records which scales finitely many points share: in the limits of Theorems~\ref{t.comp.double} and~\ref{t.sep.double}, the noises at two points coincide below their branch height and are independent above.
+
+
+\begin{definition}[Brownian motions indexed by a tree]
+\label{d.tree}
+A \emph{finite rooted metric tree} is a finite tree~$\cT$ with a root~$o$, a length $|E|\geq0$ for each edge~$E$ and marked vertices $v_1,\ldots,v_m$. For a vertex~$v$ we write $E\prec v$ if the edge~$E$ lies on the path from~$o$ to~$v$. The \emph{heights} and the \emph{branch heights} of the marked vertices are
+\begin{equation}
+\label{e.tree.heights}
+\lambda_i\coloneqq\sum_{E\prec v_i}|E|\,,\qquad \lambda_{ij}\coloneqq\sum_{E\prec v_i,\,E\prec v_j}|E|\,,\qquad 1\leq i,j\leq m\,.
+\end{equation}
+Let $(\Xi_E)_E$ be independent random matrices indexed by the edges of~$\cT$. For a vertex~$v$ whose path from the root runs through the edges $E_1,\ldots,E_r$, in this order, we put $\Xi^{\cT}(v)\coloneqq\Xi_{E_r}\cdots\,\Xi_{E_2}\,\Xi_{E_1}$, with the edge nearest to~$v$ on the left, and $\Xi^{\cT}(o)\coloneqq\Id$. If $\Xi_E\eqlaw\bF_{|E|}$ for every edge~$E$, we write $\bF^{\cT}(v)$ for $\Xi^{\cT}(v)$ and call $(\bF^{\cT}(v))_v$ the \emph{Brownian motion on~$\SL$ indexed by~$\cT$}; the family $(\bF^{\cT}(v)^t)_v$ is the \emph{right-ordered} one. If $\Xi_E\eqlaw\bH_{|E|}$ for every edge~$E$, where~$\bH$ is the left Brownian motion with covariance~$\Cs$ and coupling~$\beta$, we write $\bH^{\cT}(v)$ for $\Xi^{\cT}(v)$ and call $(\bH^{\cT}(v))_v$ the \emph{left Brownian motion with covariance~$\Cs$ and coupling~$\beta$ indexed by~$\cT$}.
+\end{definition}
+
+The heights and branch heights~\eqref{e.tree.heights} satisfy
+\begin{equation}
+\label{e.tree.data}
+\lambda_{ii}=\lambda_i\,,\qquad 0\leq\lambda_{ij}=\lambda_{ji}\leq\lambda_i\wedge\lambda_j\,,\qquad \lambda_{ik}\geq\lambda_{ij}\wedge\lambda_{jk}\,,\qquad 1\leq i,j,k\leq m\,,
+\end{equation}
+and any numbers which satisfy~\eqref{e.tree.data} are the heights and branch heights of the marked vertices of a finite rooted metric tree. By Proposition~\ref{p.bm}\ref{p.bm.sym} the product of two independent matrices with the laws of~$\bF_s$ and~$\bF_t$ has the law of~$\bF_{s+t}$; hence the joint law of $(\bF^{\cT}(v_i))_{1\leq i\leq m}$ depends on~$\cT$ only through the numbers~\eqref{e.tree.heights}. By Proposition~\ref{p.bm}\ref{p.bm.left}, if $\Cs=\Chat$ and $\beta=1$ then $(\bH^{\cT}(v))_v$ has the law of $(\bF^{\cT}(v))_v$.
+
+\begin{proposition}[The cascade on a tree]
+\label{p.tree.cascade}
+Let~$\bH$ be the left Brownian motion with covariance $\Cs=\Cs(\sigma_S^2,\sigma_\Omega^2)$ and coupling~$\beta$.
+\begin{enumerate}[label=\textup{(\roman*)},ref=\textup{(\roman*)}]
+\item \label{p.tree.cascade.one} Let $s\geq0$, let~$X$ be a random matrix with the law of~$\bH_s$ which is independent of a $\sigma$-algebra~$\cG$, and let~$Y$ be a $\cG$-measurable random vector in~$\R^d$ with $Y\neq0$ almost surely. Then $\log(|XY|/|Y|)$ is independent of~$\cG$ and has the law $\cN(\beta^2a(\Cs)s,\beta^2b(\Cs)s)$.
+\item \label{p.tree.cascade.tree} Let~$\cT$ be a finite rooted metric tree with marked vertices $v_1,\ldots,v_m$ of heights~$\lambda_i$, and let $e\in\Sph$. The increments of $v\mapsto\log|\bH^{\cT}(v)e|$ along the edges of~$\cT$ are independent, and the increment along an edge~$E$ has the law $\cN(\beta^2a(\Cs)|E|,\beta^2b(\Cs)|E|)$. For all real numbers $p_1,\ldots,p_m$ and $q_1,\ldots,q_m$, with $p(E)\coloneqq\sum_{i\,:\,E\prec v_i}p_i$ and $q(E)\coloneqq\sum_{i\,:\,E\prec v_i}q_i$, and with sums over the edges of~$\cT$,
+\begin{align}
+\label{e.cascade.p}
+\E\Bigl[\,\prod_{i=1}^m\bigl|\bH^{\cT}(v_i)e\bigr|^{p_i}\Bigr]&=\exp\Bigl(\beta^2\sum_E|E|\,A_{\Cs}\bigl(p(E)\bigr)\Bigr)\,,\\
+\label{e.cascade.q}
+\E\Bigl[\,\prod_{i=1}^m\bigl(e^{-c(\Cs)\beta^2\lambda_i}\,\bigl|\bH^{\cT}(v_i)e\bigr|^2\bigr)^{q_i}\Bigr]&=\exp\Bigl(2\,b(\Cs)\,\beta^2\sum_E|E|\,\bigl(q(E)^2-q(E)\bigr)\Bigr)\,.
+\end{align}
+\item \label{p.tree.cascade.sl} The assertions~\ref{p.tree.cascade.one} and~\ref{p.tree.cascade.tree} hold for~$\bF_s$ and for~$\bF^{\cT}$ in place of~$\bH_s$ and~$\bH^{\cT}$, with $\Cs=\Chat$ and $\beta=1$, that is, with the laws $\cN(as,bs)$ and $\cN(a|E|,b|E|)$, the function~$A_d$ and $c(\Chat)=1$. In particular $(e^{-\lambda_i}|\bF^{\cT}(v_i)e|^2)_{1\leq i\leq m}$ is a scalar lognormal cascade on~$\cT$: the product, along the path from the root to~$v_i$, of independent factors $\exp(2\,b^{\nf12}N_E-2b|E|)$ with $N_E\eqlaw\cN(0,|E|)$.
+\end{enumerate}
+\end{proposition}
+
+The next two propositions are not used in the proofs of this paper: Proposition~\ref{p.bm.forward} identifies the law of $\mathbf A\cdot\bF_t$ from its forward equation, and Proposition~\ref{p.bm.angular} gives the generator of $\bF_t^t\xi$ and eigenfunctions of it.
+
+\begin{proposition}[The forward equation]
+\label{p.bm.forward}
+Let $r\geq1$. For $\mathbf U=(U_1,\ldots,U_r)\in(\R^{d\times d})^r$ and $B\in\R^{d\times d}$ write $\mathbf U\cdot B\coloneqq(U_1B,\ldots,U_rB)$ and $|\mathbf U|_\F^2\coloneqq\sum_{j=1}^r|U_j|_\F^2$, and for $f\in C^2((\R^{d\times d})^r)$ put $\cL^{(r)}f(\mathbf U)\coloneqq\tfrac12\,\E\bigl[D^2f(\mathbf U)[\mathbf U\cdot G,\mathbf U\cdot G]\bigr]$, where~$G$ is a centred Gaussian random matrix with covariance~$\Chat$. Let $(\mu_t)_{t\geq0}$ be a weakly continuous family of probability measures on $(\R^{d\times d})^r$ such that $\sup_{t\leq T}\int|\mathbf U|_\F^2\,d\mu_t(\mathbf U)<\infty$ for every $T<\infty$ and
+\begin{equation}
+\label{e.forward}
+\int f\,d\mu_t=\int f\,d\mu_0+\int_0^t\!\!\int\cL^{(r)}f\,d\mu_s\,ds\qquad\text{for all } t\geq0 \text{ and } f\in C_c^\infty\bigl((\R^{d\times d})^r\bigr)\,.
+\end{equation}
+Then, for every $t\geq0$, $\mu_t$ is the law of $\mathbf A\cdot\bF_t$, where~$\mathbf A$ has the law~$\mu_0$ and is independent of~$(\bF_s)_{s\geq0}$. If the hypotheses hold for $t\in[0,T]$ only, so does the conclusion.
+\end{proposition}
+
+\begin{proposition}[The generator of a column]
+\label{p.bm.angular}
+Let $\xi\in\R^d\setminus\{0\}$ and $\eta_t\coloneqq\bF_t^t\xi$. Then~$\eta$ solves the It\^o equation $d\eta_t=d\bG_t^t\,\eta_t$, almost surely $\eta_t\neq0$ for every $t\geq0$, and~$\eta$ is a diffusion with generator
+\begin{equation}
+\label{e.angular.gen}
+\cL g(y)\coloneqq\frac{(d+1)\,|y|^2\,\Delta g(y)-2\,D^2g(y)[y,y]}{2(d-1)(d+2)}\,.
+\end{equation}
+For every $p\in\R$, every integer $j\geq0$ and every spherical harmonic~$h_j$ of degree~$j$ on~$\Sph$, the function $g(y)\coloneqq|y|^p\,h_j(y/|y|)$ satisfies, on $\R^d\setminus\{0\}$,
+\begin{equation}
+\label{e.angular.eig}
+\cL g=A_d(p,j)\,g\,,\qquad A_d(p,j)\coloneqq\frac{p(p+d)}{2(d+2)}-\frac{(d+1)\,j(j+d-2)}{2(d-1)(d+2)}\,,
+\end{equation}
+and $\E[g(\bF_t^t\xi)]=\E[g(\bF_t\xi)]=e^{A_d(p,j)t}\,g(\xi)$ for every $t\geq0$.
+\end{proposition}
+
+\begin{proposition}[The equation of the energy]
+\label{p.bm.gram}
+Let~$\bH$ be the left Brownian motion with covariance $\Cs=\Cs(\sigma_S^2,\sigma_\Omega^2)$ and coupling~$\beta$, where $\sigma_S^2>0$ and $\beta\neq0$, and put $P_t\coloneqq e^{-c(\Cs)\beta^2t}\,\bH_t^t\bH_t$. Then $(P_t)_{t\geq0}$ is a martingale with values in $\Sym_{++}(d)$ and $\E[P_t]=\Id$, and there is a Brownian motion~$\widetilde{\mathbf S}$ on~$\mfp$ with covariance $\Cs(\sigma_S^2,0)$ such that
+\begin{equation}
+\label{e.gram}
+dP_t=2\beta\,P_t^{\nf12}\,d\widetilde{\mathbf S}_t\,P_t^{\nf12}\,,\qquad P_0=\Id\,.
+\end{equation}
+Pathwise uniqueness holds for~\eqref{e.gram} in $\Sym_{++}(d)$. Consequently the law of $(P_t)_{t\geq0}$ depends on $(\sigma_S^2,\sigma_\Omega^2,\beta)$ only through $(\sigma_S^2,\beta)$, and the same is true of the joint law of the matrices $e^{-c(\Cs)\beta^2\lambda_i}\,\bH^{\cT}(v_i)^t\bH^{\cT}(v_i)$, $1\leq i\leq m$, at the marked vertices of a finite rooted metric tree~$\cT$.
+\end{proposition}
+
+
+\section{The composition chaos}
+\label{s.comp}
+
+The main statement of this section is the tree limit of the composition chaos, Theorem~\ref{t.comp.double}; its part~\ref{t.comp.double.coupling} compares~$E_u(x)$ with the solution of its backward equation with the position fixed at~$x$.
+
+
+\begin{assumption}[The covariance $Q$]
+\label{a.Q}
+The function $Q:\R^d\to\R^{d\times d}$ is the covariance $Q_{ik}(z)=\E[\psi_i(z)\psi_k(0)]$ of a centred, stationary and isotropic Gaussian vector field~$\psi$ on~$\R^d$ with smooth sample paths and $\div\psi=0$, such that $Q(z)=0$ for $|z|\geq R_0$, for some $R_0<\infty$, and $\E[|D\psi(0)e|^2]=1$ for $e\in\Sph$; by Lemma~\ref{l.gradcov}, the last condition is $-\partial_j\partial_lQ_{ik}(0)=\Chat_{ijkl}$ for all indices. We put $\sigma_0^2\coloneqq Q_{11}(0)>0$, so that $Q(0)=\sigma_0^2\,\Id$.
+\end{assumption}
+
+\begin{definition}[The composition chaos]
+\label{d.comp}
+Let~$Q$ satisfy Assumption~\ref{a.Q}, let $\gamma>0$ and $\beta\coloneqq\gamma^{\nf12}$. Let $(W_u(x))_{u\geq0,\,x\in\R^d}$ be a centred Gaussian field with values in~$\R^d$, continuous in~$u$ and smooth in~$x$, with
+\begin{equation}
+\label{e.comp.noise}
+\E\bigl[(W_u(x))_i\,(W_{u'}(y))_k\bigr]=\int_0^{u\wedge u'}e^{-2r}\,Q_{ik}\bigl(e^r(x-y)\bigr)\,dr\,,
+\end{equation}
+let $\cF_{s,t}$ be the $\sigma$-algebra generated by the increments $W_u-W_s$, $s\leq u\leq t$, and $\cF_t\coloneqq\cF_{0,t}$. We write $W(du,x)$ for the stochastic differential of $u\mapsto W_u(x)$. For $0\leq s\leq t$ let~$\phi_{s,t}$ be the flow of the equation
+\begin{equation}
+\label{e.comp.flow}
+\phi_{s,t}(x)=x-\beta\int_s^tW\bigl(du,\phi_{s,u}(x)\bigr)\,,\qquad x\in\R^d\,,
+\end{equation}
+which is a diffeomorphism of~$\R^d$ by Proposition~\ref{p.comp.flow}, and put $Y_{s,t}\coloneqq\phi_{s,t}^{-1}$, $E_{s,t}(x)\coloneqq(DY_{s,t}(x))^t$, $Y_t\coloneqq Y_{0,t}$ and $E_t\coloneqq E_{0,t}$. The \emph{composition chaos} with intensity~$\gamma$ is the family of matrix fields $(E_t)_{t\geq0}$, and $M^{\comp}_t$ denotes the random distribution with density~$E_t$.
+\end{definition}
+
+The first two assertions below are contained in the theory of Kunita~\cite{Kun86,Kun90}; the laws in the third are those of Le~Jan~\cite{LeJ85} and of Baxendale and Harris~\cite{BH86} for isotropic Brownian flows, written for the noise~\eqref{e.comp.noise}.
+
+\begin{proposition}[The flow and its one-point laws]
+\label{p.comp.flow}
+In the setting of Definition~\ref{d.comp}:
+\begin{enumerate}[label=\textup{(\roman*)},ref=\textup{(\roman*)}]
+\item \label{p.comp.flow.flow} The equation~\eqref{e.comp.flow}, in which the It\^o and the Stratonovich integrals coincide, has a unique solution, and it has a version which is a flow of diffeomorphisms of~$\R^d$ of class~$C^\infty$: almost surely $\phi_{r,t}=\phi_{s,t}\circ\phi_{r,s}$ and $\det D\phi_{s,t}=1$ for all $r\leq s\leq t$. Consequently, almost surely, for all $r\leq s\leq t$ and $x\in\R^d$,
+\begin{equation}
+\label{e.comp.cocycle}
+Y_{r,t}=Y_{r,s}\circ Y_{s,t}\,,\qquad \det E_{s,t}(x)=1\,,\qquad E_t(x)=E_{s,t}(x)\,E_s\bigl(Y_{s,t}(x)\bigr)\,,
+\end{equation}
+and in the last product $E_{s,t}$ and~$Y_{s,t}$ are $\cF_{s,t}$-measurable and the field~$E_s$ is $\cF_s$-measurable.
+\item \label{p.comp.flow.back} For all $0\leq s\leq t$ and $x\in\R^d$, with $\widehat{du}$ denoting the backward It\^o integral, which here coincides with the backward Stratonovich integral,
+\begin{equation}
+\label{e.comp.back}
+Y_{s,t}(x)=x+\beta\int_s^tW\bigl(\widehat{du},Y_{u,t}(x)\bigr)\,,\qquad E_{s,t}(x)=\Id+\beta\int_s^tE_{u,t}(x)\,\bigl(DW(\widehat{du},Y_{u,t}(x))\bigr)^t\,.
+\end{equation}
+\item \label{p.comp.flow.law} For all $0\leq s\leq t$, $x\in\R^d$, $e\in\Sph$ and $p\in\R$,
+\begin{equation}
+\label{e.comp.onepoint}
+Y_{s,t}(x)-x\eqlaw\phi_{s,t}(x)-x\eqlaw\cN\bigl(0,\tfrac12\gamma\sigma_0^2\,(e^{-2s}-e^{-2t})\,\Id\bigr)\,,\qquad E_t(x)\eqlaw\bF_{\gamma t}\,,
+\end{equation}
+$\log|E_{s,t}(x)e|$ has the law $\cN(a\gamma(t-s),b\gamma(t-s))$, and $\E[|E_{s,t}(x)e|^p]=\exp(\gamma A_d(p)(t-s))$. In particular $\E[Y_t(x)]=x$ and $\E[E_t(x)]=\Id$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proposition}[The signed field of the composition chaos]
+\label{p.comp.signed}
+In the setting of Definition~\ref{d.comp}, for every $\gamma>0$:
+\begin{enumerate}[label=\textup{(\roman*)},ref=\textup{(\roman*)}]
+\item \label{p.comp.signed.ibp} Almost surely, for all $t\geq0$ and $\Phi\in C_c^\infty(\R^d;\R^{d\times d})$,
+\begin{equation}
+\label{e.comp.ibp}
+\langle\Phi,M^{\comp}_t\rangle=-\int_{\R^d}(\div\Phi)\bigl(\phi_{0,t}(y)\bigr)\cdot y\,dy\,.
+\end{equation}
+In particular $\int_{\R^d}v(x)\cdot(E_t(x)e)\,dx=0$ for every $e\in\R^d$ and every $v\in C_c^\infty(\R^d;\R^d)$ with $\div v=0$.
+\item \label{p.comp.signed.limit} There is a random distribution~$M^{\comp}$ such that $\langle\Phi,M^{\comp}_t\rangle\to\langle\Phi,M^{\comp}\rangle$ in~$L^2(\P)$ as $t\to\infty$, for every $\Phi\in C_c^\infty(\R^d;\R^{d\times d})$. It satisfies $\E[\langle\Phi,M^{\comp}\rangle]=\int_{\R^d}\tr\Phi(x)\,dx$, and almost surely $\langle v,M^{\comp}e\rangle=0$ for all $e\in\R^d$ and all $v\in C_c^\infty(\R^d;\R^d)$ with $\div v=0$.
+\item \label{p.comp.signed.cond} For every $s>0$ and $\Phi\in C_c^\infty(\R^d;\R^{d\times d})$, with $\tau\coloneqq\tfrac12\gamma\sigma_0^2\,e^{-2s}$ and $(\mathsf P_\tau\Phi)(y)\coloneqq\E[\Phi(y+\tau^{\nf12}Z)]$ for a random vector~$Z$ with the law $\cN(0,\Id)$,
+\begin{equation}
+\label{e.comp.cond}
+\E\bigl[\langle\Phi,M^{\comp}\rangle\,\big|\,\cF_s\bigr]=\int_{\R^d}(\mathsf P_\tau\Phi)(y):E_s(y)\,dy\qquad\text{almost surely.}
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+Lemma~\ref{l.comp.second} is not used in the proofs of this paper; it gives the coefficient of~$\varepsilon^2$ in the mixed second variation, in two marked factors, of a composition of random maps which move the points by~$O(\varepsilon)$.
+
+\begin{lemma}[The second-order coefficient of a composition]
+\label{l.comp.second}
+Let $D\subset\R^d$ be a bounded open set, $c_0\in\R$, $n\geq2$ an integer and $i_0\neq i_1$ two indices in $\{0,\ldots,n-1\}$. For each $\varepsilon\in(0,1]$ let $\Phi_0^{\varepsilon},\ldots,\Phi_{n-1}^{\varepsilon}$ be random continuous maps of~$D$ into itself, and for $k\in\{i_0,i_1\}$ let $\Phi_k^{\varepsilon,-}$ be a further random continuous map of~$D$ into itself; we write $\Phi_k^{\varepsilon,+}\coloneqq\Phi_k^\varepsilon$. For signs $s_0,s_1\in\{+,-\}$ let $U^{\varepsilon,s_0,s_1}$ be the composition $\Phi_0^\varepsilon\circ\cdots\circ\Phi_{n-1}^\varepsilon$ in which $\Phi_{i_0}^{\varepsilon}$ is replaced by $\Phi_{i_0}^{\varepsilon,s_0}$ and $\Phi_{i_1}^{\varepsilon}$ by $\Phi_{i_1}^{\varepsilon,s_1}$, and put $\delta U^\varepsilon\coloneqq\tfrac14\sum_{s_0,s_1}s_0s_1\,U^{\varepsilon,s_0,s_1}$. Let $\psi_0,\ldots,\psi_{n-1}$ be random vector fields of class~$C^1$ on~$D$ with $\E[\|\psi_k\|_{C^1(K)}^p]<\infty$ for every compact $K\subset D$ and $p<\infty$. Assume that for every compact $K\subset D$, every $p\in[1,\infty)$, every~$k$ and every sign~$s$ \textup{(}with $s=+$ if $k\notin\{i_0,i_1\}$\textup{)}, one of the following holds as $\varepsilon\to0$:
+\begin{enumerate}[label=\textup{(H\arabic*)},ref=\textup{(H\arabic*)}]
+\item \label{l.comp.second.h1} $\varepsilon^{-1}(\Phi_k^{\varepsilon,s}-\mathrm{id})\to s\,c_0\,\psi_k$ in $L^p(\P;C^1(K))$;
+\item \label{l.comp.second.h2} there are deterministic numbers $c_k(\varepsilon)\to c_0$, which do not depend on~$s$, and random continuous vector fields~$d_k^{\,s}$ on~$D$ with $\E[\|d_k^{\,s}\|_{C^0(K)}^p]<\infty$, such that $\varepsilon^{-2}\bigl(\Phi_k^{\varepsilon,s}-\mathrm{id}-\varepsilon\,s\,c_k(\varepsilon)\,\psi_k-\varepsilon^2d_k^{\,s}\bigr)\to0$ in $L^p(\P;C^0(K))$.
+\end{enumerate}
+Assume also that, for each~$\varepsilon$, the $\sigma$-algebras $\cG_0^\varepsilon,\ldots,\cG_{n-1}^\varepsilon$ are independent, where~$\cG_k^\varepsilon$ is generated by~$\psi_k$, by the maps $\Phi_k^{\varepsilon,s}$ and, if~\ref{l.comp.second.h2} is used for the index~$k$, by the fields~$d_k^{\,s}$. Then, if $i_0<i_1$, for every compact $K\subset D$ and every $p\in[1,\infty)$:
+\begin{enumerate}[label=\textup{(\roman*)},ref=\textup{(\roman*)}]
+\item \label{l.comp.second.lp} $\varepsilon^{-2}\,\delta U^\varepsilon\to c_0^2\,(\psi_{i_1}\cdot\nabla)\psi_{i_0}$ in $L^p(\P;C^0(K))$;
+\item \label{l.comp.second.mark} for every $e\in\R^d$ and every random variable~$Z$ which belongs to $L^q(\P)$ for every $q<\infty$, $\varepsilon^{-2}\,\E[Z\,e\cdot\delta U^\varepsilon(z)]\to c_0^2\,\E[Z\,\psi_{i_1}(z)\cdot\nabla(\psi_{i_0}\cdot e)(z)]$ uniformly for $z\in K$;
+\item \label{l.comp.second.dist} for every $\varphi\in C_c^\infty(D;\R^d)$ and $e\in\R^d$, with derivatives in the sense of distributions on~$D$, $\varepsilon^{-2}\,\langle\varphi,(D\,\delta U^\varepsilon)^te\rangle\to c_0^2\,\langle\varphi,\nabla(\psi_{i_1}\cdot\nabla(\psi_{i_0}\cdot e))\rangle$ in $L^p(\P)$.
+\end{enumerate}
+If $i_1<i_0$, the same holds with~$i_0$ and~$i_1$ exchanged in the three limits.
+\end{lemma}
+
+\begin{theorem}[Double limit of the composition chaos]
+\label{t.comp.double}
+Let~$Q$ satisfy Assumption~\ref{a.Q} and, for $\gamma>0$, let $(E_t)_{t\geq0}$ be the composition chaos with intensity~$\gamma$.
+\begin{enumerate}[label=\textup{(\roman*)},ref=\textup{(\roman*)}]
+\item \label{t.comp.double.coupling} For $x\in\R^d$ and $u\geq0$ let $N_u(x)\coloneqq N(0)$, where $(N(s))_{0\leq s\leq u}$ is the solution of the backward It\^o equation $N(s)=\Id+\beta\int_s^uN(r)\,(DW(\widehat{dr},x))^t$, in which the position is fixed at~$x$. For every $\Lambda<\infty$ there is $C(d,Q,\Lambda)<\infty$ such that $\E[|E_u(x)-N_u(x)|_\F^2]\leq C(d,Q,\Lambda)\,\gamma$ for all $\gamma>0$, $x\in\R^d$ and $0\leq u\leq\Lambda/\gamma$.
+\item \label{t.comp.double.limit} Let $m\geq1$ and, for each $\gamma\in(0,1]$, let $x_1,\ldots,x_m\in\R^d$ and $u_1,\ldots,u_m\geq0$, depending on~$\gamma$, be such that, as $\gamma\to0$,
+\begin{equation}
+\label{e.double.hyp}
+\gamma\,u_i\longrightarrow\lambda_i\in[0,\infty)\,,\qquad \gamma\,\log_+\frac{1}{|x_i-x_j|\vee e^{-u_i}\vee e^{-u_j}}\longrightarrow\lambda_{ij}\in[0,\infty)\,,\qquad 1\leq i,j\leq m\,.
+\end{equation}
+Then the numbers $\lambda_i,\lambda_{ij}$ satisfy~\eqref{e.tree.data}. Let~$\cT$ be a finite rooted metric tree whose marked vertices $v_1,\ldots,v_m$ have these heights and branch heights. As $\gamma\to0$,
+\begin{equation}
+\label{e.comp.double}
+\bigl(E_{u_1}(x_1),\ldots,E_{u_m}(x_m)\bigr)\longrightarrow\bigl(\bF^{\cT}(v_1),\ldots,\bF^{\cT}(v_m)\bigr)\qquad\text{in law,}
+\end{equation}
+and $\E[f(E_{u_1}(x_1),\ldots,E_{u_m}(x_m))]\to\E[f(\bF^{\cT}(v_1),\ldots,\bF^{\cT}(v_m))]$ for every continuous $f:(\R^{d\times d})^m\to\R$ of polynomial growth. In particular, for $e\in\Sph$, the numbers $e^{-\lambda_i}|E_{u_i}(x_i)e|^2$, $1\leq i\leq m$, converge jointly in law, with all their moments, to the lognormal cascade of Proposition~\ref{p.tree.cascade}\ref{p.tree.cascade.sl}.
+\item \label{t.comp.double.cells} The assertions of~\ref{t.comp.double.limit} hold also for the averages $\fint_{Q_i}E_{u_i}(x)\,dx$ over the cubes $Q_i\coloneqq x_i+[-\tfrac12e^{-u_i},\tfrac12e^{-u_i}]^d$ in place of the values $E_{u_i}(x_i)$, $1\leq i\leq m$.
+\item \label{t.comp.double.cross} Let $R<\infty$ and let $\varrho=\varrho(\gamma)\geq0$ satisfy $\varrho\,e^{2\gamma u_i}\leq R$ for $1\leq i\leq m$; put $\gamma(u)\coloneqq\gamma/(1+\varrho\,e^{2\gamma u})$ and $\tau(u)\coloneqq\int_0^u\gamma(s)\,ds$, and let the composition chaos be defined with $\gamma(u)^{\nf12}\,W(du,\cdot)$ in place of $\beta\,W(du,\cdot)$ in~\eqref{e.comp.flow}. Put $\ell_{ij}\coloneqq\log_+\bigl(1/(|x_i-x_j|\vee e^{-u_i}\vee e^{-u_j})\bigr)$. If~\eqref{e.double.hyp} holds with $\tau(u_i)$ in place of~$\gamma u_i$ and $\tau(\ell_{ij})$ in place of~$\gamma\ell_{ij}$, then the conclusions of~\ref{t.comp.double.limit} and~\ref{t.comp.double.cells} hold.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Fixed intensity]
+\label{r.comp.phases}
+For $x\in\R^d$ and $s_0\geq0$, the maps $z\mapsto e^{s_0-u}(Y_{s_0-u,s_0}(x+e^{-s_0}z)-x)$, $0\leq u\leq s_0$, are the flow of the equation $d\Phi_u=-\Phi_u\,du+\beta\,\widetilde W(du,\Phi_u)$, where~$\widetilde W$ is white in~$u$ with the covariance~$Q$ in space: after a dilation of space, the isotropic Ornstein--Uhlenbeck flow of van Bargen and Dimitroff~\cite{vBD09}. Its Lyapunov exponents, computed in~\cite[Proposition~2.5]{vBD09}, are $\gamma(a_k-a_{k-1})-1$, $1\leq k\leq d$, in the present notation, in agreement with Proposition~\ref{p.bm.lengths}\ref{p.bm.lengths.lyap}; the largest, $a\gamma-1$, changes sign at $\gamma=2(d+2)/d$. For such flows on the two sides of this value we refer to~\cite{vBD09,CGS16,BH86}; in this paper the composition chaos at fixed~$\gamma$ enters only through Propositions~\ref{p.comp.flow} and~\ref{p.comp.signed}.
+\end{remark}
+
+
+\section{The separable ordered chaos}
+\label{s.sep}
+
+Each point of the separable chaos carries its own linear equation in the scale, without transport; this makes the second moments explicit (Proposition~\ref{p.sep.twopoint}) and allows a study at fixed intensity.
+
+
+\begin{definition}[Kernels]
+\label{d.kernel}
+A function $k_0:\R^d\to\R$ satisfies~\textup{(K1)} if it is continuous, bounded and positive definite, $\kappa_0\coloneqq k_0(0)>0$, and there are $\eta,\alpha,C_0,C_1\in(0,\infty)$ such that $|\kappa_0-k_0(z)|\leq C_0|z|^\eta$ for $|z|\leq1$ and $|k_0(z)|\leq C_1(1+|z|)^{-\alpha}$ for all $z\in\R^d$. It satisfies~\textup{(K2)} if $k_0=\kappa_0\,\varphi*\widetilde\varphi$, where $\kappa_0>0$, $\widetilde\varphi(z)\coloneqq\varphi(-z)$ and $\varphi\in C_c^\infty(\R^d)$ is nonnegative, supported in the ball $B(0,\nf12)$, with $\|\varphi\|_{L^2(\R^d)}=1$; it is \emph{radial} if~$\varphi$ is a radial function. A kernel which satisfies~\textup{(K2)} satisfies~\textup{(K1)}, is nonnegative and vanishes outside $B(0,1)$. We put $K_t(x,y)\coloneqq\int_0^tk_0(e^s(x-y))\,ds$ for $t\geq0$ and $x,y\in\R^d$.
+\end{definition}
+
+\begin{definition}[The separable ordered chaos]
+\label{d.sep}
+Let $\Cs=\Cs(\sigma_S^2,\sigma_\Omega^2)$ with $(\sigma_S^2,\sigma_\Omega^2)\neq(0,0)$, let $\beta\in\R$, and let~$k_0$ satisfy~\textup{(K1)} with $\kappa_0=1$. Let $(X_t(x))_{t\geq0,\,x\in\R^d}$ be a centred Gaussian field with values in~$\sld$, continuous in~$t$, with
+\begin{equation}
+\label{e.sep.noise}
+\E\bigl[(X_t(x))_{ij}\,(X_{t'}(y))_{kl}\bigr]=\Cs_{ijkl}\,K_{t\wedge t'}(x,y)\,,
+\end{equation}
+let~$\cF_t$ be the $\sigma$-algebra generated by $X_s(x)$, $s\leq t$, $x\in\R^d$, and~$\cF_\infty$ the one generated by all the~$\cF_t$. The \emph{separable ordered chaos} with covariance~$\Cs$, kernel~$k_0$ and coupling~$\beta$ is the family $(E_t)_{t\geq0}$ of matrix fields given, for each $x\in\R^d$, by the solution of the It\^o equation
+\begin{equation}
+\label{e.sep}
+dE_t(x)=\beta\,dX_t(x)\,E_t(x)\,,\qquad E_0(x)=\Id\,.
+\end{equation}
+For a bounded Borel function~$f$ with bounded support we put $M_t(f)\coloneqq\int_{\R^d}f(x)\,E_t(x)\,dx$, and~$M_t$ denotes the random distribution with density~$E_t$. If~$k_0$ satisfies~\textup{(K2)}, we take $X_t(x)\coloneqq\int_0^t\!\int_{\R^d}e^{sd/2}\,\varphi(e^s(x-z))\,\mathbf W(dz,ds)$, where~$\mathbf W$ is a white noise on $\R^d\times[0,\infty)$ with values in~$\sld$ and covariance~$\Cs$.
+\end{definition}
+
+In Sections~\ref{s.sep}, \ref{s.cmp} and~\ref{s.pf.sep}--\ref{s.spectra}, unless the composition chaos is named, $(E_t)$ and~$\cF_t$ are those of Definition~\ref{d.sep}, and for $0\leq s\leq t$ we put $E_{s,t}(x)\coloneqq E_t(x)\,E_s(x)^{-1}$; the inverse exists by Propositions~\ref{p.sep.twopoint}\ref{p.sep.twopoint.sde} and~\ref{p.bm}\ref{p.bm.left}. Unlike in~\eqref{e.comp.cocycle}, the coarser factor in $E_t(x)=E_{s,t}(x)\,E_s(x)$ is taken at the same point.
+
+\begin{proposition}[Martingale property and second moments]
+\label{p.sep.twopoint}
+In the setting of Definition~\ref{d.sep}:
+\begin{enumerate}[label=\textup{(\roman*)},ref=\textup{(\roman*)}]
+\item \label{p.sep.twopoint.sde} For each $x\in\R^d$ the process $(E_t(x))_{t\geq0}$ is a left Brownian motion with covariance~$\Cs$ and coupling~$\beta$; in particular Proposition~\ref{p.bm}\ref{p.bm.left} and Proposition~\ref{p.bm.lengths}\ref{p.bm.lengths.left} apply to it, and $E_t(x)\in\SL$ if $\Cs=\Chat$. The field $(t,x)\mapsto E_t(x)$ has a jointly measurable version. If~$k_0$ satisfies~\textup{(K2)}, it has a version which is smooth in~$x$, with $\sup_{t\leq T,\,x\in\R^d}\E[|\partial_x^\mu E_t(x)|^q+|\partial_x^\mu(E_t(x)^{-1})|^q]<\infty$ for every multi-index~$\mu$, $1\leq q<\infty$ and $0\leq T<\infty$.
+\item \label{p.sep.twopoint.mart} For every bounded Borel function~$f$ with bounded support, $(M_t(f))_{t\geq0}$ is a martingale with respect to~$(\cF_t)$ and $\E[M_t(f)]=\bigl(\int f\bigr)\Id$.
+\item \label{p.sep.twopoint.two} For all $t\geq0$, $x,y\in\R^d$ and $B\in\R^{d\times d}$,
+\begin{equation}
+\label{e.sep.twopoint}
+\E\bigl[E_t(x)\,B\,E_t(y)^t\bigr]=\frac{\tr B}{d}\,e^{\beta^2\mu_IK_t(x,y)}\,\Id+e^{\beta^2\mu_SK_t(x,y)}\,S_B+e^{\beta^2\mu_\Omega K_t(x,y)}\,\Omega_B\,,
+\end{equation}
+where
+\begin{equation}
+\label{e.sep.mu}
+\mu_I\coloneqq\sigma_S^2+\sigma_\Omega^2\,,\qquad \mu_S\coloneqq\frac{(d-2)\,\sigma_S^2}{(d-1)(d+2)}-\frac{\sigma_\Omega^2}{d-1}\,,\qquad \mu_\Omega\coloneqq\frac{\sigma_\Omega^2-\sigma_S^2}{d-1}\,.
+\end{equation}
+In particular $\E[|M_t(f)|_\F^2]=d\iint f(x)f(y)\,e^{\beta^2c(\Cs)K_t(x,y)}\,dx\,dy$.
+\end{enumerate}
+\end{proposition}
+
+\begin{theorem}[The signed field in the mean-square phase]
+\label{t.sep.L2}
+In the setting of Definition~\ref{d.sep}, put $\alpha_\beta\coloneqq\beta^2c(\Cs)=\beta^2(\sigma_S^2+\sigma_\Omega^2)$; thus $\alpha_\beta=\beta^2$ if $\Cs=\Chat$.
+\begin{enumerate}[label=\textup{(\roman*)},ref=\textup{(\roman*)}]
+\item \label{t.sep.L2.conv} If $\alpha_\beta<d$, then for every bounded Borel function~$f$ with bounded support $M_t(f)$ converges in~$L^2(\P)$ and almost surely, as $t\to\infty$, to a limit~$M(f)$ with $\E[M(f)]=\bigl(\int f\bigr)\Id$. Moreover there is a random distribution~$M$ such that $\E[\|\chi M_t-\chi M\|_{H^{-s}}^2]\to0$ as $t\to\infty$ for every $\chi\in C_c^\infty(\R^d)$ and every $s>\alpha_\beta/2$.
+\item \label{t.sep.L2.sharp} If $k_0\geq0$ and $\alpha_\beta\geq d$, then $\E[|M_t(f)|_\F^2]\to\infty$ as $t\to\infty$ for every bounded Borel function~$f$ with bounded support which is not almost everywhere zero.
+\item \label{t.sep.L2.radon} Assume~\textup{(K2)}, $\beta\neq0$ and $\alpha_\beta<d$. Almost surely there is no nonempty open set $U\subset\R^d$ on which~$M$ is a Radon measure with values in the matrices: for every such~$U$ there is a compact set $K\subset U$ with
+\begin{equation}
+\label{e.sep.radon}
+\sup\bigl\{|\langle\Psi,M\rangle|\,:\,\Psi\in C_c^\infty(U;\R^{d\times d})\,,\ \supp\Psi\subset K\,,\ \sup_x|\Psi(x)|_\F\leq1\bigr\}=\infty\,.
+\end{equation}
+In particular, almost surely, $M$ does not vanish on any nonempty open set.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[The energy measure]
+\label{t.sep.energy}
+In the setting of Definition~\ref{d.sep}, assume $\sigma_S^2>0$ and $\beta\neq0$, and put
+\begin{equation}
+\label{e.energy}
+\cP_t(x)\coloneqq e^{-c(\Cs)\beta^2t}\,E_t(x)^tE_t(x)\,,\qquad \cM_t(dx)\coloneqq\cP_t(x)\,dx\,,\qquad a_{\mathrm E}\coloneqq4\,b(\Cs)\,\beta^2=\frac{8\,\sigma_S^2\,\beta^2}{d+2}\,.
+\end{equation}
+\begin{enumerate}[label=\textup{(\roman*)},ref=\textup{(\roman*)}]
+\item \label{t.sep.energy.mart} For every bounded Borel function $f\geq0$ with bounded support, $\bigl(\int f\,d\cM_t\bigr)_{t\geq0}$ is a martingale with values in $\Sym_+(d)$ and mean $\bigl(\int f\bigr)\Id$. For $x\in\R^d$ and $e\in\Sph$ there is a standard Brownian motion~$B$ with $e\cdot\cP_t(x)e=\exp(2\beta\,b(\Cs)^{\nf12}B_t-2\,b(\Cs)\,\beta^2t)$ for all $t\geq0$.
+\end{enumerate}
+Assume in addition that~$k_0$ satisfies~\textup{(K2)}.
+\begin{enumerate}[label=\textup{(\roman*)},ref=\textup{(\roman*)},resume]
+\item \label{t.sep.energy.pair} There is $c_->0$, depending only on $(d,\Cs,\beta,k_0)$, such that for every integer $n\geq0$, every $e\in\Sph$ and all $x,y\in\R^d$ with $0<|x-y|<1$, with $j\coloneqq n\wedge\lceil\log(1/|x-y|)\rceil$,
+\begin{equation}
+\label{e.energy.pair}
+c_-\,e^{a_{\mathrm E}j}\leq\E\bigl[(e\cdot\cP_n(x)e)\,(e\cdot\cP_n(y)e)\bigr]\leq e^{a_{\mathrm E}j}\,.
+\end{equation}
+\item \label{t.sep.energy.vague} Almost surely, $\cM_t$ converges vaguely as $t\to\infty$ to a Radon measure~$\cM_\infty$ with values in $\Sym_+(d)$.
+\item \label{t.sep.energy.L2} For a bounded Borel set~$A$ with $|A|>0$, $\cM_t(A)$ converges in~$L^2(\P)$ if and only if $a_{\mathrm E}<d$.
+\item \label{t.sep.energy.sub} If $a_{\mathrm E}<2d$, there is $q>1$ such that, for every bounded Borel set~$A$, $\cM_t(A)\to\cM_\infty(A)$ in~$L^q(\P)$ as $t\to\infty$ and almost surely as $t\to\infty$ along the integers; in particular $\E[\cM_\infty(A)]=|A|\,\Id$. Moreover, almost surely, $\cM_\infty$ is singular with respect to the Lebesgue measure. If $a_{\mathrm E}\geq2d$, then $\cM_\infty=0$ almost surely.
+\item \label{t.sep.energy.rank} Almost surely, the density of~$\cM_\infty$ with respect to its trace $\tr\cM_\infty$ is a matrix of rank one at $\tr\cM_\infty$-almost every point.
+\end{enumerate}
+If $\Cs=\Chat$ and $\gamma\coloneqq\beta^2$, the conditions $a_{\mathrm E}<d$ and $a_{\mathrm E}<2d$ are $\gamma<d(d+2)/4$ and $\gamma<d(d+2)/2$.
+\end{theorem}
+
+\begin{theorem}[White-noise limit beyond the mean-square phase]
+\label{t.sep.noise}
+In the setting of Definition~\ref{d.sep}, let $\Cs=\Chat$, let~$k_0$ satisfy~\textup{(K2)} and be radial, and let $\gamma\coloneqq\beta^2\geq d$. Let~$\cM_\infty$ be the measure of Theorem~\ref{t.sep.energy}, put $H(w)\coloneqq\int_0^1(1-k_0(uw))\,u^{-1}\,du$ for $w\in\R^d$, and
+\begin{equation}
+\label{e.noise.const}
+(\rho_t,c_{\gamma,k_0})\coloneqq\begin{cases}\bigl(e^{(\gamma-d)t/2},\int_{\R^d}e^{-\gamma H(w)}\,dw\bigr)&\text{if }\gamma>d\,,\\ \bigl(t^{\nf12},\,|\Sph|\,e^{-dH(e_1)}\bigr)&\text{if }\gamma=d\,,\end{cases}
+\end{equation}
+where $|\Sph|$ is the surface measure of the sphere and~$e_1$ is a unit vector; then $c_{\gamma,k_0}\in(0,\infty)$.
+\begin{enumerate}[label=\textup{(\roman*)},ref=\textup{(\roman*)}]
+\item \label{t.sep.noise.clt} Let $d\leq\gamma<d(d+2)/2$ and $f_1,\ldots,f_m\in C_c(\R^d)$. As $t\to\infty$,
+\begin{equation}
+\label{e.noise.clt}
+\rho_t^{-1}\bigl(M_t(f_1),\ldots,M_t(f_m)\bigr)\longrightarrow\Bigl(\frac{c_{\gamma,k_0}}{d}\Bigr)^{\nf12}\bigl(\mathbf W_{\!\infty}(f_1),\ldots,\mathbf W_{\!\infty}(f_m)\bigr)\qquad\cF_\infty\text{-stably,}
+\end{equation}
+where, conditionally on~$\cF_\infty$, the family $(\mathbf W_{\!\infty}(f))_{f\in C_c(\R^d)}$ of random matrices is centred Gaussian with
+\begin{equation}
+\label{e.noise.cov}
+\E\bigl[\mathbf W_{\!\infty}(f)_{ij}\,\mathbf W_{\!\infty}(g)_{kl}\,\big|\,\cF_\infty\bigr]=\delta_{ik}\int_{\R^d}f(x)\,g(x)\,\bigl(\cM_\infty(dx)\bigr)_{jl}\,.
+\end{equation}
+Here $\cF_\infty$-stable convergence of~$Z_t$ to~$Z$, with~$Z$ defined on an extension of the probability space, means that $\E[\zeta\,g(Z_t)]\to\E[\zeta\,g(Z)]$ for every bounded $\cF_\infty$-measurable random variable~$\zeta$ and every bounded continuous function~$g$. In particular, $(M_t(f))_{t\geq0}$ is not tight if $f\in C_c(\R^d)$ is nonnegative and not zero.
+\item \label{t.sep.noise.zero} If $\gamma\geq d(d+2)/2$, then $\rho_t^{-1}M_t(f)\to0$ in probability for every $f\in L^2(\R^d)$ with compact support, $M_t(f)\coloneqq\int fE_t\,dx$ being defined by the same integral as in Definition~\ref{d.sep}.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Double limit of the separable chaos]
+\label{t.sep.double}
+In the setting of Definition~\ref{d.sep}, let $\Cs=\Chat$ and, for $\gamma>0$, let $(E_t)_{t\geq0}$ be the separable ordered chaos with a coupling~$\beta$ such that $\beta^2=\gamma$. Let $m\geq1$, let $x_1,\ldots,x_m\in\R^d$ and $u_1,\ldots,u_m\geq0$, depending on~$\gamma$, satisfy~\eqref{e.double.hyp} as $\gamma\to0$, and let~$\cT$ be a finite rooted metric tree whose marked vertices $v_1,\ldots,v_m$ have the heights~$\lambda_i$ and the branch heights~$\lambda_{ij}$. Then, as $\gamma\to0$, $(E_{u_1}(x_1),\ldots,E_{u_m}(x_m))$ converges in law to $(\bF^{\cT}(v_1),\ldots,\bF^{\cT}(v_m))$, and $\E[f(E_{u_1}(x_1),\ldots,E_{u_m}(x_m))]\to\E[f(\bF^{\cT}(v_1),\ldots,\bF^{\cT}(v_m))]$ for every continuous $f:(\R^{d\times d})^m\to\R$ of polynomial growth.
+\end{theorem}
+
+\begin{remark}[Exact trees]
+\label{r.sep.tree}
+On a triadic tree no limit is needed. Let $E_0\coloneqq\Id$ on $[0,1)^d$ and, for $k\geq1$ and each triadic cube~$Q$ of side~$3^{-k}$ in $[0,1)^d$, let $E_k\coloneqq G_Q\,E_{k-1}$ on~$Q$, with independent matrices~$G_Q$ of the law of~$\bH_{\log3}$ for the covariance~$\Chat$ and the coupling~$\beta$. By Proposition~\ref{p.bm}\ref{p.bm.left}, the values of~$E_{k_i}$ on cubes~$Q_i$ of side~$3^{-k_i}$, $1\leq i\leq m$, have the joint law of $(\bF^{\cT}(v_i))_i$ for the tree with heights $\beta^2k_i\log3$ and branch heights $\beta^2\log3$ times the generation of the smallest triadic cube which contains~$Q_i$ and~$Q_j$.
+\end{remark}
+
+\begin{definition}[The triadic product of exponentials]
+\label{d.sep.disc}
+Let~$\Cs$ and~$\beta$ be as in Definition~\ref{d.sep} and let~$k_0$ satisfy~\textup{(K1)}. Let $(\Xd_k)_{k\geq0}$ be independent centred stationary Gaussian fields on~$\R^d$ with values in~$\sld$ and $\E[(\Xd_k(x))_{ij}(\Xd_k(y))_{i'j'}]=\Cs_{iji'j'}\,k_0(3^k(x-y))$, and put $m_\beta\coloneqq d^{-1}\,\E[\tr e^{\beta\Xd_0(0)}]$. If $m_\beta\neq0$, we put, for $N\geq0$,
+\begin{equation}
+\label{e.sep.disc}
+E_N^{\mathrm{disc}}(x)\coloneqq m_\beta^{-(N+1)}\,e^{\beta\Xd_N(x)}\cdots e^{\beta\Xd_1(x)}\,e^{\beta\Xd_0(x)}\,,\qquad \alpha_\beta^{\mathrm{disc}}\coloneqq\log_3\frac{\E\bigl[|e^{\beta\Xd_0(0)}|_\F^2\bigr]}{d\,m_\beta^2}\,,
+\end{equation}
+and $M_N^{\mathrm{disc}}(f)\coloneqq\int_{\R^d}f(x)\,E_N^{\mathrm{disc}}(x)\,dx$ for bounded Borel functions~$f$ with bounded support.
+\end{definition}
+
+\begin{proposition}[The triadic product of exponentials]
+\label{p.sep.disc}
+In the setting of Definition~\ref{d.sep.disc}:
+\begin{enumerate}[label=\textup{(\roman*)},ref=\textup{(\roman*)}]
+\item \label{p.sep.disc.conv} If $m_\beta\neq0$, then $(M_N^{\mathrm{disc}}(f))_{N\geq0}$ is a martingale with respect to the filtration generated by the fields~$\Xd_k$, with mean $\bigl(\int f\bigr)\Id$. If moreover $\alpha_\beta^{\mathrm{disc}}<d$, then the assertions of Theorem~\ref{t.sep.L2}\ref{t.sep.L2.conv} hold for $M_N^{\mathrm{disc}}$ as $N\to\infty$, with $\alpha_\beta^{\mathrm{disc}}$ in place of~$\alpha_\beta$; we denote the limit by~$M^{\mathrm{disc}}$.
+\item \label{p.sep.disc.small} If $\Cs=\Chat$ and~$k_0$ satisfies~\textup{(K2)}, there is $\beta_0=\beta_0(d,\kappa_0)>0$ such that $m_\beta>0$ and $\alpha_\beta^{\mathrm{disc}}<d$ for $0<|\beta|<\beta_0$.
+\end{enumerate}
+\end{proposition}
+
+\subsection{The spectra of the energy measure}
+\label{ss.ch.results}
+
+Under~\textup{(K2)} the energy measure~$\cM_\infty$ of Theorem~\ref{t.sep.energy} is explicitly multifractal when it is not zero. Its approximation at the scale~$e^{-t}$ has in a direction~$\xi$ the density~$|E_t\xi|^2$, up to a deterministic factor; the first theorem below gives the dimension of the trace of~$\cM_\infty$ and of its energy in each direction.
+
+Let~$\Cs$, $\beta$ and~$k_0$ be as in Definition~\ref{d.sep}, assume the condition~\textup{(K2)} of Definition~\ref{d.kernel}, with~$\kappa_0=1$, $\sigma_S^2>0$ and~$\beta\neq0$, let~$\cM_\infty$ be the energy measure of Theorem~\ref{t.sep.energy}, and put~$v\coloneqq a_{\rm E}=4b(\Cs)\beta^2=\frac{8\sigma_S^2\beta^2}{d+2}$.
+
+Let~$U$ be a bounded open cube of side~$r_U$; its \emph{cells of integer scale~$N\geq0$} are the~$3^{dN}$ closed cubes of side~$r_N\coloneqq3^{-N}r_U$ subdividing~$\overline U$. For a Radon measure~$\mu$, $N\geq1$, $q\neq0$, open~$V$ and real~$\alpha$ let
+\begin{align}
+T_N(q;\mu,U)&\coloneqq-\frac1N\log_3\sum_Q\mu(Q)^q\,,\label{e.ch.Z}\\
+E_\mu(\alpha;V)&\coloneqq\bigl\{x\in V:\dimloc(\mu,x)=\Dimloc(\mu,x)=\alpha\bigr\}\,,\label{e.ch.level}
+\end{align}
+where the sum runs over the cells of scale~$N$, $0^q\coloneqq0$ for~$q>0$, $0^q\coloneqq\infty$ for~$q<0$, and the lower and upper local dimensions~$\dimloc(\mu,x)$, $\Dimloc(\mu,x)$ are the lower and upper limits of~$\log\mu(B(x,r))/\log r$ as~$r\downarrow0$ ($\log0\coloneqq-\infty$). Let~$\underline T(q;\mu,U)$ and~$\overline T(q;\mu,U)$ be the lower and upper limits of~$T_N(q;\mu,U)$; $E_\mu(\alpha;V)$ is an \emph{exact level set}. We put~$\dim_H\varnothing=\dim_P\varnothing\coloneqq-\infty$, so a nonnegative dimension asserts that the set is not empty. The four \emph{Hausdorff and packing dimensions} of a nonzero finite measure~$\mu$ are~$\underline\dim_H\mu\coloneqq\inf\{\dim_HG:\mu(G)>0\}$, $\overline\dim_H\mu\coloneqq\inf\{\dim_HG:\mu(\R^d\setminus G)=0\}$, over Borel sets~$G$, and~$\underline\dim_P\mu$, $\overline\dim_P\mu$, defined with~$\dim_P$. A Radon measure~$\mu$ is \emph{exact dimensional} of dimension~$s$ if its local dimensions equal~$s$ at $\mu$-almost every point.
+
+\begin{theorem}[Exact dimension of the separable chaos]\label{t.ch.dim}
+Assume~$0<v<2d$ and let~$D_{\rm E}\coloneqq d-\nf v2$. Almost surely, $\tr\cM_\infty$ is exact dimensional of dimension~$D_{\rm E}$, and for every~$\xi\in\Sph$ at once so is~$\xi\cdot\cM_\infty\xi$. Consequently, almost surely, for every bounded Borel set~$A$ with~$\tr\cM_\infty(A)>0$, the four Hausdorff and packing dimensions of~$\tr\cM_\infty|_A$ are~$D_{\rm E}$. For~$\Cs=\Chat$ and~$\beta^2=\gamma\in(0,\frac{d(d+2)}2)$, $D_{\rm E}=d-\frac{2\gamma}{d+2}$.
+\end{theorem}
+
+The trace spectrum is given by a minimization over ordered QR growth rates of the determinant-one normalization of~$E_t$. Let~$B\coloneqq\frac{(d+2)v}4$, $k\coloneqq\frac{dv}{4(d-1)}$, $W\coloneqq\{z\in\R^d:z_1\geq\dots\geq z_d,\ \sum_iz_i=0\}$, $\ell_i\coloneqq\frac k2(d+1-2i)$, $I(z)\coloneqq|z-\ell|^2/(2k)$ and~$A(z)\coloneqq d+B-2z_1$. In the next two theorems~$U$ is a bounded open cube, $V=U$ in~\eqref{e.ch.level}, and the cubes of a fixed countable basis may be used at once.
+
+\begin{theorem}[The spectrum of the trace]\label{t.ch.trace}
+Assume~$0<v<2d$, and let~$\mu=\tr\cM_\infty$. Almost surely, for every real~$q\neq0$, $T_N(q;\mu,U)$ converges, as~$N\to\infty$, to
+\begin{equation}\label{e.ch.Ttr}
+T_{\rm tr}(q)\coloneqq\min\bigl\{qA(z)-d+I(z):z\in W,\ I(z)\leq d\bigr\}\,,
+\end{equation}
+and, for every~$\alpha$ in the compact interval~$A(W\cap\{I\leq d\})$,
+\begin{equation}\label{e.ch.ftr}
+\dim_HE_\mu(\alpha;U)=\dim_PE_\mu(\alpha;U)=d-\min\{I(z):z\in W,\ A(z)=\alpha\}=\inf_{q\in\R}\bigl(q\alpha-T_{\rm tr}(q)\bigr)\,,
+\end{equation}
+while~$E_\mu(\alpha;U)=\varnothing$ for every other~$\alpha$. The levels at the two ends of the interval are not empty in any open cube.
+\end{theorem}
+
+For one fixed direction the partition exponent has a quadratic branch. For small~$v$ the formulas below determine the entire spectrum.
+
+\begin{theorem}[The spectrum of one direction]\label{t.ch.direction}
+Assume~$0<v<2d$, let~$q_c\coloneqq\sqrt{2d/v}$, $t_0\coloneqq\max\{-q_c,-\frac12(1+\frac1k)\}$, $A_e(t)\coloneqq d+\frac v2-vt$ and~$F_e(t)\coloneqq d-\frac v2t^2$. Let~$\xi\in\Sph$ be fixed and~$\mu=\xi\cdot\cM_\infty\xi$. Almost surely, $T_N(q;\mu,U)$ converges, as~$N\to\infty$, to~$d(q-1)-\frac v2q(q-1)$ for every~$q\in[t_0,q_c]\setminus\{0\}$, and to~$qA_e(q_c)$ for every~$q\geq q_c$; and for every~$t\in[t_0,q_c]$
+\begin{equation}\label{e.ch.direction}
+\dim_HE_\mu\bigl(A_e(t);U\bigr)=\dim_PE_\mu\bigl(A_e(t);U\bigr)=F_e(t)\,.
+\end{equation}
+If~$k(2q_c-1)\leq1$, then~$t_0=-q_c$, the limit is~$qA_e(-q_c)$ for every~$q\leq-q_c$, and~$E_\mu(\alpha;U)=\varnothing$ for~$\alpha\notin A_e([-q_c,q_c])$. This is the case for~$\Cs=\Chat$ and~$\beta^2=\gamma$, for all sufficiently small~$\gamma>0$, depending only on~$d$. The event depends on~$\xi$; countably many prescribed directions share one event.
+\end{theorem}
+
+
+
+\section{Comparisons}
+\label{s.cmp}
+
+We compare the two chaoses with each other on divergence-free tests, and with the chaos of~\cite{CRV13} on skew-symmetric tests and through the second moments of the energy on small balls.
+
+
+\begin{theorem}[The two chaoses differ on divergence-free fields]
+\label{t.cmp.div}
+Let $\beta\neq0$ and $\gamma\coloneqq\beta^2$. Let~$M^{\comp}_t$ and~$M^{\comp}$ be as in Proposition~\ref{p.comp.signed}, for the intensity~$\gamma$, and let $(E_t)$, $M_t$ be the separable ordered chaos with covariance~$\Chat$, coupling~$\beta$ and a kernel~$k_0$ which satisfies~\textup{(K2)} with $\kappa_0=1$. Let $e\in\Sph$, let~$G$ be a centred random matrix with covariance~$\Chat$, and let $v\in C_c^\infty(\R^d;\R^d)$ satisfy $\div v=0$ and $v\neq0$.
+\begin{enumerate}[label=\textup{(\roman*)},ref=\textup{(\roman*)}]
+\item \label{t.cmp.div.cont} For every $t>0$,
+\begin{equation}
+\label{e.cmp.div}
+\Var\Bigl(\int_{\R^d}v\cdot(E_te)\,dx\Bigr)\geq\beta^2\int_0^t\!\!\iint_{\R^d\times\R^d}k_0\bigl(e^s(x-y)\bigr)\,v(x)\cdot\E\bigl[(Ge)\otimes(Ge)\bigr]\,v(y)\,dx\,dy\,ds>0\,,
+\end{equation}
+and if $\gamma<d$, the limit~$M$ of Theorem~\ref{t.sep.L2} satisfies $\Var(\langle v,Me\rangle)>0$. Consequently the laws of~$M_t$ and~$M^{\comp}_t$ are different for every $t>0$, and if $\gamma<d$ the laws of~$M$ and~$M^{\comp}$ are different.
+\item \label{t.cmp.div.disc} Let $E_N^{\mathrm{disc}}$ and~$M^{\mathrm{disc}}$ be as in Definition~\ref{d.sep.disc} and Proposition~\ref{p.sep.disc}, with covariance~$\Chat$ and a kernel which satisfies~\textup{(K2)}. There is $\beta_1=\beta_1(d,\kappa_0)\in(0,\beta_0(d,\kappa_0)]$, with~$\beta_0$ of Proposition~\ref{p.sep.disc}\ref{p.sep.disc.small}, such that, if $0<|\beta|<\beta_1$, then
+\begin{equation}
+\label{e.cmp.div.disc}
+\Var\bigl(\langle v,M^{\mathrm{disc}}e\rangle\bigr)\geq\Var\Bigl(\int_{\R^d}v(x)\cdot\bigl(m_\beta^{-1}e^{\beta\Xd_0(x)}e\bigr)\,dx\Bigr)>0\,,
+\end{equation}
+and the same lower bound holds for $\Var\bigl(\int v\cdot(E_N^{\mathrm{disc}}e)\,dx\bigr)$ for every $N\geq0$. Consequently the laws of~$M^{\mathrm{disc}}$ and~$M^{\comp}$ are different.
+\item \label{t.cmp.div.radius} The assertions~\ref{t.cmp.div.cont} and~\ref{t.cmp.div.disc} hold also if, in~\textup{(K2)}, the function~$\varphi$ is supported in a ball $B(0,R)$ of any radius $R<\infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proposition}[A product of exponentials and the exponential of the sum]
+\label{p.cmp.comm}
+Let $\sigma_S^2>0$, $\kappa_0>0$, and let $X_0,X_1$ be independent centred Gaussian random matrices with values in~$\mfp$ and covariance $\kappa_0\,\Cs(\sigma_S^2,0)$. There is $C=C(d,\kappa_0,\sigma_S)<\infty$ such that, for $|\beta|\leq1$,
+\begin{equation}
+\label{e.cmp.comm}
+\Bigl\|\,e^{\beta X_1}e^{\beta X_0}-e^{\beta(X_1+X_0)}-\frac{\beta^2}{2}\,[X_1,X_0]\,\Bigr\|_{L^2(\P)}\leq C\,|\beta|^3\,,\qquad \E\bigl[|[X_1,X_0]|_\F^2\bigr]=\frac{2\,d^3\,\kappa_0^2\,\sigma_S^4}{(d-1)(d+2)}\,,
+\end{equation}
+where $[X_1,X_0]\coloneqq X_1X_0-X_0X_1$ is skew-symmetric. For every $\beta\neq0$, the matrix $e^{\beta(X_1+X_0)}$ is symmetric and positive definite, while $e^{\beta X_1}e^{\beta X_0}$ is almost surely not symmetric; in particular the law of $c\,e^{\beta X_1}e^{\beta X_0}$ differs from that of $e^{\beta(X_1+X_0)}$ for every number $c\neq0$.
+\end{proposition}
+
+We recall the multiplicative chaos of Chevillard, Rhodes and Vargas~\cite{CRV13} for symmetric matrices of size~$d$ on~$\R^d$. Let $\theta\in(-1,\nf{1}{(d-1)}]$, $g_*>0$, $L>0$, and let $K(z)=g_*\log_+(L/|z|)+g(z)$ be a kernel of positive type on~$\R^d$ with~$g$ bounded and continuous. For $0<\varepsilon<L$ let~$X^\varepsilon$ be a centred stationary Gaussian field on~$\R^d$ with values in $\Sym(d)$ such that the vector of its diagonal entries has the covariance $((1+\theta)\,\Id-\theta\,\mathbf 1\otimes\mathbf 1)\,K_\varepsilon(x-y)$, with $\mathbf 1\coloneqq(1,\ldots,1)$, and its entries above the diagonal are independent of each other and of the diagonal, each with the covariance $\tfrac12(1+\theta)K_\varepsilon(x-y)$; here~$K_\varepsilon$ is a kernel with $K_\varepsilon(z)=K(z)$ for $|z|>\varepsilon$ and $K_\varepsilon(0)=g_*(\log(L/\varepsilon)+1)$. For $\theta=\nf{1}{(d-1)}$ the trace of~$X^\varepsilon$ is zero. Put $\mu^\varepsilon(A)\coloneqq c_\varepsilon^{-1}\int_Ae^{X^\varepsilon(x)}\,dx$ with $c_\varepsilon\coloneqq d^{-1}\,\E[\tr e^{X^\varepsilon(0)}]$.
+
+\begin{theorem}[{Chevillard, Rhodes and Vargas~\cite[Theorem~1 and Section~3.3]{CRV13}}]
+\label{t.crv}
+Let $0<g_*<d$. For every bounded Borel set $A\subset\R^d$, $\E[\tr(\mu^\varepsilon(A)^2)]$ converges as $\varepsilon\to0$ to a finite limit~$m^{\mathrm{CRV}}_2(A)$, and there is $C\in(0,\infty)$ such that
+\begin{equation}
+\label{e.crv.ball}
+m^{\mathrm{CRV}}_2\bigl(B(0,\ell)\bigr)\sim C\,\ell^{\,2d-g_*}\,\bigl(g_*\log(1/\ell)\bigr)^{-(d-1)/2}\qquad\text{as } \ell\to0\,.
+\end{equation}
+\end{theorem}
+
+Each $\E[\tr(\mu^\varepsilon(A)^2)]$ depends only on the covariance of~$X^\varepsilon$. \cite[Theorem~1]{CRV13} asserts moreover that $\mu^\varepsilon(A)$ converges in~$L^2(\P)$; this concerns the fields for different~$\varepsilon$ on one probability space, and their joint law is not specified in~\cite{CRV13}. We use only Theorem~\ref{t.crv}.
+
+\begin{theorem}[Neither chaos is the chaos of symmetric matrices]
+\label{t.cmp.crv}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)},ref=\textup{(\roman*)}]
+\item \label{t.cmp.crv.sep} In the setting of Definition~\ref{d.sep}, let~$k_0$ satisfy~\textup{(K2)}, let $\beta\neq0$ and $0<\alpha_\beta<d$, and let~$M$ be the limit of Theorem~\ref{t.sep.L2}; the case $\sigma_\Omega^2=0$, in which the noise~$X$ takes its values in the symmetric matrices, is included. Then $\E[\langle\varphi J,M\rangle^2]>0$ for every nonzero $J\in\so$ and every nonnegative $\varphi\in C_c^\infty(\R^d)$ which is not zero.
+\item \label{t.cmp.crv.comp} Let~$M^{\comp}$ be as in Proposition~\ref{p.comp.signed}, with any $\gamma>0$. For every nonzero $J\in\so$ there is $\varphi\in C_c^\infty(\R^d)$ with $\P(\langle\varphi J,M^{\comp}\rangle\neq0)>0$.
+\item \label{t.cmp.crv.sym} If a random distribution~$\mu$ takes its values in the symmetric matrices, that is, $\langle\Phi,\mu\rangle=\langle\Phi^t,\mu\rangle$ for all~$\Phi$, then $\langle\varphi J,\mu\rangle=0$ for all $\varphi\in C_c^\infty(\R^d)$ and $J\in\so$. Consequently neither~$M$ in~\ref{t.cmp.crv.sep} nor~$M^{\comp}$ in~\ref{t.cmp.crv.comp} has the law of a random distribution with values in the symmetric matrices; in particular neither has the law of a random Radon measure with values in $\Sym_+(d)$.
+\item \label{t.cmp.crv.energy} In the setting of Theorem~\ref{t.sep.energy}, with~\textup{(K2)}: if $a_{\mathrm E}<d$, there are $0<c_1\leq C_1<\infty$, depending only on $(d,\Cs,\beta,k_0)$, such that, for every $e\in\Sph$ and $\ell\in(0,\nf12)$,
+\begin{equation}
+\label{e.cmp.ball}
+c_1\,\ell^{\,2d-a_{\mathrm E}}\leq\E\bigl[\bigl(e\cdot\cM_\infty(B(0,\ell))e\bigr)^2\bigr]\leq\E\bigl[\tr\bigl(\cM_\infty(B(0,\ell))^2\bigr)\bigr]\leq C_1\,\ell^{\,2d-a_{\mathrm E}}\,;
+\end{equation}
+if $d\leq a_{\mathrm E}<2d$, then $\E[(e\cdot\cM_\infty(B(0,\ell))e)^2]=\infty$ for every $\ell>0$ and $e\in\Sph$; and if $a_{\mathrm E}\geq2d$, then $\cM_\infty=0$. Consequently, for all $\sigma_S^2>0$, $\sigma_\Omega^2\geq0$, $\beta\neq0$ and all parameters $(\theta,g_*,K)$ of Theorem~\ref{t.crv}, $\E[\tr(\cM_\infty(B(0,\ell))^2)]\neq m^{\mathrm{CRV}}_2(B(0,\ell))$ for all sufficiently small $\ell>0$; for such~$\ell$, if for some joint law of the fields~$X^\varepsilon$, $0<\varepsilon<L$, the matrix $\mu^\varepsilon(B(0,\ell))$ converges in~$L^2(\P)$ as $\varepsilon\to0$, its limit does not have the law of $\cM_\infty(B(0,\ell))$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Symmetric noise and the cutoffs of~\cite{CRV13}]
+\label{r.cmp.crv}
+For $\sigma_\Omega^2=0$ the noise of the separable chaos is a log-correlated isotropic Gaussian field of symmetric matrices, as in~\cite{CRV13}. If moreover $\beta\neq0$ and~$k_0$ satisfies~\textup{(K2)} and is radial, then the fields $\beta X_t$ of Definition~\ref{d.sep}, with $t=\log(1/\varepsilon)$, have the covariances required of~$X^\varepsilon$ before Theorem~\ref{t.crv}, with $\theta=\nf{1}{(d-1)}$, $g_*=\beta^2b(\Cs)=2\beta^2\sigma_S^2/(d+2)$, $L=e^{-1}$ and $K(z)=g_*\int_0^\infty k_0(e^sz)\,ds$, and then $a_{\mathrm E}=4g_*$. We do not show that, for these fields, $\mu^\varepsilon(A)$ converges as $\varepsilon\to0$; Theorem~\ref{t.cmp.crv} holds whatever the parameters of Theorem~\ref{t.crv}. The composition chaos has no case with symmetric noise: by Lemma~\ref{l.gradcov} the gradient of an isotropic divergence-free field has a covariance proportional to $\Chat=\Cs(\nf12,\nf12)$.
+\end{remark}
+
+\begin{remark}[Order and discretization]
+\label{r.cmp.variants}
+If the product in~\eqref{e.sep} is taken in the other order, $dE^{\mathrm R}_t(x)=\beta\,E^{\mathrm R}_t(x)\,dX_t(x)$, then $(E^{\mathrm R}_t(x))_{t,x}$ has the law of $(E_t(x)^t)_{t,x}$, because~$X^t$ has the law of~$X$. By Proposition~\ref{p.bm}\ref{p.bm.mesh}, applied to the increments of~$X_\cdot(x)$ over equal subdivisions of~$[0,t]$, the Euler products and the normalized products of exponentials, with the finer scales on the left as in~\eqref{e.sep}, converge to~$E_t(x)$ as the number of subdivisions tends to infinity.
+\end{remark}

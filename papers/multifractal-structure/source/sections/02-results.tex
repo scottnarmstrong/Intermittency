@@ -1,0 +1,295 @@
+
+\section{Main results}\label{s.results}
+
+\subsection{The dimension of the energy measure}\label{ss.results.dim}
+
+At a fixed intensity the energy measure has the codimension~$\frac{2\cgamma}{d+2}$, up to a relative error. The lower bound uses the moments of order~$q\downarrow1$; its threshold depends only on the data, and one event serves all slopes.
+
+\begin{theorem}[Lower bound]\label{t.dim.lower}
+Let~$\cgamma\in(0,\cgamma_B]$, let the law be as in~\Pq{Definition~2.1}, and let~$C$ be the constant of~\Pq{Theorem~3.4}.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The function~$q\mapsto\mu_q$ is convex and nondecreasing on~$[1,\nf{p_*}2]$, $\mu_1=0$, and~$\mu_q\leq\frac{2\cgamma q(q-1)}{d+2}+2C\cgamma(q-1)h^{-1/2}$ for~$1<q\leq1+\frac12h^{-1/2}$. Hence the right derivative~$\mu'_+(1)\coloneqq\lim_{q\downarrow1}\mu_q/(q-1)=\inf_{1<q\leq p_*/2}\mu_q/(q-1)$ exists, and
+\begin{equation}\label{e.dim.muprime}
+0\leq\mu'_+(1)\leq\frac{2\cgamma}{d+2}+2C\cgamma h^{-1/2}\,.
+\end{equation}
+\item Almost surely, $\dimloc(\tau,x)\geq d-\mu'_+(1)$ for~$\tau$-almost every~$x\in\overline D$, and~$\dimloc(\mu_{\rm tr},x)\geq d-\mu'_+(1)$ for~$\mu_{\rm tr}$-almost every~$x$. Almost surely, for every~$\xi\in\Sph$, $\dimloc(\mu_\xi,x)\geq d-\mu'_+(1)$ for~$\mu_\xi$-almost every~$x$.
+\item Consequently, almost surely, every Borel set~$E\subseteq\overline D$ with~$\tau(E)>0$ has~$\dim_HE\geq d-\mu'_+(1)$, and the lower Hausdorff dimensions of~$\tau$, of~$\mu_{\rm tr}$ \textup{(}when it is not zero\textup{)} and of every nonzero~$\mu_\xi$ are at least~$d-\mu'_+(1)\geq d-\frac{2\cgamma}{d+2}-2C\cgamma h^{-1/2}$.
+\end{enumerate}
+\end{theorem}
+
+The bound~$\delta=d-\mu_2=d-\frac{4\cgamma}{d+2}+O(\cgamma/h)$ of~\Pq{Theorem~3.4(f)} comes from the Riesz energies of~$\mu_{\rm tr}$. Under the hypotheses of the exponents of one realization these energies cannot give more.
+
+\begin{proposition}[The two-point energy]\label{p.dim.energy}
+Let~$\cgamma\in(0,\cgamma_{\rm q}]$ and assume that~$\pflat\geq4$. Almost surely on the event~$\{\mu_{\rm tr}(A_*)>0\}$,
+\begin{equation*}
+\iint|x-y|^{-\alpha}\,d\mu_{\rm tr}(x)\,d\mu_{\rm tr}(y)=\infty\qquad\text{for every }\alpha>\delta=d-\mu_2\,.
+\end{equation*}
+\end{proposition}
+
+The upper bound uses moments of order slightly below one; its threshold depends on the relative error~$\varepsilon$.
+
+\begin{theorem}[Upper bound]\label{t.dim.upper}
+For every~$\varepsilon\in(0,\nf14)$ there is~$\cgamma_1\in(0,\cgamma_B]$, depending only on the data and~$\varepsilon$, such that the following holds for every~$\cgamma\in(0,\cgamma_1]$ and every law. Put~$q\coloneqq1-\frac{\varepsilon}{10(2d+1)}$ and~$\alpha_1\coloneqq\frac{2\cgamma}{d+2}(1-\frac{2\varepsilon}5)$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{Moments of order below one.} For every cell~$I_0$ of scale~$-n_0$ with~$\overline{I_0}\subseteq D$ there is~$C_1$, depending only on the data, $\varepsilon$, $\cgamma$ and~$I_0$, such that for every integer~$N\geq n_0$
+\begin{equation}\label{e.dim.frac}
+\E\Bigl[\avsum_{P\in\mathcal C_{-N}(I_0)}\bigl(\tr\bY_P\bigr)^q\Bigr]\leq C_1\,3^{-\alpha_1(1-q)N}\,.
+\end{equation}
+For every~$q'\in[q,1)$ the same holds with~$q'$ in place of~$q$ and another constant; and almost surely, for all~$q'\in[q,1)$ at once, the upper limit of~$N^{-1}\log_3\avsum_{P\in\mathcal C_{-N}(I_0)}(\tr\bY_P)^{q'}$ is at most~$-\alpha_1(1-q')$.
+\item \emph{Upper local dimension.} Almost surely, $\Dimloc(\tau,x)\leq d-\frac{2\cgamma}{d+2}(1-\varepsilon)$ for~$\tau$-almost every~$x\in\overline D$; the same holds for~$\mu_{\rm tr}$ and, for every~$\xi\in\Sph$ at once, for~$\mu_\xi$, at almost every point for that measure. Consequently~$\tau$ is carried by a Borel set of packing dimension at most~$d-\frac{2\cgamma}{d+2}(1-\varepsilon)$, and~$\tau$ is singular with respect to the Lebesgue measure.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}[Two-sided bounds]\label{c.dim.cons}
+Let~$\varepsilon$, $\cgamma\leq\cgamma_1(\varepsilon)$, $q$ and~$\alpha_1$ be as in Theorem~\ref{t.dim.upper}, and~$C$ as in Theorem~\ref{t.dim.lower}.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Almost surely, for~$\tau$-almost every~$x\in\overline D$,
+\begin{equation}\label{e.dim.twosided}
+d-\frac{2\cgamma}{d+2}-2C\cgamma h^{-1/2}\leq d-\mu'_+(1)\leq\dimloc(\tau,x)\leq\Dimloc(\tau,x)\leq d-\frac{2\cgamma}{d+2}(1-\varepsilon)\,,
+\end{equation}
+and the same holds for~$\mu_{\rm tr}$ and, for every~$\xi$ at once, for~$\mu_\xi$. Hence the four Hausdorff and packing dimensions of~$\tau$, of~$\mu_{\rm tr}$ on~$\{\mu_{\rm tr}(A_*)>0\}$ and of every nonzero~$\mu_\xi$ lie between the two ends of~\eqref{e.dim.twosided}; as~$\cgamma\to0$ they are~$d-\frac{2\cgamma}{d+2}+o(\cgamma)$, uniformly over the laws with given data.
+\item $\frac{2\cgamma}{d+2}(1-\varepsilon)\leq\mu'_+(1)\leq\frac{2\cgamma}{d+2}+2C\cgamma h^{-1/2}$; the right derivative of~$\xi_p$ at~$p=2$ is~$\frac\cgamma2+\frac12\mu'_+(1)$; and~$\mu_q>0$ for~$1<q\leq\nf{p_*}2$, that is, $\xi_p>\frac{p\cgamma}2$ for~$2<p\leq p_*$.
+\item For~$p'\in[2q,2)$, $\limsup_{N\to\infty}N^{-1}\log_3\cS^0_{p'}(N)\leq\frac{p'\cgamma}2-\alpha_1(1-\frac{p'}2)<\frac{p'\cgamma}2$.
+\end{enumerate}
+\end{corollary}
+
+Theorem~\ref{t.typical} below improves the upper end of~\eqref{e.dim.twosided} to~$d-\frac{2\cgamma}{d+2}+C\cgamma h^{-1/2}$, at intensities below a threshold which depends only on the data.
+
+\subsection{Moments below order two and the pressure}\label{ss.results.pressure}
+
+The renormalization of~\cite[Theorem~1.3]{AZ} and~\Pthree{Proposition~4.1} extends down to the order one, with a threshold which depends only on the data.
+
+\begin{theorem}[Moments down to order one]\label{t.pressure.endpoint}
+There are~$c,C,H_*>0$ and~$\cgamma_0\in(0,\min\{\cgamma_A,\nf1{256}\}]$, depending only on the data, such that the following holds for every law, every~$\cgamma\in(0,\cgamma_0]$, every real~$p\in[1,c(\cgamma h)^{-1/2}]$, every~$R\geq0$ with~$h\geq H_*(1+R)$, every~$n\in\Z$ and every~$\nu>0$ with~$\varrho_{n+2}\leq R$. For integers~$m\geq n+2$ let~$x(m)\coloneqq\cS_p(m;n)$ and~$H\coloneqq\log(S_m/S_{n+2})$, the height of~\Pthree{Definition~2.3}. Then~$|\log x(n+2)|\leq Cp\sqrt\cgamma$ and
+\begin{equation}\label{e.pressure.endpoint}
+\Bigl|\log\frac{x(m)}{x(n+2)}-A_d(p)H\Bigr|\leq Cp\sqrt\cgamma+\frac{CA_d(p)}h\min\Bigl\{(1+R)H,\,H+\frac12\log(1+R)\Bigr\}\,.
+\end{equation}
+At~$\nu=0$, for every~$N\geq2$, $|\log\cS^0_p(N)-\cgamma A_d(p)(N-2)\log3|\leq Cp\sqrt\cgamma+Ch^{-1}\cgamma A_d(p)(N-2)$. For~$C_{\rm mol}\geq0$, after a decrease of~$\cgamma_0$ which depends also on~$C_{\rm mol}$, the condition~$\varrho_{n+2}\leq C_{\rm mol}/h$ gives~\eqref{e.pressure.endpoint} with the last term replaced by~$CA_d(p)H/h$, with~$C$ depending only on the data.
+\end{theorem}
+
+At zero viscosity this gives the exponents~$\xi_p$ on compact intervals of orders~$p>1$ and the pressure of one realization on compact intervals of orders~$q>\frac12$, for every slope of positive energy at once. The threshold depends on the interval: the theorem does not give~$\xi_p$ for all~$p\in(1,2)$, nor~$T$ on all of~$(\frac12,1)$, at one intensity.
+
+\begin{theorem}[The pressure at a fixed intensity]\label{t.pressure}
+Let~$1<p_0<2<P<\infty$. There is~$\cgamma_0\in(0,\cgamma_B]$, depending only on the data, $p_0$ and~$P$, such that the following holds for every~$\cgamma\in(0,\cgamma_0]$ and every law. Let~$C$ depend only on the data, $p_0$ and~$P$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{Mean.} For every~$p\in[p_0,P]$ the limit~$\xi_p\coloneqq\lim_{N\to\infty}N^{-1}\log_3\cS^0_p(N)$ exists and does not depend on the observation vector~$e'\in\Sph$ of~\Pq{(2.4)}; $p\mapsto\xi_p$ is convex, $|\xi_p-\cgamma A_d(p)|\leq C\cgamma/h$, and~$\xi_p$ is the exponent of~\Pq{Theorem~3.4(b)} for~$p\in[2,P]\cap[2,p_*]$. With~$q=\nf p2$ and~$E_N(q)$ as in~\eqref{e.setting.EGJ}, the limit of~$N^{-1}\log_3\E[E_N(q)]$ is~$\mu_q=\xi_p-\cgamma q$, for~$\mu=\tau$, for~$\mu=\mu_\xi$ with~$\xi\in\Sph$ fixed, and for the average over~$\xi\in\Sph$ of the latter.
+\item \emph{One realization.} Almost surely, for all~$p\in[p_0,P]$, with~$q=\nf p2$, and every~$\xi\in\Sph$ such that~$\mu_\xi(A_*)>0$,
+\begin{equation}\label{e.pressure.quenched}
+\lim_{N\to\infty}T_N(q;\mu_\xi,A_*)=T(q)\qquad\text{and}\qquad\lim_{N\to\infty}\frac1N\log_3\avsum_{Q\in\mathcal C_{-N}(A_*)}|\bB_Q\xi|^p=\xi_p\,.
+\end{equation}
+On the same event the first limit holds for~$\tau$ if~$\tau(A_*)>0$, and, with~$A_*$ replaced by any cell~$U\subseteq A_*$, both limits hold for every~$\xi\in\Sph$ with~$\mu_\xi(U)>0$, and the first for~$\tau$ if~$\tau(U)>0$.
+\end{enumerate}
+\end{theorem}
+
+For~$q\in[1,\nf\pflat2]$ and~$\cgamma\leq\cgamma_{\rm q}$ the first limit in~\eqref{e.pressure.quenched} is~\Pq{Theorem~4.3}. Proposition~\ref{p.pressure.osc} gives the exponents~$\zeta_p$ of the oscillations of~$u_\xi$ in the cells and of its increments, and Proposition~\ref{p.pressure.below} two-sided bounds at the orders~$0<p<1$.
+
+\subsection{Level sets of the energy measure}\label{ss.results.levels}
+
+At a fixed small intensity, the exact level sets of every energy measure have Hausdorff and packing dimension given by the Legendre transform of the pressure, at every supergradient~$t\in[T'_+(b),T'_-(b)]$ of~$T$ at the points~$b$ of a fixed open interval of orders, corners included. One event serves all such~$t$, all measures~$\mu_\xi$ and both domains; the threshold depends on the interval of orders.
+
+\begin{theorem}[Level sets at every supergradient]\label{t.levels}
+Let~$\frac12<q_0<1<q_1<\infty$ and~$J\coloneqq(q_0,q_1)$. There is~$\cgamma_0\in(0,\cgamma_B]$, depending only on the data, $q_0$ and~$q_1$, such that the following holds for every~$\cgamma\in(0,\cgamma_0]$ and every law, with~$T$ as in Theorem~\ref{t.pressure} and
+\begin{equation}\label{e.levels.F}
+F(t)\coloneqq\inf_{b\in[q_0,q_1]}\bigl(bt-T(b)\bigr)\,.
+\end{equation}
+Almost surely, for each~$V\in\{D,A_*\}$, every~$\mu\in\{\tau\}\cup\{\mu_\xi:\xi\in\Sph\}$ with~$\mu(V)>0$ and every~$t\in\bigcup_{b\in J}[T'_+(b),T'_-(b)]$,
+\begin{equation}\label{e.levels.main}
+\dim_HE_\mu(t;V)=\dim_PE_\mu(t;V)=F(t)\,.
+\end{equation}
+If~$b\in J$ and~$t\in[T'_+(b),T'_-(b)]$, then~$F(t)=bt-T(b)$.
+\end{theorem}
+
+Near the typical level~$d-a$ the pressure is quadratic up to~$O(\cgamma/h)$, and so is the spectrum, with one event for the whole band.
+
+\begin{corollary}[The quadratic band]\label{c.levels.band}
+For every compact set~$K\subset(-\infty,1)$ there are~$\cgamma_1>0$ and~$C$, depending only on the data and~$K$, such that for every~$\cgamma\in(0,\cgamma_1]$ and every law, almost surely, for each~$V\in\{D,A_*\}$, every~$\mu\in\{\tau\}\cup\{\mu_\xi:\xi\in\Sph\}$ with~$\mu(V)>0$ and every~$t=d-a+ka$ with~$k\in K$, $\dim_HE_\mu(t;V)=\dim_PE_\mu(t;V)$ and~$|\dim_HE_\mu(t;V)-F_0(t)|\leq C\cgamma/h$.
+\end{corollary}
+
+Section~\ref{s.levels} also proves the estimate for one parent cell on which these constructions rest (Proposition~\ref{p.levels.parent}), the tilted measures at a fixed order (Proposition~\ref{p.levels.tilt}) and the dimensions of the cumulative level sets in a band around~$d-a$ (Proposition~\ref{p.levels.cumulative}).
+
+\subsection{The scalar at a point}\label{ss.results.points}
+
+By~\eqref{e.setting.Qdim}, the mean-square exponents of~$u_\xi$ at~$x$ are~$g$ of the local dimensions of~$\mu_\xi$ at~$x$. For small~$\cgamma$ the pointwise exponents are the same, at every point and for every slope. The threshold depends only on the data.
+
+\begin{theorem}[Pointwise and mean-square exponents]\label{t.points}
+There is~$\cgamma_{\rm pt}\in(0,\cgamma_B]$, depending only on the data, such that for every~$\cgamma\in(0,\cgamma_{\rm pt}]$ and every law, almost surely, for every~$\xi\in\Sph$ and every~$x\in D$,
+\begin{equation}\label{e.points.main}
+H^-_\xi(x)=\vartheta^-_\xi(x)=g\bigl(\dimloc(\mu_\xi,x)\bigr)\,,\qquad H^+_\xi(x)=\vartheta^+_\xi(x)=g\bigl(\Dimloc(\mu_\xi,x)\bigr)\,.
+\end{equation}
+\end{theorem}
+
+Hence the spectrum of the H\"older exponent is the image of the spectrum of~$\mu_\xi$ under~$g$, and the structure exponents~$\zeta_p$ are its Legendre transform, as in the formalism of Frisch and Parisi~\cite[Chapter~8]{Fri95}.
+
+\begin{theorem}[The spectrum of the H\"older exponent]\label{t.points.spectrum}
+Let~$q_0$, $q_1$, $J$, $\cgamma_0$ and~$F$ be as in Theorem~\ref{t.levels}, and let~$\cgamma\leq\min\{\cgamma_0,\cgamma_{\rm pt}\}$. Almost surely, for each~$V\in\{D,A_*\}$ and every~$\xi\in\Sph$ with~$\mu_\xi(V)>0$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item for every~$t\in\bigcup_{b\in J}[T'_+(b),T'_-(b)]$ and~$z\coloneqq g(t)$,
+\begin{equation*}
+\begin{aligned}
+D_{\xi,V}(z)&=\dim_H\{x\in V:H^-_\xi(x)=H^+_\xi(x)=z\}=\dim_P\{x\in V:H^-_\xi(x)=H^+_\xi(x)=z\}\\
+&=F(t)=\inf_{2q_0\leq p\leq2q_1}\bigl(d+pz-\zeta_p\bigr)\,;
+\end{aligned}
+\end{equation*}
+\item for every~$p\in[2q_0,2q_1]$, $\zeta_p=\inf_{z\in\R}\bigl(d+pz-D_{\xi,V}(z)\bigr)$.
+\end{enumerate}
+\end{theorem}
+
+Fix~$\mu=\tau$ or~$\mu=\mu_\xi$ for a fixed~$\xi$, and work almost surely on~$\{\mu(A_*)>0\}$. For~$p=2q\in(0,1]$, Proposition~\ref{p.points.similarity} compares~$G_N(p)$ and~$J_N(p)$ with~$3^{\cgamma qN}E_N(q)$ up to powers of~$N$, below a threshold of the intensity which depends only on the data. For~$p\in[p_0,P]$, below the threshold of Theorem~\ref{t.pressure}, the exponents agree by that theorem and Proposition~\ref{p.pressure.osc}: with~$r=3^{-N}$, the pairs with~$x\in Q$ and~$|x-x'|<r$ lie in~$9Q\times9Q$, which bounds~$J_N(p)$ below by a constant times~$r^{-p}$ times the increment moment of Proposition~\ref{p.pressure.osc}, and Proposition~\ref{p.pressure.osc}(a) on a compact neighbourhood of~$\overline{A_*}$, with bounded overlap, bounds~$\E[J_N(p)]$ above, whence Markov's inequality and the Borel--Cantelli lemma bound the upper exponent of~$J_N(p)$ almost surely; for the trace, use an active coordinate for the lower bound and sum over the coordinates for the upper bound. This is refined similarity at the level of moments.
+
+\subsection{Thin cells and small orders}\label{ss.results.thin}
+
+At the orders~$q\leq\frac12$ and at the negative orders the pressure is not known to exist at a fixed intensity. The next four theorems give what is known: the exact level sets near and beyond~$\alpha=d$, envelopes of~$T$ on~$(0,\frac12]$, bounds at negative orders, and the rates at every divergent height as~$\cgamma\to0$. In the first three the threshold is chosen after the tolerance~$\varepsilon$, and the event may depend on the slope; countably many prescribed slopes share one event.
+
+\begin{theorem}[The parabola of exact levels]\label{t.thin.levels}
+For every~$K\geq0$ and~$\varepsilon>0$ there is~$\cgamma_0>0$, depending only on the data, $K$ and~$\varepsilon$, such that the following holds for every~$\cgamma\in(0,\cgamma_0]$ and every law. Let~$\mu=\tau$, or~$\mu=\mu_\xi$ for a fixed~$\xi\in\Sph$. Almost surely on~$\{\mu(A_*)>0\}$, for every~$\alpha\in[d-(1+K)a,\,d+a]$,
+\begin{equation}\label{e.thin.levels}
+\bigl|\dim_HE_\mu(\alpha;A_*)-F_0(\alpha)\bigr|\leq\varepsilon\cgamma\qquad\text{and}\qquad\bigl|\dim_PE_\mu(\alpha;A_*)-F_0(\alpha)\bigr|\leq\varepsilon\cgamma\,.
+\end{equation}
+If~$\mu=\mu_\xi$, the same holds for the sets~$\{x\in A_*:H^-_\xi(x)=H^+_\xi(x)=g(\alpha)\}$, and, for the Hausdorff dimension, for~$\{x\in A_*:H^-_\xi(x)=g(\alpha)\}$.
+\end{theorem}
+
+\begin{theorem}[Envelopes on~$(0,\frac12{]}$]\label{t.thin.envelope}
+For every~$\varepsilon>0$ there is~$\cgamma_0>0$, depending only on the data and~$\varepsilon$, such that the following holds for every~$\cgamma\in(0,\cgamma_0]$ and every law. Let~$\mu=\tau$, or~$\mu=\mu_\xi$ for a fixed~$\xi\in\Sph$. Almost surely on~$\{\mu(A_*)>0\}$, for all~$q\in(0,\frac12]$ at once,
+\begin{equation}\label{e.thin.envelope}
+T_0(q)-\varepsilon\cgamma\leq\underline T(q;\mu,A_*)\leq\overline T(q;\mu,A_*)\leq T_0(q)+\varepsilon\cgamma\,,
+\end{equation}
+and the same bounds hold for the lower and upper limits of~$-N^{-1}\log_3\E\sum_{Q\in\mathcal C_{-N}(A_*)}\mu(Q)^q$. For each~$p=2q\in(0,1]$, almost surely on~$\{\mu(A_*)>0\}$, the lower and upper limits of~$N^{-1}\log_3G_N(p)$ and of~$N^{-1}\log_3J_N(p)$ lie in~$[\cgamma A_d(p)-\varepsilon\cgamma,\cgamma A_d(p)+\varepsilon\cgamma]$. The same interval contains the lower and upper limits of~$N^{-1}\log_3\E[G_N(p)]$ and~$N^{-1}\log_3\E[J_N(p)]$.
+\end{theorem}
+
+At negative orders the bounds are one-sided.
+
+\begin{theorem}[Negative orders and the smallest cells]\label{t.thin.negative}
+Let~$\mu=\tau$, or~$\mu=\mu_\xi$ for a fixed~$\xi\in\Sph$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every~$\varepsilon\in(0,1)$ there is~$\cgamma_0>0$, depending only on the data and~$\varepsilon$, such that for every~$\cgamma\in(0,\cgamma_0]$ and every law, almost surely on~$\{\mu(A_*)>0\}$, $\liminf_{N\to\infty}s_N(\mu,A_*)\geq d+(1-\varepsilon)\cgamma$. If~$\mu=\mu_\xi$, then for every~$C_0>0$ the same holds with~$d+C_0\cgamma$ in place of~$d+(1-\varepsilon)\cgamma$, for~$\cgamma\leq\cgamma_0(C_0)$, depending only on the data and~$C_0$.
+\item For every~$q<0$ and~$\varepsilon>0$ there is~$\cgamma_0>0$, depending only on the data, $q$ and~$\varepsilon$, such that for every~$\cgamma\in(0,\cgamma_0]$ and every law, almost surely on~$\{\mu_\xi(A_*)>0\}$, $\overline T(q;\mu_\xi,A_*)\leq T_0(q)+\varepsilon\cgamma$. For~$\tau$ the same holds with~$T_0(q)$ replaced by the function~$d(q-1)-\cgamma K_d(q)$ of Proposition~\ref{p.thin.trace}, which equals~$T_0(q)$ for~$-\frac12\leq q<0$ and is strictly larger for~$q<-\frac12$.
+\item For~$\cgamma\in(0,\cgamma_A]$, if the law has the property~\textup{(AN)} or a Gaussian component, then~$\mu(A_*)>0$ almost surely.
+\end{enumerate}
+\end{theorem}
+
+As~$\cgamma\to0$ the rates at the orders~$0<p<1$ are~$A_d(p)$ in units of the height, at every height which tends to infinity.
+
+\begin{theorem}[Rates at every divergent height]\label{t.thin.rates}
+Let~$0<p=2q<1$. Consider a sequence of laws with the same data, intensities~$\cgamma\to0$ and integers~$N$ such that~$H\coloneqq(N-2)\cgamma\log3\to\infty$. Let~$\mu=\tau$, or~$\mu=\mu_\xi$ for a fixed~$\xi\in\Sph$. Then
+\begin{equation}\label{e.thin.rates}
+\frac{\log G_N(p)}H\to A_d(p)\,,\qquad\frac{\log J_N(p)}H\to A_d(p)\,,\qquad\frac{\log E_N(q)}H\to A_d(p)-q=\frac{2q(q-1)}{d+2}
+\end{equation}
+in probability, and also with the expectations taken before the logarithms; and~$(T_N(q;\mu,A_*)-d(q-1))/\cgamma\to q-A_d(p)$ in probability.
+\end{theorem}
+
+Section~\ref{s.thin} also gives the bound for the trace at negative orders (Proposition~\ref{p.thin.trace}), the probabilities of small cells (Proposition~\ref{p.thin.prob}), the right end of the band at a fixed intensity (Proposition~\ref{p.thin.right}), and shows that the pressure does not equal~$T_0$ on any interval of negative orders which reaches below~$-\sqrt{d/a}$ (Proposition~\ref{p.thin.quadratic}).
+
+\subsection{Order one}\label{ss.results.typical}
+
+At almost every point of an energy measure the local dimensions lie between the two one-sided derivatives of the pressure at one, which differ from~$d-\frac{2\cgamma}{d+2}$ by~$O(\cgamma h^{-1/2})$. The threshold depends only on the data, and one event serves all slopes.
+
+\begin{theorem}[Typical points]\label{t.typical}
+There is~$\cgamma_{\rm typ}>0$, depending only on the data, such that the following holds for every~$\cgamma\in(0,\cgamma_{\rm typ}]$ and every law. The pressure~$T$ exists on~$[\frac34,\frac54]$ as in Theorem~\ref{t.pressure}, $T'_\pm(1)=d-\mu'_\pm(1)$, and~$|T'_\pm(1)-d+\frac{2\cgamma}{d+2}|\leq C\cgamma h^{-1/2}$. Almost surely, for~$\mu=\tau$ and for every~$\mu=\mu_\xi$, $\xi\in\Sph$,
+\begin{equation}\label{e.typical.bracket}
+T'_+(1)\leq\dimloc(\mu,x)\leq\Dimloc(\mu,x)\leq T'_-(1)\qquad\text{for }\mu\text{-almost every }x\in\overline D\,,
+\end{equation}
+and the same holds for the restriction of~$\mu$ to an open set~$V\subseteq D$, at almost every point of~$V$. Hence the four Hausdorff and packing dimensions of every nonzero such measure, and of~$\mu_{\rm tr}$ on~$\{\mu_{\rm tr}(A_*)>0\}$, lie in~$[T'_+(1),T'_-(1)]$. If~$\mu'_-(1)=\mu'_+(1)$, these measures are exact dimensional of the deterministic dimension~$T'(1)$.
+\end{theorem}
+
+For~$\cgamma\leq\cgamma_{\rm diff}$, Theorem~\ref{t.one.diff} gives~$T'_-(1)=T'_+(1)$ for every law: these measures are then exact dimensional of dimension~$T'(1)=D_0$, the deterministic dimension of Theorem~\ref{t.one}, which needs only~$\cgamma\leq\cgamma_{\rm one}$. Section~\ref{s.typical} describes the local dimensions by the entropies along the address of an energy-sampled point (Proposition~\ref{p.typical.entropy}). For laws with a Gaussian component and every~$\cgamma\leq\cgamma_A$, the four dimensions of~$\mu|_V$ are deterministic for each fixed choice of~$\mu=\tau$ or~$\mu=\mu_\xi$ and of an open set~$V\subseteq D$ with~$\P[\mu(V)>0]=1$ (Theorem~\ref{t.typical.constancy}).
+
+\begin{theorem}[Constancy of the dimensions]\label{t.typical.constancy}
+Let~$\cgamma\in(0,\cgamma_A]$, and let the law have a Gaussian component of some strength~$\cG>0$. Let~$V\subseteq D$ be a nonempty open set, and~$\mu=\tau$, or~$\mu=\mu_\xi$ for a fixed~$\xi\in\Sph$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\P[\mu(V)>0]\in\{0,1\}$, and~$\mu(V)>0$ almost surely if~$V=D$ or~$V\subseteq A_*$.
+\item If~$\P[\mu(V)>0]=1$, there are four numbers, depending on the law, $\cgamma$, $V$ and~$\mu$, which are almost surely the lower and upper Hausdorff and packing dimensions of~$\mu|_V$.
+\item If~$V\in\{D,A_*\}$, the four numbers of~\textup{(b)} for~$\mu_\xi$ are those for~$\tau$.
+\end{enumerate}
+\end{theorem}
+
+For laws with the property~(AN*) of Definition~\ref{d.typical.ANstar}, Proposition~\ref{p.typical.ANstar} gives the same constancy and almost sure positivity on~$D$ and~$A_*$. Its positivity assertion on every nonempty open subset of~$A_*$ assumes~(AN) as well. The curvature of the pressure is the limit of the variances of the logarithms of the cell masses under the tilted measures; at one, its atom is the jump of~$\mu'$.
+
+\begin{theorem}[Curvature]\label{t.typical.curvature}
+Let~$q_0$, $q_1$, $J$ and~$\cgamma_0$ be as in Theorem~\ref{t.levels}, $\cgamma\leq\cgamma_0$, and let~$\mu=\tau$, or~$\mu=\mu_\xi$ for a fixed~$\xi\in\Sph$. On~$\{\mu(A_*)>0\}$ let~$P_n(Q)\coloneqq\mu(Q)/\mu(A_*)$ for~$Q\in\mathcal C_{-n-2}(A_*)$, and for~$q\in J$ let~$v_n(q)$ be the variance of~$\log P_n(Q)$ when~$Q$ has the law proportional to~$P_n(Q)^q$. Almost surely on~$\{\mu(A_*)>0\}$, the measures~$(n\log3)^{-1}v_n(q)\,dq$ converge vaguely on~$J$, as~$n\to\infty$, to the second derivative~$\mu''$ of~$q\mapsto\mu_q$, a nonnegative measure whose atom at~$q=1$ is~$\mu'_+(1)-\mu'_-(1)$. For every compact interval~$I\subset J$ there is~$C_I$, depending only on the data, $q_0$, $q_1$ and~$I$, such that~$|\mu''([r,s])-2a(s-r)|\leq C_I\cgamma h^{-1/2}$ for all~$r\leq s$ in~$I$. There is~$C$, depending only on the data, $q_0$ and~$q_1$, such that~$q\mapsto\mu_q$ is affine on no interval of length larger than~$C/\sqrt h$ in~$[q_0,q_1]$.
+\end{theorem}
+
+As~$\cgamma\to0$, Section~\ref{s.typical} also gives the law of large numbers, at every divergent height, and the central limit theorem, at slowly growing heights, for the logarithm of the energy density of an energy-sampled cell (Propositions~\ref{p.typical.height} and~\ref{p.typical.clt}).
+
+\subsection{Increments in every direction}\label{ss.results.inc}
+
+The moments of the increments of~$u_\xi$ in a fixed direction~$v$ have the exponent~$p-\xi_p$ in one realization, for all directions and all slopes of positive energy at once. In the mean, for small~$\cgamma$, this is~\Pq{Theorem~3.5(c)}; in one realization, with the direction averaged, it is~\Pq{Theorem~4.13(b)}.
+
+\begin{theorem}[One realization, every direction]\label{t.inc.every}
+There is~$\gdir\in(0,\cgamma_{\rm q}]$, depending only on the data, such that the following holds for every~$\cgamma\in(0,\gdir]$ and every law. Almost surely, for all real~$p\in[2,\pflat]$, all~$\xi\in\Sph$ such that~$\xi\cdot\Mg(A_*)\xi>0$, and all~$v\in\Sph$,
+\begin{equation}\label{e.inc.every}
+\lim_{r\downarrow0}\frac{\log\fint_{A_*}|u_\xi(x+rv)-u_\xi(x)|^p\,dx}{\log r}=p-\xi_p\,.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{c.inc.every}
+Let~$\cgamma\in(0,\gdir]$, and let the law have the property~\textup{(AN)} or a Gaussian component; for instance, let~$\mathbf j_0$ be a centred Gaussian field~\Pq{Proposition~4.6(a)}. Then almost surely~\eqref{e.inc.every} holds for all~$p\in[2,\pflat]$ and all~$\xi,v\in\Sph$.
+\end{corollary}
+
+\subsection{Exponents along the path}\label{ss.results.path}
+
+At a positive viscosity which is small enough at the depth considered, the moments of the increment of~$u_m[\xi]$ along the path of the diffusion, of its maximum and of the dissipation along the path have the inviscid exponent~$\xi_p$. Here~$\SLag_p$, $\SLagstar_p$ and~$\DLag_p$ are the path moments of~\Ptwo{Definition~2.5}, and~$\tau_n=3^{2n}/\shom_n$ is the diffusive time of the scale~$n$ \Ptwo{Definition~2.2}; it is not the trace measure~$\tau$.
+
+\begin{theorem}[Path exponents at a fixed intensity]\label{t.path.fixed}
+There exist~$c\in(0,c_{\rm rg}]$ and~$\cgamma_0\in(0,\cgamma_B]$, depending only on the data, such that the following holds for every law with~$\cgamma\leq\cgamma_0$ and every real~$p$ with~$2\leq p\leq c(\cgamma h)^{-1/2}$. Let~$\kappa'$ and~$\shom_m(0)$ be as in~\Pq{Theorem~3.1}. Let~$(\nu,n,m)$ be a sequence, with the law fixed, such that~$N\coloneqq m-n\to\infty$ and
+\begin{equation}\label{e.path.regime}
+0<\nu\leq\shom_m(0)\,,\qquad3^N\bigl(\nu/\shom_m(0)\bigr)^{\kappa'/p}\longrightarrow0\,.
+\end{equation}
+Let~$J_p(m,n;\xi)$ be one of~$\SLag_p(m,n;\xi)$, $\SLagstar_p(m,n;\xi)$ and~$\DLag_p(m,n;\xi)$. Then, uniformly in~$\xi\in\Sph$, and also for the averages~$J_p(m,n)$ over the slopes,
+\begin{equation}\label{e.path.main}
+\lim\frac{\log_3\bigl(3^{-np}J_p(m,n;\xi)\bigr)}{N}=\xi_p\,,\qquad\lim\frac{\log\bigl(3^{-mp}J_p(m,n;\xi)\bigr)}{\log(\tau_n/\tau_m)}=\frac{p-\xi_p}{2-\cgamma}\,.
+\end{equation}
+At~$m=0$ and~$n=-N$, the first limit also holds with~$J_p(0,-N;\xi)$ replaced by its upper or its lower limit as~$\nu\downarrow0$.
+\end{theorem}
+
+For fixed~$\nu$ and~$n$ and~$m\to\infty$, \eqref{e.path.regime} fails; this case is Problem~\ref{pb.path}. Proposition~\ref{p.path.fixed.cells} gives the upper rate of the cell moments under the molecular condition, uniformly in the viscosity.
+
+\subsection{The forced damped scalar}\label{ss.results.forced}
+
+We study the increment exponents of the stationary forced and damped scalar of~\cite[Section~12]{SS} on windows of positive dissipation. Its global flux law (Yaglom's law) is~\cite[Theorem~12.2]{SS}; its local current law is~\cite[Theorem~12.3]{SS}. Let the law be as in~\Pq{Definition~2.1}, with~$\cgamma\leq\cgamma_{\rm SS}$, the threshold of~\cite[Section~3.2]{SS}. For~$\lambda>0$ and a real~$f\in C_0(\R^d)\cap L^2(\R^d)$, let~$\theta\coloneqq(\lambda-L)^{-1}f$ be the inviscid resolvent of~\cite[Theorem~12.2]{SS}, for the stream with the reversed sign, and~$\mu_\theta$ its dissipation measure~\cite[Proposition~12.5]{SS}. Let~$\chi\in C^\infty_c(\R^d)$ be nonnegative with~$\int\chi=1$, $E_+\coloneqq\{\int\chi\,d\mu_\theta>0\}$, and, for~$p\geq2$ and~$r>0$,
+\begin{equation}\label{e.forced.X}
+X_p(r)\coloneqq\int_{\R^d}\chi(x)\int_{\Sph}|\theta(x+rv)-\theta(x)|^p\,d\sigma(v)\,dx\,,\qquad S_p(r)\coloneqq\E[X_p(r)]\,.
+\end{equation}
+
+\begin{theorem}[The forced damped scalar]\label{t.forced}
+There are~$\cgamma_{\rm join}\in(0,\min\{\cgamma_{\rm q},\cgamma_{\rm SS}\}]$ and~$\cgamma_{\rm flat}\in(0,\cgamma_{\rm join}]$, depending only on the data, such that the following holds for every~$\cgamma\in(0,\cgamma_{\rm join}]$, every law, every~$\lambda>0$, every real~$f\in C_0(\R^d)\cap L^2(\R^d)$ and every~$\chi$ as above.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Almost surely, for all real~$p\in[2,p_*]$, the lower limit as~$r\downarrow0$ of~$\log\sup_{v\in\Sph}\int\chi(x)|\theta(x+rv)-\theta(x)|^p\,dx/\log r$ is at least~$p-\xi_p$.
+\item Almost surely on~$E_+$, for all real~$p\in[2,\pflat]$, $\lim_{r\downarrow0}\log X_p(r)/\log r=p-\xi_p$, and the same holds with the average over~$v\in\{e_1,\dots,e_d\}$ in place of the integral over~$\Sph$.
+\item If~$\P[E_+]>0$, then~$\lim_{r\downarrow0}\log S_p(r)/\log r=p-\xi_p$ for every~$p\in[2,\pflat]$. If~$f$ is not almost everywhere constant on some connected component of~$\{\chi>0\}$, then~$\P[E_+]=1$.
+\item If~$\cgamma\leq\cgamma_{\rm flat}$, then~$\pflat\geq4$, $\xi_4-2\cgamma=\frac{4\cgamma}{d+2}+O(\cgamma/h)>0$, with a constant depending only on the data, and almost surely on~$E_+$
+\begin{equation}\label{e.forced.flatness}
+\lim_{r\downarrow0}\frac{\log\bigl(X_4(r)/X_2(r)^2\bigr)}{\log(1/r)}=\xi_4-2\cgamma\,;
+\end{equation}
+if~$\P[E_+]>0$, the same holds for~$S_4(r)/S_2(r)^2$.
+\end{enumerate}
+\end{theorem}
+
+For~$\cgamma\leq\cgamma_{\rm flat}$, almost surely on~$E_+$ the flatness~$X_4/X_2^2$ is~$r^{-(\xi_4-2\cgamma)+o(1)}$ in the sense of~\eqref{e.forced.flatness}, and~$S_4/S_2^2$ has the same exponent if~$\P[E_+]>0$. For~$\cgamma\leq\cgamma_{\rm join}$, almost surely on every cube~$U$ of Proposition~\ref{p.forced.measure}(a) with~$\mu_\theta(U)>0$, the pressure of~$\mu_\theta$ is~$T(q)=d(q-1)-\mu_q$ for~$1\leq q\leq\nf\pflat2$; for each~$\varepsilon\in(0,\nf14)$, if~$f\neq0$ and~$\cgamma\leq\cgamma_1(\varepsilon)$ as in part~(c), its four dimensions almost surely lie between the endpoints of~\eqref{e.dim.twosided}. No other section uses Section~\ref{s.forced} in its proofs.
+
+\subsection{One local dimension}\label{ss.results.one}
+
+For every sufficiently small fixed intensity and every law, almost surely all nonzero energy measures are exact dimensional with the same deterministic dimension~$D_0$, on~$D$ and on every open set of positive mass (Theorem~\ref{t.one}). In particular, for~$\cgamma\leq\cgamma_{\rm one}$, the four numbers in Theorem~\ref{t.typical.constancy}(b) or Proposition~\ref{p.typical.ANstar}(b) equal~$D_0$ whenever the respective hypotheses hold, including~$\P[\mu(V)>0]=1$.
+
+\begin{theorem}[One local dimension]\label{t.one}
+There is~$\cgamma_{\rm one}\in(0,\cgamma_{\rm typ}]$, depending only on the data, such that for every~$\cgamma\in(0,\cgamma_{\rm one}]$ and every law there is a number~$D_0$, depending only on the law and~$\cgamma$, with the following properties.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Almost surely, for~$\mu=\tau$ and for every~$\mu=\mu_\xi$, $\xi\in\Sph$, we have~$\mu(D)>0$,
+\begin{equation}\label{e.one.main}
+\dimloc(\mu,x)=\Dimloc(\mu,x)=D_0\qquad\text{for }\mu\text{-almost every }x\in\overline D\,,
+\end{equation}
+and, for every open set~$V\subseteq D$ with~$\mu(V)>0$, the measure~$\mu|_V$ is exact dimensional of dimension~$D_0$, and its lower and upper Hausdorff and packing dimensions equal~$D_0$.
+\item On the same event, for every such~$\mu$ and~$V$, the measure~$P\coloneqq\mu|_V/\mu(V)$ satisfies, with~$Q_n(x)$ as in Lemma~\ref{l.ty.cells},
+\begin{equation}\label{e.one.var}
+\lim_{n\to\infty}\frac1{n^2}\Var_{x\sim P}\bigl(\log P(Q_n(x))\bigr)=0\,.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+By Theorem~\ref{t.typical}, $d-D_0$ lies between~$\mu'_-(1)$ and~$\mu'_+(1)$, hence within~$C\cgamma h^{-1/2}$ of~$a$; below a smaller threshold the two agree (Theorem~\ref{t.one.diff}).
+
+\begin{theorem}[Differentiability at one]\label{t.one.diff}
+There is~$\cgamma_{\rm diff}\in(0,\cgamma_{\rm one}]$, depending only on the data, such that for every~$\cgamma\in(0,\cgamma_{\rm diff}]$ and every law the pressure~$T$ is differentiable at~$q=1$ and, with~$D_0$ as in Theorem~\ref{t.one},
+\begin{equation}\label{e.one.diff}
+T'(1)=d-\mu'(1)=d+\cgamma-2\xi'(2)=D_0\,.
+\end{equation}
+\end{theorem}

@@ -1,0 +1,35 @@
+{
+  "challenge_module": "QuenchedIntermittencyChallenges.\u00abIF-D\u00bb.Challenge",
+  "solution_module": "QuenchedIntermittencyChallenges.\u00abIF-D\u00bb.Solution",
+  "theorem_names": [
+    "IntermittencyChallenge.IFD.exists_isShellModel",
+    "IntermittencyChallenge.IFD.ae_summable_shells",
+    "IntermittencyChallenge.IFD.solution_wellPosed",
+    "IntermittencyChallenge.IFD.existsUnique_effectiveDiffusivity",
+    "IntermittencyChallenge.IFD.existsUnique_isInviscidLimit",
+    "IntermittencyChallenge.IFD.treePath_wellPosed",
+    "IntermittencyChallenge.IFD.brownianSL_wellPosed",
+    "IntermittencyChallenge.IFD.exists_isSlBrownian",
+    "IntermittencyChallenge.IFD.exists_rootedMetricTree_of_isTreeData",
+    "IntermittencyChallenge.IFD.exists_isEdgeFamily",
+    "IntermittencyChallenge.IFD.exists_isSamplingLaw",
+    "IntermittencyChallenge.IFD.exists_isEnergyMeasure",
+    "IntermittencyChallenge.IFD.tendsto_moments_translated",
+    "IntermittencyChallenge.IFD.tendsto_moments_hierarchical",
+    "IntermittencyChallenge.IFD.tendsto_moments_fusion",
+    "IntermittencyChallenge.IFD.tendsto_dissipation_equipartition",
+    "IntermittencyChallenge.IFD.tendsto_dissipation_pair",
+    "IntermittencyChallenge.IFD.tendsto_isotropy",
+    "IntermittencyChallenge.IFD.tendsto_isotropy_sectors",
+    "IntermittencyChallenge.IFD.tendsto_separations",
+    "IntermittencyChallenge.IFD.tendsto_cellAvg_L2",
+    "IntermittencyChallenge.IFD.variance_cellAvg_le"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

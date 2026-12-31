@@ -1,0 +1,175 @@
+\providecommand{\noopsort}[1]{}
+\begin{thebibliography}{BDGM14}
+
+\bibitem[AZ26]{AZ26}
+Scott Armstrong and Shayan Zahedi.
+\newblock Anomalous scaling of structure functions in self-similar random
+  incompressible flows, 2026.
+\newblock Preprint, version of 11~December 2026.
+
+\bibitem[Bav26]{Bav26}
+Guillaume Baverez.
+\newblock Non-{A}belian multiplicative chaos on the circle, 2026.
+\newblock arXiv:2607.18824v2.
+
+\bibitem[BD09]{BD09}
+Peter Baxendale and Georgi Dimitroff.
+\newblock Uniform shrinking and expansion under isotropic {B}rownian flows.
+\newblock {\em J. Theoret. Probab.}, 22:620--639, 2009.
+
+\bibitem[BDGM14]{BDGM14}
+Dariusz Buraczewski, Ewa Damek, Yves Guivarc'h, and Sebastian Mentemeier.
+\newblock On multidimensional {M}andelbrot cascades.
+\newblock {\em J. Difference Equ. Appl.}, 20:1523--1567, 2014.
+
+\bibitem[BH86]{BH86}
+Peter Baxendale and Theodore~E. Harris.
+\newblock Isotropic stochastic flows.
+\newblock {\em Ann. Probab.}, 14:1155--1179, 1986.
+
+\bibitem[BJM10]{BJM10}
+Julien Barral, Xiong Jin, and Beno\^{\i}t Mandelbrot.
+\newblock Convergence of complex multiplicative cascades.
+\newblock {\em Ann. Appl. Probab.}, 20:1219--1252, 2010.
+
+\bibitem[CGS16]{CGS16}
+Michael Cranston, Benjamin Gess, and Michael Scheutzow.
+\newblock Weak synchronization for isotropic flows.
+\newblock {\em Discrete Contin. Dyn. Syst. Ser. B}, 21:3003--3014, 2016.
+
+\bibitem[CRV10]{CRoV10}
+Laurent Chevillard, Raoul Robert, and Vincent Vargas.
+\newblock A stochastic representation of the local structure of turbulence.
+\newblock {\em EPL}, 89:54002, 2010.
+
+\bibitem[CRV13]{CRV13}
+Laurent Chevillard, R\'emi Rhodes, and Vincent Vargas.
+\newblock Gaussian multiplicative chaos for symmetric isotropic matrices.
+\newblock {\em J. Stat. Phys.}, 150:678--703, 2013.
+
+\bibitem[FK60]{FK60}
+Hillel Furstenberg and Harry Kesten.
+\newblock Products of random matrices.
+\newblock {\em Ann. Math. Statist.}, 31:457--469, 1960.
+
+\bibitem[JSW20]{JSW20}
+Janne Junnila, Eero Saksman, and Christian Webb.
+\newblock Imaginary multiplicative chaos: moments, regularity and connections
+  to the {I}sing model.
+\newblock {\em Ann. Appl. Probab.}, 30:2099--2164, 2020.
+
+\bibitem[Kah85]{Kah85}
+Jean-Pierre Kahane.
+\newblock Sur le chaos multiplicatif.
+\newblock {\em Ann. Sci. Math. Qu\'ebec}, 9:105--150, 1985.
+
+\bibitem[KM15]{KM15}
+Konrad Kolesko and Sebastian Mentemeier.
+\newblock Fixed points of the multivariate smoothing transform: the critical
+  case.
+\newblock {\em Electron. J. Probab.}, 20:Paper No. 52, 24 pp., 2015.
+
+\bibitem[KP76]{KP76}
+Jean-Pierre Kahane and Jacques Peyri\`ere.
+\newblock Sur certaines martingales de {B}enoit {M}andelbrot.
+\newblock {\em Adv. Math.}, 22:131--145, 1976.
+
+\bibitem[Kun86]{Kun86}
+Hiroshi Kunita.
+\newblock {\em Lectures on Stochastic Flows and Applications}, volume~78 of
+  {\em Tata Institute of Fundamental Research Lectures on Mathematics and
+  Physics}.
+\newblock Springer-Verlag, Berlin, 1986.
+
+\bibitem[Kun90]{Kun90}
+Hiroshi Kunita.
+\newblock {\em Stochastic Flows and Stochastic Differential Equations},
+  volume~24 of {\em Cambridge Studies in Advanced Mathematics}.
+\newblock Cambridge University Press, 1990.
+
+\bibitem[Lac22]{Lac22}
+Hubert Lacoin.
+\newblock Convergence in law for complex {G}aussian multiplicative chaos in
+  phase {III}.
+\newblock {\em Ann. Probab.}, 50:950--983, 2022.
+
+\bibitem[Lac24]{Lac24}
+Hubert Lacoin.
+\newblock Convergence for complex {G}aussian multiplicative chaos on phase
+  boundaries.
+\newblock {\em Probab. Math. Phys.}, 5:491--544, 2024.
+
+\bibitem[LJ85]{LeJ85}
+Yves Le~Jan.
+\newblock On isotropic {B}rownian motions.
+\newblock {\em Z. Wahrsch. Verw. Gebiete}, 70:609--620, 1985.
+
+\bibitem[LRV15]{LRV15}
+Hubert Lacoin, R\'emi Rhodes, and Vincent Vargas.
+\newblock Complex {G}aussian multiplicative chaos.
+\newblock {\em Comm. Math. Phys.}, 337:569--632, 2015.
+
+\bibitem[McK21]{McK21}
+Ian~W. McKeague.
+\newblock Noncommutative probability and multiplicative cascades.
+\newblock {\em Statist. Sci.}, 36:256--263, 2021.
+
+\bibitem[MM17]{MM17}
+Matthias Meiners and Sebastian Mentemeier.
+\newblock Solutions to complex smoothing equations.
+\newblock {\em Probab. Theory Related Fields}, 168:199--268, 2017.
+
+\bibitem[MOW25]{MOW25}
+Peter~S. Morfe, Felix Otto, and Christian Wagner.
+\newblock A critical drift-diffusion equation: intermittent behavior via
+  geometric {B}rownian motion on {$\mathbf{SL}(n)$}, 2025.
+\newblock arXiv:2511.15473v1.
+
+\bibitem[MPP05]{MPP05}
+Mikhail~V. Menshikov, Dimitri Petritis, and Serguei~Yu. Popov.
+\newblock A note on matrix multiplicative cascades and bindweeds.
+\newblock {\em Markov Process. Related Fields}, 11:37--54, 2005.
+
+\bibitem[PGC16]{PGC16}
+Rodrigo~M. Pereira, Christophe Garban, and Laurent Chevillard.
+\newblock A dissipative random velocity field for fully developed fluid
+  turbulence.
+\newblock {\em J. Fluid Mech.}, 794:369--408, 2016.
+
+\bibitem[RV14]{RV14}
+R\'emi Rhodes and Vincent Vargas.
+\newblock Gaussian multiplicative chaos and applications: a review.
+\newblock {\em Probab. Surv.}, 11:315--392, 2014.
+
+\bibitem[RY99]{RY99}
+Daniel Revuz and Marc Yor.
+\newblock {\em Continuous Martingales and {B}rownian Motion}, volume 293 of
+  {\em Grundlehren der mathematischen Wissenschaften}.
+\newblock Springer-Verlag, Berlin, third edition, 1999.
+
+\bibitem[Sch03]{Sch03}
+Fran\c{c}ois~G. Schmitt.
+\newblock A causal multifractal stochastic equation and its statistical
+  properties.
+\newblock {\em Eur. Phys. J. B}, 34:85--98, 2003.
+
+\bibitem[SL95]{SL95}
+Daniel Schertzer and Shaun Lovejoy.
+\newblock From scalar cascades to {L}ie cascades: joint multifractal analysis
+  of rain and cloud processes.
+\newblock In R.~A. Feddes, editor, {\em Space and Time Scale Variability and
+  Interdependencies in Hydrological Processes}, pages 153--174. Cambridge
+  University Press, 1995.
+
+\bibitem[ST20]{ST20}
+Daniel Schertzer and Ioulia Tchiguirinskaia.
+\newblock A century of turbulent cascades and the emergence of multifractal
+  operators.
+\newblock {\em Earth and Space Science}, 7:e2019EA000608, 2020.
+
+\bibitem[vBD09]{vBD09}
+Holger van Bargen and Georgi Dimitroff.
+\newblock Isotropic {O}rnstein--{U}hlenbeck flows.
+\newblock {\em Stochastic Process. Appl.}, 119:2166--2197, 2009.
+
+\end{thebibliography}

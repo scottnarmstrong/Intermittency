@@ -1,0 +1,220 @@
+A cell gradient along an edge, multiplied by the side length, is the difference of the means of~$u_m[\xi]$ over two opposite faces, so a H\"older bound on~$\cu_{m-1}$ bounds all the cell gradients at once. For~$\alpha\leq1-C_{\rm reg}\sqrt\cgamma$, the maximum principle and the estimate of~\cite[Proposition~2.2]{SS}, which is that of~\cite[Theorem~C]{ABK26} in the form given by its proof, bound the H\"older seminorm of exponent~$\alpha$ on~$\cu_{m-1}$ by a constant times~$3^{(1-\alpha)(m+Z_m/2)}$, where the minimal scale separation~$Z_m$ of~$\cu_m$ has an exponential tail. At the endpoint exponent, the tail and the Borel--Cantelli lemma give~$Z_m/m\to0$ almost surely, hence Theorem~\ref{t.H}(a). If~$1-\alpha>\nf12C_{\rm reg}\log3\,\cgamma p$, the tail bounds the expectation of~$3^{p(1-\alpha)Z_m/2}$ uniformly in~$m$, hence Proposition~\ref{p.H.annealed}(a). The bound~\eqref{e.H.range} follows from the almost-sure upper bound of~\cite[Corollary~1.4]{AZ} at the identity rotation, and~\eqref{e.H.beyond} from it and part~(a) by comparing the orders~$p$ and~$p_*$.
+
+We compare all orders through the largest cell gradient. For a unit vector~$\xi$ and~$n\leq m-2$ let
+\begin{equation*}
+g_{m,n}(\xi)\coloneqq\max_{Q\in\mathcal C_n(\cu_{m-2})}3^{-(m-n)}|\bB_Q\xi|\,,\qquad s(n;\xi)\coloneqq\liminf_{m\to\infty}\frac{-\log_3g_{m,n}(\xi)}{m-n}\,.
+\end{equation*}
+Since~$\mathcal C_n(\cu_{m-2})$ has~$3^{d(m-n-2)}$ elements, $3^{-d(m-n-2)}g_{m,n}(\xi)^p\leq I_{m,n}(p;\xi)\leq g_{m,n}(\xi)^p$. Taking~$-\log_3$, dividing by~$m-n$ and taking the lower limit, we obtain
+\begin{equation}\label{e.floor.count}
+p\,s(n;\xi)\leq\zeta_p(n;\xi)\leq p\,s(n;\xi)+d\qquad\text{for every real }p>0\,.
+\end{equation}
+Thus the exponents stay bounded in~$p$ exactly when~$s(n;\xi)=0$, and~\eqref{e.H.floor} holds for all~$p>0$ exactly when~$s(n;\xi)\geq1-C_{\rm reg}\sqrt\cgamma$.
+
+\subsection{The largest cell gradient}\label{ss.floor.max}
+
+In this subsection and in Section~\ref{ss.floor.proofs} the law is as in Definition~\ref{d.model} with~$\cgamma\leq\cgamma_{\rm SS}$, and~$\nu>0$ is fixed. As in~\cite[Section~5.1]{AZ}, $\mathbf k_m\coloneqq0$ on the null event where the series in~\eqref{e.model.field} does not converge locally uniformly, so that~$\mathbf a_m$ is continuous, hence bounded on~$\overline{\cu_m}$, for every sample; the cell averages~$\bB_Q\xi$ are measurable~\cite[Section~5.1]{AZ}, hence so is the finite sum~$I_{m,n}(p;\xi)$ for every real~$p>0$. Items~(i)--(v) of~\cite[Assumption~1.1]{AZ} give the hypotheses~(J0)--(J4) of~\cite[Section~1.2]{SS}, with the same~$\cgamma$ and~$\cstar$ (the shells are of class~$C^2$, so their gradients are locally Lipschitz), and the field~$\mathbf k_m$ of~\eqref{e.model.field} is the cutoff field of~\cite{SS}. By the remark after~\cite[Proposition~3.11]{SS}, $C_{\rm reg}\sqrt\cgamma\leq\nf14$, hence~$\alpha_0\coloneqq1-C_{\rm reg}\sqrt\cgamma\in[\nf34,1)$. For~$\alpha\in(0,\alpha_0]$ and~$m\in\Z$, let~$Z_m(\alpha)\in\N$ be the minimal scale separation~$X_m(0,\alpha;\nu)$ of~\cite[Proposition~2.2]{SS} for the cube~$\cu_m$ centred at the origin; then
+\begin{equation}\label{e.floor.tail}
+\P\bigl[Z_m(\alpha)\geq k\bigr]\leq C_{\rm reg}\exp\Bigl(-\frac{(1-\alpha)^2(k-C_{\rm reg})}{C_{\rm reg}\cgamma}\Bigr)\qquad\text{for every }k\in\N\,.
+\end{equation}
+
+Let~$\alpha\in(0,\alpha_0]$ and~$m\in\Z$. For every sample of the shells, $g_{m,n}(\xi)\leq d$ for every unit vector~$\xi$ and every integer~$n\leq m-2$. There is an event of probability one on which, for all such~$\xi$ and~$n$,
+\begin{equation}\label{e.floor.max}
+g_{m,n}(\xi)\leq\frac d2\,C_{\rm reg}\,3^{-\alpha(m-n)+(1-\alpha)Z_m(\alpha)/2}\,.
+\end{equation}
+
+\begin{proof}[Proof of the bound~$g_{m,n}(\xi)\leq d$ and of~\eqref{e.floor.max}]
+Let~$\xi$ be a unit vector and~$u\coloneqq u_m[\xi]$, which is continuous on~$\overline{\cu_m}$ by Definition~\ref{d.cells}(b).
+
+\emph{Step 1: Maximum principle.} The coefficient~$\mathbf a_m$ is bounded on~$\cu_m$ and its symmetric part is~$\nu\Id$, and~$u-\ell_\xi\in H^1_0(\cu_m)$ with~$|\ell_\xi(x)|\leq|x|\leq\sqrt d\,3^m/2$ for~$x\in\overline{\cu_m}$. The weak maximum principle~\cite[Theorem~8.1]{GT01}, applied to~$u$ and to~$-u$, gives~$|u|\leq\sqrt d\,3^m/2$ on~$\cu_m$. In particular, $\|u-(u)_{\cu_m}\|_{\ULtwo(\cu_m)}\leq\|u\|_{\ULtwo(\cu_m)}\leq\sqrt d\,3^m/2$.
+
+\emph{Step 2: Face differences.} Let~$n\leq m-2$, let~$Q=y+\cu_n\in\mathcal C_n(\cu_{m-2})$, and for~$1\leq i\leq d$ let~$F_i\coloneqq\{x\in\overline Q:x_i=y_i-\nf123^n\}$. Then~$\overline Q\subseteq\overline{\cu_{m-2}}\subseteq\cu_{m-1}$, and
+\begin{equation}\label{e.floor.face}
+3^n(\partial_iu)_Q=\fint_{F_i}\bigl(u(x+3^ne_i)-u(x)\bigr)\,d\mathcal H^{d-1}(x)\,.
+\end{equation}
+Indeed, for the mollifications of~$u$,~\eqref{e.floor.face} is the fundamental theorem of calculus on the segments of~$\overline Q$ parallel to~$e_i$, integrated over~$F_i$; as~$u$ is continuous on~$\cu_m$ and belongs to~$H^1(\cu_m)$, the mollifications converge to~$u$ uniformly on~$\overline Q$, and their gradients converge to~$\nabla u$ in~$L^1(Q)$.
+
+\emph{Step 3: The two bounds.} By Step~1, each difference in~\eqref{e.floor.face} is at most~$\sqrt d\,3^m$ in absolute value. Hence~$|(\partial_iu)_Q|\leq\sqrt d\,3^{m-n}$ for each~$i$ and, for every sample, $3^{-(m-n)}|\bB_Q\xi|=3^{-(m-n)}|(\nabla u)_Q|\leq d$.
+
+The function~$u\in H^1(\cu_m)$ solves the local equation of~\cite[Proposition~2.2]{SS} in~$\cu_m$, with the sign~$+$, the cutoff~$L=m$ and the load zero. We apply that proposition, in the form of~\cite[Proposition~3.11]{SS}, with the centre~$0$, the exponent~$\alpha$ and~$V=\cu_{m-1}$. Almost surely, simultaneously for all local solutions and hence for all~$\xi$, it gives with Step~1
+\begin{equation*}
+3^{\alpha m}[u]_{C^{0,\alpha}(\cu_{m-1})}\leq C_{\rm reg}\,3^{(1-\alpha)Z_m(\alpha)/2}\,\bigl\|u-(u)_{\cu_m}\bigr\|_{\ULtwo(\cu_m)}\leq\frac{\sqrt d}2\,C_{\rm reg}\,3^{m+(1-\alpha)Z_m(\alpha)/2}\,.
+\end{equation*}
+The two points of each difference in~\eqref{e.floor.face} lie in~$\overline Q\subseteq\cu_{m-1}$ at distance~$3^n$. By~\eqref{e.floor.face}, therefore, $|(\partial_iu)_Q|\leq3^{-(1-\alpha)n}[u]_{C^{0,\alpha}(\cu_{m-1})}$, and
+\begin{equation*}
+3^{-(m-n)}|\bB_Q\xi|\leq\sqrt d\,3^{-(m-n)-(1-\alpha)n}\,[u]_{C^{0,\alpha}(\cu_{m-1})}\leq\frac d2\,C_{\rm reg}\,3^{-\alpha(m-n)+(1-\alpha)Z_m(\alpha)/2}\,,
+\end{equation*}
+since~$-(m-n)-(1-\alpha)n+(1-\alpha)m=-\alpha(m-n)$. The maximum over~$Q$ gives~\eqref{e.floor.max}.
+\end{proof}
+
+\subsection{Proofs}\label{ss.floor.proofs}
+
+\begin{proof}[Proof of Theorem~\ref{t.H}(a)]
+Let~$Z_m\coloneqq Z_m(\alpha_0)$. Since~$(1-\alpha_0)^2=C_{\rm reg}^2\cgamma$, the tail bound~\eqref{e.floor.tail} reads~$\P[Z_m\geq k]\leq C_{\rm reg}\exp(-C_{\rm reg}(k-C_{\rm reg}))$ for~$k\in\N$. Let~$\varepsilon>0$ be rational. For~$m\geq1$, $\lceil\varepsilon m\rceil\in\N$ and~$Z_m$ is integer valued, so~$\P[Z_m\geq\varepsilon m]=\P[Z_m\geq\lceil\varepsilon m\rceil]\leq C_{\rm reg}e^{C_{\rm reg}^2}e^{-C_{\rm reg}\varepsilon m}$, which is summable in~$m$. By the Borel--Cantelli lemma, almost surely~$Z_m<\varepsilon m$ for all large~$m$.
+
+Let~$\Omega_{\rm a}$ be the intersection of these events over the rational~$\varepsilon>0$ with the events of~\eqref{e.floor.max} at~$\alpha=\alpha_0$ over~$m\in\Z$. It has probability one and depends only on~$\nu$. On~$\Omega_{\rm a}$, $Z_m/m\to0$ as~$m\to\infty$, and~\eqref{e.floor.max} holds with~$\alpha=\alpha_0$ for every unit vector~$\xi$ and all integers~$n\leq m-2$. Fix~$\xi$ and~$n$. Taking~$-\log_3$ in~\eqref{e.floor.max} and dividing by~$m-n$,
+\begin{equation*}
+\frac{-\log_3g_{m,n}(\xi)}{m-n}\geq\alpha_0-\frac1{m-n}\Bigl(\log_3\frac{dC_{\rm reg}}2+\frac{(1-\alpha_0)Z_m}2\Bigr)\,.
+\end{equation*}
+The last term tends to zero as~$m\to\infty$, since~$Z_m/(m-n)\to0$. Hence, on~$\Omega_{\rm a}$ and for every~$\xi$ and~$n$, $s(n;\xi)\geq\alpha_0$ and, by~\eqref{e.floor.count}, $\zeta_p(n;\xi)\geq\alpha_0p$ for every real~$p>0$, which is~\eqref{e.H.floor}.
+
+For~$p>0$, since~$\cgamma A_d(p)=\cgamma p(p+d)/(2(d+2))$, dividing by~$p\sqrt\cgamma$ shows that~$(1-C_{\rm reg}\sqrt\cgamma)p>p-\cgamma A_d(p)$ if and only if~$\sqrt\cgamma\,(p+d)/(2(d+2))>C_{\rm reg}$, that is, $p>2(d+2)C_{\rm reg}\cgamma^{-1/2}-d$. For these~$p$ the right side of~\eqref{e.H.floor} exceeds~$p-\cgamma A_d(p)$, on~$\Omega_{\rm a}$ and for all~$\xi$ and~$n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.H}(b)]
+Let~$C_{\rm mol}$, $c$, $C$ and~$\cgamma_0$ be as in~(b), with~$\cgamma\leq\cgamma_0$, and fix a unit vector~$\xi$. For~$1\leq i\leq d$ we apply the clause of~\cite[Corollary~1.4]{AZ} at a fixed rotation, with the rotation~$\Id$, $e=\xi$ and~$e'=e_i$; its hypotheses hold, since the law satisfies~\cite[Assumptions~1.1 and~1.2]{AZ} with our~$\cgamma\leq\cgamma_0$ and~$\cstar$, and~$\nu>0$. For the rotation~$\Id$ the solution~$u^{\Id}_m$ of~\cite{AZ} is~$u_m[\xi]$, its cells are those of~$\mathcal C_n(\cu_{m-2})$, and~$B_p=\kappa_{d,p}>0$ because~$|e_i|=1$ (see the definition of~$B_p$ before~\cite[(1.3)]{AZ}). Thus the quantity~$S_{m,\Id}(p)$ of~\cite[Corollary~1.4]{AZ} is~$S^{(i)}_m(p)\coloneqq\kappa_{d,p}^{-1}\avsum_Q|e_i\cdot\bB_Q\xi|^p$, with the average over~$Q\in\mathcal C_n(\cu_{m-2})$, and, almost surely, $\limsup_{m\to\infty}\log_3S^{(i)}_m(p)/(m-n)\leq\cgamma A_d(p)(1+C/(h\log3))$ simultaneously for every~$p\in[2,c(\cgamma h)^{-1/2}]$ and every integer~$n$ with~$\varrho_{n+2}\leq C_{\rm mol}/h$. Let~$\Omega_{\rm b}$ be the intersection of these~$d$ events. For~$v\in\R^d$, $|v|^p\leq d^{p/2}\max_i|e_i\cdot v|^p\leq d^{p/2}\sum_i|e_i\cdot v|^p$, so that~$I_{m,n}(p;\xi)\leq3^{-p(m-n)}d^{p/2}\kappa_{d,p}\sum_iS^{(i)}_m(p)\leq3^{-p(m-n)}d^{p/2+1}\kappa_{d,p}\max_iS^{(i)}_m(p)$. We take~$-\log_3$, divide by~$m-n$ and take the lower limit. The factor~$d^{p/2+1}\kappa_{d,p}$ does not depend on~$m$, and the upper limit of a maximum of~$d$ sequences is the largest of their upper limits. This gives~\eqref{e.H.range} on~$\Omega_{\rm b}$, for all such~$p$ and~$n$:
+\begin{equation*}
+\zeta_p(n;\xi)\geq p-\max_{1\leq i\leq d}\limsup_{m\to\infty}\frac{\log_3S^{(i)}_m(p)}{m-n}\geq p-\cgamma A_d(p)\Bigl(1+\frac C{h\log3}\Bigr)\,.
+\end{equation*}
+
+Now let~$p_*=c(\cgamma h)^{-1/2}\geq2$, work on~$\Omega_{\rm a}\cap\Omega_{\rm b}$, and fix~$n$ with~$\varrho_{n+2}\leq C_{\rm mol}/h$. For~${p=p_*}$,~\eqref{e.H.beyond} is~\eqref{e.H.range}. Let~$p>p_*$. Each term of~$I_{m,n}(p;\xi)$ is the corresponding term of~$I_{m,n}(p_*;\xi)$ times~$(3^{-(m-n)}|\bB_Q\xi|)^{p-p_*}\leq g_{m,n}(\xi)^{p-p_*}$, so~$I_{m,n}(p;\xi)\leq g_{m,n}(\xi)^{p-p_*}I_{m,n}(p_*;\xi)$. We take~$-\log_3$, divide by~$m-n$ and take the lower limit, which is at least the sum of the lower limits of the two terms, as both are bounded below: $\zeta_p(n;\xi)\geq(p-p_*)\,s(n;\xi)+\zeta_{p_*}(n;\xi)$. On~$\Omega_{\rm a}$, $s(n;\xi)\geq\alpha_0$ by the proof of~(a); on any event on which~\eqref{e.H.floor} holds for every~$p>0$ this also follows from~\eqref{e.floor.count}. Moreover~$\zeta_{p_*}(n;\xi)\geq p_*-\cgamma A_d(p_*)(1+C/(h\log3))$ by~\eqref{e.H.range} at~$p_*$. This is~\eqref{e.H.beyond}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p.H.annealed}(a)]
+Fix~$\xi$, $n$ and a real~$p>0$. For~$\delta\in[C_{\rm reg}\sqrt\cgamma,1)$, the exponent~$1-\delta$ lies in~$(0,\alpha_0]$, and~\eqref{e.floor.max} at~$\alpha=1-\delta$ with~$I_{m,n}(p;\xi)\leq g_{m,n}(\xi)^p$ gives, almost surely, $I_{m,n}(p;\xi)\leq(dC_{\rm reg}/2)^p\,3^{-(1-\delta)p(m-n)}\,3^{p\delta Z_m(1-\delta)/2}$. By~\eqref{e.floor.tail} at~$\alpha=1-\delta$, and since~$Z_m(1-\delta)$ takes values in~$\N$,
+\begin{equation*}
+\E\bigl[3^{p\delta Z_m(1-\delta)/2}\bigr]\leq\sum_{k\in\N}3^{p\delta k/2}\,\P\bigl[Z_m(1-\delta)\geq k\bigr]\leq C_{\rm reg}\,e^{\delta^2/\cgamma}\sum_{k\in\N}\exp\Bigl(k\Bigl(\frac{p\delta\log3}2-\frac{\delta^2}{C_{\rm reg}\cgamma}\Bigr)\Bigr)\,.
+\end{equation*}
+The right side is a finite number~$K_{\delta,p}$, which does not depend on~$m$, if~$p\delta\log3/2<\delta^2/(C_{\rm reg}\cgamma)$, that is, if~$\delta>\nf12C_{\rm reg}\log3\,\cgamma p$. For such~$\delta$ we take expectations, then~$-\log_3$, divide by~$m-n$ and let~$m\to\infty$; the constants~$(dC_{\rm reg}/2)^p$ and~$K_{\delta,p}$ disappear, and~$\zeta^{\rm ann}_p(n;\xi)\geq(1-\delta)p$.
+
+Let~$\delta_*(p)\coloneqq\max\{C_{\rm reg}\sqrt\cgamma,\nf12C_{\rm reg}\log3\,\cgamma p\}$. If~$0<p<2/(C_{\rm reg}\cgamma\log3)$, then~$\delta_*(p)<1$, since~$C_{\rm reg}\sqrt\cgamma\leq\nf14$. Every~$\delta\in(\delta_*(p),1)$ is admissible above, and letting~$\delta\downarrow\delta_*(p)$ gives~$\zeta^{\rm ann}_p(n;\xi)\geq(1-\delta_*(p))p$, which is~\eqref{e.H.annealed}.
+
+Let~$p_0\coloneqq(C_{\rm reg}\cgamma\log3)^{-1}$. Then~$\nf12C_{\rm reg}\log3\,\cgamma p_0=\nf12\geq C_{\rm reg}\sqrt\cgamma$, so~$\delta_*(p_0)=\nf12$, and~\eqref{e.H.annealed} gives~$\zeta^{\rm ann}_{p_0}(n;\xi)\geq p_0/2=(2C_{\rm reg}\cgamma\log3)^{-1}$. For~$p>p_0$, the bound~$g_{m,n}(\xi)\leq d$, valid for every sample, gives~$I_{m,n}(p;\xi)\leq d^{p-p_0}I_{m,n}(p_0;\xi)$; taking expectations, $\zeta^{\rm ann}_p(n;\xi)\geq\zeta^{\rm ann}_{p_0}(n;\xi)$.
+\end{proof}
+
+\subsection{The inviscid resolvent}\label{ss.floor.resolvent}
+
+In this subsection the assumptions are those of Proposition~\ref{p.H.resolvent}, not those of Section~\ref{ss.floor.max}. The proof combines two results of~\cite{SS} on the domain of~$L_G$. Its functions are locally in the Sobolev space~$H^s$ for every~$s<s_\cgamma\coloneqq1-\nf\cgamma2$ \cite[Theorem~1.8]{SS}, which gives the lower bound~$2-\cgamma$ at order two. The resolvents of bounded functions in~$L^2(G)$ are locally H\"older continuous with the exponent~$\alpha_0=1-C_{\rm reg}\sqrt\cgamma$, so that each power of the increment beyond the second adds at least~$\alpha_0$ to the lower bound; this is proved in~\cite[Section~10.4]{SS} from the estimate~\cite[(2.4)]{SS} at positive viscosity, along a sequence of viscosities, chosen for each interior cube, which tends to zero and on which its random constant stays bounded.
+
+\begin{proof}[Proof of Proposition~\ref{p.H.resolvent}]
+The H\"older regularity of the resolvents of bounded functions, stated after~\cite[Theorem~1.8]{SS}, is proved in~\cite[Section~10.4]{SS} on an event of probability one which is fixed before the domain, the discount and the function are chosen. On its intersection with the event of~\cite[Theorem~1.8]{SS}, fix~$G$, $\lambda$, $f$, $B$ and~$v$ as in the statement. Then~$(\lambda-L_G)^{-1}f$ has a representative~$u$ which is locally H\"older continuous in~$G$ with the exponent~$\alpha_0$. We write~$I(r,p)$ for~$I_{B,v}(r,p;u)$ and~$\zeta_p$ for~$\zeta_p(u;B,v)$. Let~$B'$ be an open ball with the centre of~$B$ and a larger radius such that~$\overline{B'}\subseteq G$, and let~$\delta\in(0,1)$ be less than the difference of the two radii. Below, $0<r<\delta$, so that~$\log r<0$ and~$x+rv\in B'$ for every~$x\in B$.
+
+\emph{Step 1: Order two.} Let~$0<s<s_\cgamma$, let~$\chi\in C^\infty_c(\R^d)$ have its support in~$G$ and be equal to one on~$B'$, and let~$w\coloneqq\chi u$, extended by zero outside~$G$. Since~$u$ belongs to the domain of~$L_G$, \cite[Theorem~1.8]{SS} gives~$w\in H^s(\R^d)$. As~$w=u$ on~$B'$, Plancherel's theorem and the inequality~$|e^{\mathrm i\theta}-1|\leq\min\{2,|\theta|\}\leq2|\theta|^s$ for real~$\theta$ give
+\begin{equation*}
+|B|\,I(r,2)\leq\int_{\R^d}\bigl|w(x+rv)-w(x)\bigr|^2\,dx=\int_{\R^d}\bigl|e^{\mathrm ir\,v\cdot\eta}-1\bigr|^2\,|\hat w(\eta)|^2\,d\eta\leq4r^{2s}\,\|w\|_{H^s(\R^d)}^2\,.
+\end{equation*}
+Thus~$I(r,2)\leq K_sr^{2s}$ with~$K_s\coloneqq1+4|B|^{-1}\|w\|_{H^s(\R^d)}^2$, and dividing the logarithms by~$\log r$ gives~$\log I(r,2)/\log r\geq2s+\log K_s/\log r$. Letting~$r\to0$ and then~$s\to s_\cgamma$ gives~$\zeta_2\geq2-\cgamma$.
+
+\emph{Step 2: The other orders.} If~$0<p\leq2$, then~$I(r,p)\leq I(r,2)^{p/2}$ by Jensen's inequality, hence~$\zeta_p\geq\frac p2\zeta_2\geq(1-\nf\cgamma2)p$. Let~$p\geq2$. Since~$\overline{B'}$ is a compact subset of~$G$, there is~$K\in[1,\infty)$ such that~$|u(x)-u(x')|\leq K|x-x'|^{\alpha_0}$ for all~$x,x'\in\overline{B'}$. The integrand of~$I(r,p)$ is therefore at most~$(Kr^{\alpha_0})^{p-2}$ times that of~$I(r,2)$, so that~$I(r,p)\leq K^{p-2}r^{\alpha_0(p-2)}I(r,2)$ and~$\log I(r,p)/\log r\geq\alpha_0(p-2)+(p-2)\log K/\log r+\log I(r,2)/\log r$. Letting~$r\to0$ gives~$\zeta_p\geq\alpha_0(p-2)+\zeta_2\geq(2-\cgamma)+\alpha_0(p-2)$, which completes the proof of~\eqref{e.H.resolvent}.
+
+\emph{Step 3: The quadratic law.} Since~$A_d(p)-1=(p-2)(p+d+2)/(2(d+2))$, for~$p\geq2$ the right side of~\eqref{e.H.resolvent} minus~$p-\cgamma A_d(p)$ is~$(p-2)\bigl(\cgamma(p+d+2)/(2(d+2))-C_{\rm reg}\sqrt\cgamma\bigr)$. If~$p>2(d+2)C_{\rm reg}\cgamma^{-1/2}-d-2$, both factors are positive, since then~$p>d+2$, as~$C_{\rm reg}\geq1$ and~$\cgamma\leq1$.
+\end{proof}
+
+\subsection{The exponents of the expectation}\label{ss.floor.annealed}
+
+We prove part~(b) of Proposition~\ref{p.H.annealed}, with~$M_\cgamma=\cgamma^{-1}(1+|\log\cgamma|)^{-6}$ as there. We divide space into small tiles, each at the centre of a test cube. If the test cube is good, a nonnegative solution which is bounded below on half of the tile is bounded below, by a fixed fraction of that bound, on all neighbouring tiles (Lemma~\ref{l.floor.local}). Let~$L$ be the number of tiles across an annulus. If every simple path across it has at least~$L/2$ good tiles, there is a connected layer of at most~$CL^{d-1}$ good tiles which separates its two sides; the comparison along the layer contracts the oscillation by the factor~$1-e^{-CL^{d-1}}$, which does not depend on the depth (Lemma~\ref{l.floor.layer}). The probability that this fails at half or more of~$k$ separated scales is at most~$2e^{-cM_\cgamma Lk}$ (Lemma~\ref{l.floor.bad}). This gives the next proposition, and choosing~$L$ as a function of~$p$ gives the growth.
+
+\begin{proposition}[Flat cells at a finite depth]\label{p.H.depth}
+There are~$\cgamma_2>0$, $c>0$, $C\geq1$ and integers~$r_*\geq4$ and~$N_*\geq6$, depending only on~$d$ and~$\cstar$, such that the following holds for every law as in Definition~\ref{d.model} with~$\cgamma\leq\cgamma_2$, all~$\nu>0$, all integers~$m$ and~$n$ with~$N\coloneqq m-n\geq N_*$, every~$Q\in\mathcal C_n(\cu_{m-2})$ and every~$L=3^r$ with an integer~$r\geq r_*$:
+\begin{equation}\label{e.H.depth}
+\P\Bigl[\,\sup_{|\xi|=1}\osc_{\overline Q}u_m[\xi]>\sqrt d\,3^m\exp\bigl(-cN\,e^{-CL^{d-1}}\bigr)\Bigr]\leq2\exp\bigl(-c\,M_\cgamma LN\bigr)\,.
+\end{equation}
+\end{proposition}
+
+\paragraph{Good cubes.}
+In this subsection~$\cgamma\leq\cgamma_{\rm SS}$ is below the threshold of the standing assumption of~\cite[Section~5]{ABK26}. For a cube~$U=z+\cu_i$ we put~$\ell\coloneqq3^i$, $V_z\coloneqq z+[-\ell/18,\ell/18]^d$ and~$W_z\coloneqq z+[-\ell/3,\ell/3]^d$, and for~$j\geq i$
+\begin{equation*}
+\mathcal D_{ij}(U)\coloneqq3^{(2-\cgamma)i}\bigl(\|\nabla^2\mathbf j_j\|_{L^\infty(U)}+3^{-i}\|\nabla\mathbf j_j\|_{L^\infty(U)}\bigr)\,,
+\end{equation*}
+which is~$3^{(2-\cgamma)i}\|\nabla\mathbf j_j\|_{\underline W^{1,\infty}(U)}$ in the normalized norm of~\cite[Section~1.9]{ABK26}, up to a dimensional factor. Let~$u_m(\cdot,U,\mathbf g)$ and~$v(\cdot,U,\mathbf g)$ be the solutions in~$H^1_0(U)$ of~$-\nabla\cdot\mathbf a_m\nabla u=\nabla\cdot\mathbf g$ and~$-\shom_i\Delta v=\nabla\cdot\mathbf g$ \cite[(5.4), (5.5)]{ABK26}, and let~$\mathcal G(U,\delta)$ be the local good event of~\cite[(5.10)]{ABK26}; it is measurable with respect to the restrictions to~$U$ of the shells of scale at most~$i$, and~$\P[\mathcal G(U,\delta)^c]\leq\exp(-c\delta^2\cgamma^{-1}|\log\cgamma|^{-6})$ for~$C\cgamma^{1/2}|\log\cgamma|^{7/2}\leq\delta\leq\nf14$ \cite[Section~5.1]{ABK26}. By~\cite[Proposition~5.1]{ABK26} there is~$a_0>0$, depending only on~$d$ and~$\cstar$, such that on the event
+\begin{equation}\label{e.floor.good}
+\mathcal G(U,\delta)\cap\Bigl\{\sum_{j\geq i}\mathcal D_{ij}(U)\leq a_0\,\delta\,\cgamma^{-1/2}\Bigr\}
+\end{equation}
+we have, for every~$m\geq i$ and every~$\mathbf g\in C^{0,1/2}(\overline U;\R^d)$ simultaneously,
+\begin{equation}\label{e.floor.poisson}
+\bigl\|u_m(\cdot,U,\mathbf g)-v(\cdot,U,\mathbf g)\bigr\|_{L^\infty(U)}\leq C\delta\,\shom_i^{-1}\ell^{3/2}\,[\mathbf g]_{C^{0,1/2}(U)}\,.
+\end{equation}
+Only derivatives of the large shells enter, as a constant antisymmetric field does not change the equation; and~\eqref{e.floor.poisson} holds for all loads at once, so that the load may depend on the sample.
+
+\begin{lemma}[Comparison on neighbouring cubes]\label{l.floor.local}
+There are~$\delta_0\in(0,\nf14]$ and~$c_{\rm nb}\in(0,1)$, depending only on~$d$ and~$\cstar$, with the following property. Let~$m\geq i$, and let~\eqref{e.floor.good} hold with~$\delta=\delta_0$; we then call~$U$ \emph{good}. Let~$u\in H^1(U)$, $u\geq0$, solve~$-\nabla\cdot\mathbf a_m\nabla u=0$ in~$U$, and let~$t>0$ and a measurable set~$E\subseteq V_z$ with~$|E|\geq\frac12|V_z|$ be such that~$u\geq t$ on~$E$. Then~$u\geq c_{\rm nb}t$ on~$W_z$.
+\end{lemma}
+
+\begin{proof}
+Let~$f\coloneqq\shom_i\ell^{-2}\indc_E$. By~\cite[Lemma~3.7]{SS} with the exponent~$\nf12$, there is a field~$\mathbf g$ on~$U$ with~$\nabla\cdot\mathbf g=f$ weakly and~$[\mathbf g]_{C^{0,1/2}(U)}\leq C\ell^{1/2}\|f\|_{L^\infty}=C\shom_i\ell^{-3/2}$. Let~$w\coloneqq u_m(\cdot,U,\mathbf g)$ and~$w_0\coloneqq v(\cdot,U,\mathbf g)$, so that~$-\nabla\cdot\mathbf a_m\nabla w=f$ and~$-\shom_i\Delta w_0=f$, with zero boundary values. By~\eqref{e.floor.poisson}, $\|w-w_0\|_{L^\infty(U)}\leq C_1\delta_0$.
+
+The function~$\tilde w(y)\coloneqq w_0(z+\ell y)$ solves~$-\Delta\tilde w=\indc_{\tilde E}$ in~$\cu_0$ with zero boundary values, where~$\tilde E\coloneqq\ell^{-1}(E-z)\subseteq[-\nf1{18},\nf1{18}]^d$ and~$|\tilde E|\geq\frac12 9^{-d}$. Comparison with~$\frac12(\frac14-y_1^2)$ gives~$0\leq\tilde w\leq\nf18$. The Dirichlet heat kernel of~$\Delta$ on~$\cu_0$ is the product of the kernels~$p_1(s,y,y')=2\sum_{l\geq1}\sin(l\pi(y+\frac12))\sin(l\pi(y'+\frac12))e^{-l^2\pi^2s}$ of the interval. For~$y,y'\in[-\nf13,\nf13]$ the term~$l=1$ is at least~$\frac12e^{-\pi^2s}$, and for~$s\geq1$ the others add up to at most~$2\sum_{l\geq2}e^{-l^2\pi^2s}\leq\frac14e^{-\pi^2s}$. As the kernel is nonnegative, $\tilde w(y)\geq\int_1^24^{-d}e^{-d\pi^2s}|\tilde E|\,ds\geq\beta_d\coloneqq\frac12 36^{-d}e^{-2d\pi^2}$ for~$y\in[-\nf13,\nf13]^d$.
+
+Let~$\delta_0\coloneqq\min\{\nf14,\beta_d/(2C_1),1/C_1\}$. Then~$w\leq\nf98$ on~$U$, $w\geq\beta_d/2$ on~$W_z$, and~$w\geq0$ by the weak maximum principle~\cite[Theorem~8.1]{GT01}, as~$f\geq0$. Let~$\phi\coloneqq(\frac89tw-u)_+$. Since~$u\geq0$, $0\leq\phi\leq\frac89tw$, so~$\phi\in H^1_0(U)$ (approximate by~$\min\{\phi,\frac89t(w_k)_+\}$ with~$w_k\in C^\infty_c(U)$ and~$w_k\to w$ in~$H^1(U)$). On~$E$, $\frac89tw\leq t\leq u$, so~$\phi=0$ there. We test the equation~$-\nabla\cdot\mathbf a_m\nabla(\frac89tw-u)=\frac89tf$ with~$\phi$; as~$\nabla\phi=\indc_{\{\frac89tw>u\}}\nabla(\frac89tw-u)$ and~$\mathbf k_m$ is antisymmetric,
+\begin{equation*}
+\nu\int_U|\nabla\phi|^2=\int_U\nabla\phi\cdot\mathbf a_m\nabla\Bigl(\frac89tw-u\Bigr)=\frac89t\int_Uf\phi=0\,.
+\end{equation*}
+Hence~$\phi=0$, that is, $u\geq\frac89tw\geq\frac49\beta_dt$ almost everywhere on~$W_z$, and everywhere by the interior continuity of~$u$~\cite[Theorem~8.24]{GT01}. We take~$c_{\rm nb}\coloneqq\frac49\beta_d$.
+\end{proof}
+
+\paragraph{Separating layers.}
+Fix~$x\in\R^d$, $k\in\Z$ and an integer~$r\geq4$, and put~$i\coloneqq k-r$, $L\coloneqq3^r$ and~$\ell\coloneqq3^i$. To~$v\in\Z^d$ we attach the centre~$z_v\coloneqq x+3^{i-2}v$, the tile~$V_v\coloneqq z_v+3^{i-2}[-\nf12,\nf12]^d$, which is the set~$V_{z_v}$ above, and the test cube~$U_v\coloneqq z_v+\cu_i$. Sites are adjacent if they are nearest neighbours, and \emph{star neighbours} if they are at~$\ell^\infty$ distance one; for a set~$\mathcal P$ of sites, $\partial\mathcal P$ is the set of the sites outside~$\mathcal P$ which are adjacent to~$\mathcal P$. Let~$\mathcal K_0\coloneqq\Z^d\cap\cu_r$ and~$\mathcal K_1\coloneqq\Z^d\cap\cu_{r+1}$. Since~$L$ is odd, the tiles of~$\mathcal K_0$ cover~$x+\overline{\cu_{k-2}}$, and those of~$\mathcal K_1$ cover~$x+\overline{\cu_{k-1}}$. A \emph{crossing path} is a nearest-neighbour path~$v_0,\dots,v_t$ with~$v_0\in\mathcal K_0$, $v_1,\dots,v_t\notin\mathcal K_0$, $v_1,\dots,v_{t-1}\in\mathcal K_1$ and~$v_t\notin\mathcal K_1$; its \emph{tested sites} are~$v_1,\dots,v_t$, which lie in~$(\mathcal K_1\cup\partial\mathcal K_1)\setminus\mathcal K_0$. For such a site~$v$, $(L+1)/2\leq|v|_\infty\leq(3L+1)/2$, and since~$L\geq81$,
+\begin{equation}\label{e.floor.annulus}
+\overline{U_v}\subseteq\mathcal R_k\coloneqq(x+\cu_k)\setminus\bigl(x+\overline{\cu_{k-3}}\bigr)\,.
+\end{equation}
+
+\begin{lemma}[A separating layer]\label{l.floor.layer}
+There is~$C$, depending only on~$d$ and~$\cstar$, such that the following holds. Let~$m\geq k$, and assume that every simple crossing path has at least~$L/2$ tested sites whose test cubes are good. Then every bounded~$u\in H^1(x+\cu_k)$ with~$-\nabla\cdot\mathbf a_m\nabla u=0$ in~$x+\cu_k$ satisfies
+\begin{equation}\label{e.floor.contract}
+\osc_{x+\cu_{k-2}}u\leq\bigl(1-e^{-CL^{d-1}}\bigr)\osc_{x+\cu_k}u\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: Disjoint layers of good sites.} Give a site~$v$ of~$(\mathcal K_1\cup\partial\mathcal K_1)\setminus\mathcal K_0$ the cost~$\mathfrak c(v)\coloneqq1$ if its test cube is good and~$\mathfrak c(v)\coloneqq0$ otherwise, and the other sites the cost~$0$. For~$v\in\Z^d$ let~$\mathfrak d(v)$ be the least sum of the costs of the sites~$v_1,\dots,v_t$ over the nearest-neighbour paths~$v_0,\dots,v_t=v$ with~$v_0\in\mathcal K_0$. If~$v\notin\mathcal K_1$, cut such a path at its first exit from~$\mathcal K_1$ and keep the part after its last visit to~$\mathcal K_0$ before that exit; erasing its loops gives a simple crossing path whose tested sites are among those of the path. The costs being nonnegative, $\mathfrak d(v)\geq L/2$. For integers~$0\leq s<\lfloor L/2\rfloor$ let~$\mathcal L_s\coloneqq\{\mathfrak d\leq s\}$. Then~$\mathcal K_0\subseteq\mathcal L_s\subseteq\mathcal K_1$, and~$\mathcal L_s$ is connected, as the prefixes of a minimizing path have no larger cost. As~$d\geq2$, $\Z^d\setminus\mathcal K_1$ is connected and infinite, so~$\Z^d\setminus\mathcal L_s$ has exactly one infinite component~$\mathcal O_s$; let~$\mathcal P_s\coloneqq\Z^d\setminus\mathcal O_s$, which is finite, contained in~$\mathcal K_1$ and connected, since every finite component of~$\Z^d\setminus\mathcal L_s$ is adjacent to~$\mathcal L_s$. A site~$w\in\partial\mathcal P_s$ is adjacent to~$\mathcal L_s$, because a neighbour of~$w$ in~$\mathcal P_s\setminus\mathcal L_s$ would belong to the component~$\mathcal O_s$ of~$w$. Hence~$s<\mathfrak d(w)\leq s+\mathfrak c(w)$, so that~$\mathfrak c(w)=1$: $w\in(\mathcal K_1\cup\partial\mathcal K_1)\setminus\mathcal K_0$, $U_w$ is good, and~$\mathfrak d(w)=s+1$. Thus the~$\lfloor L/2\rfloor$ sets~$\partial\mathcal P_s$ are nonempty, disjoint and contained in~$\mathcal K_1\cup\partial\mathcal K_1$, which has at most~$(3L+2)^d$ sites; for one of them, $J\coloneqq\#\partial\mathcal P_s\leq(3L+2)^d/\lfloor L/2\rfloor\leq3\cdot4^dL^{d-1}$. We fix this~$s$.
+
+\emph{Step 2: $\partial\mathcal P_s$ is star connected.} Let~$\mathfrak E$ be the set of edges joining~$\mathcal P_s$ to~$\mathcal O_s$, and link two of them if they are edges of one unit square of~$\Z^d$. A unit square has an even number of edges in~$\mathfrak E$, hence in every class~$\mathfrak F$ of the equivalence relation generated by the links. So every closed nearest-neighbour walk traverses~$\mathfrak F$ an even number of times: exchanging two consecutive steps in different directions, or deleting a step followed by its reverse, does not change the parity, and these operations reduce a closed walk to the empty one. If~$e=\{v,w\}$ and~$e'=\{v',w'\}$ in~$\mathfrak E$, with~$v,v'\in\mathcal P_s$, were in different classes, a walk from~$v$ to~$v'$ in~$\mathcal P_s$, the edge~$e'$, a walk from~$w'$ to~$w$ in~$\mathcal O_s$ and the edge~$e$ would form a closed walk traversing the class of~$e$ once. So~$\mathfrak E$ is one class; as the endpoints in~$\mathcal O_s$ of two linked edges are star neighbours or equal, $\partial\mathcal P_s$ is star connected.
+
+\emph{Step 3: The boundary.} Let~$\Omega_{\rm in}$ be the interior of~$\bigcup_{v\in\mathcal P_s}V_v$. Then~$x+\cu_{k-2}\subseteq\Omega_{\rm in}$ and~$\overline{\Omega_{\rm in}}\subseteq x+\overline{\cu_{k-1}}\subseteq x+\cu_k$. Let~$y\in\partial\Omega_{\rm in}$. The set of the~$v$ with~$y\in V_v$ is a product of one or two consecutive integers in each coordinate, hence connected; it meets~$\mathcal P_s$, as~$\bigcup_{\mathcal P_s}V_v$ is closed, and it meets~$\mathcal O_s$, as otherwise the union of its tiles would be a neighbourhood of~$y$ in~$\bigcup_{\mathcal P_s}V_v$. It therefore contains adjacent~$v\in\mathcal P_s$ and~$w\in\mathcal O_s$, so that~$w\in\partial\mathcal P_s$ and~$y\in V_w$. Thus~$\partial\Omega_{\rm in}\subseteq\bigcup_{w\in\partial\mathcal P_s}V_w$.
+
+\emph{Step 4: The chain.} We may assume that~$u$ is continuous in~$x+\cu_k$ and that its oscillation there is positive, and normalize it to take values in~$[0,1]$ with oscillation one. Fix~$w_0\in\partial\mathcal P_s$. On at least half of~$V_{w_0}$ either~$u\geq\frac12$ or~$1-u\geq\frac12$; let~$\tilde u$ be~$u$ or~$1-u$ accordingly, a nonnegative solution in~$x+\cu_k\supseteq U_{w_0}$. By Lemma~\ref{l.floor.local}, $\tilde u\geq\frac12c_{\rm nb}$ on~$W_{z_{w_0}}$, which contains~$V_{w_0}$ and the tiles of all star neighbours of~$w_0$. Every~$w\in\partial\mathcal P_s$ is reached from~$w_0$ by a path~$w_0,w_1,\dots,w_t=w$ of star neighbours in~$\partial\mathcal P_s$ with~$t\leq J-1$; if~$\tilde u\geq\frac12c_{\rm nb}^{j+1}$ on~$V_{w_j}$, then Lemma~\ref{l.floor.local} at the good cube~$U_{w_j}$, with~$E=V_{w_j}$, gives~$\tilde u\geq\frac12c_{\rm nb}^{j+2}$ on~$W_{z_{w_j}}\supseteq V_{w_{j+1}}$. Hence~$\tilde u\geq\frac12c_{\rm nb}^{t+1}\geq\frac12c_{\rm nb}^J$ on~$V_w$. As~$w$ was arbitrary, $\tilde u\geq\frac12c_{\rm nb}^J$ on~$\bigcup_{w\in\partial\mathcal P_s}V_w\supseteq\partial\Omega_{\rm in}$.
+
+\emph{Step 5: The weak minimum principle.} Let~$\epsilon>0$. As~$\tilde u$ is continuous on the compact set~$\overline{\Omega_{\rm in}}\subseteq x+\cu_k$, the function~$\phi\coloneqq(\frac12c_{\rm nb}^J-\epsilon-\tilde u)_+$ vanishes near~$\partial\Omega_{\rm in}$; extended by zero, it belongs to~$H^1_0(x+\cu_k)$ and has compact support in~$\Omega_{\rm in}$. Testing the equation of~$\tilde u$ with~$\phi$ gives~$\nu\int|\nabla\phi|^2=-\int\nabla\phi\cdot\mathbf a_m\nabla\tilde u=0$, so~$\phi=0$. Letting~$\epsilon\downarrow0$, $\tilde u\geq\frac12c_{\rm nb}^J$ on~$x+\cu_{k-2}$. If~$\tilde u=u$, the infimum of~$u$ on~$x+\cu_{k-2}$ is at least~$\frac12c_{\rm nb}^J$; if~$\tilde u=1-u$, its supremum is at most~$1-\frac12c_{\rm nb}^J$. In both cases~$\osc_{x+\cu_{k-2}}u\leq1-\frac12c_{\rm nb}^J$, and~$\frac12c_{\rm nb}^J\geq e^{-CL^{d-1}}$ with~$C\coloneqq3\cdot4^d\log(1/c_{\rm nb})+\log2$.
+\end{proof}
+
+\paragraph{Bad scales.}
+In this paragraph~$x$ and~$r\geq4$ are fixed, $\delta_0$ is that of Lemma~\ref{l.floor.local}, and~$\cgamma\leq\cgamma_2$, where~$\cgamma_2$ is so small that~$C\cgamma^{1/2}|\log\cgamma|^{7/2}\leq\delta_0$ and that the conditions on~$\cgamma_2$ stated below hold; they depend only on~$d$ and~$\cstar$, not on~$r$. Choose~$b_0>0$ with~$b_0\sum_{l\geq0}3^{-l/8}\leq a_0/2$. For a scale~$k$ and~$v\in\Z^d$, with~$i=k-r$ as above, call~$v$ \emph{locally good} if~$\mathcal G(U_v,\delta_0)$ holds and
+\begin{equation}\label{e.floor.truncated}
+\mathcal D_{i,i+l}(U_v)\leq b_0\delta_0\cgamma^{-1/2}3^{-l/8}\qquad\text{for }0\leq l\leq r\,.
+\end{equation}
+Let~$\mathcal N(k)$ be the event that some simple crossing path has fewer than~$L/2$ locally good tested sites, and
+\begin{gather*}
+\mathcal X(k)\coloneqq\bigl\{\Gamma^*_k>\tfrac12a_0\delta_0\cgamma^{-1/2}3^{(1-\cgamma)r}\bigr\}\,,\qquad\Gamma^*_k\coloneqq\sum_{j>k}3^{-(j-k)/2}\Gamma_j\,,\\
+\Gamma_j\coloneqq3^{(1-\cgamma)j}\|\nabla\mathbf j_j\|_{L^\infty(x+\cu_j)}+3^{(2-\cgamma)j}\|\nabla^2\mathbf j_j\|_{L^\infty(x+\cu_j)}\,.
+\end{gather*}
+For a tested site~$v$ and~$j>k$, $U_v\subseteq x+\cu_k\subseteq x+\cu_j$ gives~$\mathcal D_{ij}(U_v)\leq3^{-(1-\cgamma)(j-i)}\Gamma_j$, so that~$\sum_{j>k}\mathcal D_{ij}(U_v)\leq3^{-(1-\cgamma)r}\Gamma^*_k$, as~$1-\cgamma\geq\frac12$. Hence, outside~$\mathcal X(k)$, locally good tested sites have good test cubes, for every~$m\geq k$.
+
+\begin{lemma}[Bad scales are rare]\label{l.floor.bad}
+Let~$k_0\geq4$ be an integer, depending only on~$d$, with~$(3^{k_0-3}-1)/2>\sqrt d$. For every finite set~$\mathcal I$ of scales, any two of which differ by at least~$k_0$,
+\begin{equation}\label{e.floor.bad}
+\P\bigl[\#\{k\in\mathcal I:\mathcal N(k)\}\geq\tfrac14\#\mathcal I\bigr]+\P\bigl[\#\{k\in\mathcal I:\mathcal X(k)\}\geq\tfrac14\#\mathcal I\bigr]\leq2\exp\bigl(-cM_\cgamma L\,\#\mathcal I\bigr)\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{One scale.} Let~$\mathcal B_0(v)$ be the failure of~$\mathcal G(U_v,\delta_0)$ or of~\eqref{e.floor.truncated} at~$l=0$, let~$\mathcal B_l(v)$ be the failure of~\eqref{e.floor.truncated} at~$l$ for~$1\leq l\leq r$, and~$\mathcal B_l(v)\coloneqq\varnothing$ for~$l>r$. The shell~$\mathbf j_{i+l}$ has the law of~$3^{\cgamma(i+l)}\mathbf j_0(3^{-(i+l)}\cdot)$, and~$U_v$ lies in a cube of side~$3^{i+l}$; by stationarity and the tail bound of~\cite[Assumption~1.1(iii)]{AZ} for the unit shell,
+\begin{equation*}
+\P\bigl[\mathcal D_{i,i+l}(U_v)>b_0\delta_0\cgamma^{-1/2}3^{-l/8}\bigr]\leq\exp\bigl(-c\delta_0^2\cgamma^{-1}3^{(7/4-2\cgamma)l}\bigr)\,,
+\end{equation*}
+as the factors on the gradient and on the Hessian in~$\mathcal D_{i,i+l}$ are~$3^{-(1-\cgamma)l}$ and~$3^{-(2-\cgamma)l}$ in units of the larger cube, and~$b_0\delta_0\cgamma^{-1/2}\geq1$ for~$\cgamma_2$ small. With the bound on~$\P[\mathcal G^c]$, $\cgamma^{-1}\geq M_\cgamma$ and~$7/4-2\cgamma\geq5/4$, we get~$\P[\mathcal B_l(v)]\leq\exp(-c_1M_\cgamma3^{5l/4})$ for all~$l\geq0$. The events~$\mathcal B_{l'}(v)$, $l'\leq l$, are measurable with respect to the restrictions to~$U_v$ of the shells of scale at most~$i+l$. Fix~$l_0$ with~$3^{l_0}>9(2+\sqrt d)$. If two sets of sites are at~$\ell^\infty$ distance greater than~$3^{l+l_0}$, their test cubes are at distance greater than~$\sqrt d\,3^{i+l}$, and the two families are independent by~\cite[Lemma~5.1(a)]{AZ}. Hence the events~$\tilde{\mathcal B}_l(v)\coloneqq\mathcal B_{l-l_0}(v)$, empty for~$l<l_0$, satisfy the hypotheses of~\cite[Lemma~B.1]{ABK26} with the exponent~$\nf54$ and with~$(c_13^{-5l_0/4}M_\cgamma)^{1/2}$ in place of its parameter~$T$; we require of~$\cgamma_2$ that this number be at least~$\max\{1,16C_{\rm B}\}$, where~$C_{\rm B}$ is the constant of~\cite[Lemma~B.1(ii)]{ABK26}. A simple crossing path at the scale~$k$ is a path in the sense of~\cite[Appendix~B]{ABK26} from~$\Z^d\cap\cu_r$ to~$\Z^d\setminus\cu_{r+1}$, and its locally good sites are those at which no~$\tilde{\mathcal B}_l$ occurs. On~$\mathcal N(k)$ some such path has at most~$1+L/2<\frac34L$ of them, so~\cite[Lemma~B.1(ii), (B.4)]{ABK26} with the fraction~$\nf14$ gives~$\P[\mathcal N(k)]\leq\exp(-cM_\cgamma L)$.
+
+\emph{Independence across scales.} By~\eqref{e.floor.annulus}, $\mathcal N(k)$ is measurable with respect to the restrictions to~$\mathcal R_k$ of the shells of scale at most~$k$. If~$k<k'$ are in~$\mathcal I$, the distance from~$\mathcal R_k\subseteq x+\cu_k$ to~$\mathcal R_{k'}$ is at least~$\frac12(3^{k'-3}-3^k)\geq\frac12(3^{k_0-3}-1)3^k>\sqrt d\,3^k$. For the smallest~$k\in\mathcal I$, the restrictions to~$\mathcal R_k$ of the shells of scale at most~$k$ are therefore independent of their restrictions to the other~$\mathcal R_{k'}$ \cite[Lemma~5.1(a)]{AZ} and of the shells of larger scale. By induction the events~$\mathcal N(k)$ are independent, and a union bound over the subsets of~$\mathcal I$ gives~$\P[\#\{k:\mathcal N(k)\}\geq\frac14\#\mathcal I]\leq2^{\#\mathcal I}e^{-cM_\cgamma L\#\mathcal I/4}\leq e^{-c'M_\cgamma L\#\mathcal I}$, for~$\cgamma_2$ small.
+
+\emph{Long shells.} The~$\Gamma_j$ are independent, and by scaling and the tail of the unit shell~$\E[\exp(\Gamma_j^2/2)]\leq e^{1/2}+e^{-1/2}\eqqcolon C_0$. Let~$\chi_l\coloneqq3^{-l/2}$ for~$l\geq1$, $\chi_l\coloneqq0$ otherwise, and~$\bar\chi\coloneqq\sum_l\chi_l$. By the Cauchy--Schwarz inequality, $\sum_{k\in\mathcal I}(\Gamma^*_k)^2\leq\bar\chi\sum_j\varpi_j\Gamma_j^2$ with~$\varpi_j\coloneqq\sum_{k\in\mathcal I}\chi_{j-k}\leq\bar\chi$ and~$\sum_j\varpi_j=\bar\chi\,\#\mathcal I$. For~$c_2\coloneqq1/(2\bar\chi^2)$, Jensen's inequality and the independence give~$\E[\exp(c_2\sum_k(\Gamma^*_k)^2)]\leq\prod_jC_0^{2c_2\bar\chi\varpi_j}=C_0^{\#\mathcal I}$. By Markov's inequality, since~$\#\{k:\mathcal X(k)\}\geq\frac14\#\mathcal I$ forces~$\sum_k(\Gamma^*_k)^2\geq\frac1{16}\#\mathcal I\,a_0^2\delta_0^2\cgamma^{-1}3^{2(1-\cgamma)r}$, and~$3^{2(1-\cgamma)r}\geq3^{3r/2}\geq L$,
+\begin{equation*}
+\P\bigl[\#\{k:\mathcal X(k)\}\geq\tfrac14\#\mathcal I\bigr]\leq C_0^{\#\mathcal I}\exp\bigl(-c\,\delta_0^2\cgamma^{-1}L\,\#\mathcal I\bigr)\leq\exp\bigl(-c'M_\cgamma L\,\#\mathcal I\bigr)\,,
+\end{equation*}
+for~$\cgamma_2$ small.
+\end{proof}
+
+\paragraph{Proofs.}
+
+\begin{proof}[Proof of Proposition~\ref{p.H.depth}]
+Let~$\cgamma_2$ be as in the last paragraph, decreased so that~$M_\cgamma\geq1$ and that~$\cgamma_2$ is at most~$\cgamma_{\rm SS}$ and the threshold of~\cite[Section~5]{ABK26}. Let~$\nu>0$, $r\geq r_*\coloneqq4$ and~$Q=x+\cu_n\in\mathcal C_n(\cu_{m-2})$. Let~$\mathcal I\coloneqq\{n+2,n+2+k_0,n+2+2k_0,\dots\}\cap(-\infty,m-1]$, with~$k_0$ as in Lemma~\ref{l.floor.bad}; then~$\#\mathcal I\geq(N-3)/k_0\geq N/(2k_0)$ for~$N\geq N_*\coloneqq6$. For~$k\leq m-1$, $x+\cu_k\subseteq\cu_m$, since~$|x|_\infty<\frac12 3^{m-2}$. Outside the events of~\eqref{e.floor.bad}, which have probability at most~$2\exp(-cM_\cgamma LN/(2k_0))$, at least~$\#\mathcal I/2$ scales~$k\in\mathcal I$ are in neither~$\mathcal N(k)$ nor~$\mathcal X(k)$. At each of them every simple crossing path has at least~$L/2$ tested sites with good test cubes, and Lemma~\ref{l.floor.layer} gives~\eqref{e.floor.contract} for every~$u_m[\xi]$, which is bounded by Step~1 of the proof of~\eqref{e.floor.max}. The intervals~$[k-2,k]$, $k\in\mathcal I$, are disjoint, the smallest of the cubes~$x+\cu_{k-2}$ is~$Q$, the oscillation decreases under restriction, and~$\osc_{\overline Q}=\osc_Q$ by continuity; hence, simultaneously for all unit vectors~$\xi$,
+\begin{equation*}
+\osc_{\overline Q}u_m[\xi]\leq\bigl(1-e^{-CL^{d-1}}\bigr)^{\#\mathcal I/2}\osc_{x+\cu_{m-1}}u_m[\xi]\leq\sqrt d\,3^m\exp\Bigl(-\frac N{4k_0}\,e^{-CL^{d-1}}\Bigr)\,.
+\end{equation*}
+This is~\eqref{e.H.depth}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p.H.annealed}(b)]
+Let~$\cgamma\leq\cgamma_2$, $\nu>0$, $n\in\Z$ and~$N=m-n\geq N_*$, and let~$\varepsilon_L\coloneqq\exp(-cNe^{-CL^{d-1}})$ with the constants of~\eqref{e.H.depth}. For~$Q\in\mathcal C_n(\cu_{m-2})$, by~\eqref{e.floor.face}, each coordinate of~$\bB_Q\xi$ is at most~$3^{-n}\osc_{\overline Q}u_m[\xi]$ in absolute value, so that, by Step~1 of the proof of~\eqref{e.floor.max}, $3^{-N}|\bB_Q\xi|\leq d\,\osc_{\overline Q}u_m[\xi]/(\sqrt d\,3^m)\leq d$. Splitting at~$\varepsilon_L$ and using~\eqref{e.H.depth}, then averaging over~$Q$, we get, for~$p>0$,
+\begin{equation*}
+d^{-p}\,\E\bigl[I_{m,n}(p;\xi)\bigr]\leq\exp\bigl(-cpNe^{-CL^{d-1}}\bigr)+2\exp(-cM_\cgamma LN)\,.
+\end{equation*}
+Hence~$\zeta^{\rm ann}_p(n;\xi)\geq c'\min\{pe^{-CL^{d-1}},M_\cgamma L\}$ for every~$r\geq r_*$. Let~$L=3^r$ be the largest power of three with~$L\leq(\log(p/M_\cgamma)/(2C))^{1/(d-1)}$. If~$p\geq C'M_\cgamma$, then~$r\geq r_*$, $L\geq\frac13(\log(p/M_\cgamma)/(2C))^{1/(d-1)}$ and~$L\leq(p/M_\cgamma)^{1/2}$, so that~$pe^{-CL^{d-1}}\geq M_\cgamma(p/M_\cgamma)^{1/2}\geq M_\cgamma L$. This gives the bound of~(b).
+\end{proof}

@@ -1,0 +1,108 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{mathrsfs}
+\usepackage{nicefrac}
+\newcommand{\nf}{\nicefrac}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype}
+\setlength{\emergencystretch}{1em}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,
+  linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfstartview=Fit}
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=2em,itemsep=0.25em,topsep=0.35em}
+\setlist[enumerate]{leftmargin=2.25em,itemsep=0.25em,topsep=0.35em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Anomalous scaling of structure functions}
+\fancyhead[R]{\small\thepage}
+\setlength{\headheight}{14pt}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\usepackage{etoolbox}
+\makeatletter\patchcmd{\l@section}{1.0em}{0.5em}{}{}\makeatother
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Notation.
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cstar}{c_*}
+% Notation of [ABK26].
+\usepackage{upgreek}
+\usepackage{accents}
+\newcommand{\cgamma}{\upgamma}
+\renewcommand{\P}{\ensuremath{\mathbb{P}}}
+\newcommand{\cu}{\square}
+\newcommand*{\Id}{\ensuremath{\mathrm{I}_d}}
+\newcommand{\linear}{\boldsymbol{\ell}}
+\DeclareMathAlphabet{\mathmybb}{U}{bbold}{m}{n}
+\newcommand{\indc}{{\mathmybb{1}}}
+\newcommand\thickbar[1]{\accentset{\rule{.45em}{.6pt}}{#1}}
+\newcommand{\shom}{\thickbar{\mathbf{s}}}
+\makeatletter
+\newcommand{\negphantom}{\v@true\h@true\negph@nt}
+\newcommand{\negph@nt}{\ifmmode\expandafter\mathpalette
+	\expandafter\mathnegph@nt\else\expandafter\makenegph@nt\fi}
+\newcommand{\makenegph@nt}[1]{%
+	\setbox\z@\hbox{\color@begingroup#1\color@endgroup}\finnegph@nt}
+\newcommand{\finnegph@nt}{%
+	\setbox\tw@\null
+	\ifv@ \ht\tw@\ht\z@\dp\tw@\dp\z@\fi
+	\ifh@\wd\tw@-\wd\z@\fi\box\tw@}
+\newcommand{\mathnegph@nt}[2]{%
+	\setbox\z@\hbox{$\m@th #1{#2}$}\finnegph@nt}
+\makeatother
+\newcommand{\Besov}[3]{\mathring{\phantom{B}}\negphantom{B}\underline{B}^{#1}_{#2,#3}}
+
+\title{Anomalous scaling of structure functions in self-similar random incompressible flows}
+\author{Scott Armstrong
+\thanks{CNRS \& Laboratoire Jacques-Louis Lions, Sorbonne Universit\'e
+and
+Courant Institute of Mathematical Sciences, New York University.
+{\footnotesize \href{mailto:scottnarmstrong@gmail.com}{scottnarmstrong@gmail.com}.}
+Supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme, grant agreement number 101200828, and by NSF grant DMS-2350340.
+}
+\and
+Shayan Zahedi}
+\date{\vspace{-4ex}}
+
+
+\makeatletter
+\def\Xint#1{\mathchoice{\XXint\displaystyle\textstyle{#1}}{\XXint\textstyle\scriptstyle{#1}}{\XXint\scriptstyle\scriptscriptstyle{#1}}{\XXint\scriptscriptstyle\scriptscriptstyle{#1}}\!\int}
+\def\XXint#1#2#3{{\setbox0=\hbox{$#1{#2#3}{\int}$}\vcenter{\hbox{$#2#3$}}\kern-.5\wd0}}
+\def\fint{\Xint-}
+\newcommand{\avsum}{\mathop{\mathpalette\avsuminner\relax}\displaylimits}
+\newcommand\avsuminner[2]{%
+	{\sbox0{$\m@th#1\sum$}%
+		\vphantom{\usebox0}%
+		\ooalign{%
+			\hidewidth
+			\smash{\,\rule[.23em]{8.8pt}{1.1pt} \relax}%
+			\hidewidth\cr
+			$\m@th#1\sum$\cr
+		}%
+	}%
+}
+\makeatother
+% A statement whose body begins with a list: its label is set inside the first item, on an anchor of its own
+% (where hyperref puts the statement's automatic anchor in that case depends on its version).
+\makeatletter
+\newcommand{\thmlabel}[1]{\leavevmode\phantomsection\begingroup\edef\@currentlabel{\thetheorem}\label{#1}\endgroup\ignorespaces}
+\makeatother

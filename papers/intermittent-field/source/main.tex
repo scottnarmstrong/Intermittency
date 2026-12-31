@@ -1,0 +1,25 @@
+\input{preamble}
+\newcommand{\sectionfile}[1]{\IfFileExists{sections/#1.tex}{\input{sections/#1}}{}}
+\begin{document}
+\maketitle
+\begin{abstract}\sectionfile{00-abstract}\end{abstract}
+\tableofcontents
+\part{Results and strategy}
+\section{Introduction}\label{s.intro}
+\sectionfile{00-introduction}
+\input{sections/01-statements}
+\section{Outline of the proofs}\label{s.outline}
+\sectionfile{02-outline}
+\part{Proofs}
+\section{The crossover and the block}\label{s.block}
+\sectionfile{03-block}
+\section{One block and propagation}\label{s.propagation}
+\sectionfile{04-propagation}
+\section{Oscillation and dissipation}\label{s.dissipation}
+\sectionfile{05-dissipation}
+\section{The genealogy}\label{s.genealogy}
+\sectionfile{06-genealogy}
+\section{Second order}\label{s.second}
+\sectionfile{10-second}
+{\footnotesize\bibliographystyle{alpha}\bibliography{refs}}
+\end{document}

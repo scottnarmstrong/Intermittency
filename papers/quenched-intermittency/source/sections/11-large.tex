@@ -1,0 +1,77 @@
+\subsection{Proof of Theorem~\ref{t.p.upper}}\label{ss.zero.upper}
+
+\begin{proof}
+Let~$\cgamma_2\leq\min\{\cgamma_*,\cgamma_A\}$ be so small that~$2e\exp(-c\,9^{-2-d}/\cgamma)<1$ in~Proposition~\ref{p.flat.cube}. By that proposition and~Theorem~\ref{t.A}\textup{(d)}, $f=\lmin(\bY^{(0,0)}_{A_*})$ is positive with positive probability, so there is~$\eta\in(0,1]$ with~$q\coloneqq\P[F]>0$, $F\coloneqq\{f>2\eta\}$. Fix~$n$ and~$p$, and a deterministic sequence~$m_j\to\infty$ along which~$N^{-1}\log_3\cS_p(m;n)\to A^+(p)$. The maps~$T_m$ are mixing, as shifts of an independent identically distributed sequence, the fields~$3^{-\cgamma i}\mathbf j_i(3^i\cdot)$ \cite[Assumption~1.1(i)]{AZ}. By scaling, $\bY^{(m,\nu)}_{\cu_{m-2}}=\bY^{(0,3^{-\cgamma m}\nu)}_{A_*}\circ T_m$. Since~$T_m$ preserves~$\P$, Definition~\ref{d.inviscid}\textup{(b)} and~\eqref{e.A.measure} show that~$\P[|\bY^{(m,\nu)}_{\cu_{m-2}}-\bY^{(0,0)}_{A_*}\circ T_m|>\eta]\to0$ as~$m\to\infty$. We may therefore pass to a deterministic subsequence of~$(m_j)$ along which these probabilities are summable and~$|\P[T_{m_j}^{-1}F\cap T_{m_i}^{-1}F]-q^2|\leq2^{-j}$ for~$i<j$. Then~$\Sigma_k\coloneqq\sum_{j\leq k}\indc_F\circ T_{m_j}$ has mean~$qk$ and variance at most~$k+4$, and Chebyshev's inequality and the Borel--Cantelli lemma along~$k=2^l$ show that~$T_{m_j}\omega\in F$ for infinitely many~$j$, almost surely. By the Borel--Cantelli lemma again, $\lmin(\bY^{(m_j,\nu)}_{\cu_{m_j-2}})\geq\eta$ for infinitely many~$j$, and~Corollary~\ref{c.ninth} at this~$\eta$ gives~$Q^+(p;\xi)\geq A^+(p)$ for all~$\xi$. Conversely, $\Xs_{m,n}(p;\xi)\leq\avsum_Q|\bB_Q|_{\rm F}^p$, whose expectation is at most~$d^{p/2}\cS_p(m;n)$ by~\eqref{e.ex.frob}; Markov's inequality with the factors~$3^{\epsilon N}$ and the Borel--Cantelli lemma give~$Q^+(p;\xi)\leq A^+(p)+\epsilon$ for all~$\xi$. So, almost surely, $Q^+(p;\xi)=A^+(p)$ for all~$n$ as in the theorem, all~$\xi$ and all~$p$ in a countable dense subset of~$[2,\pflat]$ containing~$2$ and~$\pflat$. Both sides are convex in~$p$ (H\"older's inequality) and finite, as~$0\leq A^+(p)\leq p$ and~$\frac p2A^+(2)\leq Q^+(p;\xi)\leq p$ by~\eqref{e.ex.face} and the power means; so the equality holds for all~$p\in[2,\pflat]$.
+\end{proof}
+
+\subsection{Proofs of Theorems~\ref{t.large} and~\ref{t.dim}}\label{ss.zero.large}
+
+\begin{proof}[Proof of Theorem~\ref{t.large}]
+We use Theorem~\ref{t.A} and Definition~\ref{d.inviscid}, on the event of probability one of Theorem~\ref{t.A} intersected with the event on which~$u^0_0[e_i]\in C^{0,1-\Creg\sqrt\cgamma}(\overline D)$ for~$i\leq d$ (Theorem~\ref{t.A}\textup{(a)} and~\eqref{e.inv.parameters}).
+
+(a) There are~$3^{d(N-2)}$ cells in~$\mathcal C_{-N}(A_*)$, so~$3^{-d(N-2)}g_N^p\leq3^{-pN}\Xs_{0,-N}(p;\xi)\leq g_N^p$, also when~$g_N=0$. We take~$N^{-1}\log_3$ and the upper limit; the bounds of~(a) follow, with the conventions~$\log0=-\infty$ and~$Q^+=-\infty$ when~$s=+\infty$. Dividing by~$p$ and letting~$p\to\infty$ gives the limit.
+
+(b) Let~$Q\in\mathcal C_{-N}(A_*)$ and~$i\leq d$. By~\eqref{e.A.cells}, $e_i\cdot\bB_Q\xi$ is~$|Q|^{-1}$ times the difference of the integrals of~$u_\xi$ over the two faces of~$Q$ normal to~$e_i$, that is, $3^N$ times the mean over one face of~$u_\xi(y+3^{-N}e_i)-u_\xi(y)$. So, if~$u_\xi\in C^{0,\alpha}(\overline{A_*})$ with~$0<\alpha\leq1$, then~$g_N\leq\sqrt d\,[u_\xi]_{C^{0,\alpha}}3^{-\alpha N}$ and~$s(\xi)\geq\alpha$. With~$\alpha=1-\Creg\sqrt\cgamma$ this is the first assertion, and it gives~$s(\xi)\geq\alpha_{\rm H}(\xi)$. If~$u_\xi$ is constant on~$A_*$, then all~$\bB_Q\xi$, $Q\subseteq A_*$, vanish and~$s(\xi)=+\infty$.
+
+Conversely let~$0<\alpha<s(\xi)$. There is~$C_\alpha<\infty$ with~$g_j\leq C_\alpha3^{-\alpha j}$ for all~$j\geq2$. Let~$T\in\mathcal C_{-k}(A_*)$, $k\geq2$. By~Lemma~\ref{l.ex.proj} with~$j_0=0$, and since~$P_l\nabla u_\xi$ equals~$\bB_{T'}\xi$ on each cell~$T'\subseteq T$ of scale~$-k-l$ (Section~\ref{ss.ex.conv}), so that~$\|P_l\nabla u_\xi\|_{\ULtwo(T)}\leq3^{k+l}g_{k+l}$,
+\begin{equation*}
+\bigl\|u_\xi-(u_\xi)_T\bigr\|_{\ULtwo(T)}\leq C_d3^{-k}\sum_{l\geq0}3^{-l}\,C_\alpha3^{(1-\alpha)(k+l)}\leq C'_\alpha3^{-\alpha k}\,.
+\end{equation*}
+For~$x\in\overline T$ take cells~$T=T_0\supseteq T_1\supseteq\cdots$, $T_l$ of scale~$-k-l$, with~$x\in\overline T_l$. Then~$|(u_\xi)_{T_{l+1}}-(u_\xi)_{T_l}|\leq3^{d/2}\|u_\xi-(u_\xi)_{T_l}\|_{\ULtwo(T_l)}\leq3^{d/2}C'_\alpha3^{-\alpha(k+l)}$, and~$(u_\xi)_{T_l}\to u_\xi(x)$ by continuity; so~$\operatorname{osc}_{\overline T}u_\xi\leq C''_\alpha3^{-\alpha k}$. Two points~$x,y\in\overline{A_*}$ with~$3^{-k-1}<|x-y|_\infty\leq3^{-k}$, $k\geq2$, lie in the closures of two cells of~$\mathcal C_{-k}(A_*)$ whose indices differ by at most one in each coordinate, and these are joined by at most~$d$ steps between cells with intersecting closures; hence~$|u_\xi(x)-u_\xi(y)|\leq(d+1)C''_\alpha3^\alpha|x-y|_\infty^\alpha$. As~$|x-y|_\infty\leq3^{-2}$ on~$\overline{A_*}$, this gives~$u_\xi\in C^{0,\alpha}(\overline{A_*})$. If~$s(\xi)>1$, we may take~$\alpha>1$; dividing a segment into~$l$ equal parts and letting~$l\to\infty$ shows that~$u_\xi$ is constant. Hence, if~$u_\xi$ is not constant on~$A_*$, then~$s(\xi)\leq1$ and~$\alpha_{\rm H}(\xi)\geq\alpha$ for every~$\alpha<s(\xi)$, so~$\alpha_{\rm H}(\xi)=s(\xi)$.
+
+(c) As~$\cgamma\leq\cgamma_{\rm q}$, $h\geq32$ by Definition~\ref{d.mom.range}\textup{(i)}, so~$t\geq\frac45\cdot3>2$; and~$P\leq\pflat\leq p_*$. For the assertion on~$s(\xi)$ we work on the event of~\eqref{e.B.quenched} and Theorem~\ref{t.exponents} and fix~$\xi$ with~$\mu_\xi(A_*)>0$, so that the rates below are finite. For a finite family of numbers~$w_Q\geq0$ and~$P>t$, $\avsum_Qw_Q^P\leq(\max_Qw_Q)^{P-t}\avsum_Qw_Q^t$. We apply this to~$w_Q=|\bB_Q\xi|$, take~$N^{-1}\log_3$ and the upper limit, and use~$\limsup(a_N-b_N)\geq\limsup a_N-\limsup b_N$ when the last is finite:
+\begin{equation}\label{e.l.secant}
+1-s(\xi)=\limsup_{N\to\infty}\frac1N\log_3\max_{Q\in\mathcal C_{-N}(A_*)}\bigl|\bB_Q\xi\bigr|\geq\frac{Q^+(P;\xi)-Q^+(t;\xi)}{P-t}\,.
+\end{equation}
+If~$\mu_\xi(A_*)>0$, then~$Q^+(p;\xi)=\xi_p$ for~$p\in\{t,P\}$ by~Theorem~\ref{t.exponents}, and the right side is~$b$. By~Theorem~\ref{t.B}\textup{(b)}, $\xi_P\geq\cgamma A_d(P)(1-\frac Ch)$ and~$\xi_t\leq\cgamma A_d(t)(1+\frac Ch)$. Since~$A_d(P)-A_d(t)=(P-t)(P+t+d)/(2(d+2))$, $P-t=Ph^{-1/2}$ and~$A_d(P)+A_d(t)\leq P(P+d)/(d+2)$,
+\begin{equation*}
+b\geq\frac{\cgamma(P+t+d)}{2(d+2)}-\frac{C\cgamma P(P+d)}{(d+2)hPh^{-1/2}}\geq\frac{\cgamma P}{d+2}\Bigl(1-\frac1{2\sqrt h}\Bigr)-\frac{C'\cgamma P}{(d+2)\sqrt h}\,,
+\end{equation*}
+using~$P+d\leq(1+\frac d2)P$. With~$\cgamma P=c_\flat\sqrt{\cgamma/h}$ and~(b) this is~\eqref{e.l.bracket}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.dim}]
+\emph{Step 1: two inequalities on cells.} For~$Q\in\mathcal C_{-j}(D)$ let~$U_Q$ be the cube of scale~$2-j$ with the centre of~$Q$, and~$O(U_Q)\coloneqq3^{2-j}M(U_Q;u_\xi)$. We show that, almost surely, for all large~$j$, all~$\xi$ and all~$Q\in\mathcal C_{-j}(D)$ with~$U_Q\subseteq D$,
+\begin{equation}\label{e.l.cells}
+\mu_\xi(Q)\leq C(j+3)^{24}3^{-(d+\cgamma-2)j}\,O(U_Q)^2\,,\qquad
+O(U_Q)^2\leq C(j+3)^{12}3^{(d+\cgamma-2)j}\,\mu_\xi(U_Q)\,.
+\end{equation}
+The first is the second line of~\eqref{e.ex.as}, as~$\mu_\xi(Q)=|Q|\,\xi\cdot\bY_Q\xi$. For the second we repeat Step~2 of the proof of~Theorem~\ref{t.B}\textup{(e)} with~\eqref{e.ex.osc} in place of~\eqref{e.ex.cacc}. Let~$\nu>0$ and~$j\geq2$. By~Lemma~\ref{l.ex.coef}\textup{(a)} ($m=0$, $i=2-j$, $T_1=U_Q$, $M=1$, $C_0=\sqrt d$, $\theta=d\log3+1$, $t=j+2$) and a union bound over the at most~$3^{dj}$ cubes~$U_Q$, outside an event of probability at most~$Ce^{-j}$ the variables~$Z$ of~\eqref{e.ex.Z} for these cubes are at most~$C(j+3)^6$. Then~\eqref{e.ex.osc} on~$U_Q$, with~$\sigma_0=\shom_{2-j}$, and~$\shom_0\leq2\cdot3^{\cgamma(j-2)}\shom_{2-j}$, by~\eqref{e.ex.ratio}, give
+\begin{equation*}
+M(U_Q;u^\nu_0[\xi])^2\leq C(j+3)^{12}3^{\cgamma j}\,|U_Q|^{-1}\frac\nu{\shom_0(\nu)}\int_{U_Q}|\nabla u^\nu_0[\xi]|^2\qquad\text{for all }\xi\,.
+\end{equation*}
+These are finitely many inequalities between quadratic forms in~$\xi$, a closed condition on data which converge in probability as~$\nu\downarrow0$, by Theorem~\ref{t.A}\textup{(a)} and Definition~\ref{d.inviscid}\textup{(b)}; so the inequality at~$\nu=0$ fails with probability at most~$Ce^{-j}$. It is the second inequality~\eqref{e.l.cells}, as~$|U_Q|=9^d3^{-dj}$. The Borel--Cantelli lemma ends the step. We also use that~$\mu_\xi(\partial Q)=0$ for all cells, almost surely.
+
+\emph{Step 2: balls.} Fix~$x\in D$ and~$\xi$, and let~$r>0$ be so small that~$B(x,6r)\subseteq D$ and the integer~$j$ with~$3^{-j}\leq r<3^{1-j}$ is large. For a cube~$U\subseteq B$, $\|u-(u)_U\|^2_{\ULtwo(U)}\leq(|B|/|U|)\|u-(u)_B\|^2_{\ULtwo(B)}$. The ball~$B(x,r)$ meets at most~$7^d$ cells~$Q\in\mathcal C_{-j}(D)$, and for each of them~$U_Q\subseteq B(x,6r)$ and~$|B(x,6r)|\leq4^d|U_Q|$; the first inequality~\eqref{e.l.cells} gives
+\begin{equation}\label{e.l.ball1}
+\mu_\xi(B(x,r))\leq C(j+3)^{24}\,r^{d+\cgamma-2}\,O_\xi(x,6r)^2\,.
+\end{equation}
+If~$x\in\overline Q$ with~$Q\in\mathcal C_{-j}(D)$, then~$B(x,r)\subseteq U_Q\subseteq B(x,5r)$ and~$|U_Q|\leq5^d|B(x,r)|$, and the second inequality~\eqref{e.l.cells} gives
+\begin{equation}\label{e.l.ball2}
+O_\xi(x,r)^2\leq C(j+3)^{12}\,r^{2-d-\cgamma}\,\mu_\xi(B(x,5r))\,.
+\end{equation}
+
+\emph{Step 3: part~(a).} We take logarithms in~\eqref{e.l.ball1}, \eqref{e.l.ball2} and divide by~$\log r<0$. As~$r\downarrow0$, $\log(j+3)/|\log r|\to0$, and~$r\mapsto5r,6r$ does not change the limits, as~$\log(cr)/\log r\to1$ and the quotients are bounded below. So~$\dimloc(\mu_\xi,x)\geq d+\cgamma-2+2\vartheta^-_\xi(x)$ and~$2\vartheta^-_\xi(x)\geq2-d-\cgamma+\dimloc(\mu_\xi,x)$, and likewise with the upper limits; this includes the value~$+\infty$, which occurs when~$u_\xi$ is constant near~$x$.
+
+\emph{Step 4: the lower bound in~(b).} Let~$x\in A_*$ and~$\mu_\xi(A_*)>0$; then~$u_\xi$ is not constant on~$A_*$, and by Theorem~\ref{t.large}(b), $u_\xi\in C^{0,\alpha}(\overline{A_*})$ for every~$\alpha<s(\xi)$. For small~$r$, $B(x,r)\subseteq A_*$ and~$O_\xi(x,r)\leq\operatorname{osc}_{B(x,r)}u_\xi\leq C_\alpha r^\alpha$; so~$\vartheta^-_\xi(x)\geq s(\xi)$, and~(a) gives the bound.
+
+\emph{Step 5: a local lower rate.} Let~$\cgamma\leq\cgamma_5$. We show that almost surely, for every cell~$U\subseteq A_*$ and every~$\xi$ with~$\mu_\xi(U)>0$,
+\begin{equation}\label{e.l.local}
+\liminf_{N\to\infty}\frac1N\log_3\avsum_{Q\in\mathcal C_{-N}(U)}\bigl|\bB_Q\xi\bigr|^P\geq\xi_P\,.
+\end{equation}
+We repeat Step~2 of the proof of~Theorem~\ref{t.exponents} with~$U$ for~$A_*$ and~Theorem~\ref{t.lower} for~Corollary~\ref{c.ninth}. Fix~$U$, of scale~$m'\leq-2$, and a rational~$\eta\in(0,1]$; let~$k_N\coloneqq\lceil(2/c_0)\log(N+3)\rceil$. For large~$N$, $k_0\leq k_N\leq m'+N-k_{\rm in}$ and~\eqref{e.lower.eta} holds with~$m=0$, $k=k_N$ and~$\nf\eta2$, its left side tending to zero. For~$\nu>0$ so small that~$\varrho_{2-N}\leq\nf1h$ and~$\cS_P(0;-N)\geq2^{-P}\cS^0_P(N)$, Theorem~\ref{t.lower} ($C_{\rm mol}=1$, $n=-N$) gives an event of probability at least~$1-C_1(N+3)^{-2}$ on which~$\avsum_{Q\in\mathcal C_{-N}(U)}|\bB^{(0,\nu)}_Q\xi|^P\geq a_N\cS_P(0;-N)$ for every~$\xi$ with~$\xi\cdot\bY^{(0,\nu)}_U\xi\geq\nf\eta2$, where~$a_N\coloneqq c_{\rm s}^P(\nf\eta2)^{P/2}3^{-\cgamma(A_d(P)(1+C_{\rm exp}/h)-P/2)(k_N-m')}$. The set of families of matrices for which some~$\xi\in\Sph$ has~$\xi\cdot\bY_U\xi>\eta$ and~$\avsum_{Q\in\mathcal C_{-N}(U)}|\bB_Q\xi|^P<2^{-P}a_N\cS^0_P(N)$ is open; as in Step~1 of that proof, its probability at~$\nu=0$ is at most~$C_1(N+3)^{-2}$. By the Borel--Cantelli lemma and~$N^{-1}\log_3a_N\to0$, \eqref{e.l.local} holds for~$\xi\cdot\bY_U\xi>\eta$. We intersect over the rational~$\eta$ and the countably many cells~$U$.
+
+\emph{Step 6: a point of small dimension.} For a cell~$U\subseteq A_*$ and~$\xi$ with~$\mu_\xi(U)>0$, the average over~$\mathcal C_{-N}(U)$ at the order~$t$ is at most~$|A_*|/|U|$ times that over~$\mathcal C_{-N}(A_*)$, whose upper rate is at most~$\xi_t$ by~\eqref{e.B.quenched}. With~\eqref{e.l.local} and the inequality before~\eqref{e.l.secant}, the lower limit of~$N^{-1}\log_3\max|\bB_Q\xi|$, over~$Q\in\mathcal C_{-N}(U)$, is at least~$b$. By the first line of~\eqref{e.ex.as}, for large~$N$ every~$Q\in\mathcal C_{-N}(D)$ has
+\begin{equation}\label{e.l.mass}
+\mu_\xi(Q)\geq c(N+3)^{-12}\,3^{-(d+\cgamma)N}\,\bigl|\bB_Q\xi\bigr|^2\,.
+\end{equation}
+Since~$\mu_\xi(A_*)>0$ and the cell boundaries are null, there is a cell~$U_1$ with~$\overline U_1\subseteq A_*$ and~$\mu_\xi(U_1)>0$. Given~$U_l$, choose~$N_l>N_{l-1}$ and~$Q_l\in\mathcal C_{-N_l}(U_l)$ with~$|\bB_{Q_l}\xi|\geq3^{(b-1/l)N_l}$; then~$\mu_\xi(Q_l)>0$ by~\eqref{e.l.mass}. The cells of~$Q_l$ of a fixed small scale whose closures lie in the interior of~$Q_l$ carry a mass which tends to~$\mu_\xi(Q_l)$ as the scale decreases, so one of them, $U_{l+1}$, has~$\mu_\xi(U_{l+1})>0$. The closures~$\overline Q_l$ decrease to a point~$x$, which lies in the interior of every~$Q_l$; so~$Q_l\subseteq B(x,3^{-N_l})$, and~\eqref{e.l.mass} gives
+\begin{equation*}
+\frac{\log\mu_\xi(B(x,3^{-N_l}))}{\log3^{-N_l}}\leq d+\cgamma-2b+\frac2l+\frac{12\log_3(N_l+3)+C}{N_l}\,.
+\end{equation*}
+Hence~$\dimloc(\mu_\xi,x)\leq d+\cgamma-2b$, and~$x\in U_1\subseteq A_*$. With Theorem~\ref{t.large}(b),~(c), this gives~\eqref{e.l.least}.
+\end{proof}
+
+\begin{remark}[What is not proved]\label{r.l.open}
+For~$\mu_\xi(A_*)>0$ it is open whether~$\inf_{x\in A_*}\dimloc(\mu_\xi,x)=d+\cgamma-2+2s(\xi)$, and whether it is attained. The cells which realize~$g_N(\xi)$ may move with~$N$; the maximum of the first inequality of~\eqref{e.ex.as} over the cells bounds only the exponent of the heaviest cell of each depth, by~$d+\cgamma-2+2s(\xi)$, not the dimension at a point. Uniformly over the laws of Definition~\ref{d.model}, the outer bounds on~$1-s(\xi)$ from~\eqref{e.l.bracket} differ by a factor of order~$\sqrt h$ for small~$\cgamma$; for a fixed law of the shell, and uniformly for Gaussian shells, Corollary~\ref{c.order.gauss} determines~$1-s(\xi)$ to leading order~$\Upsilon'(\Lambda_{\rm c})\sqrt\cgamma$ as~$\cgamma\downarrow0$.
+\end{remark}

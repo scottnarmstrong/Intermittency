@@ -1,0 +1,29 @@
+{
+  "challenge_module": "MatrixChaosChallenges.«MC-COMP».Challenge",
+  "solution_module": "MatrixChaosChallenges.«MC-COMP».Solution",
+  "theorem_names": [
+    "MatrixChaosChallenge.MatrixChaos.exists_tendstoInL2_eulerProduct_jacobian_compNoise",
+    "MatrixChaosChallenge.MatrixChaos.integral_frobNorm_compE_sub_le",
+    "MatrixChaosChallenge.MatrixChaos.existsUnique_tendstoInL2_eulerProductRight",
+    "MatrixChaosChallenge.MatrixChaos.tendsto_integral_compE_tree",
+    "MatrixChaosChallenge.MatrixChaos.tendsto_integral_cellAverage_compE_tree",
+    "MatrixChaosChallenge.MatrixChaos.isTreeData_of_crossDoubleLimitHyp",
+    "MatrixChaosChallenge.MatrixChaos.tendsto_integral_compE_tree_cross",
+    "MatrixChaosChallenge.MatrixChaos.tendsto_integral_cellAverage_compE_tree_cross",
+    "MatrixChaosChallenge.MatrixChaos.isTreeData_of_doubleLimitHyp",
+    "MatrixChaosChallenge.MatrixChaos.exists_isIsotropicDivFreeCov",
+    "MatrixChaosChallenge.MatrixChaos.exists_isCompNoise",
+    "MatrixChaosChallenge.MatrixChaos.exists_isCompFlow",
+    "MatrixChaosChallenge.MatrixChaos.existsUnique_tendsto_compEulerFlow",
+    "MatrixChaosChallenge.MatrixChaos.exists_rootedMetricTree_of_isTreeData",
+    "MatrixChaosChallenge.MatrixChaos.exists_isSlBrownian",
+    "MatrixChaosChallenge.MatrixChaos.exists_isEdgeFamily"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

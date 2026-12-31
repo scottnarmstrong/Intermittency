@@ -1,0 +1,43 @@
+
+In this section we prove Theorem~\ref{t.exponents}: the lower bounds of Corollary~\ref{c.ninth} and of Lemma~\ref{l.zero.diss} are passed to~$\nu=0$ at a fixed depth~$N$ before~$N\to\infty$. Sections~\ref{ss.zero.increments}--\ref{ss.zero.large} prove Theorems~\ref{t.increments}, \ref{t.p.upper}, \ref{t.large} and~\ref{t.dim}. Let~$\cgamma_{\rm q}\coloneqq\cgamma_*$ of Theorem~\ref{t.lower} for~$C_{\rm mol}=1$. By Definition~\ref{d.mom.range}, $\cgamma_{\rm q}\leq\cgamma_\flat$ for~$C_{\rm mol}=1$, so~$\cgamma_{\rm q}\leq\min\{\cgamma_B,\cgamma_{\rm hom},\nf1{256}\}$, and~$2\leq\pflat\leq p_*$ for~$\cgamma\leq\cgamma_{\rm q}$.
+
+\begin{lemma}[Dissipation and cell matrices]\label{l.zero.diss}
+There exist~$c>0$ and~$C<\infty$, depending only on the data, such that for every~$\cgamma\in(0,\cgamma_{\rm q}]$, every law as in Definition~\ref{d.model}, every~$\nu>0$ and every integer~$N\geq2$ there is an event of probability at least~$1-Ce^{-N}$ on which, with~$m=0$, for every cell~$Q\in\mathcal C_{-N}(A_*)$ and every~$\xi\in\R^d$,
+\begin{equation}\label{e.zero.diss}
+\xi\cdot\bY^{(0,\nu)}_Q\xi\geq c\,(N+3)^{-12}\,3^{-\cgamma N}\,\bigl|\bB^{(0,\nu)}_Q\xi\bigr|^2\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a cell~$Q$ let~$Z_Q\coloneqq1+\mathcal E_{1/32}(Q;\mathbf a_0-\mathbf H_Q,\shom_{-N})$, $\mathbf H_Q\coloneqq(\mathbf k_0-\mathbf k_{-N})_Q$, the variable~\eqref{e.ex.Z} for~$m=0$, $i=-N$, $T_1=U=Q$. By~Lemma~\ref{l.ex.coef}\textup{(a)} ($M=1$, $C_0=\sqrt d$, $\theta=d\log3+1$, $t=N+2$; valid as~$\cgamma\leq\cgamma_B$ and~$8\cgamma\leq\nf1{32}$), $\P[Z_Q>C(N+3)^6]\leq Ce^{-\theta(N+2)}$; so the event~$\mathsf E_N$ that~$Z_Q\leq C(N+3)^6$ for all the~$3^{d(N-2)}$ cells~$Q$ has probability at least~$1-Ce^{-N}$. On~$\mathsf E_N$, \eqref{e.ex.mean} on~$T=Q$ for~$u_0[\xi]$ ($\mathbf a_0=\nu\Id+\mathbf k_0$, $\mathbf H=\mathbf H_Q$, $\sigma_0=\shom_{-N}$, $Z=Z_Q$) and~\eqref{e.cells.Y} give~$\shom_{-N}|\bB_Q\xi|^2\leq2Z_Q^2\shom_0\,\xi\cdot\bY_Q\xi$; as~$\shom_0\leq2\cdot3^{\cgamma N}\shom_{-N}$ by~\cite[(5.2)]{AZ} ($\cgamma\leq\cgamma_{\rm hom}$), this gives~\eqref{e.zero.diss} with~$c=(4C^2)^{-1}$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{t.exponents}}\label{ss.zero.proof}
+
+\begin{proof}
+Let~$\cgamma\leq\cgamma_{\rm q}$; the constants below depend only on the data, except~$N_0$ (Step~2). The upper bounds are~\eqref{e.B.quenched}, as~$|\bB_Q\xi|\leq|\bB_Q|_{\rm F}$ and~$\xi\cdot\bY_Q\xi\leq\tr\bY_Q$ for~$\xi\in\Sph$.
+
+\emph{Step 1: zero viscosity at a fixed depth.} For~$N\geq2$ and~$\nu\geq0$ let~$\Theta_\nu$ be the family of the matrices~$\bB^{(0,\nu)}_Q$, $\bY^{(0,\nu)}_Q$, $Q\in\mathcal C_{-N}(A_*)$, and~$\bY^{(0,\nu)}_{A_*}$, in a finite-dimensional space~$V_N$; $\avsum_Q$ is over~$\mathcal C_{-N}(A_*)$. By Theorem~\ref{t.A}\textup{(b)} and Definition~\ref{d.inviscid}\textup{(b)}, $\Theta_\nu\to\Theta_0$ in~$L^1(\P)$ as~$\nu\downarrow0$; so, by Fatou's lemma along~$\nu_j\downarrow0$ with~$\Theta_{\nu_j}\to\Theta_0$ almost surely, $\P[\Theta_0\in O]\leq\limsup_{\nu\downarrow0}\P[\Theta_\nu\in O]$ for open~$O\subseteq V_N$.
+
+\emph{Step 2: the first limit.} Let~$\mathcal Q\coloneqq([2,\pflat]\cap\mathbb Q)\cup\{2,\pflat\}$, $p\in\mathcal Q$, $\eta\in(0,1]$ rational, $N_0$ the number of Corollary~\ref{c.ninth} for~$C_{\rm mol}=1$, $\cgamma$, $\nf\eta2$, $N\geq N_0$ and~$a_N\coloneqq c_{\rm n}^p(\nf\eta2)^{p/2}(N+3)^{-C_{\rm n}\cgamma A_d(p)}$. The set~$O_N$ of the families for which some~$\xi\in\Sph$ has~$\xi\cdot\bY_{A_*}\xi>\eta$ and~$\avsum_Q|\bB_Q\xi|^p<2^{-p}a_N\cS^0_p(N)$ is open, the inequalities being strict. For small~$\nu>0$, $\varrho_{2-N}\leq\nf1h$ ($\varrho_{2-N}$ is a multiple of~$\nu^2$) and~$\cS_p(0;-N)\geq2^{-p}\cS^0_p(N)$, by the~$L^p$ convergence of the cell matrices in Theorem~\ref{t.A}\textup{(b)}; then Corollary~\ref{c.ninth} ($m=0$, $n=-N$, so~$\cu_{m-2}=A_*$) gives an event~$\mathsf G_0$ with~$\P[\mathsf G_0^c]\leq C_1(N+3)^{-3}$ on which~$\Xs_{0,-N}(p;\xi)\geq a_N\cS_p(0;-N)$ if~$\xi\cdot\bY^{(0,\nu)}_{A_*}\xi\geq\nf\eta2$, so that~$\{\Theta_\nu\in O_N\}\subseteq\mathsf G_0^c$. By Step~1, $\P[\Theta_0\in O_N]\leq C_1(N+3)^{-3}$; by the Borel--Cantelli lemma, almost surely~$\Theta_0\notin O_N$ for large~$N$, and then, by~\eqref{e.B.xi} and~$N^{-1}\log_3(2^{-p}a_N)\to0$, the lower logarithmic rate of~$\Xs_{0,-N}(p;\xi)$ is at least~$\xi_p$ if~$\xi\cdot\bY_{A_*}\xi>\eta$. As~$\bY_{A_*}=|A_*|^{-1}\Mg(A_*)$, intersecting over~$p\in\mathcal Q$ and rational~$\eta$ gives this on one event for all~$p\in\mathcal Q$ and~$\xi$ with~$\xi\cdot\Mg(A_*)\xi>0$. For real~$p\in(2,\pflat)$ and~$r\in\mathcal Q\cap[2,p)$, the monotonicity in~$r$ of~$(\avsum_Q|\bB_Q\xi|^r)^{1/r}$ bounds the lower logarithmic rate at~$p$ below by~$(p/r)\xi_r$, which tends to~$\xi_p$ as~$r\uparrow p$ by the convexity of~$r\mapsto\xi_r$ on~$[2,p_*]$ (Theorem~\ref{t.B}\textup{(b)}).
+
+\emph{Step 3: the second limit.} With~$c_N\coloneqq c(N+3)^{-12}3^{-\cgamma N}$, the set~$O'_N$ of the families with~$\xi\cdot\bY_Q\xi<c_N|\bB_Q\xi|^2$ for some~$Q$ and~$\xi\in\R^d$ is open, and~$\P[\Theta_\nu\in O'_N]\leq Ce^{-N}$ for~$\nu>0$ by Lemma~\ref{l.zero.diss}, so also for~$\nu=0$ by Step~1; by the Borel--Cantelli lemma, almost surely~$\Theta_0\notin O'_N$ for large~$N$, and then~$\avsum_Q(\xi\cdot\bY_Q\xi)^q\geq c_N^q\,\Xs_{0,-N}(2q;\xi)$ for all~$\xi$ and~$q\geq1$. If~$1\leq q\leq\nf\pflat2$ and~$\xi\cdot\Mg(A_*)\xi>0$, then~$2q\in[2,\pflat]$, and Step~2 at~$2q$ and~$N^{-1}\log_3c_N^q\to-\cgamma q$ bound the lower logarithmic rate of the left side below by~$\xi_{2q}-\cgamma q$, which is~$\mu_q$ by Theorem~\ref{t.B}\textup{(d)}. These events, and that of~\eqref{e.B.quenched}, are the same for all~$p$, $q$,~$\xi$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{t.increments}}\label{ss.zero.increments}
+
+\begin{proof}
+Let~$\mathbb D_*\coloneqq([2,p_*]\cap\mathbb Q)\cup\{2,\pflat,p_*\}$; recall that~$\xi_q<\frac q2$ for~$q\in[2,p_*]$ \eqref{e.ex.short}. By~\eqref{e.ex.fixed}, as in the proof of~Theorem~\ref{t.inc.annealed}\textup{(a)}, \eqref{e.B.xi}, Markov's inequality and the Borel--Cantelli lemma, almost surely, for every~$q\in\mathbb D_*$ and rational~$\epsilon>0$,
+\begin{equation}\label{e.quenched.upper}
+\avsum_{K\in\mathcal C_{-J}(\cu_{-1})}|\bB_K|_{\rm F}^q\leq3^{J(\xi_q+\epsilon)}\qquad\text{for all large }J\,.
+\end{equation}
+We fix a realization with this property and with~\eqref{e.exponents}. For a cell~$K\subseteq D$, the face integral of~$u^0_0[\xi]$ in~Lemmas~\ref{l.ex.inc.upper} and~\ref{l.ex.inc.lower} is~$\bB_K\xi$, by~\eqref{e.A.cells}, and~$|\bB_K\xi|\leq|\bB_K|_{\rm F}$.
+
+(a) If~$q\in\mathbb D_*$, $\xi_q+\epsilon<\frac q2$ and~$r\in[3^{-N-1},3^{-N})$, then~Lemma~\ref{l.ex.inc.upper} and~\eqref{e.quenched.upper} give, for~$N$ large and uniformly in~$\xi$ and~$v$, $\mathscr I^\omega_q(r;\xi,v)\leq C\,r^q3^{N(\xi_q+\epsilon)}$. This is~(a) at the order~$q$. For~$p\in(2,p_*)$ and~$q\in\mathbb D_*\cap(p,p_*)$, Jensen's inequality bounds the lower limit at~$p$ below by~$\frac pq(q-\xi_q)$, which tends to~$p-\xi_p$ as~$q\downarrow p$, by the convexity of~$q\mapsto\xi_q$.
+
+(b) The lower limits are at least~$p-\xi_p$, by the uniformity in~$v$ in the proof of~(a). For the upper limits let~$q\in\mathbb D_*\cap[2,\pflat]$, let~$\xi\cdot\Mg(A_*)\xi>0$, $\delta\in(0,\frac12]$, $\epsilon>0$, $k\coloneqq\lfloor\delta N\rfloor$ and~$n\coloneqq-N-1$, let~$3^n\leq r<3^{n+1}$, and let~$N$ be so large that~$k\geq3$ and~$n+k\leq-2$. We apply~Lemma~\ref{l.ex.inc.lower} to~$u^0_0[\xi]$ at the order~$q$, in the norm of~$L^q(\sigma(dv))$, or of~$L^q$ of the uniform measure on the axes. For~$w\in\R^d$, $\int_{\Sph}|v\cdot w|^q\,d\sigma(v)=\kappa_{d,q}|w|^q$ where~$\kappa_{d,q}\geq d^{-q/2}$ by Jensen's inequality, and~$\frac1d\sum_a|e_a\cdot w|^q\geq d^{-1-q/2}|w|^q$; so, by~\eqref{e.exponents} at the depth~$N+1-k$, the first term on the right is at least~$c\,3^{(N-k)(\xi_q-\epsilon)/q}$ for~$N$ large; by~\eqref{e.quenched.upper}, as~$A_*\subseteq\cu_{-1}$, the second is at most~$C3^{-k(1-1/q)}3^{N(\xi_q+\epsilon)/q}$. The logarithm to the base~$3$ of the ratio of the error bound to the lower bound for the first term is at most
+\begin{equation}\label{e.margin}
+-N\Bigl[\delta\Bigl(1-\frac1q-\frac{\xi_q}q\Bigr)-\frac{2\epsilon}q\Bigr]+C\,,
+\end{equation}
+which tends to~$-\infty$ if~$\epsilon$ is small, depending on~$\delta$ and~$q$. Hence the averages in~(b) are at least~$c\,r^q3^{(1-\delta)N(\xi_q-\epsilon)}$ at the order~$q$, and the upper limits are at most~$q-(1-\delta)(\xi_q-\epsilon)$; let~$\epsilon\downarrow0$, then~$\delta\downarrow0$. For real~$p\in(2,\pflat)$ and~$q\in\mathbb D_*\cap[2,p)$, Jensen's inequality bounds the upper limits at~$p$ by~$\frac pq(q-\xi_q)$; let~$q\uparrow p$.
+\end{proof}

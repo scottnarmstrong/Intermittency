@@ -1,0 +1,29 @@
+{
+  "challenge_module": "QuenchedIntermittencyChallenges.«LAG-L».Challenge",
+  "solution_module": "QuenchedIntermittencyChallenges.«LAG-L».Solution",
+  "theorem_names": [
+    "IntermittencyChallenge.exists_isShellModel",
+    "IntermittencyChallenge.ae_summable_shells",
+    "IntermittencyChallenge.solution_wellPosed",
+    "IntermittencyChallenge.existsUnique_effectiveDiffusivity",
+    "IntermittencyChallenge.existsUnique_diffusion",
+    "IntermittencyChallenge.existsUnique_continuousSolution_of_le_one_div_32",
+    "IntermittencyChallenge.existsUnique_isWiener",
+    "IntermittencyChallenge.existsUnique_isRealWiener",
+    "IntermittencyChallenge.MatrixChaos.existsUnique_tendstoInL2_eulerProductRight",
+    "IntermittencyChallenge.MatrixChaos.exists_isSlBrownian",
+    "IntermittencyChallenge.MatrixChaos.exists_rootedMetricTree_of_isTreeData",
+    "IntermittencyChallenge.MatrixChaos.exists_isEdgeFamily",
+    "IntermittencyChallenge.tendsto_law_path",
+    "IntermittencyChallenge.tendsto_law_mixture",
+    "IntermittencyChallenge.tendsto_refined_similarity_law",
+    "IntermittencyChallenge.tendsto_increments_tree"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,165 @@
+\subsection{Bounded shells}\label{ss.bounded}
+
+In Sections~\ref{ss.bounded}--\ref{ss.b.proof}, $M_0>0$ and the law is as in Theorem~\ref{t.bounded}; it has no Gaussian component of positive strength, as a centred Gaussian variable whose sum with an independent variable is bounded vanishes. We bound the error of one cell, sums of errors over annuli, and the gradient of one cell by these sums; see Section~\ref{s.outline}.
+
+In the rest of this section~$s\coloneqq\nf1{32}$, $\beta\coloneqq3^{-s/2}$, $M\coloneqq1+M_0$, and~$C,c$ (also with indices) depend only on~$d$ and~$\cstar$ unless another dependence is shown; the threshold~$\cgamma_0$ is decreased finitely many times, each time depending only on~$d,\cstar$ and the displayed parameters. By the scaling of the shells and a countable intersection, almost surely, for all~$i\in\Z$,
+\begin{equation}\label{e.b.scaled}
+|\mathbf j_i|+3^i|\nabla\mathbf j_i|+3^{2i}|\nabla^2\mathbf j_i|\leq M_03^{\cgamma i}\qquad\text{on }\R^d\,.
+\end{equation}
+We use~$J(U,p,q;\mathbf a)$, $\mathbf s_*(U;\mathbf a)$, $\mathfrak J(Q;\mathbf a,\sigma)$, $\mathcal E_{s,p,q}$, the weighted errors~$\mathcal E_{\mathcal A}$ and the norm~$\|\mathbf K\|_{(l)}$ of~\cite[Section~5.1 and Lemma~5.3]{AZ}; $\mathcal Q_k(Q)$ is the set of triadic subcubes of scale~$k$ of a cube~$Q$. Recall that~$\mathcal E_{s,2,2}(Q;\mathbf a,\sigma)^2=\sum_{k\leq l}(1-3^{-2s})3^{-2s(l-k)}\avsum_{P\in\mathcal Q_k(Q)}\mathfrak J(P;\mathbf a,\sigma)$ for~$Q$ of scale~$l$, and~$\mathcal E_s$ is the same with maxima in place of averages; $\mathfrak J\leq\mathcal E_s^2$ \cite[Section~5.1]{AZ}.
+
+\begin{lemma}[Change of constant and comparator]\label{l.b.shift}
+Let~$P$ be a cube, $\mathbf b$ a field on~$P$ with symmetric part~$\nu\Id$, $\nu>0$, and bounded skew part, $H$ a constant skew matrix and~$\sigma,\sigma'>0$. Then
+\begin{equation*}
+\mathfrak J(P;\mathbf b+H,\sigma')^{1/2}\leq\Bigl(\frac\sigma{\sigma'}\Bigr)^{1/2}\Bigl(\mathfrak J(P;\mathbf b,\sigma)^{1/2}+\Bigl(\frac{|H|}\sigma+\Bigl|\frac{\sigma'}\sigma-1\Bigr|\Bigr)\bigl(1+\mathfrak J(P;\mathbf b,\sigma)\bigr)^{1/2}\Bigr)\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Since~$\int\nabla\phi\cdot H\nabla v=0$ for~$\phi\in C^\infty_c$, the fields~$\mathbf b$ and~$\mathbf b+H$ have the same solutions, and~$-p\cdot H\nabla v=Hp\cdot\nabla v$; so, by the definition~\cite[(2.3)]{ABK26}, $J(P,p,q;\mathbf b+H)=J(P,p,q+Hp;\mathbf b)$ and~$J(P,p,q;(\mathbf b+H)^t)=J(P,p,q-Hp;\mathbf b^t)$. By~\cite[(2.5)]{ABK26}, $q\mapsto J(P,p,q;\mathbf b)$ is a quadratic function with Hessian~$\mathbf s_*^{-1}$, and it is nonnegative (constants are solutions); hence its square root is the Euclidean norm of an affine function of~$q$, and~$J(P,p,q+h)^{1/2}\leq J(P,p,q)^{1/2}+2^{-1/2}|\mathbf s_*^{-1}|^{1/2}|h|$. By~\cite[(2.41)]{ABK26} the same holds for~$\mathbf b^t$, with the same~$\mathbf s_*$. With~$p=\sigma^{-1/2}e$, $q=\sigma^{1/2}e$, $|e|=1$, \cite[(2.40)]{ABK26} at~$h=0$ gives~$J(P,p,q;\mathbf b)+J(P,p,q;\mathbf b^t)\geq q\cdot\mathbf s_*^{-1}q-2p\cdot q$, so that~$\sigma|\mathbf s_*^{-1}|\leq2(1+\mathfrak J)$ with~$\mathfrak J=\mathfrak J(P;\mathbf b,\sigma)$. Let~$\lambda=\sigma'/\sigma$. Then~$\sigma'^{-1/2}e=\lambda^{-1/2}p$ and~$\sigma'^{1/2}e=\lambda^{1/2}q$, and by~\cite[(2.24)]{ABK26},
+\begin{multline*}
+J(P,\lambda^{-1/2}p,\lambda^{1/2}q\pm\lambda^{-1/2}Hp)^{1/2}\\\leq\lambda^{-1/2}\bigl(J(P,p,q)^{1/2}+2^{-1/2}|\lambda-1|(q\cdot\mathbf s_*^{-1}q)^{1/2}\bigr)+2^{-1/2}\lambda^{-1/2}|\mathbf s_*^{-1}|^{1/2}\sigma^{-1/2}|H|
+\end{multline*}
+for~$\mathbf b$ and for~$\mathbf b^t$. Inserting the bound on~$\mathbf s_*^{-1}$ and taking the maximum over~$e$ and over~$\mathbf b,\mathbf b^t$ gives the lemma.
+\end{proof}
+
+\subsection{The error of one cell}\label{ss.b.cell}
+
+\begin{lemma}[Cell errors]\label{l.b.cell}
+There are~$C_3,C_6,C_7\geq1$ and~$c_2,c_5,c_6,\varepsilon_1\in(0,1]$ such that, for~$\cgamma\leq\cgamma_0(d,\cstar,M_0)$, every~$\nu>0$ and every cube~$Q$ of scale~$n$, with~$\mathcal E(Q)\coloneqq\mathcal E_{s,2,2}(Q;\mathbf a_{n-2},\shom_{n-2})$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\P[\mathcal E(Q)>u]\leq C_3\exp(-c_6u^2/\cgamma)+C_3\exp(-c_6u^{1/2}e^{c_6/\cgamma})$ for every~$u>0$;
+\item for every~$K\in[C_7M,\varepsilon_1\cgamma^{-1/2}]$, with~$L\coloneqq\lfloor K/(C_6M)\rfloor$,
+\begin{equation*}
+\P\bigl[\mathcal E(Q)>K\sqrt\cgamma\bigr]\leq C_3\exp\bigl(-c_2K^23^{dL}\bigr)+2\exp(-c_5/\cgamma)\,.
+\end{equation*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Since~$\mathcal E_{s,2,2}\leq\mathcal E_{s,\infty,2}$, \cite[Lemma~4.6(iii), (4.17)]{SS} with~$s'=\nf1{64}<s$ and the~$3^{2d}$ tiles~$T\in\mathcal Q_{n-2}(Q)$ gives~$\mathcal E(Q)\leq C\max_T\mathcal E_{1/64}(T;\mathbf a_{n-2},\shom_{n-2})$. As~$\nf1{64}\geq8\cgamma$, \cite[Lemma~5.2(a)]{AZ} on each tile gives~$\mathcal E_{1/64}(T;\mathbf a_{n-2},\shom_{n-2})\leq Y_{1,T}+Y_{2,T}$ with~$\P[Y_{1,T}>tC\sqrt\cgamma]\leq e^{-t^2}$ and~$\P[Y_{2,T}>te^{-1/(C\cgamma)}]\leq e^{-t^{1/2}}$ for~$t\geq1$ \cite[Appendix~A]{ABK26}. A union bound gives~(i).
+
+(ii) \emph{Reduction to the levels below~$n-L$.} Let~$L\geq3$ and write~$\mathfrak J(P)\coloneqq\mathfrak J(P;\mathbf a_{n-2},\shom_{n-2})$ and~$A_r\coloneqq\avsum_{P\in\mathcal Q_{n-2-r}(Q)}\mathfrak J(P)$. For~$P$ of scale~$k>n-L$, the maps~$e\mapsto J(P,\sigma^{-1/2}e,\sigma^{1/2}e;\mathbf b)$ are nonnegative quadratic forms, bounded on~$\Sph$ by their traces; with the subadditivity~\cite[(2.15)]{ABK26} down to~$\mathcal Q_{n-L}(P)$ this gives~$\mathfrak J(P)\leq2d\avsum_{P'\in\mathcal Q_{n-L}(P)}\mathfrak J(P')$. The weights of the levels~$k>n-L$ have sum at most one, so
+\begin{equation}\label{e.b.split}
+\mathcal E(Q)^2\leq2d\,A_{L-2}+\sum_{r\geq L-2}3^{-2s(r+2)}A_r\,.
+\end{equation}
+\emph{One subcube.} Let~$r\geq1$, $k=n-2-r$, $P\in\mathcal Q_k(Q)$, $\mathbf K_r\coloneqq\mathbf k_{n-2}-\mathbf k_k$ and~$E_P\coloneqq\mathcal E_s(P;\mathbf a_k,\shom_k)$. By~\eqref{e.b.scaled} and~$\shom_k^{-1}3^{\cgamma k}\leq2\cstar^{-1/2}\sqrt\cgamma$ \cite[(5.2)]{AZ}, with~$\sigma=\shom_k$ on~$U=P$,
+\begin{equation*}
+\|\mathbf K_r\|_{(k)}\leq CM_0\sqrt\cgamma\,,\qquad\shom_k^{-1}|(\mathbf K_r)_P|\leq2\cstar^{-1/2}M_0\,r\,3^{\cgamma r}\sqrt\cgamma\,,
+\end{equation*}
+and by~\cite[(7.3)]{AZ}, $\vartheta_r\coloneqq|\shom_{n-2}/\shom_k-1|\leq C\cgamma(r+|\log\cgamma|^2)3^{\cgamma r}$. Take~$\cgamma_0$ so small that~$CM_0\sqrt\cgamma\leq1$ and~$\cgamma|\log\cgamma|^2\leq\sqrt\cgamma$. By~\cite[Lemma~5.3(b.1)]{AZ} (with~$U=G=P$, $l=k$, the triadic subcubes of~$P$ with the weights of~$\mathcal E_s$) and~$\mathfrak J\leq\mathcal E_s^2$, $\mathfrak J(P;\mathbf a_k+\mathbf K_r-(\mathbf K_r)_P,\shom_k)^{1/2}\leq C(1+E_P)^2(E_P+M_0\sqrt\cgamma)$. Lemma~\ref{l.b.shift} with~$H=(\mathbf K_r)_P$, $\sigma=\shom_k$, $\sigma'=\shom_{n-2}$ and~$\shom_k\leq2\shom_{n-2}$ \cite[(5.2)]{AZ} then gives, with~$r_1\coloneqq\lfloor(M\sqrt\cgamma)^{-1}\rfloor$ and~$r_{\max}\coloneqq\lfloor\cgamma^{-1}\rfloor$,
+\begin{equation}\label{e.b.cases}
+\mathfrak J(P)\leq\begin{cases}
+C_5E_P^2+C_5M^2(r+1)^2\cgamma & \text{if }E_P\leq1,\ r\leq r_1,\\
+CM^2\cgamma^{-1} & \text{if }E_P\leq1,\ r_1<r\leq r_{\max},\\
+CM^2\cgamma^{-1}E_P^6 & \text{if }E_P>1,\ r\leq r_{\max},\\
+CM^2r^23^{2\cgamma r}(1+E_P)^6 & \text{if }r>r_{\max}.
+\end{cases}
+\end{equation}
+In the first case~$\cgamma r\leq1$, so~$3^{\cgamma r}\leq3$ and~$|H|/\sigma+\vartheta_r\leq CM(r+1)\sqrt\cgamma$; in the second and third,~$3^{\cgamma r}\leq3$, $|H|/\sigma\leq CM\cgamma^{-1/2}$ and~$\vartheta_r\leq C$; in the last, $|H|/\sigma+\vartheta_r\leq CMr3^{\cgamma r}$.
+
+\emph{A subcritical exponential moment.} By~\cite[Lemma~5.2(a)]{AZ} ($s\geq8\cgamma$), $E_P\leq Y_1+Y_2$ with~$\P[Y_1>tC_0\sqrt\cgamma]\leq e^{-t^2}$, $\P[Y_2>te^{-1/(C_0\cgamma)}]\leq e^{-t^{1/2}}$ ($t\geq1$). This is a bound on tails and gives no exponential moment at the critical parameter, so we take~$\lambda_0\coloneqq(16C_0^2)^{-1}$. Let~$\widetilde Y_P\coloneqq\cgamma^{-1}E_P^2\indc_{\{E_P\leq1\}}\leq2\cgamma^{-1}(Y_1^+)^2+2\cgamma^{-1}\min\{1,Y_2^+\}^2$. With~$U\coloneqq(Y_1^+/(C_0\sqrt\cgamma))^2$, $\P[U>t]\leq e^{-t}$ for~$t\geq1$, so~$\E e^{U/4}\leq e^{1/4}+\frac14\int_1^\infty e^{-3t/4}\,dt<2$; splitting at~$\{Y_2\leq\sqrt\cgamma\}$, $\E\exp(4\lambda_0\cgamma^{-1}\min\{1,Y_2^+\}^2)\leq e^{1/4}+\exp(4\lambda_0/\cgamma-\cgamma^{1/4}e^{1/(2C_0\cgamma)})\leq3$ for small~$\cgamma$. By the Cauchy--Schwarz inequality, $\E e^{\lambda_0\widetilde Y_P}\leq\sqrt6<3$.
+
+\emph{Independence and Chernoff's bound.} Let~$D_0\coloneqq\lceil\sqrt d\rceil+2$ and~$L\geq L_0(d)\coloneqq\max\{3,\lceil\log_3(2D_0)\rceil\}$. Colour the cubes of~$\mathcal Q_k(Q)$ by their centres modulo~$D_03^k$; two cubes of one colour are at distance at least~$(D_0-1)3^k>\sqrt d\,3^k$, and~$\widetilde Y_P$ is measurable with respect to the restrictions to~$P$ of the shells of index at most~$k$ \cite[Lemma~5.1(c)]{AZ}. By~\cite[Lemma~5.1(a)]{AZ} the~$\widetilde Y_P$ of one colour are independent, and each colour has at least~$c_d3^{d(r+2)}$ cubes when~$r+2\geq L$. Since~$Y_r\coloneqq\avsum_{P\in\mathcal Q_k(Q)}\widetilde Y_P$ is a convex combination of the averages over the colours, Chernoff's bound gives, for~$t\geq t_0\coloneqq2\log3/\lambda_0$,
+\begin{equation}\label{e.b.chernoff}
+\P[Y_r>t]\leq D_0^d\exp\bigl(-c_13^{d(r+2)}t\bigr)\,,\qquad c_1\coloneqq\tfrac12c_d\lambda_0\,.
+\end{equation}
+\emph{Conclusion.} Let~$C_6\coloneqq\max\{4\sqrt{C_5'},2\}$, where~$C_5'$ is such that the deterministic terms of the first case of~\eqref{e.b.cases} contribute at most~$C_5'M^2L^2\cgamma$ to~\eqref{e.b.split}, and~$\varepsilon_1\coloneqq\nf12$; decrease~$\cgamma_0(d,\cstar,M_0)$ so that~$M\sqrt{\cgamma_0}\leq\nf12$, hence~$r_1\geq2$, and choose~$C_7\geq\max\{C_6L_0,2C_6\}$ so large that~$K\geq C_7M$ implies~$L\geq L_0$ and~$K^2(1-3^{-s})/(8dC_5)\geq t_0$. For~$K\in[C_7M,\varepsilon_1\cgamma^{-1/2}]$ we have~$L\leq r_1$, and we split the right side of~\eqref{e.b.split} into five parts. The deterministic part of the first case is at most~$C_5'M^2L^2\cgamma\leq K^2\cgamma/16$. The random part of the first case at the top level~$r=L-2$ exceeds~$K^2\cgamma/4$ only if~$Y_{L-2}>K^2/(8dC_5)$, and the sum over~$L-2\leq r\leq r_1$ exceeds~$K^2\cgamma/8$ only if~$Y_r>t_r\coloneqq(1-3^{-s})3^{s(r+L+2)}K^2/(8C_5)$ for some~$r$, since~$\sum_{r\geq L-2}(1-3^{-s})3^{-s(r-L+2)}=1$; by~\eqref{e.b.chernoff} these have probability at most~$C\exp(-cK^23^{dL})$. The second case contributes at most~$CM^2\cgamma^{-1}3^{-2sr_1}\leq K^2\cgamma/8$ for small~$\cgamma$, as~$r_1\geq(2M\sqrt\cgamma)^{-1}$. The third and fourth cases form a variable~$R$ with~$\E R\leq CM^2\cgamma^{-1}e^{-c/\cgamma}$: indeed~$\E E_P^{12}\leq C$ \cite[Lemma~5.2(b)]{AZ} and~$\P[E_P>1]\leq2e\,e^{-c/\cgamma}$ give~$\E[E_P^6\indc_{\{E_P>1\}}]\leq Ce^{-c/\cgamma}$, and~$3^{-2sr}3^{2\cgamma r}\leq3^{-3r/64}$ for~$\cgamma\leq\nf1{128}$, so~$\sum_{r>r_{\max}}r^23^{-3r/64}\leq Ce^{-c/\cgamma}$. By Markov's inequality, $\P[R>K^2\cgamma/4]\leq CM^2\cgamma^{-2}e^{-c/\cgamma}\leq2e^{-c_5/\cgamma}$ for small~$\cgamma$. As~$\frac1{16}+\frac14+\frac18+\frac18+\frac14<1$, (ii) follows.
+\end{proof}
+
+\subsection{Annular sums}\label{ss.b.annuli}
+
+For~$\iota\in\Z$ and~$z\in\R^d$ let
+\begin{equation}\label{e.b.W}
+W_\iota(z)\coloneqq\sum_{n<\iota}\beta^{\iota-n}\max\Bigl\{\mathcal E\bigl(z+y+\cu_n\bigr):y\in3^n\Z^d\cap(\cu_\iota\setminus\cu_{\iota-1})\Bigr\}\,,
+\end{equation}
+with~$\mathcal E(\cdot)$ as in Lemma~\ref{l.b.cell}, and~$W_\iota\coloneqq W_\iota(0)$. By~\cite[Lemma~5.1(b)]{AZ} the family~$(W_\iota(z))_\iota$ has the law of~$(W_\iota)_\iota$.
+
+\begin{lemma}[Annuli]\label{l.b.annuli}
+There are~$C_8,C_{10}\geq1$ and~$c_4,c_5',c_7\in(0,1]$ such that, for~$\cgamma\leq\cgamma_0(d,\cstar,M_0)$ and every~$\iota\in\Z$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\P[W_\iota>K\sqrt\cgamma]\leq C_{10}\exp(-c_4K^23^{c_5'K/M})+C_{10}e^{-c_7/\cgamma}$ for~$K\in[C_8M,\varepsilon_1\cgamma^{-1/2}]$;
+\item $\P[W_\iota>u]\leq C_{10}\exp(-c_7u^2/\cgamma)+C_{10}\exp(-c_7u^{1/2}e^{c_7/\cgamma})$ for~$u\geq\varepsilon_1$;
+\item $\|W_\iota\|_{L^2(\P)}\leq C\sqrt\cgamma$;
+\item with~$r(d)\coloneqq\lceil\log_3(9\sqrt d+6)\rceil$, the variables~$W_{\iota_1},\dots,W_{\iota_k}$ are independent whenever~$\iota_{a+1}-\iota_a\geq r(d)$ for all~$a$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i)--(ii) Let~$c_0'\coloneqq1-3^{-s/4}$. If~$W_\iota>K\sqrt\cgamma$, then for some~$j\geq1$ some cell~$y+\cu_{\iota-j}$ of the annulus has~$\mathcal E>K_j\sqrt\cgamma$, $K_j\coloneqq c_0'3^{s(j-1)/4}K$, since~$\beta^jK_j\leq c_0'3^{-s(j-1)/4}K$ and these numbers sum to~$K$; there are at most~$3^{dj}$ such cells. Let~$C_8\geq C_7/c_0'$. If~$K_j\leq\varepsilon_1\cgamma^{-1/2}$, Lemma~\ref{l.b.cell}(ii) applies with~$L_j\geq K_j/(2C_6M)$, and~$K_j^23^{dL_j}\geq(c_0')^23^{s(j-1)/2}K^23^{c_5'K/M}$ with~$c_5'\coloneqq\min\{1,dc_0'/(2C_6)\}$; for~$C_8$ large, half of this exponent absorbs~$dj\log3+j$, and the sum over~$j$ is at most~$C\exp(-c_4K^23^{c_5'K/M})$. The terms~$2e^{-c_5/\cgamma}$ occur only for~$3^{s(j-1)/4}\leq\cgamma^{-1/2}/c_0'$, that is, for at most~$C|\log\cgamma|$ indices with~$3^{dj}\leq C\cgamma^{-64d}$, and sum to at most~$Ce^{-c_5/(2\cgamma)}$. If~$u_j\coloneqq K_j\sqrt\cgamma>\varepsilon_1$, Lemma~\ref{l.b.cell}(i) applies; half of each exponent absorbs~$dj\log3+j$ for small~$\cgamma$, as~$u_j^2/\cgamma\geq\max\{\varepsilon_1^2/\cgamma,(c_0')^23^{s(j-1)/2}K^2\}$ and, with~$j_*\leq C|\log\cgamma|$ the first such index, $u_j^{1/2}e^{c_6/\cgamma}\geq\varepsilon_1^{1/2}3^{s(j-j_*)/8}e^{c_6/\cgamma}$. This proves~(i), and the same argument with~$u_j\coloneqq c_0'3^{s(j-1)/4}u\geq c_0'\varepsilon_1$ proves~(ii).
+
+(iii) By Lemma~\ref{l.b.cell}(i) and integration of the tail, $\|\mathcal E(y+\cu_n)\|_{L^t(\P)}\leq C(\sqrt{\cgamma t}+e^{-c/\cgamma}t^2)$ for~$t\geq2$. A maximum of at most~$3^{dj}$ variables costs the factor~$3^{dj/t}\leq e$ in~$L^t$ for~$t=\max\{2,dj\log3\}$. Hence the~$j$-th term of~$W_\iota$ has~$L^2$ norm at most~$C\beta^j((1+j)\sqrt\cgamma+(1+j)^2e^{-c/\cgamma})$, and the sum over~$j$ is at most~$C\sqrt\cgamma$.
+
+(iv) If~$n=\iota-1$, the points~$y\in3^{\iota-1}\Z^d\cap(\cu_\iota\setminus\cu_{\iota-1})$ have~$|y|_\infty=3^{\iota-1}$; if~$n\leq\iota-2$, then~$\frac123^{\iota-1}\leq|y|_\infty<\frac123^\iota$ and~$\frac123^n\leq\frac163^{\iota-1}$. In both cases~$y+\overline{\cu}_n\subseteq\mathcal R_\iota\coloneqq\{\frac193^\iota\leq|x|_\infty\leq\frac233^\iota\}$. As the cutoff~$n-2\leq\iota-3$, $W_\iota$ is measurable with respect to the restrictions to~$\mathcal R_\iota$ of the shells of index at most~$\iota-3$ \cite[Lemma~5.1(c)]{AZ}. Let~$U_a\coloneqq\bigcup_{b'\leq a}\mathcal R_{\iota_{b'}}$ and~$U_a'\coloneqq\bigcup_{b'>a}\mathcal R_{\iota_{b'}}$. For~$x\in U_a$ and~$x'\in U_a'$, $|x'|_\infty\geq\frac193^{r(d)}3^{\iota_a}\geq(\sqrt d+\frac23)3^{\iota_a}$, so~$|x'-x|\geq\sqrt d\,3^{\iota_a}$. By~\cite[Lemma~5.1(a)]{AZ} and the independence of the shells, the restrictions to~$U_a$ of the shells of index at most~$\iota_a-3$ are independent of their restrictions to~$U_a'$ jointly with all shells of index larger than~$\iota_a-3$. The first family determines~$W_{\iota_1},\dots,W_{\iota_a}$ and the second determines~$W_{\iota_{a+1}},\dots,W_{\iota_k}$; induction on~$a$ gives~(iv).
+\end{proof}
+
+\subsection{One cell}\label{ss.b.one}
+
+\begin{lemma}[Gradient of one cell]\label{l.b.one}
+There are a constant~$C_d$, depending only on~$d$, and constants~$M_*,C_2,C_*',c_*'$ such that the following holds for~$\cgamma\leq\cgamma_0(d,\cstar,M_0)$. Let~$\nu>0$, $n\in\Z$, $m\geq n+4$, $Q=z+\cu_n\in\mathcal C_n(\cu_{m-2})$ and~$N'\coloneqq m-n-2$. There are random variables~$Z_Q\geq1$, $|\mathcal B_z|\in\{1,\dots,N'+1\}$ and~$\varepsilon_j\geq0$, $n+2\leq j\leq m-1$, with
+\begin{gather}
+|\bB_Qe_1|\leq C_dZ_Q\exp\Bigl(C_d|\mathcal B_z|+C_d\sum_{j=n+2}^{m-1}\varepsilon_j\Bigr)\,,\label{e.b.one}\\
+\E Z_Q^q\leq C(q)\quad(q\geq1)\,,\qquad\P\bigl[|\mathcal B_z|-1\geq\theta N'\bigr]\leq6\exp\bigl(-c_*'\theta N'/(2\cgamma)\bigr)\quad(\theta\in[C_*'\cgamma,1])\,,\label{e.b.Zbad}\\
+\varepsilon_j\leq\min\Bigl\{M_*,\,C_2M\sqrt\cgamma+C_2\sum_{\iota\leq j}\beta^{j-\iota}W_\iota(z)\Bigr\}\,.\label{e.b.eps}
+\end{gather}
+\end{lemma}
+
+\begin{proof}
+\emph{The cell and the oscillation.} Let~$u\coloneqq u_m[e_1]$ and~$\widehat Q\coloneqq z+\cu_{n+2}\subseteq\cu_m$. Put~$Z_1\coloneqq1+\mathcal E_s(Q;\mathbf a_m-(\mathbf k_m-\mathbf k_n)_Q,\shom_n)$, $Z_2\coloneqq1+\mathcal E_s(\widehat Q;\mathbf a_m-(\mathbf k_m-\mathbf k_{n+2})_{\widehat Q},\shom_{n+2})$ and~$Z_Q\coloneqq Z_1Z_2^2$. By~Lemma~\ref{l.ex.coef}\textup{(b)}, \eqref{e.ex.mean} on~$Q$ and~\eqref{e.ex.cacc} on~$\widehat Q$ with~$T'=Q$ (a deterministic statement), and~$\shom_{n+2}\leq6\shom_n$ \cite[(5.2)]{AZ},
+\begin{equation*}
+|\bB_Qe_1|=|(\nabla u)_Q|\leq\sqrt2Z_1\shom_n^{-1/2}\bigl(\nu\|\nabla u\|^2_{\ULtwo(Q)}\bigr)^{1/2}\leq CZ_QM(\widehat Q;u)\,.
+\end{equation*}
+For the moments, \cite[Lemma~5.3(b.1)]{AZ} with~$U=G=Q$ and all its triadic subcubes weighted as in~$\mathcal E_s$, with the deterministic bound~$\|\mathbf k_m-\mathbf k_n\|_{(n)}\leq CM_0\sqrt\cgamma\leq1$ from~\eqref{e.b.scaled}, gives~$Z_1\leq1+C(2+E)^3$ with~$E=\mathcal E_s(Q;\mathbf a_n,\shom_n)$, whose moments of every order are bounded by~\cite[Lemma~5.2(a)]{AZ}; likewise for~$Z_2$. This avoids the standing assumptions of~Section~\ref{s.exponents}.
+
+\emph{Excess decay.} Let~$s_0=\nf14$, let~$C_{\rm L}$ and~$k_0$ be the constants of~\cite[Lemma~4.11]{ABK26} and~$\theta\coloneqq3^{-1/4}$. Fix~$k_1\geq k_0$ with~$3^{k_1/4}\geq2C_{\rm L}$, so that~$C_{\rm L}3^{-k_1/2}\leq\theta^{k_1}/2$ and~$\theta^{k_1}<\nf35$, and then~$\delta\leq\min\{\nf12,C_{\rm L}^{-1}s_0^6\}$ with~$C_{\rm L}3^{(1+d/2)k_1}s_0^{-3}\delta^{1/2}\leq\theta^{k_1}/2$; put~$\varepsilon_0\coloneqq s_0\delta^{1/2}/8$, so that~$s=s_0/8$. These depend only on~$d$. Decrease~$\cgamma_0$ so that~$s_0\geq64\cgamma$, $\cgamma\leq C^{-1}\cstar^{10}$ and~$\cgamma|\log\cgamma|^2\leq C^{-1}\cstar^2s_0^{5/2}\delta^{1/2}$. Let~$U_j\coloneqq(z+\cu_j)\cap\cu_m$; then~$U_j=z+\cu_j$ for~$j\leq m-1$ and~$U_{n+2}=\widehat Q$, and~$z+\cu_{j-2}\subseteq U_j\subseteq z+\cu_j$ for all~$j\leq m$. Let~$\mathcal B_z$ consist of~$m$ and of the~$j\in[n+2,m-1]$ at which the good event~$\mathcal G(j,z;s,\varepsilon_0)$ of~\cite[Definition~4.1]{ABK26} fails, and for good~$j$ let~$\varepsilon_j\coloneqq C_{\rm L}3^{(1+d/2)k_1}s_0^{-7}\mathcal E_{s,\infty,2}(z+\cu_j;\mathbf a_m-(\mathbf k_m-\mathbf k_j)_{z+\cu_j},\shom_j)$, and~$\varepsilon_j\coloneqq0$ otherwise. As~$z\in\cu_{m-1}$ and the forcing is zero, \cite[Lemma~4.11, (4.49)]{ABK26} gives~$E(u,U_{j-k_1})\leq\theta^{k_1}E(u,U_j)+\varepsilon_j|\nabla\ell(u,U_j)|$ for~$j\in[n+2,m]\setminus\mathcal B_z$. By~\cite[Lemma~4.13, (4.51)]{ABK26} and the maximum principle~$|u|\leq\frac123^m$, $M(\widehat Q;u)\leq\exp(C(k_1+1)(|\mathcal B_z|+1)+C\sum_j\varepsilon_j)$. This proves~\eqref{e.b.one}.
+
+\emph{Bad scales.} By~\cite[Proposition~4.3]{ABK26} with~$s$ and~$\varepsilon_0$, and the translation invariance~\cite[Lemma~5.1(b)]{AZ}, \eqref{e.b.Zbad} holds for~$\theta\in[C_*'\cgamma,\nf12]$ without the factor~$\nf12$ in the exponent, for~$\cgamma$ small; for~$\theta\in(\nf12,1]$ we use the bound at~$\theta=\nf12$.
+
+\emph{The coefficients.} On~$\mathcal G(j,z;s,\varepsilon_0)$, \cite[Proposition~4.2, (4.3)]{ABK26} (valid as~$\cgamma|\log\cgamma|^2\leq s^{3/2}\cstar^2\varepsilon_0$ for small~$\cgamma$) gives~$\varepsilon_j\leq M_*$, a constant depending only on~$d$. Since~$s\varepsilon_0\leq1$, the good event is contained in~$\mathcal G_0(j)\cap\mathcal G_1(j;s,\cstar^{1/2}\cgamma^{-1/2})$ (translated to~$z$), where~\cite[(4.2)]{ABK26} holds. We take square roots in~\cite[(4.2)]{ABK26}, use~$(\sum a_i^2)^{1/2}\leq\sum a_i$ on its first term, which gives~$C\sum_{\iota\leq j}\beta^{j-\iota}W_\iota(z)$, and bound its last two terms by~\eqref{e.b.scaled}: for~$k\geq j$, $3^{(2-\cgamma)j}\|\nabla\mathbf j_k\|_{\underline W^{1,\infty}}\leq2M_03^{-(1-\cgamma)(k-j)}$, and for~$k\leq j$, $3^{(2-\cgamma)k}\|\mathbf j_k\|_{\underline W^{2,\infty}}\leq3M_0$, so that these terms are at most~$CM_0\sqrt\cgamma$; the term~$C\cgamma|\log\cgamma|^2$ is at most~$C\sqrt\cgamma$. This gives~\eqref{e.b.eps}.
+\end{proof}
+
+\subsection{Proofs of Theorem~\ref{t.bounded} and Corollary~\ref{c.bounded}}\label{ss.b.proof}
+
+Let~$\nu>0$, $n\in\Z$, $m\geq n+4$, $Q=z+\cu_n\in\mathcal C_n(\cu_{m-2})$ and~$N'=m-n-2$. By~\eqref{e.b.one} and H\"older's inequality,
+\begin{equation}\label{e.b.holder}
+\E|\bB_Qe_1|^p\leq C_d^p\bigl(\E Z_Q^{3p}\bigr)^{1/3}\bigl(\E e^{3C_dp|\mathcal B_z|}\bigr)^{1/3}\Bigl(\E\exp\Bigl(3C_dp\sum_{j=n+2}^{m-1}\varepsilon_j\Bigr)\Bigr)^{1/3}\,.
+\end{equation}
+The first factor is at most~$C(p)$. \emph{Second factor.} Let~$q_0\coloneqq3C_dp=3C_d\Lambda\cgamma^{-1/2}$ and assume~$\cgamma\leq(c_*'/(12C_d\Lambda))^2$, so that~$q_0\leq c_*'/(4\cgamma)$. Integrating~\eqref{e.b.Zbad},
+\begin{equation*}
+\E e^{q_0(|\mathcal B_z|-1)}\leq e^{q_0C_*'\cgamma N'}+\int_{C_*'\cgamma}^1q_0N'e^{q_0\theta N'}\,6e^{-c_*'\theta N'/(2\cgamma)}\,d\theta\leq7\,e^{3C_dC_*'\Lambda\sqrt\cgamma\,N'}\,.
+\end{equation*}
+\emph{Third factor: reduction to annuli.} By~\eqref{e.b.eps} and the inequality~$\min\{M_*,B+\sum_ix_i\}\leq B+\sum_i\min\{M_*,x_i\}$ for nonnegative numbers, after exchanging the sums,
+\begin{equation}\label{e.b.sumeps}
+\sum_{j=n+2}^{m-1}\varepsilon_j\leq C_2M\sqrt\cgamma\,N'+\sum_{\iota=n+2}^{m-1}F\bigl(W_\iota(z)\bigr)+\sum_{r\geq1}F\bigl(\beta^rW_{n+2-r}(z)\bigr)\,,
+\end{equation}
+where~$F(w)\coloneqq\sum_{l\geq0}\min\{M_*,C_2\beta^lw\}$. Counting the~$l$ with~$C_2\beta^lw\geq M_*$ gives~$F(w)\leq C_4\min\{w,1+\log_+(w/\varepsilon_1)\}$; also~$F$ is nondecreasing and~$F(\beta^rw)\leq C_4\beta^rw$. Let~$\alpha\coloneqq3r(d)C_dp$. Group the indices~$\iota$ by their residues modulo~$r(d)$. By H\"older's inequality over the~$r(d)$ residues, Lemma~\ref{l.b.annuli}(iv) within each residue, monotone convergence for the infinite sums, and the equality in law of~$(W_\iota(z))_\iota$ and~$(W_\iota(0))_\iota$,
+\begin{equation}\label{e.b.product}
+\E\exp\Bigl(3C_dp\sum_\iota X_\iota\Bigr)\leq\Bigl(\prod_{\iota=n+2}^{m-1}\E e^{\alpha F(W_\iota)}\prod_{r\geq1}\E e^{\alpha F(\beta^rW_{n+2-r})}\Bigr)^{1/r(d)}\,,
+\end{equation}
+where~$X_\iota$ is the summand of index~$\iota$ in~\eqref{e.b.sumeps}.
+
+\emph{The interior factors.} We show that
+\begin{equation}\label{e.b.B}
+\sup_{\iota\in\Z}\E e^{2\alpha F(W_\iota)}\leq\exp\bigl(C_{12}M\Lambda\log(2+\Lambda)\bigr)\,.
+\end{equation}
+Let~$c_\alpha\coloneqq6r(d)C_dC_4$, so that~$2\alpha C_4w=c_\alpha\Lambda w/\sqrt\cgamma$. Let~$K_0\coloneqq C_9M\log(2+\Lambda)$, with~$C_9\geq\max\{C_8,2c_\alpha\}/\log2$ so large that~$c_5'C_9\log3\geq2+\log_2(2/c_4)$; then~$K\geq K_0$ implies~$c_4K^23^{c_5'K/M}\geq2K^2(2+\Lambda)^2\geq2c_\alpha\Lambda K+K^2$. Decrease~$\cgamma_0$ (depending on~$\Lambda$) so that~$K_0\sqrt\cgamma\leq\varepsilon_1$. On~$\{W_\iota\leq K_0\sqrt\cgamma\}$, $2\alpha F(W_\iota)\leq c_\alpha\Lambda K_0$. On~$\{K_0\sqrt\cgamma<W_\iota\leq\varepsilon_1\}$, Lemma~\ref{l.b.annuli}(i) and integration by parts give at most
+\begin{equation*}
+e^{c_\alpha\Lambda K_0}+\int_{K_0}^{\varepsilon_1\cgamma^{-1/2}}C_{10}c_\alpha\Lambda e^{c_\alpha\Lambda K}\bigl(e^{-2c_\alpha\Lambda K-K^2}+e^{-c_7/\cgamma}\bigr)\,dK\leq e^{c_\alpha\Lambda K_0}+C_{10}+C_{10}e^{c_\alpha\Lambda\varepsilon_1\cgamma^{-1/2}-c_7/\cgamma}\,,
+\end{equation*}
+and the last term is at most one for small~$\cgamma$. On~$\{W_\iota>\varepsilon_1\}$, $e^{2\alpha F(W_\iota)}\leq e^{q}(W_\iota/\varepsilon_1)^{q}$ with~$q\coloneqq c_\alpha\Lambda\cgamma^{-1/2}$. Let~$A\coloneqq c_7\varepsilon_1^2/(2\cgamma)$ and~$B\coloneqq\frac12c_7\varepsilon_1^{1/2}e^{c_7/\cgamma}$. By Lemma~\ref{l.b.annuli}(ii), $\E[(W_\iota/\varepsilon_1)^q\indc_{\{W_\iota>\varepsilon_1\}}]\leq\P[W_\iota>\varepsilon_1]+\int_1^\infty qt^{q-1}C_{10}(e^{-2At^2}+e^{-2Bt^{1/2}})\,dt$. For small~$\cgamma$ (depending on~$\Lambda$) we have~$q\leq2eA$ and~$2q\leq eB$, so~$t^qe^{-At^2}\leq1$ and~$t^qe^{-Bt^{1/2}}\leq1$ for~$t\geq1$, and the integral is at most~$C_{10}q(e^{-A}/(2A)+2e^{-B}/B)$; as~$q=O(\cgamma^{-1/2})$ and~$A,B\geq c/\cgamma$, this region contributes at most one. This proves~\eqref{e.b.B}.
+
+\emph{The boundary factors.} For~$r\geq1$ and~$W\coloneqq W_{n+2-r}$, $e^x-1\leq xe^x$, $F(\beta^rW)\leq C_4\beta^rW$, $F(\beta^rW)\leq F(W)$ and the Cauchy--Schwarz inequality give
+\begin{equation*}
+\log\E e^{\alpha F(\beta^rW)}\leq\E\bigl[\alpha C_4\beta^rW\,e^{\alpha F(W)}\bigr]\leq\alpha C_4\beta^r\|W\|_{L^2(\P)}\bigl(\E e^{2\alpha F(W)}\bigr)^{1/2}\leq C\Lambda \beta^re^{C_{12}M\Lambda\log(2+\Lambda)/2}\,,
+\end{equation*}
+by Lemma~\ref{l.b.annuli}(iii) and~\eqref{e.b.B}. The sum over~$r\geq1$ is a constant~$C''$ depending only on~$d,\cstar,M_0,\Lambda$; it does not grow with the depth.
+
+\emph{Conclusion.} By~\eqref{e.b.sumeps}--\eqref{e.b.B}, the third factor in~\eqref{e.b.holder} is at most~$\exp(C_dC_2M\Lambda N'+\frac13C''+\frac13C_{12}M\Lambda\log(2+\Lambda)N')$. Together with the second factor, $\E|\bB_Qe_1|^p\leq C'\exp(CM\Lambda\log(2+\Lambda)(m-n))$ with~$C'$ depending only on the data, $M_0$, $\Lambda$ and~$\cgamma$. Averaging over~$Q$ and~\eqref{e.spatial.directions}, $\cS_p(m;n)\leq d^{p/2}\E\Xs_{m,n}(p;e_1)$, give, for~$\cgamma\leq\cgamma_0$ and every~$m\geq n+4$,
+\begin{equation}\label{e.b.main}
+\cS_p(m;n)\leq C'\,3^{C(1+M_0)\Lambda\log(2+\Lambda)\,(m-n)}\,,
+\end{equation}
+where~$\cgamma_0\leq\min\{\cgamma_A,\nf1{512},\Lambda^2/4,(c_*'/(12C_d\Lambda))^2\}$ also satisfies the conditions above. The first bound of~\eqref{e.bounded} follows. For the second, fix~$N\geq4$ and apply~\eqref{e.b.main} with~$m=0$, $n=-N$; as~$\nu\downarrow0$, $\cS_p(0;-N)\to\cS^0_p(N)$, by the convergence in~$L^p(\P)$ of the finitely many cell matrices, Theorem~\ref{t.A}\textup{(b)} (here~$\cgamma\leq\cgamma_A$). The limit~$N\to\infty$ is taken last.\qed
+
+\begin{proof}[Proof of Corollary~\ref{c.bounded}]
+Suppose that~$a,b,\Lambda_*$ exist. Choose~$\Lambda\geq\max\{1,\Lambda_*\}$ with~$a\Lambda^2-b>C(1+M_0)\Lambda\log(2+\Lambda)$, $C$ as in Theorem~\ref{t.bounded}, and~$\cgamma\leq\min\{\cgamma_0,\cgamma_0'\}$ for this~$\Lambda$. Fix~$\nu>0$; as~$\varrho_{n+2}=\nu^2\cgamma/(\cstar3^{2\cgamma(n+2)})\to0$ when~$n\to\infty$, there is~$n$ with~$\varrho_{n+2}\leq1/h$. Then~\eqref{e.sep.annealed} puts the lower limit above the upper limit in~\eqref{e.bounded}, a contradiction; likewise~\eqref{e.sep.inviscid} at zero viscosity.
+\end{proof}

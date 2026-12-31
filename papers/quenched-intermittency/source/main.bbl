@@ -1,0 +1,76 @@
+\providecommand{\noopsort}[1]{}
+\begin{thebibliography}{ABK26b}
+
+\bibitem[ABK26a]{ABK26}
+Scott Armstrong, Ahmed {Bou-Rabee}, and Tuomo Kuusi.
+\newblock {\noopsort{a}}{S}uperdiffusion and anomalous regularization in
+  self-similar random incompressible flows, 2026.
+\newblock arXiv:2601.22142v2.
+
+\bibitem[ABK26b]{SS}
+Scott Armstrong, Ahmed {Bou-Rabee}, and Tuomo Kuusi.
+\newblock Spontaneous stochasticity and anomalous dissipation in self-similar
+  random incompressible flows, 2026.
+\newblock Preprint. Available at
+  \url{https://github.com/scottnarmstrong/SpontaneousStochasticity}.
+
+\bibitem[AI26a]{AZ2}
+{AI agents, directed by S.~Armstrong and S.~Zahedi. \newblock Lagrangian
+  intermittency and refined similarity in self-similar random incompressible
+  flows}, 2026.
+\newblock Preprint, draft of 31~December 2026.
+
+\bibitem[AI26b]{AZ4}
+{AI agents, directed by S.~Armstrong and S.~Zahedi. \newblock Non-symmetric
+  matrix multiplicative chaos and isotropic stochastic flows}, 2026.
+\newblock Preprint, version of 12~December 2026.
+
+\bibitem[AZ26a]{AZ}
+Scott Armstrong and Shayan Zahedi.
+\newblock Anomalous scaling of structure functions in self-similar random
+  incompressible flows, 2026.
+\newblock Preprint, version of 11~December 2026.
+
+\bibitem[AZ26b]{AZ3}
+Scott Armstrong and Shayan Zahedi.
+\newblock The intermittent field of a self-similar random incompressible flow,
+  2026.
+\newblock Preprint, draft of 31~December 2026.
+
+\bibitem[BM13]{BM13}
+V.~I. Bogachev and I.~I. Malofeev.
+\newblock On the absolute continuity of the distributions of smooth functions
+  on infinite-dimensional spaces with measures.
+\newblock \url{https://sfb701.math.uni-bielefeld.de/preprints/sfb13034.pdf},
+  2013.
+\newblock Preprint 13034, SFB 701, Universit\"at Bielefeld.
+
+\bibitem[Bog98]{Bo98}
+V.~I. Bogachev.
+\newblock {\em Gaussian Measures}, volume~62 of {\em Mathematical Surveys and
+  Monographs}.
+\newblock American Mathematical Society, Providence, RI, 1998.
+
+\bibitem[DR00]{DR00}
+Jean Duchon and Raoul Robert.
+\newblock Inertial energy dissipation for weak solutions of incompressible
+  {E}uler and {N}avier--{S}tokes equations.
+\newblock {\em Nonlinearity}, 13(1):249--255, 2000.
+
+\bibitem[GT01]{GT01}
+David Gilbarg and Neil~S. Trudinger.
+\newblock {\em Elliptic Partial Differential Equations of Second Order}.
+\newblock Classics in Mathematics. Springer-Verlag, Berlin, 2001.
+
+\bibitem[Kol62]{K62}
+A.~N. Kolmogorov.
+\newblock A refinement of previous hypotheses concerning the local structure of
+  turbulence in a viscous incompressible fluid at high {R}eynolds number.
+\newblock {\em J. Fluid Mech.}, 13(1):82--85, 1962.
+
+\bibitem[Obu62]{Obu62}
+A.~M. Obukhov.
+\newblock Some specific features of atmospheric turbulence.
+\newblock {\em J. Fluid Mech.}, 13(1):77--81, 1962.
+
+\end{thebibliography}

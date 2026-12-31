@@ -1,0 +1,545 @@
+
+This section proves Proposition~\ref{p.oneshell} and Theorems~\ref{t.mean} and~\ref{t.decoupling}; their ideas follow their statements in Section~\ref{s.p1-step}. A shell of scale~$3^k$ enters the equation of a solution as a forcing localized at its own scale, and its effect on the slope of a grandchild is carried down a chain of cubes. The main point is part~(b) of Proposition~\ref{p.oneshell}: the part of this effect which is linear in the shell is centred, with a profile summable over the upper shells.
+
+Throughout the section~$b\geq J_0$ is a step of a residue, $m$, $L$ and~$L'$ are as in Definition~\ref{d.block}, and~$i=(z,z')$ is a pair. We write~$s$ for the index~$s_{\rm f}$ of the forcings fixed in Appendix~\ref{s.a-constants}, and~$\sigma$ for~$\shom_{L'}$. Since~$m-L'=(j+1)h\leq N_*h$, Appendix~\ref{s.a-constants} gives~$3^{s(m-L'+2)}\leq C\cgamma^{-1/128}$.
+
+The size of a shell on a set~$S$ is~$\mathfrak s_k(S)$ of Lemma~\ref{l.two.chain}(b), and~$M_k(S)=3^{-\cgamma k}\mathfrak s_k(S)$ is its normalized form of Section~\ref{s.p2-root}. The bounds on the comparators and on the shells at the beginning of that section give, for~$|k-L'|\leq N_*h$ and a set~$S$ covered by~$M$ cubes of scale~$k$,
+\begin{equation}
+\label{e.fo.input}
+\sigma^{-1}3^{\cgamma k}\leq C\sqrt\cgamma\,,\qquad|\shom_k/\sigma-1|\leq C\cgamma h^2\,,\qquad\|M_k(S)\|_{L^q}\leq C\bigl(\sqrt q+\sqrt{\log(1+M)}\bigr)\,,
+\end{equation}
+so that~$\sigma^{-1}\mathfrak s_k(S)\leq C\sqrt\cgamma\,M_k(S)$. In the range of Definition~\ref{d.range}, $p\cgamma\leq\sqrt\cgamma$, and so~$(p+h)\cgamma\leq2\sqrt\cgamma$ for small~$\cgamma$.
+
+A \emph{field} on a set is a field with symmetric part~$\nu\Id$ and a bounded antisymmetric part. At fixed~$\nu$, the random variables of this section have moments of every order, by the energy bound and Assumption~\ref{a.shells}(iii). A maximum of~$M$ random variables is estimated in~$L^q$ by their norms in~$L^{q\vee(1+\log M)}$, with a factor~$e$, as in the proof of Lemma~\ref{l.root.calculus}(b).
+
+\subsection{Forced problems of one shell}
+\label{ss.fo.forced}
+
+A shell~$\mathbf j_k$ enters an equation through~$\nabla\cdot(\mathbf j_k\nabla\varphi)$. Since~$\mathbf j_k$ is antisymmetric, this term does not see constants added to~$\varphi$, and the partition forcing~$\mathfrak G_k(\varphi)$ of Lemma~\ref{l.two.chain}(b) subtracts from~$\varphi$ a constant on each cell of scale~$3^k$. The forcing is therefore local at the scale of the shell, and of the size of the shell times the oscillation of~$\varphi$ on the cells. For a cube~$\Xi$ we write~$\mathfrak G^\Xi_k$ when the constants of~$\Xi$ are to be displayed, and~$\mathfrak G'^\Xi_k$ and~$\mathfrak s'_k$ for the same objects computed with a copy of the shell.
+
+For a cube~$U$ of scale~$t$, $v\in H^1(U)$ and~$\mathbf g\in L^2(U;\R^d)$ we use the oscillation~$M(U;v)$ of Section~\ref{s.p2-two}, a normalized energy and two sizes of a forcing:
+\begin{equation*}
+\mathsf e(U;v)\coloneqq\sigma^{-1/2}\nu^{1/2}\|\nabla v\|_{\underline L^2(U)}\,,\qquad
+\mathsf f(U;\mathbf g)\coloneqq\sigma^{-1}3^{st}\mathfrak h_s(\mathbf g;U)\,,\qquad
+\mathsf q(U;\mathbf g)\coloneqq\sigma^{-1}3^{-t/4}\bigl[\mathbf g-(\mathbf g)_U\bigr]_{\Besov{-1/4}{2}{2}(U)}\,.
+\end{equation*}
+By the formula for the negative seminorm in Section~\ref{s.p2-pre}, $\mathsf q(U;\mathbf g)\leq2\sigma^{-1}\|\mathbf g\|_{\underline L^2(U)}$.
+
+The \emph{errors} of~$U$ in a field~$\eta$ are
+\begin{equation*}
+\varepsilon(U;\eta)\coloneqq\inf_{\mathbf H}\mathcal E_{s/8}(U;\eta-\mathbf H,\sigma)\,,\qquad
+\varepsilon^\flat(U;\eta)\coloneqq\inf_{\mathbf H}\mathcal E_{1/16}(U;\eta-\mathbf H,\sigma)\,,
+\end{equation*}
+the infima over the constant antisymmetric matrices~$\mathbf H$. Such a matrix changes neither the solutions nor~$\lambda_{s/2,2}$ (Lemma~\ref{l.pre.perturb}(a)). As~$\mathcal E_t$ decreases in~$t$ and~$s/8<\nf1{16}$, $\varepsilon^\flat\leq\varepsilon$, and~\cite[Lemma~2.6, (2.63)]{ABK26} gives
+\begin{equation}
+\label{e.fo.ell}
+\sigma\lambda^{-1}_{s/2,2}(U;\eta)\leq2\bigl(1+\varepsilon(U;\eta)\bigr)^2\,.
+\end{equation}
+We use two consequences of Lemma~\ref{l.pre.compare}(a), applied with~$s_{\rm f}=s$ to the fields~$\eta-\mathbf H$, which have the solutions of~$\eta$. If~$w=F(U,\xi,0;\eta)$, its last assertion at the index~$s/8$ and the infimum over~$\mathbf H$ give
+\begin{equation}
+\label{e.fo.affine}
+\mathsf e(U;w)\leq\bigl(1+2\varepsilon(U;\eta)\bigr)|\xi|\,.
+\end{equation}
+Let~$-\nabla\cdot\eta\nabla v=\nabla\cdot\mathbf g$ in~$U$, with~$\mathbf g\in H^s(U;\R^d)$ and~$\varepsilon(U;\eta)\leq1$, and let~$U'$ be the concentric cube of scale~$t-1$. Choose~$\mathbf H$ with~$\mathcal E_{s/8}(U;\eta-\mathbf H,\sigma)\leq2$. The~$3^d$ triadic subcubes of~$U'$ have scale~$t-2$, and their centres differ from that of~$U$ by at most~$3^{t-2}\leq\nf13\,3^t$ in each coordinate. So the energy bound of Lemma~\ref{l.pre.compare}(a) on each of them gives
+\begin{equation}
+\label{e.fo.cacc}
+\mathsf e(U';v)\leq C\bigl(M(U;v)+\mathsf f(U;\mathbf g)\bigr)\,.
+\end{equation}
+
+For a cube~$U$ of scale~$t$ with centre~$x_U$ and~$l\leq t$, let~$\widetilde{\mathcal Q}_l(U)$ be the set of the cubes of scale~$l$ contained in~$U$ with centres in~$x_U+3^{l-1}\Z^d$. It contains~$\mathcal Q_l(U)$, a point lies in at most~$3^d$ of its cubes, and a set of diameter at most~$3^{l-1}$ in~$U$ lies in one of them.
+
+A field~$\mathbf g$ has \emph{amplitude~$\theta$ at the shell~$k$ on~$U$} if
+\begin{equation*}
+\sigma^{-1}\|\mathbf g\|_{\underline L^2(U)}+3^{-s(t-k)_+}\mathsf f(U;\mathbf g)\leq\theta\,,\qquad
+\Bigl(\avsum_{Q\in\widetilde{\mathcal Q}_k(U)}\sigma^{-2}\bigl(\|\mathbf g\|_{\underline L^2(Q)}+3^{sk}\mathfrak h_s(\mathbf g;Q)\bigr)^2\Bigr)^{1/2}\leq\theta\,,
+\end{equation*}
+the second condition being imposed only when~$t\geq k$.
+
+Let~$V$ be a cube of scale~$m_V$ and~$k\leq m_V$. We write~$k^+$ for~$\min\{k+2,m_V\}$, and~$U^{[k]}$ for the neighbourhood~$U+(-3^{k+1},3^{k+1})^d$ of a set~$U\subseteq V$. The oscillations of a function~$\varphi\in H^1(V)$ on the cells of the shell enter through three quantities. For a cube~$U\subseteq V$ of scale~$t$, let~$B^0_\varphi(U)$ and~$B_\varphi(U)$ be the maxima of
+\begin{equation*}
+M(Q;\varphi)\qquad\mbox{and}\qquad M(Q;\varphi)+3^{(s-1)l}\mathfrak h_s(\varphi;Q)
+\end{equation*}
+over the cubes~$Q\in\widetilde{\mathcal Q}_{k^+}(V)$ which meet~$U^{[k]}$ and, if~$t<k$, over the cubes~$Q\subseteq V$ which contain~$U$ and have scales~$l\in[t,k^+]$; here~$l$ is the scale of~$Q$. Let~$\bar B_\varphi$ be the quadratic mean of the second quantity over~$Q\in\widetilde{\mathcal Q}_{k^+}(V)$. These quantities depend on~$k$ and~$V$, which will be clear from the context.
+
+\begin{lemma}[The forcing of one shell]
+\label{l.fo.shell}
+There is~$C$, depending only on~$d$ and~$s$, such that the following holds for a cube~$V$ of scale~$m_V\geq k$ and~$\varphi\in H^1(V)$. The assertions on~$\mathfrak G^V_k(\varphi)$ hold also for~$\mathfrak G'^V_k(\varphi)$, with~$\mathfrak s'_k$ in place of~$\mathfrak s_k$.
+
+\begin{enumerate}[label=(\alph*)]
+\item For a cube~$U\subseteq V$, $\sigma^{-1}\|\mathfrak G^V_k(\varphi)\|_{\underline L^2(U)}\leq C\sigma^{-1}\mathfrak s_k(U^{[k]})B^0_\varphi(U)$, and~$\mathfrak G^V_k(\varphi)$ has amplitude~$C\sigma^{-1}\mathfrak s_k(U^{[k]})B_\varphi(U)$ at the shell~$k$ on~$U$.
+
+\item $\mathfrak G^V_k(\varphi)$ has amplitude~$C\sigma^{-1}\mathfrak s_k(V^{[k]})\bar B_\varphi$ at the shell~$k$ on~$V$.
+
+\item If~$Q$ is a cube of scale~$l$ and~$-\nabla\cdot\eta\nabla\varphi=\nabla\cdot\mathbf g$ in~$Q$, then
+\begin{equation*}
+M(Q;\varphi)+3^{(s-1)l}\mathfrak h_s(\varphi;Q)+3^{-sl}[\nabla\varphi]_{\Besov{-s}{2}{2}(Q)}\leq C\bigl(1+\varepsilon(Q;\eta)\bigr)\mathsf e(Q;\varphi)+C\bigl(1+\varepsilon(Q;\eta)\bigr)^2\mathsf f(Q;\mathbf g)\,.
+\end{equation*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(c) The bound of the last term on the left is~\cite[Lemma~2.11, (2.79)]{ABK26} (Lemma~\ref{l.pre.homog}(e)) at the index~$s$, in normalized form and with~\eqref{e.fo.ell}. By the formula for the negative seminorm in Section~\ref{s.p2-pre}, $3^{-\tau l}[\nabla\varphi]_{\Besov{-\tau}{2}{2}(Q)}$ is nonincreasing in~$\tau$. At~$\tau=1-2s$, \cite[(C.17)]{ABK26} at the index~$2s$, the embedding of~$\underline B^{2s}_{2,\infty}$ into~$\underline B^{s}_{2,2}$ on a cube and~\cite[(C.3)]{ABK26} bound~$3^{(s-1)l}\mathfrak h_s(\varphi;Q)$. The fractional Poincar\'e inequality~\cite[(C.5)]{ABK26} bounds~$M(Q;\varphi)$ by the latter.
+
+(a) We write~$\mathbf G$ for~$\mathfrak G^V_k(\varphi)$ and~$t$ for the scale of~$U$, and let~$y$ range over the points with~$S_{k,y}\cap U\neq\varnothing$. Let~$c_y$ be the constant~$c_{k,y}(\varphi)$ of the partition forcing, the mean of~$\varphi$ on~$Q_{k,y}\cap V$.
+
+This set lies in~$U^{[k]}$ and contains at least a fraction~$4^{-d}$ of~$Q_{k,y}$. It lies in a cube~$Q\in\widetilde{\mathcal Q}_{k^+}(V)$ which meets~$U^{[k]}$, with~$|Q|\leq C|Q_{k,y}\cap V|$, so~$3^{-k}\|\varphi-c_y\|_{\underline L^2(Q_{k,y}\cap V)}\leq CB^0_\varphi(U)$.
+
+If~$t<k$, boundedly many cells meet~$U$. Comparing the means of~$\varphi$ on the cubes containing~$U$ of scales~$t,\ldots,k^+$ gives~$|(\varphi)_U-c_y|\leq C3^kB^0_\varphi(U)$, and so~$3^{-k}\|\varphi-c_y\|_{\underline L^2(U)}\leq CB^0_\varphi(U)$.
+
+Since~$|\mathbf G|\leq\sum_y|\mathbf g_{k,y}||\varphi-c_y|$, at most~$2^d$ of the sets~$S_{k,y}$ meet at a point, and~$|\mathbf g_{k,y}|+3^k|\nabla\mathbf g_{k,y}|\leq C3^{-k}\mathfrak s_k(S_{k,y})$ by Lemma~\ref{l.two.chain}(b), we obtain the bound of~$\|\mathbf G\|_{\underline L^2(Q')}$ for~$Q'=U$ and for~$Q'\in\widetilde{\mathcal Q}_k(U)$.
+
+For the fractional seminorm on such a cube~$Q'$ of scale~$l\leq k$, write
+\begin{equation*}
+\mathbf G(x)-\mathbf G(x')=\sum_y\bigl[(\mathbf g_{k,y}(x)-\mathbf g_{k,y}(x'))(\varphi(x)-c_y)+\mathbf g_{k,y}(x')(\varphi(x)-\varphi(x'))\bigr]\,.
+\end{equation*}
+The Lipschitz bound of~$\mathbf g_{k,y}$ and~$\int_{Q'}|x-x'|^{2-d-2s}\,dx'\leq C3^{(2-2s)l}$ give
+\begin{equation*}
+\sigma^{-1}3^{sl}\mathfrak h_s(\mathbf G;Q')\leq C\sigma^{-1}\mathfrak s_k(U^{[k]})\bigl(B^0_\varphi(U)+3^{sl-k}\mathfrak h_s(\varphi;Q')\bigr)\leq C\sigma^{-1}\mathfrak s_k(U^{[k]})B_\varphi(U)\,.
+\end{equation*}
+For~$Q'\in\widetilde{\mathcal Q}_k(U)$ we passed to a cube of~$\widetilde{\mathcal Q}_{k^+}(V)$ containing~$Q'$, at a bounded volume ratio; for~$Q'=U$ we used~$3^{l-k}\leq1$. This proves~(a) if~$t\leq k$, and the bound of the quadratic mean in the amplitude if~$t\geq k$.
+
+If~$t>k$, the pairs~$(x,x')$ at distance at most~$3^{k-1}$ lie in a common cube of~$\widetilde{\mathcal Q}_k(U)$. The other pairs contribute at most~$C3^{-2sk}\|\mathbf G\|^2_{\underline L^2(U)}$ to~$\mathfrak h_s(\mathbf G;U)^2$. Hence~$\mathsf f(U;\mathbf G)\leq C3^{s(t-k)}\sigma^{-1}\mathfrak s_k(U^{[k]})B_\varphi(U)$.
+
+(b) The same computation applies, with quadratic means over the cells in place of maxima: each cube of~$\widetilde{\mathcal Q}_{k^+}(V)$ contains boundedly many cells and meets boundedly many cubes of this family.
+\end{proof}
+
+The next lemma is the deterministic core of the section. Part~(a) compares a forced solution with the solution of a constant-coefficient problem along a chain of cubes; part~(b) bounds the solution of a problem forced at the scale of one shell on a whole cube; part~(c) carries such a solution down a chain on which the errors are small.
+
+\begin{lemma}[Forced problems of one shell]
+\label{l.fo.propagation}
+There are~$C$ and~$\bar\varepsilon\in(0,1]$, depending only on~$d$ and~$s$, such that the following holds. Let~$V$ be a cube of scale~$m_V$, $\eta$ a field on~$V$ and~$k\leq m_V$. Let~$U_t=x+\cu_t$, $t_0\leq t\leq t_1$, be cubes contained in~$V$, and write~$\varepsilon_t$ for~$\varepsilon(U_t;\eta)$.
+
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Sharp chain.} Let~$v,\psi\in H^1(U_{t_1})$ satisfy~$-\nabla\cdot\eta\nabla v=\nabla\cdot\mathbf g_t$ and~$-\sigma\Delta\psi=\nabla\cdot(\mathbf g_t-\mathbf b_t)$ in~$U_t$, where~$\mathbf g_t\in H^s(U_t;\R^d)$ and~$\mathbf b_t\in L^2(U_t;\R^d)$, for~$t_0<t\leq t_1$. Then
+\begin{equation*}
+M(U_{t_0};v-\psi)+|\nabla\ell(v-\psi,U_{t_0})|\leq C\Bigl[M(U_{t_1};v-\psi)+\sum_{t=t_0+1}^{t_1}\bigl(\varepsilon_t\mathsf e(U_t;v)+\varepsilon_t(1+\varepsilon_t)\mathsf f(U_t;\mathbf g_t)+\mathsf q(U_t;\mathbf b_t)\bigr)\Bigr]\,.
+\end{equation*}
+If~$v-\psi\in H^1_0(V)$ and the two equations hold in~$V$ with~$\mathbf g\in H^s(V;\R^d)$ and~$\mathbf b\in L^2(V;\R^d)$, then
+\begin{equation*}
+3^{-m_V}\|v-\psi\|_{\underline L^2(V)}\leq C\bigl[\varepsilon(V;\eta)\mathsf e(V;v)+\varepsilon(V;\eta)\bigl(1+\varepsilon(V;\eta)\bigr)\mathsf f(V;\mathbf g)+\mathsf q(V;\mathbf b)\bigr]\,.
+\end{equation*}
+If the forcings~$\mathbf g_t$, respectively~$\mathbf g$, vanish, then~$\varepsilon^\flat$ may replace~$\varepsilon$ in these bounds.
+
+\item \emph{Whole cube.} Let~$v\in H^1_0(V)$ solve~$-\nabla\cdot\eta\nabla v=\nabla\cdot\mathbf g$ in~$V$, where~$\mathbf g$ has amplitude~$\theta$ at the shell~$k$ on~$V$, and suppose that~$\varepsilon(Q;\eta)\leq1$ for the cubes~$Q\in\mathcal Q_k(V)$. Then~$\mathsf e(V;v)\leq C\theta$ and~$3^{-m_V}\|v\|_{\underline L^2(V)}\leq C\theta(1+3^{s(m_V-k)}\varepsilon(V;\eta))$.
+
+\item \emph{Forced chain.} Let~$v\in H^1(U_{t_1})$ solve~$-\nabla\cdot\eta\nabla v=\nabla\cdot\mathbf g$ in~$U_{t_1}$, where~$\mathbf g$ has amplitude~$\theta$ at the shell~$k$ on every~$U_t$. Suppose that~$\sum_t\varepsilon_t\leq\bar\varepsilon$, and that~$\varepsilon(Q;\eta)\leq1$ for~$Q\in\mathcal Q_k(U_t)$ and every~$t\geq k$. Then
+\begin{equation*}
+\max_{t}\bigl[M(U_t;v)+|\nabla\ell(v,U_t)|\bigr]+\max_{t\leq t_1-2}\mathsf e(U_t;v)\leq C\Bigl[M(U_{t_1};v)+\theta\Bigl(1+t_1-t_0+3^{s(t_1-k)_+}\sum_t\varepsilon_t\Bigr)\Bigr]\,.
+\end{equation*}
+\end{enumerate}
+\end{lemma}
+
+In~(a) the energy and the forcing enter only multiplied by an error, but~$\mathsf q(U_t;\mathbf b_t)$ does not: it is the effect of~$\mathbf b_t$ on the constant-coefficient problem. In the applications, either~$\mathbf b_t$ is of second order, or it is the forcing of a shell, and then its smallness comes from cancellations between the cells.
+
+\begin{proof}
+Let~$U$ be a cube of scale~$t$, and let~$Z\in H^1_0(U)$ solve~$-\sigma\Delta Z=\nabla\cdot\mathbf b$ in~$U$. We claim that
+\begin{equation}
+\label{e.fo.constant}
+3^{-t}\|Z\|_{\underline L^2(U)}\leq C\mathsf q(U;\mathbf b)\,.
+\end{equation}
+For~$\phi\in L^2(U)$ let~$w\in H^1_0(U)$ solve~$-\Delta w=\phi$. Since~$(\nabla w)_U=0$, $(Z\phi)_U=-\sigma^{-1}((\mathbf b-(\mathbf b)_U)\cdot\nabla w)_U$. The Poincar\'e inequality on the cubes of~\cite[(C.2)]{ABK26} and the~$L^2$ bound of~$\nabla^2w$ on a cube give~$[\nabla w]_{\underline B^{1/4}_{2,2}(U)}\leq C3^{3t/4}\|\phi\|_{\underline L^2(U)}$, as in the proof of~\cite[(C.8)]{ABK26}, and the duality~\cite[(C.12)]{ABK26} gives~\eqref{e.fo.constant}.
+
+(a) Let~$t_0<t\leq t_1$, let~$\mathbf H$ be a constant antisymmetric matrix, and let~$Z_t\in H^1_0(U_t)$ solve~$-\sigma\Delta Z_t=\nabla\cdot\mathbf b_t$.
+
+We apply Lemma~\ref{l.two.chain}(c) on~$U_t$ in the field~$\eta-\mathbf H$, which has the solutions of~$\eta$, with~$u_0=v$, $\mathbf G_1=\mathbf g_t$, $\psi_0=\psi+Z_t$, $\ell_0=0$ and~$\mathbf G_2=0$. It gives a harmonic function~$H_t$ in~$U_t$ such that~$3^{-t}\|v-\psi-Z_t-H_t\|_{\underline L^2(U_t)}$ is at most~$C$ times
+\begin{equation*}
+\mathcal E_{1/16}(U_t;\eta-\mathbf H,\sigma)\,\mathsf e(U_t;v)+\mathcal E_{s/8}(U_t;\eta-\mathbf H,\sigma)\bigl(1+\mathcal E_{s/8}(U_t;\eta-\mathbf H,\sigma)\bigr)\mathsf f(U_t;\mathbf g_t)\,.
+\end{equation*}
+As~$\mathcal E_{1/16}\leq\mathcal E_{s/8}$, \eqref{e.fo.constant} bounds~$3^{-t}\|v-\psi-H_t\|_{\underline L^2(U_t)}$ by~$C$ times the summand of~(a) with~$\mathcal E_{s/8}(U_t;\eta-\mathbf H,\sigma)$ in place of~$\varepsilon_t$, and, if~$\mathbf g_t=0$, with~$\mathcal E_{1/16}(U_t;\eta-\mathbf H,\sigma)$.
+
+Lemma~\ref{l.two.chain}(a) for~$F=v-\psi$ and the functions~$H_t$, with the inequalities~$E(F,U)\leq M(U;F)\leq E(F,U)+|\nabla\ell(F,U)|$ and~$|\nabla\ell(F,U)|\leq14M(U;F)$ of Section~\ref{s.p2-two}, gives~(a) with these replacements, for matrices~$\mathbf H$ chosen separately for each~$t$. Its left side does not depend on them, and each term on its right side is nondecreasing in the error of one cube; so the infima give~(a). If~$v-\psi\in H^1_0(V)$, then~$v-\psi-Z_V\in H^1_0(V)$, so the harmonic function vanishes, and~\eqref{e.fo.constant} and the infimum give the second assertion.
+
+(b) Test the equation with~$v$: $\sigma\mathsf e(V;v)^2=-\avsum_Q(\mathbf g\cdot\nabla v)_Q$, the average over~$Q\in\mathcal Q_k(V)$. The duality~\cite[(C.12)]{ABK26} for~$\mathbf g-(\mathbf g)_Q$, the term of scale~$k$ of the negative seminorm for~$(\mathbf g)_Q\cdot(\nabla v)_Q$, and Lemma~\ref{l.fo.shell}(c) give
+\begin{equation*}
+\bigl|(\mathbf g\cdot\nabla v)_Q\bigr|\leq C\sigma\theta_Q\bigl(\mathsf e(Q;v)+\theta_Q\bigr)\,,\qquad\mbox{where }\theta_Q=\sigma^{-1}\bigl(\|\mathbf g\|_{\underline L^2(Q)}+3^{sk}\mathfrak h_s(\mathbf g;Q)\bigr)\,.
+\end{equation*}
+As~$\mathcal Q_k(V)\subseteq\widetilde{\mathcal Q}_k(V)$ and the latter has at most~$3^d$ times as many cubes, $\avsum_Q\theta_Q^2\leq3^d\theta^2$. The Cauchy--Schwarz inequality and~$\avsum_Q\mathsf e(Q;v)^2=\mathsf e(V;v)^2$ give~$\mathsf e(V;v)^2\leq C\theta\,\mathsf e(V;v)+C\theta^2$, hence the first bound.
+
+For the second, Lemma~\ref{l.fo.shell}(c) bounds~$3^{-sk}[\nabla v]_{\Besov{-s}{2}{2}(Q)}$ by~$C(\mathsf e(Q;v)+\theta_Q)$ for~$Q\in\mathcal Q_k(V)$. In the formula for the negative seminorm in Section~\ref{s.p2-pre}, the terms of~$[\nabla v]^2_{\Besov{-s}{2}{2}(V)}$ of the scales at most~$k$ add up to the average of~$[\nabla v]^2_{\Besov{-s}{2}{2}(Q)}$ over~$Q\in\mathcal Q_k(V)$. For a scale~$l\in(k,m_V]$, Jensen's inequality bounds the average of~$|(\nabla v)_{Q'}|^2$ over~$Q'\in\mathcal Q_l(V)$ by that of~$|(\nabla v)_Q|^2$ over~$Q\in\mathcal Q_k(V)$, and~$|(\nabla v)_Q|\leq3^{-sk}[\nabla v]_{\Besov{-s}{2}{2}(Q)}$. With the first bound, this gives
+\begin{equation*}
+3^{-2sm_V}[\nabla v]^2_{\Besov{-s}{2}{2}(V)}\leq\Bigl(1+\sum_{k<l\leq m_V}3^{-2s(m_V-l)}\Bigr)\avsum_{Q\in\mathcal Q_k(V)}3^{-2sk}[\nabla v]^2_{\Besov{-s}{2}{2}(Q)}\leq C\theta^2\,,
+\end{equation*}
+and the zero-boundary estimate~\cite[(C.8)]{ABK26} at the index~$s$ gives~$3^{-m_V}\|v\|_{\underline L^2(V)}\leq C\theta$, which implies the second bound.
+
+(c) We may assume~$t_1\geq t_0+2$. For~$t_0+2\leq t\leq t_1$ we first show
+\begin{equation}
+\label{e.fo.energy}
+\mathsf e(U_{t-2};v)\leq C\bigl[M(U_t;v)+\theta\bigl(1+3^{s(t-k)_+}\varepsilon_t\bigr)\bigr]\,.
+\end{equation}
+If~$t<k$, this is~\eqref{e.fo.cacc}, since~$\mathsf f(U_t;\mathbf g)\leq\theta$. If~$t\geq k$, let~$z_t\in H^1_0(U_t)$ solve~$-\nabla\cdot\eta\nabla z_t=\nabla\cdot\mathbf g$ in~$U_t$. By~(b) on~$U_t$, $\mathsf e(U_t;z_t)+M(U_t;z_t)\leq C\theta(1+3^{s(t-k)}\varepsilon_t)$, and~\eqref{e.fo.cacc} for the solution~$v-z_t$ of the unforced equation gives~\eqref{e.fo.energy}.
+
+Let~$\mathsf M$ be the first maximum in~(c). Apply~(a), with~$\psi=0$ and~$\mathbf b_t=\mathbf g$, to the chains from~$U_{t'}$ to~$U_{t_1-2}$, $t_0\leq t'\leq t_1-2$, and use volume comparison (Section~\ref{s.p2-two}) for the scales~$t_1-1$ and~$t_1$. As~$\mathsf q(U_t;\mathbf g)\leq2\theta$, $\mathsf f(U_t;\mathbf g)\leq3^{s(t-k)_+}\theta$ and~$\varepsilon_t\leq\bar\varepsilon\leq1$, \eqref{e.fo.energy} gives
+\begin{equation*}
+\mathsf M\leq CM(U_{t_1};v)+C\bar\varepsilon\mathsf M+C\theta\Bigl(1+t_1-t_0+3^{s(t_1-k)_+}\sum_t\varepsilon_t\Bigr)\,.
+\end{equation*}
+For~$C\bar\varepsilon\leq\nf12$ the term~$C\bar\varepsilon\mathsf M$ is absorbed, and~\eqref{e.fo.energy} bounds the energies.
+\end{proof}
+
+\subsection{Errors of the configuration}
+\label{ss.fo.errors}
+
+Let~$V$ be~$\cu_m$ or~$W_z$, of scale~$m_V$ and centre~$x_V$. The \emph{lattice cubes} of~$V$ are the cubes~$Q\subseteq V$ of scales in~$[L',m_V]$ with centres in~$3^{L'-2}\Z^d$; there are at most~$e^{Ch}$ of them.
+
+For~$r\in\{1,2,3,4\}$, a lattice cube~$y+\cu_l$ is \emph{$r$-inner} if~$l\leq m_V-2$ and~$|y-x_V|_\infty\leq r3^{m_V-2}$. Then the cubes~$y+\cu_{l'}$, $l\leq l'\leq m_V-2$, are $r$-inner and contained in~$V$, and the volume of~$y+\cu_{m_V-2}$ is~$3^{-2d}|V|$.
+
+Since~$|z'-x_V|_\infty\leq3^{m_V-2}$, the cubes~$z'+\cu_t$, $L'\leq t\leq m_V-2$, are $1$-inner. Let~$U$ be $r$-inner with~$r\leq3$, and~$k>L'$. Each cube in the definition of~$B_\varphi(U)$ is contained in an $(r+1)$-inner cube whose scale is larger by at most one, or has scale at least~$m_V-5$; the latter occurs only if~$k\geq m_V-7$.
+
+The \emph{good event} of a finite family of fields, each on~$\cu_m$ or on~$W_z$, is the event that~$\varepsilon(Q;\eta)\leq\bar\varepsilon/(2jh)$ for every field~$\eta$ of the family and every lattice cube~$Q$ of its domain, with~$\bar\varepsilon$ of Lemma~\ref{l.fo.propagation}. We write~$\varsigma$ for the sum over~$l\in[L',m]$ of the largest error~$\varepsilon(Q;\eta)$ of a lattice cube~$Q$ of scale~$l$ in a field~$\eta$ of the family.
+
+\begin{lemma}[Consequences of the good event]
+\label{l.fo.good}
+There is~$C$, depending only on the data, such that on the good event of a family the following hold for every field~$\eta$ of the family, of domain~$V$, and every shell~$L'<k\leq m_V$.
+\begin{enumerate}[label=(\alph*)]
+\item $\varepsilon(Q;\eta)\leq1$ for every lattice cube~$Q$, and the errors of the cubes of a chain of concentric lattice cubes add up to at most~$\varsigma\leq\bar\varepsilon$.
+
+\item Let~$w=F(V,\xi,0;\eta)$. Then~$\mathsf e(V;w)+\bar B_w\leq C|\xi|$ and~$M(V;w-\ell_\xi)\leq C|\xi|\varsigma$. For every $4$-inner cube~$U$,
+\begin{equation*}
+M(U;w)+\mathsf e(U;w)\leq C|\xi|\quad\mbox{and}\quad M(U;w-\ell_\xi)+|\nabla\ell(w,U)-\xi|\leq C|\xi|\varsigma\,.
+\end{equation*}
+For every $3$-inner cube~$U$, $B_w(U)\leq C|\xi|$ and~$B^0_{w-\ell_\xi}(U)\leq C|\xi|\varsigma$.
+
+\item Let~$r\in\{2,3\}$, and let~$v\in H^1_0(V)$ solve~$-\nabla\cdot\eta\nabla v=\nabla\cdot\mathbf g$ in~$V$, where~$\mathbf g$ has amplitude~$\theta$ at the shell~$k$ on~$V$ and on its $r$-inner cubes. Then
+\begin{gather*}
+\mathsf e(V;v)+\bar B_v\leq C\theta\,,\qquad3^{-m_V}\|v\|_{\underline L^2(V)}\leq C\theta\bigl(1+\cgamma^{-1/128}\varsigma\bigr)\,,\\
+M(U;v)+|\nabla\ell(v,U)|+\mathsf e(U;v)+B_v(U)\leq C\theta h\bigl(1+\cgamma^{-1/128}\varsigma\bigr)\,,
+\end{gather*}
+for every $r$-inner cube~$U$, where the term~$B_v(U)$ is included only for the $(r-1)$-inner cubes~$U$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) A chain of lattice cubes has at most~$(j+1)h+1\leq2jh$ cubes.
+
+(b) By~\eqref{e.fo.affine}, $\mathsf e(V;w)\leq C|\xi|$, and the second assertion of Lemma~\ref{l.fo.propagation}(a), with~$\psi=\ell_\xi$ and~$\mathbf g=\mathbf b=0$, gives~$M(V;w-\ell_\xi)\leq C\varepsilon(V;\eta)|\xi|$; and~$\varepsilon(V;\eta)\leq\varsigma$, as~$V$ is a lattice cube.
+
+Let~$U=y+\cu_l$ be $4$-inner. Lemma~\ref{l.fo.propagation}(c), with~$\theta=0$, along the cubes~$y+\cu_{l'}$, $l\leq l'\leq m_V-2$, and volume comparison with~$V$ give~$M(U;w)+\mathsf e(U;w)\leq C|\xi|$; if~$l\geq m_V-3$, the bound of~$\mathsf e(U;w)$ follows from that of~$\mathsf e(V;w)$, as~$|V|\leq3^{3d}|U|$. Part~(a) of that lemma, with~$\psi=\ell_\xi$ and~$\mathbf g_t=\mathbf b_t=0$, gives the bounds of~$w-\ell_\xi$.
+
+Lemma~\ref{l.fo.shell}(c) with~$\mathbf g=0$ bounds~$M(Q;w)+3^{(s-1)l}\mathfrak h_s(w;Q)$ by~$C\mathsf e(Q;w)$ on every lattice cube~$Q$ of scale~$l$. The cubes of~$\widetilde{\mathcal Q}_{k^+}(V)$ overlap boundedly, so~$\bar B_w\leq C\mathsf e(V;w)$. For~$B_w(U)$ and~$B^0_{w-\ell_\xi}(U)$ with~$U$ $3$-inner, we pass to $4$-inner cubes whose scale is larger by at most one, and use volume comparison with~$V$ for the cubes of scale at least~$m_V-5$.
+
+(c) By Lemma~\ref{l.fo.propagation}(b), $\mathsf e(V;v)\leq C\theta$ and~$3^{-m_V}\|v\|_{\underline L^2(V)}\leq C\theta(1+3^{s(m_V-k)}\varepsilon(V;\eta))$, and~$3^{s(m_V-k)}\leq C\cgamma^{-1/128}$. As in the proof of Lemma~\ref{l.fo.shell}(a), the fractional seminorms of~$\mathbf g$ on the cubes of~$\widetilde{\mathcal Q}_{k^+}(V)$ are bounded by the quadratic mean in the amplitude, and Lemma~\ref{l.fo.shell}(c) gives~$\bar B_v\leq C\theta$.
+
+For an $r$-inner~$U=y+\cu_l$, apply Lemma~\ref{l.fo.propagation}(c) along~$y+\cu_{l'}$, $l\leq l'\leq m_V-2$, a chain of at most~$(j+1)h$ cubes, with~$M(y+\cu_{m_V-2};v)\leq C3^{-m_V}\|v\|_{\underline L^2(V)}$. This gives the bound of the first three terms; if~$l\geq m_V-3$, the bound of~$\mathsf e(U;v)$ follows from that of~$\mathsf e(V;v)$, as~$|V|\leq3^{3d}|U|$.
+
+If~$U$ is $(r-1)$-inner, the cubes of the definition of~$B_v(U)$ lie in $r$-inner cubes of scale at most~$k+3$, on which~$\mathsf f\leq27\theta$, and Lemma~\ref{l.fo.shell}(c) bounds their contributions. The cubes of scale at least~$m_V-5$ occur only if~$k\geq m_V-7$; volume comparison with~$V$ and Lemma~\ref{l.fo.shell}(c) on~$V$, with~$\mathsf f(V;\mathbf g)\leq3^{7s}\theta$, bound them.
+\end{proof}
+
+The next lemma bounds the ordinary moments of the errors. Part~(b) is the decay of the errors above the cutoff, Lemma~\ref{l.pre.homog}(c), at the index~$\nf1{16}$, where the rate is~$c_H=(2C_{\rm hom}\log3)^{-1}$ of Appendix~\ref{s.a-constants}.
+
+\begin{lemma}[Moments of the errors]
+\label{l.fo.moments}
+There are~$C$, $c$ and~$\cgamma_0$, depending only on the data, such that the following holds for~$\cgamma\leq\cgamma_0$ and~$1\leq q\leq c/\cgamma$. Let~$Q$ be a cube of scale~$l$, $L''$ an integer with~$|l-L'|\leq N_*h$ and~$|L''-L'|\leq N_*h$, and~$\eta$ a random field whose restriction to~$Q$ has the law of the restriction of~$\mathbf a_{L''}$.
+\begin{enumerate}[label=(\alph*)]
+\item $\|\varepsilon(Q;\eta)\|_{L^q}\leq C\sqrt{q\cgamma}$.
+
+\item If~$l>L''$, then~$\|\varepsilon^\flat(Q;\eta)\|_{L^q}\leq C\sqrt{(q+l-L'')\cgamma}\,\bigl((1+l-L'')^{1/2}3^{-c_H(l-L'')}+\sqrt\cgamma\bigr)+C\cgamma h^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Only the law of the restriction matters, so we take~$\eta=\mathbf a_{L''}$; we may assume~$q\geq2$. Let~$s'$ be~$\nf s8$ or~$\nf1{16}$. We take~$\cgamma_0\leq s/128$ and~$c$ so small that Lemma~\ref{l.pre.homog}(b) applies below, at the indices~$s/8$ and~$s'/2$ and at orders up to~$3q+2dN_*h$.
+
+For~$|l'-L'|\leq N_*h$, \eqref{e.fo.input} gives~$|\sigma/\shom_{l'}-1|\leq C\cgamma h^2$, so by Lemma~\ref{l.pre.perturb}(a) the change of the comparator from~$\shom_{l'}$ to~$\sigma$ multiplies an error by at most~$\sqrt5$ and adds at most~$C\cgamma h^2$.
+
+\emph{The case~$L''\geq l$.} Let~$\mathbf K$ be~$\mathbf k_{L''}-\mathbf k_l$. Then~$\varepsilon(Q;\mathbf a_{L''})\leq\mathcal E_{s/8}(Q;\mathbf a_l+\mathbf K-(\mathbf K)_Q,\sigma)$, and Lemma~\ref{l.pre.perturb}(b.1), with the triadic subcubes of~$Q$, $U=G=Q$ and~$E=\mathcal E_{s/8}(Q;\mathbf a_l,\sigma)$, bounds this by~$Cs^{-1}(1+E+\|\mathbf K\|_{(l)})^2(E+\|\mathbf K\|_{(l)})$.
+
+By Lemma~\ref{l.pre.homog}(b) and the change of comparator, $\|E\|_{L^{3q}}\leq C\sqrt{q\cgamma}$. Moreover~$3^l|\nabla\mathbf K|+3^{2l}|\nabla^2\mathbf K|\leq\sum_{l<k\leq L''}3^{l-k}\mathfrak s_k(Q)$, and~$\sigma^{-1}\mathfrak s_k(Q)\leq C\sqrt\cgamma\,M_k(Q)$. So~\eqref{e.fo.input} gives~$\|\|\mathbf K\|_{(l)}\|_{L^{3q}}\leq C\sqrt{q\cgamma}$, and H\"older's inequality gives~(a).
+
+\emph{The case~$L''<l$.} No matrix is subtracted. By~\cite[(2.39)]{ABK26} and homogeneity, $\mathcal E_{s'}(Q;\mathbf a_{L''},\sigma)^2$ is the sum over~$k\leq l$ of~$w_k\max_{Q'\in\mathcal Q_k(Q)}\mathfrak J(Q';\mathbf a_{L''},\sigma)$, with~$w_k=(1-3^{-2s'})3^{-2s'(l-k)}$. We bound the~$L^{q/2}$ norms of the three parts of the sum.
+
+For~$k\leq L''$, a cube~$Q'\in\mathcal Q_k(Q)$ lies in a cube~$Q''\in\mathcal Q_{L''}(Q)$, and the definition of~$\mathcal E_{s'/2}(Q'';\mathbf a_{L''},\sigma)$ gives~$\mathfrak J(Q';\mathbf a_{L''},\sigma)\leq C3^{s'(L''-k)}\mathcal E_{s'/2}(Q'';\mathbf a_{L''},\sigma)^2$. These terms add up to at most~$C3^{-2s'(l-L'')}\max_{Q''}\mathcal E_{s'/2}(Q'';\mathbf a_{L''},\sigma)^2$. Lemma~\ref{l.pre.homog}(b) at the order~$q+d(l-L'')$, for the maximum over~$3^{d(l-L'')}$ cubes, and the change of comparator bound this part by~$C(q+l-L'')\cgamma3^{-2s'(l-L'')}+C\cgamma^2h^4$.
+
+For~$L''<k\leq L''+C_{\rm hom}$, subadditivity~\cite[(2.15)]{ABK26} (Lemma~\ref{l.pre.homog}(j)) bounds~$\mathfrak J(Q';\mathbf a_{L''},\sigma)$ by its maximum over~$\mathcal Q_{L''}(Q')$, and these terms are bounded as the previous ones.
+
+For~$k>L''+C_{\rm hom}$, let~$\varepsilon_k\leq\nf12$ be the larger of~$e^{-(k-L'')/C_{\rm hom}}$ and~$C\cgamma$. Lemma~\ref{l.pre.homog}(c) at the cube~$Q'$ gives~$\mathfrak J(Q';\mathbf a_{L''},\shom_{L''})\leq\mathcal O_{\Gamma_1}(C\varepsilon_k\cgamma)+\mathcal O_{\Gamma_{1/4}}(C\varepsilon_ke^{-1/(C\cgamma)})$. By~\cite[Lemma~A.4]{ABK26}, its moments of order~$r\leq c/\cgamma$ are at most~$C\varepsilon_k\cgamma r$. With~$e^{-(k-L'')/C_{\rm hom}}=3^{-2c_H(k-L'')}$, the maximum over~$3^{d(l-k)}$ cubes at the order~$q+d(l-k)$, and the change of comparator, this part is at most
+\begin{equation*}
+C\sum_{L''+C_{\rm hom}<k\leq l}3^{-2s'(l-k)}\cgamma(q+l-k)\bigl(3^{-2c_H(k-L'')}+\cgamma\bigr)+C\cgamma^2h^4\,.
+\end{equation*}
+If~$s'=\nf1{16}$, then~$2s'>2c_H$, and the sum is at most~$C\cgamma(q+l-L'')((1+l-L'')3^{-2c_H(l-L'')}+\cgamma)$; this gives~(b). If~$s'=\nf s8$, the three parts are at most~$C(s,c_H)q\cgamma$, which gives~(a) after the comparison~$\varepsilon\leq\mathcal E_{s/8}(Q;\mathbf a_{L''},\sigma)$.
+\end{proof}
+
+\subsection{First differences}
+\label{ss.fo.first}
+
+The proofs of both parts of Proposition~\ref{p.oneshell} use the following notation. For a random variable~$F$ and~$q\geq1$ let~$\|F\|_{q|L'}\coloneqq\E[|F|^q\,|\,\mathcal F_{\leq L'}]^{1/q}$. For an upper shell~$L'<k\leq m$, a prime denotes a quantity computed with~$\mathbf j_k$ replaced by its copy~$\mathbf j'_k$ of Definition~\ref{d.block.means}(a), and two primes the same with a second independent copy~$\mathbf j''_k$. The sequence of the shells with~$\mathbf j_k$ replaced by a copy has the law of the shells, so the fields with copies have the laws of the original fields.
+
+Let~$\mathsf Z$ be the largest of the variables~$M_k(\cu_m^{[k]})$, over the upper shells~$k$, for the shells and for their copies. Then~$\sigma^{-1}\mathfrak s_k(\cu_m^{[k]})\leq C\sqrt\cgamma\,\mathsf Z$ for every upper shell and every copy. The variable~$\mathsf Z$ depends only on the upper shells and the copies, which are independent of~$\mathcal F_{\leq L'}$, and~$\|\mathsf Z\|_{L^q}\leq C(\sqrt q+\sqrt h)$ by~\eqref{e.fo.input}. The weights
+\begin{equation*}
+\omega_k\coloneqq\begin{cases}(1+L-k)^{1/2}3^{-(L-k)/4}&\mbox{if }L'<k\leq L\,,\\(1+k-L)3^{-(1-\cgamma)(k-L)}+(1+m-k)^{1/2}3^{-(m-k)/4}&\mbox{if }L<k\leq m\,,\end{cases}
+\end{equation*}
+satisfy~$\sum_k\omega_k\leq C$.
+
+\begin{proof}[Proof of Proposition~\ref{p.oneshell}(b)]
+We write the change of~$\Sigma_i$ under the resampling of the shell~$k$ as a centred part, linear in the shell, of conditional size~$C\sqrt\cgamma\,\omega_k$, plus a remainder which, on the good event, is a sum of products of two small factors. The centring is the heart of the proof. The remainder is integrated twice: with ordinary moments against the constant~$\mathscr S_p(L')$ of the weight, and with root expansions against the observation.
+
+\emph{Step 1.} We reduce the assertion to bounds for each shell. We write~$\mathscr S$ for~$\mathscr S_p(L')$ and~$\Upsilon$ for the average of~$|\boldsymbol\eta'_y|^p$ over~$y\in3^n\Z^d\cap I'_i$. The window~$V_i=(I,z',L')$ has cube~$W'_i$; root expansions are taken at the root~$(V_i,L')$, with marked scales adapted to~$V_i$ (Section~\ref{s.p2-weighted}).
+
+Suppose that for every upper shell~$k$ there are~$\mathfrak c_k,\mathfrak r_k\geq0$ with~$|\Sigma_i-\Sigma_i^{(k)}|\leq\mathfrak c_k+\mathfrak r_k$, numbers~$\rho_k\geq0$, and variables~$Y_k$ admissible at~$(V_i,L')$, such that
+\begin{equation}
+\label{e.fo.reduction}
+\|\mathfrak c_k\|_{4|L'}\leq C\sqrt\cgamma\,\omega_k\,,\qquad\|\mathfrak r_k\|_{L^4}\leq\rho_k\,,\qquad\|\mathfrak r_k\|_{4|L'}\leq Y_k\,,\qquad\mathfrak n_{q_*p}(Y_k)\leq\rho_k\,,
+\end{equation}
+and~$\sqrt\cgamma\sum_k\rho_k\leq C\cgamma$. We show that the assertion follows.
+
+By the conditional Minkowski inequality, $\|\Sigma_i-\Sigma_i^{(k)}\|_{4|L'}\leq C\sqrt\cgamma\,\omega_k+\|\mathfrak r_k\|_{4|L'}$. Since~$\E[\Upsilon]=\mathscr S$ by Theorem~\ref{t.wt.moments}(c) and~$\sum_k\omega_k\leq C$, the first term contributes at most~$C\cgamma\mathscr S$ to the left side of~(b). As~$\E\|\mathfrak r_k\|_{4|L'}\leq\|\mathfrak r_k\|_{L^4}$, the second term, paired with~$\mathscr S$, contributes at most~$\mathscr S\sqrt\cgamma\sum_k\rho_k\leq C\cgamma\mathscr S$.
+
+Paired with~$\Upsilon$, it is at most~$\E[Y\Upsilon]$, where the sum~$Y$ of the variables~$\sqrt\cgamma\,Y_k$ is admissible with~$\mathfrak n_{q_*p}(Y)\leq C\cgamma$, by Lemma~\ref{l.root.calculus}(a). The window~$V_i$ has scale~$L'=m_{b-1-j}$, and~$\mathcal H_2(b-1)$ implies~$\mathcal H_2(b-1-j)$. Theorem~\ref{t.wt.moments}(c) gives~$\E[Y^p\Upsilon]\leq(C\mathfrak n_{q_*p}(Y))^p\mathscr S$, and H\"older's inequality for the probability measure with density~$\Upsilon/\mathscr S$ gives~$\E[Y\Upsilon]\leq C\cgamma\mathscr S$.
+
+\emph{Step 2.} We prove the centring estimate. Let~$V\in\{\cu_m,W_z\}$, let~$\mathbf K$ be~$\mathbf j_k$ or a copy of it, let~$\mathfrak G_{\mathbf K}$ be the partition forcing of~$\mathbf K$ with the constants of~$V$, and let~$\mathcal G$ be the $\sigma$-algebra generated by the shells and copies other than~$\mathbf K$.
+
+Let~$w_0$ be~$\ell_{\xi_0}$ or~$F(V,\xi_0,0;\eta_0)$, where~$\eta_0$ is a field of the configuration, possibly with copies, which does not contain~$\mathbf K$, and~$\xi_0$ is a $\mathcal G$-measurable random vector.
+
+Let~$\mathcal E\in\mathcal G$ be the good event of~$\eta_0$ (the sure event if~$w_0=\ell_{\xi_0}$). We claim that for~$U=V$, and for every $1$-inner cube~$U$ of~$V$, of scale~$t$,
+\begin{equation}
+\label{e.fo.centred}
+\bigl\|\indc_{\mathcal E}\,\mathsf q\bigl(U;\mathfrak G_{\mathbf K}(w_0)\bigr)\bigr\|_{16|\mathcal G}\leq C\sqrt\cgamma\,|\xi_0|\bigl(1+(t-k)_+\bigr)^{1/2}3^{-(t-k)_+/4}\,.
+\end{equation}
+
+We write~$\mathbf G$ for~$\mathfrak G_{\mathbf K}(w_0)$. For each cell~$y$ let~$m_y$ be the oscillation~$M(Q;w_0)$ on a cube~$Q\in\widetilde{\mathcal Q}_{k^+}(V)$ containing~$Q_{k,y}\cap V$. On~$\mathcal E$, the average of~$m_y^2$ over the cells meeting~$U$ is at most~$C|\xi_0|^2$, by Lemma~\ref{l.fo.good}(b): for~$U=V$ through~$\bar B_{w_0}$, and otherwise through~$B^0_{w_0}(U)$. By the formula for the negative seminorm in Section~\ref{s.p2-pre},
+\begin{equation*}
+\mathsf q(U;\mathbf G)^2\leq4\sigma^{-2}\sum_{l\leq t}3^{-(t-l)/2}\avsum_{Q'\in\mathcal Q_l(U)}|(\mathbf G)_{Q'}|^2\,.
+\end{equation*}
+
+For~$l\leq k+1$ we bound the average by~$\|\mathbf G\|^2_{\underline L^2(U)}$. By Lemma~\ref{l.fo.shell}(a),(b), on~$\mathcal E$ this is at most~$C\mathfrak s_k(U^{[k]})^2|\xi_0|^2$, with~$\mathfrak s_k$ computed for~$\mathbf K$. This factor depends only on~$\mathbf K$, and~$\sigma^{-1}\mathfrak s_k(U^{[k]})$, a maximum over~$C3^{d(t-k)_+}$ cells, has~$L^{16}$ norm at most~$C\sqrt\cgamma(1+(t-k)_+)^{1/2}$ by~\eqref{e.fo.input}.
+
+For~$l>k+1$, $|Q'|(\mathbf G)_{Q'}$ is the sum over the cells~$y$ of the integrals~$\chi_y$ of~$\mathbf g_{k,y}(w_0-c_y)$ over~$Q'$. Given~$\mathcal G$, $\chi_y$ is a linear function of the restriction of~$\mathbf K$ to~$Q_{k,y}$, hence centred, by Assumption~\ref{a.shells}(iv); by Assumption~\ref{a.shells}(iii) and~\eqref{e.fo.input}, its conditional~$\psi_2$ norm is at most~$C3^{dk}\sigma\sqrt\cgamma\,m_y$.
+
+The conditional form of Lemma~\ref{l.pre.shell}(b) bounds the conditional~$\psi_2$ norm of~$\sigma^{-1}(\mathbf G)_{Q'}$ by~$C\sqrt\cgamma\,3^{-d(l-k)/2}$ times the quadratic mean of~$m_y$ over the cells of~$Q'$.
+
+Lemma~\ref{l.pre.subgauss}(a), Minkowski's inequality in~$L^8$ for the sum over~$l$ and~$Q'$, and
+\begin{equation*}
+\sum_{k+1<l\leq t}3^{-(t-l)/2}3^{-d(l-k)}\leq C3^{-(t-k)/2}\,,
+\end{equation*}
+prove~\eqref{e.fo.centred}.
+
+\emph{Step 3.} We treat a shell above the child scale, $L<k\leq m$. Fix a unit vector~$e$, write~$u$ for~$u[e]$ and~$\delta u$ for~$u-u'\in H^1_0(\cu_m)$, and let~$\psi\in H^1_0(\cu_m)$ solve~$-\shom_L\Delta\psi=\nabla\cdot((\mathbf j_k-\mathbf j'_k)e)$.
+
+The fresh matrix is linear in the shells above~$L$ (the remark after Definition~\ref{d.fresh}), so~$(\mathbf T_z-\mathbf T'_z)e$ is the average~$\vartheta$ of~$\nabla\psi$ over~$I_z$. The field~$\mathbf a_L$ does not contain~$\mathbf j_k$, and~$v_z$ is linear in its datum, so~$v_z[e]-v'_z[e]$ is the solution~$\phi=F(W_z,\vartheta,0;\mathbf a_L)$. Hence
+\begin{equation}
+\label{e.fo.fresh}
+(\Sigma_i-\Sigma_i^{(k)})e=\nabla\ell(\delta u-\psi,W'_i)+\bigl(\nabla\ell(\psi,W'_i)-\vartheta\bigr)-\bigl(\nabla\ell(\phi,W'_i)-\vartheta\bigr)\,.
+\end{equation}
+
+The second term of~\eqref{e.fo.fresh} is centred. Integrating by parts in the formula for the fit, each component of~$\nabla\ell(\psi,W'_i)$ is the average of the same component of~$\nabla\psi$ against a probability density on~$W'_i$. So the second term is a difference of two averages of~$\nabla\psi$ over subsets of~$W_z$. As~$\shom_L\psi=F(\cu_m,0,\mathbf j_ke;\Id)-F(\cu_m,0,\mathbf j'_ke;\Id)$, Minkowski's inequality, the increment estimate of Lemma~\ref{l.pre.shell}(a), \eqref{e.fo.input} and Lemma~\ref{l.pre.subgauss}(a) bound its~$L^{16}$ norm by~$\sup_{x,x'\in W_z}\|\nabla\psi(x)-\nabla\psi(x')\|_{L^{16}}\leq C\sqrt\cgamma\,\omega_k$. It depends only on~$\mathbf j_k$ and~$\mathbf j'_k$, so its conditional norm given~$\mathcal F_{\leq L'}$ is the same.
+
+The other terms are of second order on the good event~$\Omega_k$ of the fields~$\mathbf a_m$, $\mathbf a'_m$, $\mathbf a''_m$ on~$\cu_m$ and~$\mathbf a_L$ on~$W_z$. By Lemma~\ref{l.fo.good}(b) for~$W'_i$, $|\nabla\ell(\phi,W'_i)-\vartheta|\leq C|\vartheta|\varsigma$ on~$\Omega_k$.
+
+In~$\cu_m$, Lemma~\ref{l.two.chain}(b) gives~$-\nabla\cdot\mathbf a_m\nabla\delta u=\nabla\cdot\mathbf g$, where~$\mathbf g$ is~$\mathfrak G_k(u')-\mathfrak G'_k(u')$, and~$-\sigma\Delta\psi=\nabla\cdot(\mathbf g-\mathbf b)$, where
+\begin{equation*}
+\mathbf b=\mathfrak G_k(u'-\ell_e)-\mathfrak G'_k(u'-\ell_e)+(\sigma-\shom_L)\nabla\psi\,,
+\end{equation*}
+because~$\nabla\cdot(\mathfrak G_k(\ell_e)-\mathfrak G'_k(\ell_e))=\nabla\cdot((\mathbf j_k-\mathbf j'_k)e)$; the constants are those of~$\cu_m$.
+
+Lemma~\ref{l.fo.propagation}(a), in the field~$\mathbf a_m$ along~$z'+\cu_t$, $L'\leq t\leq m-2$, and its second assertion on~$\cu_m$, bound~$|\nabla\ell(\delta u-\psi,W'_i)|$ by~$C$ times
+\begin{equation}
+\label{e.fo.sum}
+\sum_U\bigl[\varepsilon(U;\mathbf a_m)\,\mathsf e(U;\delta u)+\varepsilon(U;\mathbf a_m)\bigl(1+\varepsilon(U;\mathbf a_m)\bigr)\mathsf f(U;\mathbf g)+\mathsf q(U;\mathbf b)\bigr]\,,
+\end{equation}
+the sum over~$U=\cu_m$ and~$U=z'+\cu_t$, $L'<t\leq m-2$.
+
+On~$\Omega_k$, Lemma~\ref{l.fo.good}(b) for~$u'$ and Lemma~\ref{l.fo.shell}(a),(b) show that~$\mathbf g$ has amplitude~$\theta=C\sqrt\cgamma\,\mathsf Z$ at the shell~$k$ on~$\cu_m$ and on its $3$-inner cubes. Lemma~\ref{l.fo.good}(c) bounds~$\mathsf e(U;\delta u)$ by~$C\theta h(1+\cgamma^{-1/128}\varsigma)$ for~$U=z'+\cu_t$, and by~$C\theta$ for~$U=\cu_m$; and~$\mathsf f(U;\mathbf g)\leq C\cgamma^{-1/128}\theta$.
+
+For~$U=z'+\cu_t$, Lemmas~\ref{l.fo.shell}(a) and~\ref{l.fo.good}(b) and~\eqref{e.fo.input} give~$\mathsf q(U;\mathbf b)\leq C\sqrt\cgamma\,\mathsf Z\varsigma+C\cgamma h^2\|\nabla\psi\|_{\underline L^2(U)}$.
+
+For~$U=\cu_m$ we split, by linearity,
+\begin{equation*}
+\mathbf b=\bigl[\mathfrak G_k(u')-\mathfrak G_k(\ell_e)-\mathfrak G'_k(u'')+\mathfrak G'_k(\ell_e)\bigr]-\mathfrak G'_k(u'-u'')+(\sigma-\shom_L)\nabla\psi\,.
+\end{equation*}
+In each of the four terms of the bracket the solution does not contain the shell of the forcing, and~$\Omega_k$ is contained in the good event of its field. As~$\mathcal F_{\leq L'}\subseteq\mathcal G$, \eqref{e.fo.centred} with~$t=m$ for each term, the conditional Minkowski inequality and the tower property bound the conditional~$L^{16}$ norm given~$\mathcal F_{\leq L'}$ of~$\indc_{\Omega_k}\mathsf q(\cu_m;\cdot)$ of the bracket by~$C\sqrt\cgamma(1+m-k)^{1/2}3^{-(m-k)/4}\leq C\sqrt\cgamma\,\omega_k$. The function~$u'-u''\in H^1_0(\cu_m)$ is the effect of~$\mathbf j'_k-\mathbf j''_k$, so on~$\Omega_k$, as for~$\delta u$, Lemma~\ref{l.fo.good}(c) gives~$\bar B_{u'-u''}\leq C\theta$, and Lemma~\ref{l.fo.shell}(b) gives~$\mathsf q(\cu_m;\mathfrak G'_k(u'-u''))\leq C\cgamma\mathsf Z^2$.
+
+Collecting the terms, on~$\Omega_k$ we have~$|\Sigma_i-\Sigma_i^{(k)}|\leq\mathfrak c_k+R_k$, where~$\mathfrak c_k$ is the sum over the coordinate vectors~$e$ of the norm of the second term of~\eqref{e.fo.fresh} and of~$C\indc_{\Omega_k}\mathsf q(\cu_m;\cdot)$ of the bracket, and
+\begin{equation}
+\label{e.fo.rem}
+R_k\coloneqq C\cgamma^{1/2-1/128}h^4\mathsf X\bigl(1+\cgamma^{-1/128}\varsigma\bigr)^2\bigl(\varsigma+\sqrt\cgamma\bigr)\,.
+\end{equation}
+Here~$\mathsf X=(1+\mathsf Z+\cgamma^{-1/2}\mathsf P)^2$, where~$\mathsf P$ is the sum over~$e$ of~$|\vartheta|+h^{-1}\sum_U\|\nabla\psi\|_{\underline L^2(U)}$, the sum over the cubes of~\eqref{e.fo.sum}. The variable~$\mathsf X$ depends only on the upper shells and the copies, so it is independent of~$\mathcal F_{\leq L'}$. Lemma~\ref{l.pre.shell}(a) and~\eqref{e.fo.input} give~$\|\mathsf P\|_{L^q}\leq C\sqrt{q\cgamma}$, so~$\|\mathsf X\|_{L^8}\leq Ch^2$.
+
+\emph{Step 4.} We treat a shell between the grandchild and the child scales, $L'<k\leq L$. The datum~$\xi_z=(I+\mathbf T_z)e$ depends only on the shells above~$L$, so it is common to the copies. Let~$u,u',u''$ and~$v,v',v''$ be the solutions of~$\cu_m$ with datum~$e$ and of~$W_z$ with datum~$\xi_z$ in the three fields.
+
+We write~$\delta u$ and~$\delta v$ for~$u-u'$ and~$v-v'$, and~$w'$ for~$u'-v'$ on~$W_z$. Then~$(\Sigma_i-\Sigma_i^{(k)})e=\nabla\ell(\delta u-\delta v,W'_i)$.
+
+On~$W_z$ the shells above~$L$ are common to the three fields, and~$\mathbf a_m-\mathbf a'_m=\mathbf j_k-\mathbf j'_k$. Since~$\mathbf a_m-\mathbf a_L$ is antisymmetric, of divergence~$\mathbf f_{m,L}$ of Definition~\ref{d.two.level}, the identity for antisymmetric fields of Section~\ref{s.p2-two} gives~$-\nabla\cdot\mathbf a_m\nabla(u-v)=\nabla\cdot(\mathbf f_{m,L}(v-c))$ in~$W_z$ for every constant~$c$, and the same holds with primes. Hence, with the constants of~$W_z$ and for every constant~$c$,
+\begin{equation}
+\label{e.fo.band}
+-\nabla\cdot\mathbf a_m\nabla(\delta u-\delta v)=\nabla\cdot\bigl(\mathfrak G_k(w')-\mathfrak G'_k(w')+\mathbf f_{m,L}(\delta v-c)\bigr)\quad\mbox{in }W_z\,.
+\end{equation}
+Both forcings are of second order, but the boundary values of~$\delta u-\delta v$ on~$\partial W_z$ are not: they carry the effect of the shell on the parent. We write~$\mathbf G$ for~$\mathfrak G_k(w')-\mathfrak G'_k(w')$ and, for a cube~$U\subseteq W_z$, $\mathbf D_U$ for~$\mathbf f_{m,L}(\delta v-(\delta v)_U)$.
+
+Apply Lemma~\ref{l.fo.propagation}(a) with~$\psi=0$ in the field~$\mathbf a_m$: to~$\delta u-\delta v$ along~$U=z'+\cu_t$, $L'\leq t\leq L-6$, with the forcing~$\mathbf G+\mathbf D_U$ of~\eqref{e.fo.band}; to~$\delta u$ along~$z'+\cu_t$, $L-6\leq t\leq m-2$, with its second assertion on~$\cu_m$; and the second assertion to~$\delta v$ on~$W_z$, in the field~$\mathbf a_L$, using~$M(z'+\cu_{L-6};\delta v)\leq C3^{-L}\|\delta v\|_{\underline L^2(W_z)}$.
+
+This bounds~$|\Sigma_i-\Sigma_i^{(k)}|$ by~$C$ times
+\begin{equation*}
+\sum_{(U,\Xi,w)}\mathsf q\bigl(U;\mathfrak G^\Xi_k(w)-\mathfrak G'^\Xi_k(w)\bigr)+R'_k\,,
+\end{equation*}
+where~$(U,\Xi,w)$ runs over~$(\cu_m,\cu_m,u')$, $(z'+\cu_t,\cu_m,u')$ for~$L-6<t\leq m-2$, and~$(W_z,W_z,v')$. The term~$R'_k$ collects the terms with an error factor and the terms~$\mathsf q(U;\mathbf G+\mathbf D_U)$.
+
+By linearity, $\mathfrak G^\Xi_k(w)-\mathfrak G'^\Xi_k(w)=\mathfrak G^\Xi_k(w)-\mathfrak G'^\Xi_k(w^\flat)-\mathfrak G'^\Xi_k(w-w^\flat)$, where~$w^\flat$ is~$u''$ or~$v''$. In the first two terms the solution does not depend on the shell of the forcing.
+
+Let~$\Omega_k$ be the good event of the six fields of this step; it is contained in the good event of each field. We take
+\begin{equation*}
+\mathfrak c_k=C\indc_{\Omega_k}\sum_e\sum_{(U,\Xi,w)}\Bigl[\mathsf q\bigl(U;\mathfrak G^\Xi_k(w)\bigr)+\mathsf q\bigl(U;\mathfrak G'^\Xi_k(w^\flat)\bigr)\Bigr]\,,
+\end{equation*}
+where~$e$ runs over the coordinate vectors and~$(U,\Xi,w)$ over the triples above. By the triangle inequality for~$\mathsf q$, the first two terms contribute at most~$\mathfrak c_k$ on~$\Omega_k$. As~$k\leq L$, $\xi_z$ is measurable with respect to the $\sigma$-algebras~$\mathcal G$ of Step~2. So~\eqref{e.fo.centred} for each term of~$\mathfrak c_k$, the conditional Minkowski inequality, the tower property and the bounded moments of~$\xi_z$, which is independent of~$\mathcal F_{\leq L'}$, give
+\begin{equation*}
+\|\mathfrak c_k\|_{16|L'}\leq C\sqrt\cgamma\sum_{t\geq L-6}\bigl(1+(t-k)_+\bigr)^{1/2}3^{-(t-k)_+/4}\leq C\sqrt\cgamma\,\omega_k\,.
+\end{equation*}
+
+The remainder consists of the third terms~$\mathfrak G'^\Xi_k(w-w^\flat)$ and of~$R'_k$. On~$\Omega_k$, Lemmas~\ref{l.fo.shell} and~\ref{l.fo.good}(b) show that~$\mathfrak G^\Xi_k(w)-\mathfrak G'^\Xi_k(w)$ has amplitude~$\theta=C\sqrt\cgamma\,\mathsf Z(1+|\xi_z|)$ on~$\Xi$ and on its $3$-inner cubes.
+
+So Lemma~\ref{l.fo.good}(c) bounds~$\delta u$, $\delta v$ and~$w-w^\flat$: their energies on~$\Xi$ and~$\bar B$ by~$C\theta$, their oscillations, slopes and energies on $3$-inner cubes and~$B$ on $2$-inner cubes by~$C\theta h(1+\cgamma^{-1/128}\varsigma)$. With Lemma~\ref{l.fo.shell}(a),(b), the third terms have~$\mathsf q\leq C\sqrt\cgamma\,\mathsf Z\theta h(1+\cgamma^{-1/128}\varsigma)$.
+
+It remains to bound~$\mathbf G$ and~$\mathbf D_U$ on the cubes~$U=z'+\cu_t$, $L'<t\leq L-6$, which are $1$-inner in~$W_z$. For~$\mathbf G$ we need~$B^0_{w'}(U)$ and~$B_{w'}(U)$, computed with~$V=W_z$, and we split~$w'=(u'-\ell_e)-(v'-\ell_{\xi_z})-\ell_{\mathbf T_ze}$.
+
+By Section~\ref{ss.fo.errors}, a cube~$Q$ of scale~$l$ in the definition of~$B_{w'}(U)$ lies in a $2$-inner cube~$Q^*$ of~$W_z$ of scale at most~$l+1$, or has scale at least~$L-5$, and then we let~$Q^*=W_z$. In both cases~$Q^*$ is a $4$-inner cube of~$\cu_m$.
+
+Volume comparison and Lemma~\ref{l.fo.good}(b) for~$u'$ and~$v'$ on~$Q^*$ give~$M(Q;w')\leq C(1+|\xi_z|)\varsigma+|\mathbf T_ze|$; with Lemma~\ref{l.fo.shell}(c) for~$u'$ and~$v'$ on~$Q^*$, they give~$3^{(s-1)l}\mathfrak h_s(w';Q)\leq C(1+|\xi_z|)$. As~$|\mathbf T_ze|\leq1+|\xi_z|$, Lemma~\ref{l.fo.shell}(a) and~$3^{s(t-k)_+}\leq C\cgamma^{-1/128}$ give
+\begin{equation*}
+\mathsf q(U;\mathbf G)\leq C\sqrt\cgamma\,\mathsf Z\bigl((1+|\xi_z|)\varsigma+|\mathbf T_ze|\bigr)\,,\qquad\mathsf f(U;\mathbf G)\leq C\cgamma^{1/2-1/128}\mathsf Z(1+|\xi_z|)\,.
+\end{equation*}
+
+In~$W_z$, $3^L|\mathbf f_{m,L}|+3^{2L}|\nabla\mathbf f_{m,L}|\leq C\sigma\sqrt\cgamma\,\mathsf Z$, as~$\mathbf f_{m,L}$ is the sum of the divergences of the shells of scales in~$(L,m]$. Splitting the increments of the product~$\mathbf D_U$ as in the proof of Lemma~\ref{l.fo.shell}(a), and then applying Lemma~\ref{l.fo.shell}(c) to the equation of~$\delta v$, whose forcing has amplitude~$\theta$ on~$U$, and the bound of~$\mathsf e(U;\delta v)$ above, we obtain
+\begin{equation*}
+\mathsf q(U;\mathbf D_U)+\mathsf f(U;\mathbf D_U)\leq C\sqrt\cgamma\,\mathsf Z3^{t-L}\bigl(M(U;\delta v)+3^{(s-1)t}\mathfrak h_s(\delta v;U)\bigr)\leq C\cgamma^{1/2-1/128}h\mathsf Z\theta3^{t-L}\,.
+\end{equation*}
+
+Adding up as in Step~3, with at most~$jh$ cubes~$U$, $\sum_t3^{t-L}\leq C$ and~$\sum_t\varepsilon_t\leq\varsigma$, on~$\Omega_k$ we obtain~$|\Sigma_i-\Sigma_i^{(k)}|\leq\mathfrak c_k+R_k$, with~$R_k$ as in~\eqref{e.fo.rem} and now~$\mathsf X=(1+\mathsf Z)^3(1+|\xi_z|)^3(1+\cgamma^{-1/2}|\mathbf T_z|)$. Again~$\mathsf X$ depends only on the upper shells and the copies, and~$\|\mathsf X\|_{L^8}\leq Ch^2$ by Theorem~\ref{t.fresh}(a).
+
+\emph{Step 5.} We integrate. We take~$\mathfrak r_k=\indc_{\Omega_k}R_k+\indc_{\Omega_k^c}(|\Sigma_i|+|\Sigma_i^{(k)}|)$, so that~$|\Sigma_i-\Sigma_i^{(k)}|\leq\mathfrak c_k+\mathfrak r_k$. On every event, the inequality~$|\nabla\ell(F,U)|\leq14M(U;F)$, volume comparison, the second assertion of Lemma~\ref{l.fo.propagation}(a) with~$\psi=\ell_\xi$ and~$\mathbf g=\mathbf b=0$, and~\eqref{e.fo.affine} give
+\begin{equation}
+\label{e.fo.cap}
+|\Sigma_i|\leq e^{E_0h}\Phi_0\,,\qquad\Phi_0\coloneqq\bigl(1+\varepsilon(\cu_m;\mathbf a_m)\bigr)^2+\bigl(1+\varepsilon(W_z;\mathbf a_L)\bigr)^2\bigl(1+|\mathbf T_z|\bigr)\,,
+\end{equation}
+with~$E_0$ depending only on~$d$ and~$j$, a cap in the sense of Appendix~\ref{s.a-constants}; and the same with the copies, with a variable~$\Phi_0^{(k)}$.
+
+\emph{Ordinary moments.} Lemma~\ref{l.fo.moments}(a), at the order~$q+Ch$ for the maxima, gives~$\|\varsigma\|_{L^q}\leq Ch\sqrt{(q+h)\cgamma}$ for~$q\leq c/\cgamma$. Markov's inequality at the order~$h$ and a union bound over the at most~$e^{Ch}$ lattice cubes and fields give~$\P[\Omega_k^c]\leq e^{Ch}(Ch^{3/2}\sqrt\cgamma)^h\leq\cgamma^{h/4}$, and~$e^{E_0h}\cgamma^{h/32}\leq\cgamma^2$, for small~$\cgamma$. With~$\|\mathsf X\|_{L^8}\leq Ch^2$ we obtain~$\|\mathfrak r_k\|_{L^4}\leq C\cgamma^{1-1/128}h^8$.
+
+\emph{Root expansions.} By the paragraph on copies in Section~\ref{s.p2-root}, root expansions at~$(V_i,L')$ and their operations apply to the fields with copies.
+
+Each lattice cube~$Q$ of scale~$l$ has a centre in~$3^{L'-2}\Z^d$ and~$L'\leq l\leq L'+N_*h$. So Theorem~\ref{t.root.expansion}(a) at the index~$\nf s8\geq s_0$, with the change of comparator of the proof of Lemma~\ref{l.fo.moments}, gives each error~$\varepsilon(Q;\eta)$ an admissible expansion of rate zero which is a polynomial of degree at most three in~$\mathfrak E^{+,s_0}_{V_i}(\mathfrak r_*)$, with~$\mathfrak n_q\leq C\sqrt{(p\vee q)\cgamma}$ for~$q\leq c_0/(\cgamma h^2)$.
+
+The indices are common to all cubes and fields, so Lemma~\ref{l.root.calculus}(a),(b), with~$q^\sharp\leq q+Ch$ and~$(p+q+h)\cgamma h^2\leq C\sqrt\cgamma\,h^2\leq c_0$, gives~$\varsigma$ an admissible expansion with~$\mathfrak n_q(\varsigma)\leq Ch\sqrt{(p+q+h)\cgamma}$ for~$q\leq Cp$. By Lemma~\ref{l.root.calculus}(a), the product~$(1+\cgamma^{-1/128}\varsigma)^2(\varsigma+\sqrt\cgamma)$ of the last two factors of~\eqref{e.fo.rem} has an expansion of norm at most~$Ch\sqrt{(p+h)\cgamma}$ at the order~$q_*p$.
+
+Since~$\mathsf X$ is independent of~$\mathcal F_{\leq L'}$, the conditional H\"older inequality bounds~$\|R_k\|_{4|L'}$ by~$C\cgamma^{1/2-1/128}h^6$ times the conditional~$L^8$ norm of this product, and Lemma~\ref{l.root.calculus}(c) gives that norm an admissible expansion of norm at most~$Ch\sqrt{(p+h)\cgamma}$ at the order~$q_*p$.
+
+On~$\Omega_k^c$ the largest error exceeds~$\bar\varepsilon/(2jh)$. Lemma~\ref{l.root.threshold}(i), applied to~$h^{-1/2}$ times the largest error with~$t=\bar\varepsilon/(2jh^{3/2})$, to~$\Phi=\Phi_0+\Phi_0^{(k)}$ and to the cap of~\eqref{e.fo.cap}, and Lemma~\ref{l.root.calculus}(c) give~$\|\indc_{\Omega_k^c}(|\Sigma_i|+|\Sigma_i^{(k)}|)\|_{4|L'}$ an admissible expansion of norm at most~$\cgamma^{10}$ at the order~$q_*p$.
+
+Let~$Y_k$ be the sum of these two expansions, and let~$\rho_k$ be~$C\cgamma^{1/2-1/128}h^8\sqrt{(p+h)\cgamma}$. Then~\eqref{e.fo.reduction} holds, and~$\sqrt{(p+h)\cgamma}\leq2\cgamma^{1/4}$, so
+\begin{equation*}
+\sqrt\cgamma\sum_{L'<k\leq m}\rho_k\leq C\cgamma^{1-1/128}h^9\sqrt{(p+h)\cgamma}\leq C\cgamma^{5/4-1/128}h^9\leq C\cgamma
+\end{equation*}
+for small~$\cgamma$. Step~1 concludes the proof.
+\end{proof}
+
+\subsection{Second differences}
+\label{ss.fo.second}
+
+Part~(a) of Proposition~\ref{p.oneshell} uses only ordinary moments, and the statements it uses hold for~$\cgamma\leq\cgamma_0$, without the range.
+
+\begin{proof}[Proof of Proposition~\ref{p.oneshell}(a)]
+For~$1\leq a\leq(j+1)h$ we write~$k_a$ for~$L'+a$. For~$\epsilon\in\{-1,0,1\}$ let~$G_a(\epsilon)$ be~$\Sigma_i$ computed with~$\mathbf j_{k_a}$ replaced by~$\epsilon\mathbf j_{k_a}$ and the shells of scales above~$k_a$ by~$0$, and let~$G_0$ be~$\Sigma_i$ computed with all upper shells replaced by~$0$.
+
+Then~$G_a(1)=G_{a+1}(0)$, $G_1(0)=G_0$, and~$\Sigma_i$ is the last~$G_a(1)$. The map~$\mathbf j_{k_a}\mapsto-\mathbf j_{k_a}$ preserves the joint law of the shells and does not change~$\mathcal F_{\leq L'}$, by Assumption~\ref{a.shells}(iv); so~$G_a(1)$ and~$G_a(-1)$ have the same conditional mean given~$\mathcal F_{\leq L'}$, and the sum of the differences~$G_a(1)-G_a(0)$ gives
+\begin{equation}
+\label{e.fo.sign}
+X_i=G_0+\frac12\sum_a\E\bigl[\delta^2_a\bigm|\mathcal F_{\leq L'}\bigr]\,,\qquad\delta^2_a\coloneqq G_a(1)+G_a(-1)-2G_a(0)\,.
+\end{equation}
+
+\emph{Step 1.} We bound~$G_0$. Without the upper shells, $\mathbf T_z=0$ and both fields are~$\mathbf a_{L'}$, so~$G_0e=\nabla\ell(u^0-v^0,W'_i)$, where~$u^0=F(\cu_m,e,0;\mathbf a_{L'})$ and~$v^0=F(W_z,e,0;\mathbf a_{L'})$. Let~$\Omega_0$ be the good event of the field~$\mathbf a_{L'}$ on~$\cu_m$ and on~$W_z$.
+
+The difference~$u^0-v^0$ solves the unforced equation in~$W_z$, so on~$\Omega_0$ Lemma~\ref{l.fo.propagation}(c) with~$\theta=0$, along~$z'+\cu_t$, $L'\leq t\leq L-6$, bounds~$|G_0e|$ by~$CM(z'+\cu_{L-6};u^0-v^0)$.
+
+Lemma~\ref{l.fo.propagation}(a) for~$u^0$, with~$\psi=\ell_e$ and~$\mathbf g_t=\mathbf b_t=0$, along~$z'+\cu_t$, $L-6\leq t\leq m-2$, its second assertion on~$\cu_m$ and on~$W_z$, and Lemma~\ref{l.fo.good}(b) give, on~$\Omega_0$,
+\begin{equation*}
+|G_0|\leq C\Bigl(\varepsilon^\flat(\cu_m;\mathbf a_{L'})+\varepsilon^\flat(W_z;\mathbf a_{L'})+\sum_{L-6<t\leq m-2}\varepsilon^\flat(z'+\cu_t;\mathbf a_{L'})\Bigr)\,.
+\end{equation*}
+These at most~$h+6$ cubes have scales~$l\geq L'+jh-6$.
+
+Since~$3^{-c_Hjh}\leq\sqrt\cgamma$ (Appendix~\ref{s.a-constants}), Lemma~\ref{l.fo.moments}(b) with~$L''=L'$ gives~$\|\varepsilon^\flat\|_{L^2}\leq C\sqrt{h\cgamma}\cdot\sqrt{h\cgamma}+C\cgamma h^2$ for each of them, so~$\|\indc_{\Omega_0}G_0\|_{L^2}\leq C\cgamma h^3$. On~$\Omega_0^c$, \eqref{e.fo.cap} and the bound on the probability of the complement in Step~5 of the proof of~(b) give~$\|\indc_{\Omega_0^c}G_0\|_{L^2}\leq\cgamma^2$.
+
+\emph{Step 2.} We bound~$\delta^2_a$, and write~$k$ for~$k_a$. The fields of~$\cu_m$ in~$G_a(0)$ and~$G_a(\pm1)$ are~$\mathbf a^0=\mathbf a_{k-1}$ and~$\mathbf a^\pm=\mathbf a_{k-1}\pm\mathbf j_k$; the last two have the law of~$\mathbf a_k$. Let~$u^0,u^\pm$ be the solutions of~$\cu_m$ with datum~$e$ in these fields.
+
+If~$k>L$, the field of~$W_z$ is~$\mathbf a_L$ in the three terms and the datum~$(I+\mathbf T_z)e$ is affine in~$\mathbf j_k$, so the child terms cancel in~$\delta^2_a$. If~$k\leq L$, then~$\mathbf T_z=0$, and the child terms are the solutions~$v^0,v^\pm$ of~$W_z$ with datum~$e$ in the same fields.
+
+By Lemma~\ref{l.two.chain}(b), the differences~$\Psi^+=u^+-u^0$ and~$\Psi^-=u^0-u^-$ satisfy~$-\nabla\cdot\mathbf a^0\nabla\Psi^\pm=\nabla\cdot\mathfrak G_k(u^\pm)$, hence
+\begin{equation*}
+-\nabla\cdot\mathbf a^0\nabla\bigl(\Psi^+-\Psi^-\bigr)=\nabla\cdot\mathfrak G_k\bigl(\Psi^++\Psi^-\bigr)\quad\mbox{in }\cu_m\,,
+\end{equation*}
+with~$\Psi^+-\Psi^-=u^++u^--2u^0\in H^1_0(\cu_m)$, and the same holds for~$v$ in~$W_z$.
+
+Let~$\Omega_k$ be the good event of the three fields, on~$\cu_m$ and, if~$k\leq L$, on~$W_z$, and write~$\mathsf Z_k$ for~$M_k(\cu_m^{[k]})$. On~$\Omega_k$, Lemmas~\ref{l.fo.shell}(a),(b) and~\ref{l.fo.good}(b) show that~$\mathfrak G_k(u^\pm)$ has amplitude~$\theta=C\sqrt\cgamma\,\mathsf Z_k$ at the shell~$k$ on~$\cu_m$ and on its $3$-inner cubes.
+
+Lemma~\ref{l.fo.good}(c) with~$r=3$ bounds~$\bar B_{\Psi^\pm}$ by~$C\theta$ and~$B_{\Psi^\pm}$ on the $2$-inner cubes by~$C\theta h(1+\cgamma^{-1/128}\varsigma)$. By Lemma~\ref{l.fo.shell}(a),(b), $\mathfrak G_k(\Psi^++\Psi^-)$ has amplitude~$C\sqrt\cgamma\,\mathsf Z_k\theta h(1+\cgamma^{-1/128}\varsigma)$ on~$\cu_m$ and on its $2$-inner cubes, and Lemma~\ref{l.fo.good}(c) with~$r=2$, at the $2$-inner cube~$W'_i$, gives
+\begin{equation*}
+|\delta^2_a|\leq C\cgamma h^2\mathsf Z_k^2\bigl(1+\cgamma^{-1/128}\varsigma\bigr)^2\qquad\mbox{on }\Omega_k\,.
+\end{equation*}
+By~\eqref{e.fo.input}, $\|\mathsf Z_k\|_{L^8}\leq C\sqrt h$, and~$\|\varsigma\|_{L^8}\leq Ch^{3/2}\sqrt\cgamma$ as in Step~5 of the proof of~(b); so~$\|\indc_{\Omega_k}\delta^2_a\|_{L^2}\leq C\cgamma h^3$. On~$\Omega_k^c$ we argue as in Step~1, and~$\|\indc_{\Omega_k^c}\delta^2_a\|_{L^2}\leq\cgamma^2$.
+
+By~\eqref{e.fo.sign} and Jensen's inequality, $\|\,|X_i|\,\|_{L^2}\leq C\cgamma h^3+C(j+1)h\cdot\cgamma h^3\leq C\cgamma h^4$.
+\end{proof}
+
+\subsection{The mean and the decoupling}
+\label{ss.fo.mean}
+
+This subsection proves Theorems~\ref{t.mean} and~\ref{t.decoupling}. The mean of the remainder on a grandchild is bounded through the next lemma: a coarse-grained Poincar\'e inequality bounds the mean gradient over an inner cube by the energy, and the Caccioppoli inequality bounds the energy.
+
+\begin{lemma}[Mean gradient over an inner cube]\label{l.fo.mean}
+There is~$C$, depending only on~$d$, $\cstar$ and~$s$, such that the following holds if~$64\cgamma\leq s$ and~$\cgamma\leq\cgamma_0$, with~$\cgamma_0$ of Lemma~\ref{l.pre.homog}. Let~$W'$ be a cube of scale~$L'$ with inner cube~$I'$, and let~$u\in H^1(W')$ solve~$-\nabla\cdot\mathbf a_{L'}\nabla u=\nabla\cdot\mathbf g$ in~$W'$. Then
+\begin{equation*}
+|(\nabla u)_{I'}|\leq\Theta\,\mathcal N_{W'}(u;\mathbf g)\,,\qquad\Theta\coloneqq C\bigl(1+\mathcal E_{s/8}(W';\mathbf a_{L'},\sigma)\bigr)^7\,,
+\end{equation*}
+and~$\E[\Theta^2]^{1/2}\leq C$.
+\end{lemma}
+
+\begin{proof}
+We may assume~$\mathcal N_{W'}(u;\mathbf g)<\infty$. Let~$\mathcal E=\mathcal E_{s/8}(W';\mathbf a_{L'},\sigma)$. As~$I'$ is the central triadic subcube of~$W'$ of scale~$L'-2$, \cite[(2.55)]{ABK26} gives~$\mathcal E_{s/8}(I';\mathbf a_{L'},\sigma)\leq2\mathcal E$. Hence~\cite[(2.54), (2.58), (2.63)]{ABK26} bound~$\sigma^{-1}\Lambda_{t,q}(I';\mathbf a_{L'})+\sigma\lambda^{-1}_{t,q}(I';\mathbf a_{L'})$ by~$C(1+\mathcal E)^2$ for~$q\in\{1,2\}$ and~$t\in[\nf s4,\nf12]$. With these bounds, the term of the top scale in the Besov seminorm of~\cite[Lemma~2.11, (2.79)]{ABK26} on~$I'$, at the index~$s$, gives
+\begin{equation*}
+|(\nabla u)_{I'}|\leq C(1+\mathcal E)\,\sigma^{-1/2}\sqrt\nu\|\nabla u\|_{\underline L^2(I')}+C(1+\mathcal E)^2\sigma^{-1}3^{sL'}\mathfrak h_s(\mathbf g;I')\,.
+\end{equation*}
+By Lemma~\ref{l.pre.compare}(a) with~$V=W'$, $V'=I'$ and~$s_{\rm f}=s$, the energy term is at most~$C(1+\mathcal E)^7(M(W';u)+\sigma^{-1}3^{sL'}\mathfrak h_s(\mathbf g;W'))$. Moreover~$\mathfrak h_s(\mathbf g;I')\leq3^d\mathfrak h_s(\mathbf g;W')$, and~\eqref{e.pre.holder} gives~$\sigma^{-1}3^{sL'}\mathfrak h_s(\mathbf g;W')\leq C\delta_{L'}(W';\mathbf g)$; as~$C_\delta\geq1$, the bound follows. Since~$s/8\geq8\cgamma$ and~$8\cgamma^{1/2}/s\leq s^{-1/2}$, Lemma~\ref{l.pre.homog}(a) on the cube~$W'$ and~\cite[Lemma~A.4]{ABK26} give~$\E[\mathcal E^{14}]\leq C$, hence the moment bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.mean}]
+Theorems~\ref{t.fresh}, \ref{t.two.level} and~\ref{t.wt.moments} are applied at~$p=2$: we fix~$c$ at most their constants~$c_0$, and take~$\cgamma_0$ so small that, for~$\cgamma\leq\cgamma_0$, the pair~$(\cgamma,2)$ lies in their ranges~$\mathcal R(c,\cgamma_0(c))$.
+
+Let~$R$ be a signed permutation matrix. Then~$R\cu_l=\cu_l$ and~$RW_z=W_{Rz}$, and~$(Rz,Rz')$ is a pair, which we denote by~$Ri$, with~$RW'_i=W'_{Ri}$. The map~$\omega\mapsto\omega^{R,0}$ preserves the law, and~$\mathbf a_l(\omega^{R,0})=R^t\mathbf a_l(\omega)(R\,\cdot)R$ (Lemma~\ref{l.pre.pullback}(b)).
+
+The change of variables~$x\mapsto Rx$ in the equations gives~$u[\xi](\omega^{R,0})=u[R\xi](\omega)\circ R$ and~$\mathbf T_z(\omega^{R,0})=R^t\mathbf T_{Rz}(\omega)R$, then~$v_z[\xi](\omega^{R,0})=v_{Rz}[R\xi](\omega)\circ R$, and so~$\Sigma_i(\omega^{R,0})=R^t\Sigma_{Ri}(\omega)R$. Taking expectations and averaging over the pairs, $\avsum_i\E[\Sigma_i]$ commutes with~$R$. A matrix which commutes with all signed permutation matrices is a multiple of~$I$, and the multiple is~$\mu_b$ by Definition~\ref{d.block.means}(b).
+
+Next, $|\mu_b|\leq\max_i|\E[\Sigma_i]|$, and~$|\E[\Sigma_i]|=|\E[X_i]|\leq\|\,|X_i|\,\|_{L^2}\leq C\cgamma h^4$ by Proposition~\ref{p.oneshell}(a).
+
+For the last inequality, average the identity~$\mathbf Q_{\cu_m,y}=\mathbf Q_{W_z,y}(I+\mathbf T_z)+\mathbf Q_{W'_i,y}\Sigma_i+\mathbf R^w_{i,y}$ of Definition~\ref{d.remainders} over the pairs and the cells, and take expectations. The cubes~$I'_i$ partition~$\cu_{m-2}$, and for each~$z$ those with~$i=(z,z')$ partition~$I_z$; so the first two terms average to~$\mathbf Q_{\cu_m}$ and to the average over~$z$ of~$\mathbf Q_{W_z}(I+\mathbf T_z)$.
+
+By Proposition~\ref{p.inner}, Lemma~\ref{l.haar}, Proposition~\ref{p.block}(a) and~$\E[\mathbf T_z]=0$ (Theorem~\ref{t.fresh}(a)), their means are~$(1+\beta_b)I$ and~$(1+\beta_{b-1})I$. The inner matrix~$\mathbf Q_{W'_i}$ is $\mathcal F_{\leq L'}$-measurable, with mean~$(1+\beta_{b-1-j})I$ and~$\|\,|\mathbf Q_{W'_i}-\E\mathbf Q_{W'_i}|\,\|_{L^2}\leq C\sqrt\cgamma$, by Proposition~\ref{p.inner}(a) and Lemma~\ref{l.haar}. By Proposition~\ref{p.oneshell}(a) and~$\cgamma h^9\leq1$,
+\begin{equation*}
+\bigl|\E[\mathbf Q_{W'_i}\Sigma_i]-(1+\beta_{b-1-j})\E[\Sigma_i]\bigr|=\bigl|\E\bigl[(\mathbf Q_{W'_i}-\E\mathbf Q_{W'_i})X_i\bigr]\bigr|\leq C\sqrt\cgamma\cdot\cgamma h^4\leq C\cgamma\,.
+\end{equation*}
+
+It remains to show that~$\avsum_y\mathbf R^w_{i,y}$ has a mean of size at most~$C\cgamma$. By Lemma~\ref{l.two.remainders}, $\avsum_y\mathbf R^w_{i,y}\xi=(\nabla w'[\xi])_{I'_i}$, where~$w'[\xi]$ solves the equation of Theorem~\ref{t.two.level}(c) in~$W'_i$, for the configuration with~$h_3=0$. Lemma~\ref{l.fo.mean} bounds~$|(\nabla w'[\xi])_{I'_i}|$ by~$\Theta\,\mathcal N_{W'_i}(w'[\xi];\mathbf g'[\xi])$, with~$\E[\Theta^2]^{1/2}\leq C$.
+
+Theorem~\ref{t.two.level}(c), at~$p=2$, gives~$Y'$ with~$\mathcal N_{W'_i}(w'[\xi];\mathbf g'[\xi])\leq Y'|\xi|$, admissible at the root~$(W'_i,L)$ with~$\mathfrak n_{2q_*}(Y')\leq C\cgamma$.
+
+The grandchild~$W'_i$ has scale~$L'=m_{b-1-j}$, with~$b-1-j\geq1$, and~$L-L'=jh\leq N_*h$. So Theorem~\ref{t.wt.moments}(d), at~$p=2$, gives~$\|Y^\iota\|_{L^8}\leq\mathfrak t(\iota)$ for the pure factors of the expansion of~$Y'$, and H\"older's inequality gives~$\|Y'\|_{L^2}\leq\mathfrak n_{2q_*}(Y')\leq C\cgamma$. Hence the mean of~$|(\nabla w'[\xi])_{I'_i}|$ is at most~$C\cgamma|\xi|$.
+
+Collecting the four terms, $(1+\beta_b)I=(1+\beta_{b-1})I+(1+\beta_{b-1-j})\mu_bI$ up to a matrix of norm at most~$C\cgamma$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.decoupling}]
+We write~$\mathscr S$ for~$\mathscr S_p(L')$ and~$\mathsf v_y$ for~$\mathscr S+|\boldsymbol\eta'_y|^p$. As~$\E[\Sigma_i]=\E[X_i]$, we write~$\Sigma_i-\E[\Sigma_i]=(\Sigma_i-X_i)+(X_i-\E[X_i])$. The products below are integrable, by the growth condition, Proposition~\ref{p.block}(b) and the moments of~$\Sigma_i$.
+
+\emph{Step 1.} We treat the upper shells. Fix~$i$ and~$y$, let~$k_a=L'+a$ for~$1\leq a\leq(j+1)h$, and let~$\mathcal F^{(a)}$ be generated by~$\mathcal F_{\leq L'}$ and~$\mathbf j_{k_1},\ldots,\mathbf j_{k_a}$. The martingale differences~$\mathsf d_a=\E[\Sigma_i|\mathcal F^{(a)}]-\E[\Sigma_i|\mathcal F^{(a-1)}]$ add up to~$\Sigma_i-X_i$.
+
+The shell~$\mathbf j_{k_a}$ and its copy have the same law and are independent of the other shells, so~$\E[\Sigma_i^{(k_a)}|\mathcal F^{(a)}]=\E[\Sigma_i|\mathcal F^{(a-1)}]$. Hence~$\mathsf d_a=\E[\Sigma_i-\Sigma_i^{(k_a)}|\mathcal F^{(a)}]$, and~$\|\mathsf d_a\|_{4|L'}\leq\|\Sigma_i-\Sigma_i^{(k_a)}\|_{4|L'}$.
+
+The matrix~$\Phi_{i,y}(\mathbf P_i^{[k_a]})$ does not depend on~$\mathbf j_{k_a}$, so its conditional mean given~$\mathcal F^{(a)}$ is $\mathcal F^{(a-1)}$-measurable, and~$\E\langle\Phi_{i,y}(\mathbf P_i^{[k_a]}),\mathsf d_a\rangle=0$. By the Lipschitz condition, $|\Phi_{i,y}(\mathbf P_i)-\Phi_{i,y}(\mathbf P_i^{[k_a]})|\leq p\mathsf v_yF_a$, where~$F_a=e^{(p-2)(|\mathbf P_i-I|+|\Delta_{k_a}\mathbf P_i|)}|\Delta_{k_a}\mathbf P_i|$ is independent of~$\mathcal F_{\leq L'}$ by Proposition~\ref{p.block}(a). The conditional H\"older inequality given~$\mathcal F_{\leq L'}$ gives
+\begin{equation*}
+\bigl|\E\langle\Phi_{i,y}(\mathbf P_i),\mathsf d_a\rangle\bigr|\leq Cp\,\|F_a\|_{L^{4/3}}\,\E\bigl[\mathsf v_y\|\Sigma_i-\Sigma_i^{(k_a)}\|_{4|L'}\bigr]\,.
+\end{equation*}
+By H\"older's inequality and Proposition~\ref{p.block}(b) with~$p'=\max\{1,\nf p8\}$, for which~$(p')^2\cgamma(j+1)h\leq c_0$ in the range (Appendix~\ref{s.a-constants}), $\|F_a\|_{L^{4/3}}\leq A_1^{1/2}C\sqrt\cgamma$. We sum over~$a$, average over~$i$ and~$y$, and apply Proposition~\ref{p.oneshell}(b): the contribution of~$\Sigma_i-X_i$ is at most~$Cp\cgamma\mathscr S$.
+
+\emph{Step 2.} We treat the shells below~$L'$. Let~$\bar\Phi_{i,y}$ be the conditional mean of~$\Phi_{i,y}(\mathbf P_i)$ given~$\mathcal F_{\leq L'}$. As~$\mathbf P_i$ is independent of~$\mathcal F_{\leq L'}$ and~$\Phi_{i,y}(A)$ is $\mathcal F_{\leq L'}(W'_i)$-measurable and continuous in~$A$, $\bar\Phi_{i,y}$ is $\mathcal F_{\leq L'}(W'_i)$-measurable, and~$|\bar\Phi_{i,y}|\leq A_1\mathsf v_y$ by the growth condition and Proposition~\ref{p.block}(b).
+
+By Lemma~\ref{l.pre.pullback}(a), $\mathcal F_{\leq L'}(W'_i)$ is independent of~$\mathcal G_i$, hence of the matrix~$\widetilde X_i$ of Theorem~\ref{t.stability}, and~$\E\langle\bar\Phi_{i,y},\widetilde X_i-\E[\widetilde X_i]\rangle=0$. Since~$X_i$ is $\mathcal F_{\leq L'}$-measurable,
+\begin{equation*}
+\bigl|\E\langle\Phi_{i,y}(\mathbf P_i),X_i-\E[X_i]\rangle\bigr|=\bigl|\E\langle\bar\Phi_{i,y},(X_i-\widetilde X_i)-\E[X_i-\widetilde X_i]\rangle\bigr|\leq CA_1\bigl(\E\bigl[\mathsf v_y|X_i-\widetilde X_i|\bigr]+\E[\mathsf v_y]\,\E|X_i-\widetilde X_i|\bigr)\,.
+\end{equation*}
+By Lemma~\ref{l.haar}, the average of~$\E[\mathsf v_y]$ over~$y$ is~$2\mathscr S$. Averaging over~$i$ and~$y$, Theorem~\ref{t.stability} bounds the contribution of~$X_i-\E[X_i]$ by~$Cp\cgamma\mathscr S$.
+\end{proof}

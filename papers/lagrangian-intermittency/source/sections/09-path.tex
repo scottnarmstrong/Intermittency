@@ -1,0 +1,183 @@
+This section proves part~(b) of Theorem~\ref{t.A}, Corollaries~\ref{c.A.mol},~\ref{c.A.fixed} and~\ref{c.E.path}, and Remark~\ref{r.A.weights}; part~(a) of Theorem~\ref{t.A}, which is proved in Section~\ref{s.two}, is used.
+
+\paragraph{The lower bound.}
+Since the increment~$\Mp$ is a martingale with quadratic variation~$A$ (Proposition~\ref{p.process}(d)), Jensen's inequality reduces the lower bounds to moments of~$\Ep^x_\omega[A_{\tau_n}]$. By the duality~\eqref{e.process.duality}, its integral over~$y+\cu_{n+1}$ is that of~$2\nu|\nabla u|^2$ against the expected time which the particle of the reversed field spends in this cube before~$\tau_n$. Started in the cell~$Q=y+\cu_n$, this particle stays in the cube for a time~$c\tau_n/\Xi_{n+1}(y)$ with probability at least~$\nf12$ (Proposition~\ref{p.exit}). With Lemma~\ref{l.local}(a), the mean of~$\Ep^x_\omega[A_{\tau_n}]$ over the cube is thus at least~$c\,3^{2n}|\bB_Q\xi|^2/W_Q$, with a weight~$W_Q$ whose moments of order~$p(h-1)/2$ are bounded. H\"older's inequality removes the weight and lowers the order of the moment of~$|\bB_Q\xi|$ from~$p$ to~$p(1-\nf1h)$. If this order is at least~$2$ and~$m-n$ is large,~\Pthree{Proposition~4.1} gives this moment, and the lower order costs a factor~$e^{-A_d(p)H/h}$, which is part of~$E_p$; otherwise the bound~\eqref{e.A.two} of order two suffices.
+
+\paragraph{The upper bound.}
+Up to the time~$\tau_n$, the maximal increment is at most the oscillation of~$u$ on the smallest cube~$y+\cu_l$, $n+2\leq l\leq m-k_{\rm b}-4$, which the path has not left, and at most~$\sqrt d\,3^m$ if there is none. By the H\"older estimate~\cite[(2.4)]{SS}, this oscillation is at most~$3^lM_{l+1}(Q)$ times a random factor with thin tails, and Proposition~\ref{p.osc} bounds the moments of~$M_{l+1}(Q)$. The path leaves~$y+\cu_{l-1}$ before~$\tau_n$ with probability at most~$\exp(-c_{\rm ex}9^{l-1-n})$, except on an event of probability at most~$2\exp(-c\,9^{l-n}/(\cgamma|\log\cgamma|^6))$ for large~$l-n$ (Proposition~\ref{p.exit}); against the growth~$3^l$, this gives the factor~$\sqrt p$ of a Brownian motion.
+
+\subsection{Notation and parameters}\label{ss.mp.parameters}
+
+Throughout the section, $R<\infty$ and a law as in Definition~\ref{d.model} are fixed, $\nu>0$, $n$ and~$m\geq n+2$ are integers, $u\coloneqq u_m[\xi]$ for the unit vector~$\xi$ under consideration, and~$H\coloneqq H_m(n)$. For a cell~$Q=y+\cu_n$ and an integer~$l\geq n$ we write~$Q_l\coloneqq y+\cu_l$. For a probability measure~$\pi$ on the unit sphere, $\E_\pi$ denotes the expectation with respect to the shells, a cell~$Q$ uniform in~$\mathcal C_n(\cu_{m-2})$ and a slope~$\xi$ with law~$\pi$, the three being independent; we use~$\pi=\sigma$ and the point masses~$\pi=\delta_\xi$. Since the cells of scale~$n$ tile~$\cu_{m-2}$ up to a null set,
+\begin{equation}\label{e.mp.average}
+\SLag_p(m,n)=\E_\sigma\Bigl[\fint_Q\Ep^x_\omega|\Mp_{\tau_n}|^p\,dx\Bigr]\,,\qquad\SLag_p(m,n;\xi)=\E_{\delta_\xi}\Bigl[\fint_Q\Ep^x_\omega|\Mp_{\tau_n}|^p\,dx\Bigr]\,,
+\end{equation}
+and in the same way for~$\SLagstar_p$ and~$\DLag_p$. We define~$A$ with the jointly Borel representative of~$\nabla u$ of Lemma~\ref{l.diff.measurable}; by Proposition~\ref{p.process}(d), for~$\omega\in\Omega_\natural$ and almost every~$x$ this changes~$A$ only on a $\Pp^x_\omega$-null set, so that the quantities in~\eqref{e.path.SL} are unchanged. By that lemma and its proof, $(\omega,x)\mapsto\Pp^x_{\pm\omega}$ are measurable kernels, and the functions integrated below (moments of the path observables under~$\Pp^x_\omega$, among them~$\Ep^x_\omega[A_{\tau_n}]$, occupation times, exit probabilities, oscillations of~$u$) are nonnegative Borel functions of the shells, the slope and the starting point, so that Tonelli's theorem applies throughout.
+
+We use the duality~\eqref{e.process.duality} in the following form. Let~$\omega\in\Omega_\natural$, $t>0$ and a Borel set~$V\subseteq\cu_m$ be given. Taking~$U=\cu_m$, $\psi=\indc_V$ and~$\phi=2\nu|\nabla u|^2$ in~\eqref{e.process.duality} and integrating over~$s\in[0,t]$ gives
+\begin{equation}\label{e.mp.duality}
+\int_V\Ep^x_\omega[A_t]\,dx=\int_{\cu_m}2\nu|\nabla u(x')|^2\,\Ep^{x'}_{-\omega}\Bigl[\int_0^{t\wedge T}\indc_V(X_s)\,ds\Bigr]\,dx'\,.
+\end{equation}
+
+\paragraph{The parameters.}
+The constants come from four groups of inputs:
+\begin{itemize}[nosep]
+\item \emph{order two:} $\cgamma_1$, $c_{\rm a}$, $C_{\rm a}$, the~$\cgamma_1$, $c$, $C$ of part~(a) of Theorem~\ref{t.A}, as proved in Section~\ref{s.two};
+\item \emph{cell moments:} $c_{\rm cr}$, $\hat\cgamma$, $C_{\rm cr}$, $H_*$, the~$c$, $\hat\cgamma$, $C$, $H_*$ of~\Pthree{Proposition~4.1}; $\cgamma_{\rm AZ}$, $C_{\rm AZ}$, the~$\cgamma_0$, $C$ of~\cite[Proposition~3.8]{AZ}; $C_{\rm row}\coloneqq C_{\rm cr}+C_{\rm AZ}$; $\cgamma_0$, the threshold of~\eqref{e.height.id};
+\item \emph{oscillation:} $c_\times$, $\cgamma_\times$, $C_\times$, $H_\times$, $k_{\rm b}$ of Proposition~\ref{p.osc}; $C_{\rm reg}$ of the H\"older estimate~\cite[Proposition~2.2]{SS}, at least~$1$ by~\cite[Proposition~3.11]{SS};
+\item \emph{random factors:} $c_{\rm loc}$, $C_{\rm loc}$ of Lemma~\ref{l.local}; $C_{\rm ex}$, $c_{\rm ex}$, $\cgamma_{\rm ex}$, the~$C_{\rm ex}$, $c_{\rm ex}$, $\cgamma_1$ of Proposition~\ref{p.exit}; $C_{\rm t}$ of~\eqref{e.exit.threshold}.
+\end{itemize}
+The cell moments and the oscillation set the range of orders:
+\begin{equation}\label{e.mp.csharp}
+c_\sharp\coloneqq\frac12\min\{1,c_{\rm cr},c_\times\}\,,\qquad p_\sharp\coloneqq c_\sharp(\cgamma h)^{-1/2}\,.
+\end{equation}
+We choose~$\cgamma_R\in(0,\cgamma_1]$ such that the following conditions hold for every~$\cgamma\in(0,\cgamma_R]$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \emph{Inputs:} $\cgamma\leq\min\{\hat\cgamma,\cgamma_{\rm AZ},\cgamma_\times,\cgamma_{\rm ex},\cgamma_0,c_{\rm loc}\}$, and~$C\sqrt\cgamma|\log\cgamma|+2\cgamma\log3\leq1$ with the~$C$ of~\eqref{e.height.id};
+\item \emph{Cell moments and oscillation at the ceiling~$R$:} $h\geq4$ and~$h\geq(1+R)\max\{H_*,H_\times,2C_{\rm row}\}$;
+\item \emph{Range of orders and H\"older estimate:} $p_\sharp\geq3$, $C_{\rm reg}\sqrt\cgamma\leq\nf12$ and~$\exp(-1/(16C_{\rm reg}\cgamma))\leq\nf12$;
+\item \emph{Random factors:} $2p_\sharp h$ is at most each of~$c_{\rm loc}\cgamma^{-1}$, $(C_{\rm t}\cgamma|\log\cgamma|^6)^{-1}$ and~$(4C_{\rm reg}\cgamma\log3)^{-1}$; moreover~$2c_{\rm ex}C_{\rm ex}C_{\rm t}\,\cgamma|\log\cgamma|^6\,h\leq1$.
+\end{enumerate}
+Such a number exists and depends only on the data and~$R$ (through the second condition in~(ii)): as~$\cgamma\to0$, $h\geq\kappa|\log_3\cgamma|\to\infty$ and~$\cgamma h\leq\cgamma(1+|\log_3\cgamma|)\to0$, so that~$p_\sharp\to\infty$ and~$p_\sharp h\cgamma|\log\cgamma|^6=c_\sharp(\cgamma h)^{1/2}|\log\cgamma|^6\to0$. We put~$h'\coloneqq h/(h-1)$, which is at most~$\nf43$ by~(ii). For~$\cgamma\leq\cgamma_R$, $\varrho_{n+2}\leq R$ and~$2\leq p\leq p_\sharp$ we shall use
+\begin{equation}\label{e.mp.consequences}
+\cgamma p^2h\leq c_\sharp^2\leq\frac14\,,\qquad p\sqrt\cgamma\leq1\,,\qquad\frac{C_{\rm row}}hB_R(H)\leq\frac H2\,,\qquad H\leq\cgamma(m-n-2)\log3\,,
+\end{equation}
+the third by~$B_R(H)\leq(1+R)H$ and~(ii), the last by~\eqref{e.height.id}, and the elementary inequalities~$A_d(r)\leq\nf{r^2}4$ for~$r\geq2$ and~$\delta_p\leq p^2/(2(d+2))$.
+
+\subsection{The lower bound}\label{ss.mp.lower}
+
+\begin{proof}[Proof of the lower bounds in Theorem~\textup{\ref{t.A}(b)}]
+Let~$\cgamma\leq\cgamma_R$, $\varrho_{n+2}\leq R$ and~$p\in[2,p_\sharp]$, and let~$\pi\coloneqq\sigma$. For~$x\in\cu_m$ let~$\mathcal A(x)\coloneqq\Ep^x_\omega[A_{\tau_n}]$, which is finite for almost every~$x$ by Proposition~\ref{p.process}(d), and let~$\Theta_p\coloneqq\E_\pi[\fint_Q\mathcal A(x)^{p/2}\,dx]$.
+
+\emph{Step 1: Reduction to the conditional mean.} For almost every~$x$, Jensen's inequality for~$\Pp^x_\omega$ and~\eqref{e.process.gn} give~$\Ep^x_\omega|\Mp_{\tau_n}|^p\geq(\Ep^x_\omega[\Mp_{\tau_n}^2])^{p/2}=\mathcal A(x)^{p/2}$ and~$\Ep^x_\omega[A_{\tau_n}^{p/2}]\geq\mathcal A(x)^{p/2}$. By~\eqref{e.mp.average}, $\SLag_p(m,n)$ and~$\DLag_p(m,n)$ are therefore at least~$\Theta_p$. It remains to prove~$\Theta_p\geq c^p3^{np}e^{A_d(p)H-E_p}$. Jensen's inequality for~$\E_\pi$ and the normalized integral over~$Q$, then~\eqref{e.A.two} at every slope, which says that~$\E_{\delta_\xi}[\fint_Q\mathcal A]=\DLag_2(m,n;\xi)\geq c_{\rm a}\tau_n\shom_m$, and the third relation in~\eqref{e.height.id} with condition~(i), by which~$\tau_n\shom_m=3^{2n}\shom_m/\shom_n\geq3^{2n}e^{H-1}$, give
+\begin{equation}\label{e.mp.jensen}
+\Theta_p\geq\Bigl(\E_\pi\Bigl[\fint_Q\mathcal A\Bigr]\Bigr)^{p/2}\geq\bigl(c_{\rm a}\tau_n\shom_m\bigr)^{p/2}\geq\Bigl(\frac{c_{\rm a}}e\Bigr)^{p/2}3^{np}e^{pH/2}\,.
+\end{equation}
+
+\emph{Step 2: One cell.} Let~$Q=y+\cu_n\in\mathcal C_n(\cu_{m-2})$, let~$\bar C\coloneqq\max\{C_{\rm ex},c_{\rm ex}^{-1}\}$, and let~$t_Q\coloneqq\tau_n/(\bar C\,\Xi_{n+1}(y))$. Almost surely, for all the finitely many cells~$Q$, $\Xi_{n+1}(y)$ is finite by~\eqref{e.exit.threshold}, and the conclusion of Proposition~\ref{p.exit}(b) with~$i=n+1$ and~$z=y$ holds. On this event~$0<t_Q\leq\tau_n$, as~$1\leq\Xi_{n+1}(y)<\infty$ and~$\bar C\geq1$, and~$3^{2(i-n)}\tau_n=9\bar C\,\Xi_{n+1}(y)\,t_Q\geq C_{\rm ex}\Xi_{n+1}(y)\,t_Q$, so that~\eqref{e.exit} for the sign~$-$ gives~$\Pp^{x'}_{-\omega}[T(Q_{n+1})\leq t_Q]\leq\exp(-9c_{\rm ex}\bar C\,\Xi_{n+1}(y))\leq e^{-9}\leq\nf12$ for every~$x'\in Q$. We apply~\eqref{e.mp.duality} with~$t=\tau_n$ and~$V=Q_{n+1}$, which lies in~$\cu_m$ as~$y\in\cu_{m-2}$. On the event~$\{T(Q_{n+1})>t_Q\}$ the time spent in~$Q_{n+1}$ before~$\tau_n\wedge T$ is at least~$t_Q$, so that for~$x'\in Q$ the expectation on the right of~\eqref{e.mp.duality} is at least~$t_Q/2$. We restrict the integral on the right to~$x'\in Q$ and use Lemma~\ref{l.local}(a) on~$Q$ (with~$k=n$), which gives~$D_Q[\xi]\geq\shom_n|\bB_Q\xi|^2/(1+\sqrt2\,\mathcal E(Q)+2\mathcal E(Q)^2)$. Since~$|Q_{n+1}|=3^d|Q|$ and~$t_Q\shom_n=3^{2n}/(\bar C\,\Xi_{n+1}(y))$, we obtain, almost surely, for every cell~$Q$ and every unit vector~$\xi$,
+\begin{equation}\label{e.mp.cell}
+\fint_{Q_{n+1}}\mathcal A\geq3^{-d}t_Q\,D_Q[\xi]\geq\frac{3^{2n}}{3^d\bar C}\,\frac{|\bB_Q\xi|^2}{W_Q}\,,\qquad W_Q\coloneqq\Xi_{n+1}(y)\bigl(1+\sqrt2\,\mathcal E(Q)+2\mathcal E(Q)^2\bigr)\,.
+\end{equation}
+The weight has bounded moments of order~$p(h-1)/2$. By the Cauchy--Schwarz and Minkowski inequalities and the monotonicity of the norms in the order,
+\begin{align}
+\|W_Q\|_{L^{p(h-1)/2}(\P)}&\leq\|\Xi_{n+1}(y)\|_{L^{p(h-1)}(\P)}\Bigl(1+\sqrt2\,\|\mathcal E(Q)\|_{L^{2p(h-1)}(\P)}+2\|\mathcal E(Q)\|^2_{L^{2p(h-1)}(\P)}\Bigr)\notag\\
+&\leq5\bigl(1+\sqrt2\,C_{\rm loc}+2C_{\rm loc}^2\bigr)\eqqcolon C_W\,,\label{e.mp.weight}
+\end{align}
+by~\eqref{e.exit.threshold} at the order~$p(h-1)\leq p_\sharp h\leq(C_{\rm t}\cgamma|\log\cgamma|^6)^{-1}$, and Lemma~\ref{l.local}(d) at the order~$r=2p(h-1)\leq2p_\sharp h\leq c_{\rm loc}/\cgamma$, which gives~$\|\mathcal E(Q)\|_{L^r(\P)}\leq C_{\rm loc}\sqrt{r\cgamma}\leq C_{\rm loc}$; both by condition~(iv).
+
+\emph{Step 3: Removing the weight.} Let~$\mathcal C^\circ$ be the set of cells~$Q\in\mathcal C_n(\cu_{m-2})$ with~$Q_{n+1}\subseteq\cu_{m-2}$. A cell outside~$\mathcal C^\circ$ touches one of the~$2d$ faces of~$\cu_{m-2}$, so that the proportion of such cells is at most~$2d\,3^{-(m-n-2)}$. Jensen's inequality on~$Q_{n+1}$ gives~$(\fint_{Q_{n+1}}\mathcal A)^{p/2}\leq3^{-d}\sum_{Q'}\fint_{Q'}\mathcal A^{p/2}$, the sum over the~$3^d$ cells~$Q'\subseteq Q_{n+1}$, and each cell lies in~$Q_{n+1}$ for at most~$3^d$ cells~$Q$. Summing over~$Q\in\mathcal C^\circ$ with the weights~$1/\#\mathcal C_n(\cu_{m-2})$ of the uniform distribution on all cells, and using~\eqref{e.mp.cell}, we obtain
+\begin{equation*}
+\Theta_p\geq\E_\pi\Bigl[\indc_{\mathcal C^\circ}(Q)\Bigl(\fint_{Q_{n+1}}\mathcal A\Bigr)^{p/2}\Bigr]\geq(3^d\bar C)^{-p/2}\,3^{np}\,\E_\pi\bigl[\indc_{\mathcal C^\circ}(Q)\,|\bB_Q\xi|^pW_Q^{-p/2}\bigr]\,.
+\end{equation*}
+Let~$p_0\coloneqq p/h'=p(1-\nf1h)$. We write~$|\bB_Q\xi|^{p_0}=(|\bB_Q\xi|^{p_0}W_Q^{-p_0/2})\,W_Q^{p_0/2}$ and apply H\"older's inequality with the exponents~$h'$ and~$h$; as~$p_0h'=p$, $p_0h/2=p(h-1)/2$ and~$W_Q$ does not depend on~$\xi$,~\eqref{e.mp.weight} gives~$\E_\pi[\indc_{\mathcal C^\circ}(Q)|\bB_Q\xi|^{p_0}]\leq\E_\pi[\indc_{\mathcal C^\circ}(Q)|\bB_Q\xi|^pW_Q^{-p/2}]^{1/h'}C_W^{p_0/2}$. Raised to the power~$h'$, this and the last display give
+\begin{equation}\label{e.mp.removed}
+\Theta_p\geq(3^d\bar C\,C_W)^{-p/2}\,3^{np}\,\E_\pi\bigl[\indc_{\mathcal C^\circ}(Q)\,|\bB_Q\xi|^{p_0}\bigr]^{h'}\,.
+\end{equation}
+
+\emph{Step 4: Moments of the cell gradients.} For a unit vector~$e'$ and real~$r\in[2,p_\sharp]$, let~$\cS_r(m;n;e')$ be~\eqref{e.cells.S} computed with this~$e'$. The hypotheses of~\Pthree{Proposition~4.1} hold, by conditions~(i) and~(ii) and since~$r\leq p_\sharp\leq c_{\rm cr}(\cgamma h)^{-1/2}$. Its part~(1) gives~$0<\cS_r(m;n;e')<\infty$. Its part~(2), with~\cite[Proposition~3.8(c)]{AZ}, which applies since~$r\leq p_\sharp\leq\cgamma^{-1/2}$ and gives~$|\log\cS_r(n+2;n;e')|\leq C_{\rm AZ}r\sqrt\cgamma$ (by Definition~\ref{d.cells}(d), $\cS_r(n+2;n;e')$ is the structure function of~\cite{AZ} at the smallest scale~$n+2$), yields
+\begin{equation}\label{e.mp.rows}
+\bigl|\log\cS_r(m;n;e')-A_d(r)H\bigr|\leq J_r\coloneqq C_{\rm row}r\sqrt\cgamma+\frac{C_{\rm row}}hA_d(r)B_R(H)\,.
+\end{equation}
+Let~$\Phi_r\coloneqq\E_\pi[|\bB_Q\xi|^r]$. We claim that
+\begin{equation}\label{e.mp.columns}
+d^{-r/2}e^{A_d(r)H-J_r}\leq\Phi_r\leq d^{r/2}e^{A_d(r)H+J_r}\,.
+\end{equation}
+It holds even without the factors~$d^{\mp r/2}$: for a matrix~$B$ and the diagonal matrix~$\Sigma$ of its singular values, the singular value decomposition and the invariance of~$\sigma$ under orthogonal maps give~$\int|B\xi|^r\,d\sigma(\xi)=\int|\Sigma\xi|^r\,d\sigma(\xi)=\int|B^te'|^r\,d\sigma(e')$, so that~$\Phi_r=\int\cS_r(m;n;e')\,d\sigma(e')$, and we apply~\eqref{e.mp.rows}.
+
+\emph{Step 5: Three cases.} Let~$\beta\coloneqq2\log_3(4d^2e^{2C_{\rm row}})$.
+
+\emph{Case~1: $p_0\geq2$ and~$m-n-2\geq\beta hp$.} By H\"older's inequality with the exponents~$h$ and~$h'$, the cells outside~$\mathcal C^\circ$ contribute at most~$(2d\,3^{-(m-n-2)})^{1/h}\Phi_p^{p_0/p}$ to~$\Phi_{p_0}$. By~\eqref{e.mp.columns} at the orders~$p$ and~$p_0$,
+\begin{equation*}
+\log\frac{\Phi_p^{p_0/p}}{\Phi_{p_0}}\leq p_0\log d+\Bigl(\frac{p_0}pA_d(p)-A_d(p_0)\Bigr)H+\frac{p_0}pJ_p+J_{p_0}\,.
+\end{equation*}
+Here~$\frac{p_0}pA_d(p)-A_d(p_0)=\frac{p_0(p-p_0)}{2(d+2)}\leq\frac{p^2}{8h}$, and~$\frac{p_0}pJ_p+J_{p_0}=2C_{\rm row}p_0\sqrt\cgamma+\frac{C_{\rm row}}h\bigl(\frac{p_0}pA_d(p)+A_d(p_0)\bigr)B_R(H)\leq2C_{\rm row}+\frac{p^2H}4$ by~\eqref{e.mp.consequences} and~$\frac{p_0}pA_d(p)+A_d(p_0)\leq2A_d(p)\leq\nf{p^2}2$. By~\eqref{e.mp.consequences}, $p^2H\leq(m-n-2)\log3/(4h)$; as~$h\geq4$, the terms with~$H$ add up to at most~$(m-n-2)\log3/(2h)$. Hence the cells outside~$\mathcal C^\circ$ contribute at most
+\begin{equation*}
+(2d)^{1/h}d^{p_0}e^{2C_{\rm row}}\,3^{-(m-n-2)/(2h)}\,\Phi_{p_0}\leq(2d)^{1/h}d^{p_0}e^{2C_{\rm row}}\bigl(4d^2e^{2C_{\rm row}}\bigr)^{-p}\,\Phi_{p_0}\leq\frac12\,\Phi_{p_0}\,,
+\end{equation*}
+since~$m-n-2\geq\beta hp$ and~$p\geq2$. Thus~$\E_\pi[\indc_{\mathcal C^\circ}(Q)|\bB_Q\xi|^{p_0}]\geq\frac12\Phi_{p_0}$. By~\eqref{e.mp.columns} at the order~$p_0$, with~$h'A_d(p_0)=A_d(p)-\frac{p^2}{2(d+2)h}\geq(1-\nf1h)A_d(p)$, $h'J_{p_0}\leq C_{\rm row}p+\frac{C_{\rm row}}hA_d(p)B_R(H)$ and~$H\leq B_R(H)$, we get~$\Phi_{p_0}^{h'}\geq(\sqrt d\,e^{C_{\rm row}})^{-p}\exp(A_d(p)H-(1+C_{\rm row})h^{-1}A_d(p)B_R(H))$. With~\eqref{e.mp.removed} and~$2^{-h'}\geq2^{-p}$, this gives~$\Theta_p\geq c_1^p3^{np}\exp(A_d(p)H-(1+C_{\rm row})h^{-1}A_d(p)B_R(H))$ with~$c_1\coloneqq(2e^{C_{\rm row}})^{-1}(3^dd\,\bar C\,C_W)^{-1/2}$.
+
+\emph{Case~2: $p_0\geq2$ and~$m-n-2<\beta hp$.} By~\eqref{e.mp.consequences}, $\delta_pH\leq\frac{p^2}{2(d+2)}\cgamma\beta hp\log3\leq\frac{c_\sharp^2\beta\log3}{2(d+2)}\,p$, so that~\eqref{e.mp.jensen} gives~$\Theta_p\geq c_2^p3^{np}e^{A_d(p)H}$ with~$c_2\coloneqq(c_{\rm a}/e)^{1/2}3^{-c_\sharp^2\beta/(2(d+2))}$.
+
+\emph{Case~3: $p_0<2$.} Then~$p-2<2/(h-1)$, and since~$d+2\geq4$, $A_d(p)/(p/2)=1+(p-2)/(d+2)\leq1+1/(2(h-1))\leq h'$. Hence~$\frac{pH}2\geq(1-\nf1h)A_d(p)H\geq A_d(p)H-h^{-1}A_d(p)B_R(H)$, and~\eqref{e.mp.jensen} gives~$\Theta_p\geq(c_{\rm a}/e)^{p/2}3^{np}\exp(A_d(p)H-h^{-1}A_d(p)B_R(H))$.
+
+In each case~$\Theta_p\geq c^p3^{np}e^{A_d(p)H-E_p}$ if~$c\leq\min\{c_1,c_2,(c_{\rm a}/e)^{1/2}\}$ and the constant of~$E_p$ is at least~$1+C_{\rm row}$. By Step~1 this proves the lower bounds in~\eqref{e.A.law} and~\eqref{e.A.dissipation}.
+\end{proof}
+
+\subsection{The upper bound}\label{ss.mp.upper}
+
+\begin{proof}[Proof of the upper bounds in Theorem~\textup{\ref{t.A}(b)} and Corollary~\textup{\ref{c.A.fixed}(a)}]
+Let~$\cgamma\leq\cgamma_R$, $\varrho_{n+2}\leq R$, $p\in[2,p_\sharp]$ and a unit vector~$\xi$ be given; we write~$\E_\xi\coloneqq\E_{\delta_\xi}$. We prove
+\begin{equation}\label{e.mp.upper}
+3^{-np}\,\SLagstar_p(m,n;\xi)\leq(C\sqrt p)^p\exp\Bigl(A_d(p)H+\frac ChA_d(p)B_R(H)\Bigr)\,.
+\end{equation}
+If~$m<n+k_{\rm b}+6$, then~$|\Mp|\leq\sqrt d\,3^m\leq\sqrt d\,3^{k_{\rm b}+6}3^n$ by Proposition~\ref{p.process}(d), and~\eqref{e.mp.upper} holds for~$C\geq\sqrt d\,3^{k_{\rm b}+6}$. Let~$m\geq n+k_{\rm b}+6$ and~$l_*\coloneqq m-k_{\rm b}-4\geq n+2$.
+
+\emph{Step 1: Oscillation on a cube.} For a cell~$Q=y+\cu_n\in\mathcal C_n(\cu_{m-2})$ and~$n+2\leq l\leq l_*$, let~$O_l(Q)\coloneqq\osc_{Q_l}u$ and~$j\coloneqq l+1$; thus~$n+3\leq j\leq m-k_{\rm b}-3$, and~$Q_j\subseteq\cu_m$. Let~$\mathfrak X_j(y)\coloneqq X_j(y,\nf12;\nu)$ be the $\N$-valued minimal scale separation of~\cite[Proposition~2.2]{SS}; we write~$\mathfrak X$ since~$X$ denotes the path. The exponent~$\nf12$ is admissible by condition~(iii). By~\cite[Proposition~3.11]{SS}, almost surely the estimate~\cite[(2.4)]{SS}, with the exponent~$\nf12$, the cube~$Q_j$, the set~$Q_l=y+\cu_{j-1}$, the cutoff~$m\geq j$ and zero load, holds for the restriction of~$u$ to~$Q_j$ and all the finitely many~$(Q,j)$: with~$M_j(Q)$ as in Proposition~\ref{p.osc}, $3^{j/2}[u]_{C^{0,1/2}(Q_l)}\leq C_{\rm reg}3^{\mathfrak X_j(y)/4}\|u-(u)_{Q_j}\|_{\ULtwo(Q_j)}=C_{\rm reg}3^{\mathfrak X_j(y)/4}3^jM_j(Q)$. Since the diameter of~$Q_l$ is~$\sqrt d\,3^l$,
+\begin{equation}\label{e.mp.osc}
+O_l(Q)\leq(\sqrt d\,3^l)^{1/2}[u]_{C^{0,1/2}(Q_l)}\leq\sqrt3\,d^{1/4}C_{\rm reg}\,3^l\,3^{\mathfrak X_j(y)/4}M_j(Q)\,.
+\end{equation}
+By~\cite[Proposition~2.2]{SS} with the exponent~$\nf12$, $\P[\mathfrak X_j(y)\geq k]\leq C_{\rm reg}\exp(-(k-C_{\rm reg})/(4C_{\rm reg}\cgamma))$ for~$k\in\N$. Let~$k_0\coloneqq\lceil2C_{\rm reg}\rceil$. For~$k>k_0$ the right side is at most~$C_{\rm reg}e^{-k/(8C_{\rm reg}\cgamma)}$, and for~$1\leq r\leq2p_\sharp h$ condition~(iv) gives~$3^{rk/4}\leq e^{k/(16C_{\rm reg}\cgamma)}$. Summing over the values of~$\mathfrak X_j(y)$ and using condition~(iii), we get~$\E[3^{r\mathfrak X_j(y)/4}]\leq3^{rk_0/4}+C_{\rm reg}\sum_{k>k_0}e^{-k/(16C_{\rm reg}\cgamma)}\leq3^{rk_0/4}+C_{\rm reg}2^{-k_0}\leq2\cdot3^{rk_0/4}$, so that~$\|3^{\mathfrak X_j(y)/4}\|_{L^r(\P)}\leq2\cdot3^{k_0/4}$ for every~$y$, $j$ and~$r\in[1,2p_\sharp h]$. Let~$\mathcal B$ be an event for the shells and the uniform cell. By~\eqref{e.mp.osc} and H\"older's inequality with the exponents~$2h$, $2h$ and~$h'$ in~$L^p$, applied to~$\indc_{\mathcal B}$, $3^{\mathfrak X_j(y)/4}$ and~$M_j(Q)$,
+\begin{equation*}
+\E_\xi\bigl[\indc_{\mathcal B}O_l(Q)^p\bigr]^{1/p}\leq2\sqrt3\,d^{1/4}C_{\rm reg}3^{k_0/4}\,3^l\,\E_\xi[\indc_{\mathcal B}]^{1/(2ph)}\,\E_\xi\bigl[M_j(Q)^{h'p}\bigr]^{1/(h'p)}\,.
+\end{equation*}
+We apply Proposition~\ref{p.osc} at the order~$h'p$: as~$h\geq4$, $2\leq h'p\leq\nf43\,p_\sharp\leq c_\times(\cgamma h)^{-1/2}$, and its other hypotheses hold by conditions~(i) and~(ii). Its height~$H_m(j-2)=\log(S_m/S_j)$ is at most~$H$, $B_R$ is nondecreasing, $H\leq B_R(H)$, and~$A_d(h'p)/(h'p)=(d+h'p)/(2(d+2))\leq h'A_d(p)/p\leq(1+\nf2h)A_d(p)/p$. With~$C_\times$ the constant~$C$ of~\eqref{e.osc}, $C_O\coloneqq2\sqrt3\,d^{1/4}C_{\rm reg}3^{k_0/4}C_\times$ and~$\mathcal U_p\coloneqq\exp(\frac{A_d(p)}p(H+\frac{2+2C_\times}hB_R(H)))\geq1$, we obtain, for every such event~$\mathcal B$,
+\begin{equation}\label{e.mp.oscmoments}
+\E_\xi\bigl[\indc_{\mathcal B}O_l(Q)^p\bigr]^{1/p}\leq C_O\,3^l\,\mathcal U_p\,\E_\xi[\indc_{\mathcal B}]^{1/(2ph)}\,.
+\end{equation}
+
+\emph{Step 2: Decomposition of the path.} Let~$x\in Q$ and~$T_l\coloneqq T(Q_l)$. If~$T_l>\tau_n$ for some~$l\leq l_*$, then~$X_s\in Q_l\subseteq\cu_m$ for~$s\leq\tau_n$, so that~$|\Mp_s|\leq O_l(Q)$ for~$s\leq\tau_n$. We choose the least such~$l$, and use~$|\Mp|\leq\sqrt d\,3^m$ if there is none:
+\begin{equation}\label{e.mp.decomposition}
+\Mp^*_{\tau_n}\leq O_{n+2}(Q)+\sum_{l=n+3}^{l_*}\indc_{\{T_{l-1}\leq\tau_n\}}O_l(Q)+\indc_{\{T_{l_*}\leq\tau_n\}}\sqrt d\,3^m\,.
+\end{equation}
+For~$n+3\leq l\leq l_*+1$ let~$\mathcal B_l\coloneqq\{C_{\rm ex}\Xi_{l-1}(y)>9^{l-1-n}\}$. Off~$\mathcal B_l$, Proposition~\ref{p.exit}(b) with~$i=l-1\geq n$, $z=y$ and~$t=\tau_n$ applies to~$x\in Q\subseteq y+\overline{\cu_{l-2}}$; almost surely, for all the finitely many~$(Q,l)$ and every~$x\in Q$,
+\begin{equation}\label{e.mp.exitsplit}
+\Pp^x_\omega[T_{l-1}\leq\tau_n]\leq\exp\bigl(-c_{\rm ex}9^{l-1-n}\bigr)+\indc_{\mathcal B_l}\,.
+\end{equation}
+If~$9^{l-1-n}\geq3C_{\rm ex}$, then~\eqref{e.exit.threshold} with~$s=9^{l-1-n}/C_{\rm ex}$, raised to the power~$1/(2ph)$, and the second condition in~(iv), by which~$2phC_{\rm ex}C_{\rm t}\cgamma|\log\cgamma|^6\leq p/c_{\rm ex}$, give~$\P[\mathcal B_l]^{1/(2ph)}\leq2\exp(-c_{\rm ex}9^{l-1-n}/p)$; if~$9^{l-1-n}<3C_{\rm ex}$, then~$\P[\mathcal B_l]^{1/(2ph)}\leq1\leq e^{3c_{\rm ex}C_{\rm ex}/2}\exp(-c_{\rm ex}9^{l-1-n}/p)$, as~$p\geq2$. In both cases~$\P[\mathcal B_l]^{1/(2ph)}\leq C_B\exp(-c_{\rm ex}9^{l-1-n}/p)$ with~$C_B\coloneqq\max\{2,e^{3c_{\rm ex}C_{\rm ex}/2}\}$.
+
+\emph{Step 3: Summation.} We take the norm in~$L^p$ of both sides of~\eqref{e.mp.decomposition} with respect to the shells, the uniform cell~$Q$, the starting point~$x$ uniform in~$Q$ and the path; on the left this gives~$\SLagstar_p(m,n;\xi)^{1/p}$ by~\eqref{e.mp.average}. In the term of index~$l$ we integrate first over the path and~$x$, and use~\eqref{e.mp.exitsplit} and~\eqref{e.mp.oscmoments} with~$\mathcal B$ the sure event and~$\mathcal B=\mathcal B_l$:
+\begin{equation*}
+\Bigl(e^{-c_{\rm ex}9^{l-1-n}}\E_\xi\bigl[O_l(Q)^p\bigr]+\E_\xi\bigl[\indc_{\mathcal B_l}O_l(Q)^p\bigr]\Bigr)^{1/p}\leq(1+C_B)\,C_O\,3^l\,\mathcal U_p\exp\Bigl(-\frac{c_{\rm ex}9^{l-1-n}}p\Bigr)\,.
+\end{equation*}
+In the same way the last term has norm at most~$(1+C_B)\sqrt d\,3^m\exp(-c_{\rm ex}9^{l_*-n}/p)$, and the first at most~$9C_O3^n\,\mathcal U_p$. On each interval~$[3^{k-1},3^k]$, of length~$2\cdot3^{k-1}$, the function~$\exp(-c_{\rm ex}x^2/p)$ is at least~$\exp(-c_{\rm ex}9^k/p)$; hence~$\sum_{k\geq0}3^k\exp(-c_{\rm ex}9^k/p)\leq\frac32\int_0^\infty\exp(-c_{\rm ex}x^2/p)\,dx=\frac34(\pi p/c_{\rm ex})^{1/2}$. We use it with~$k=l-1-n$, so that~$3^l=3^{n+1}3^k$, and for the last term with~$k=l_*-n$, so that~$3^m=3^{n+k_{\rm b}+4}3^k$. By Minkowski's inequality and~$\mathcal U_p\geq1$, $3^{-n}\SLagstar_p(m,n;\xi)^{1/p}\leq C\sqrt p\,\mathcal U_p$, which is~\eqref{e.mp.upper} with any constant~$C\geq2+2C_\times$ in the exponent.
+
+\emph{Conclusion.} Since~$|\Mp_{\tau_n}|\leq\Mp^*_{\tau_n}$,~\eqref{e.mp.upper} also bounds~$3^{-np}\SLag_p(m,n;\xi)$. By~\eqref{e.process.gn} with~$q=\nf p2$, $\Ep^x_\omega[A_{\tau_n}^{p/2}]\leq(2p)^{p/2}\Ep^x_\omega[(\Mp^*_{\tau_n})^p]$ for almost every~$x$, so that~$\DLag_p(m,n;\xi)\leq(2p)^{p/2}\SLagstar_p(m,n;\xi)$ and~\eqref{e.mp.upper} gives the upper bound in~\eqref{e.A.dissipation} for~$\DLag_p(m,n;\xi)$, with~$(C\sqrt p)^p(2p)^{p/2}\leq(\sqrt2Cp)^p$. These are the bounds of Corollary~\ref{c.A.fixed}(a), and their averages over~$\xi$ with the law~$\sigma$ are the upper bounds in~\eqref{e.A.law} and~\eqref{e.A.dissipation}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{t.A}(b)}]
+Take~$c_\sharp$ and~$\cgamma_R$ as in Section~\ref{ss.mp.parameters}. After decreasing~$c$ and increasing~$C$ from part~(a) by amounts depending only on the data, part~(a) and the bounds of Sections~\ref{ss.mp.lower} and~\ref{ss.mp.upper} hold with~$c$, and with~$C$ in the prefactors and in~$E_p$.
+\end{proof}
+
+\subsection{The corollaries}\label{ss.mp.corollaries}
+
+\begin{proof}[Proof of Corollary~\textup{\ref{c.A.mol}}]
+Let~$R\coloneqq C_{\rm mol}$, let~$c_\sharp$, $c$, $C$ be the constants of Theorem~\ref{t.A}, and let the~$\cgamma_1$ of the corollary be the~$\cgamma_R$ of the theorem. Let~$\varrho_{n+2}\leq C_{\rm mol}/h\leq R$ and~$p\in[2,p_\sharp]$, and put~$t\coloneqq\cgamma(m-n-2)\log3$. By~\eqref{e.height.id}, $t\geq H\geq t/(1+C_{\rm mol}/h)\geq t(1-C_{\rm mol}/h)$, and~$B_R(H)\leq(1+C_{\rm mol})H$. Since~$\cgamma(m-n)\log3-t=2\cgamma\log3$ and~$2\cgamma A_d(p)\log3\leq\frac12\cgamma p^2\log3\leq1$ by~\eqref{e.mp.consequences}, it follows that, with~$C'\coloneqq C_{\rm mol}+C(1+C_{\rm mol})$,
+\begin{equation*}
+\cgamma A_d(p)(m-n)\log3\,\Bigl(1-\frac{C'}h\Bigr)-1\leq A_d(p)H-E_p\leq A_d(p)H+E_p\leq\cgamma A_d(p)(m-n)\log3\,\Bigl(1+\frac{C'}h\Bigr)\,.
+\end{equation*}
+Inserted in~\eqref{e.A.law} and~\eqref{e.A.dissipation}, with~$e^{-1}\geq e^{-p/2}$, this gives~\eqref{e.A.mol} and the bounds for~$\DLag_p(m,n)$, with constants depending only on the data and~$C_{\rm mol}$.
+
+For~\eqref{e.A.time}, fix~$p$. By the first relation in~\eqref{e.height.id}, $e^{2H}\geq e^{2t}/(1+\varrho_{n+2})$, so that~$0\leq t-H\leq\frac12\log(1+C_{\rm mol})$; with the third relation in~\eqref{e.height.id} and condition~(i), and since~$\log(\tau_n/\tau_m)=-2(m-n)\log3+\log(\shom_m/\shom_n)$, it follows that~$|\log(\tau_n/\tau_m)+(2-\cgamma)(m-n)\log3|\leq1+2\cgamma\log3+\frac12\log(1+C_{\rm mol})$. By~\eqref{e.A.mol}, $|\log(3^{-mp}\SLag_p(m,n))+(p-\cgamma A_d(p))(m-n)\log3|\leq C\cgamma A_d(p)(m-n)/h+Cp\log(1+p)$. We divide the numerator and the denominator of the quotient in~\eqref{e.A.time} by~$-(m-n)\log3$. As~$m-n\to\infty$, the denominator tends to~$2-\cgamma\geq1$, and the upper limit of the distance of the numerator to~$p-\cgamma A_d(p)$ is at most~$C\cgamma A_d(p)/h$. Hence the upper limit in~\eqref{e.A.time} is at most~$C\cgamma A_d(p)/h$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\textup{\ref{c.A.fixed}}]
+Part~(a) is proved in Section~\ref{ss.mp.upper}. For~(b), let~$\xi$ be a unit vector, $p\in[2,p_\sharp]$ and~$m\geq n+2$ with~$\varrho_{n+2}\leq R$, and let~$\avsum_g$ be the average over the~$2^dd!$ signed permutation matrices~$g$. Since~$g\cu_k=\cu_k$ for every~$k$, and the shells~$(g^t\mathbf j_k(g\,\cdot)g)_k$ have the law of~$(\mathbf j_k)_k$ by~\cite[Assumption~1.1(iv)]{AZ}, Remark~\ref{r.rotations} and Lemma~\ref{l.diff.rotation}, applied to~$g\in O(d)$, give~$\SLag_p(m,n;g\xi)=\SLag_p(m,n;\xi)$ and~$\DLag_p(m,n;g\xi)=\DLag_p(m,n;\xi)$. Let~$L$ be a linear map from~$\R^d$ to a Hilbert space. Since~$p\geq2$, Jensen's inequality, the identity~$\avsum_gg\xi(g\xi)^t=d^{-1}\Id$ (the sign changes cancel the entries off the diagonal, and the permutations make the diagonal entries equal, with sum~$|\xi|^2=1$) and~$\|Lv\|\leq\|L\|_{\rm HS}$ for unit vectors~$v$ give
+\begin{equation*}
+\avsum_g\|Lg\xi\|^p\geq\Bigl(\avsum_g\|Lg\xi\|^2\Bigr)^{p/2}=d^{-p/2}\|L\|_{\rm HS}^p\geq d^{-p/2}\int\|Lv\|^p\,d\sigma(v)\,.
+\end{equation*}
+Let~$\omega\in\Omega_\natural$, and define~$\Mp[v]$ and~$A[v]$ for every~$v\in\R^d$ by~\eqref{e.path.MA}, with~$u_m[v]$ and the representative~$\mathbf G_v(\omega)$ of~$\nabla u_m[v]$ of Lemma~\ref{l.diff.measurable}, which is linear in~$v$. We apply the inequality to the linear map~$v\mapsto\Mp_{\tau_n}[v]\in\R$, for every start and path, and to~$v\mapsto\indc_{\{s<T\}}\sqrt{2\nu}\,\mathbf G_v(\omega)(X_s)\in L^2([0,\tau_n];\R^d)$, whose norm at~$v$ is~$A_{\tau_n}[v]^{1/2}$, for almost every start~$x\in\cu_m$ and~$\Pp^x_\omega$-almost every path; this norm is finite, as~$\Ep^x_\omega[A_{\tau_n}[e_a]]<\infty$ for each~$a$ by Proposition~\ref{p.process}(d). Integrating over the path, the start in~$\cu_{m-2}$ and the shells (Lemma~\ref{l.diff.measurable}), and using the invariance, we obtain~$\SLag_p(m,n;\xi)=\avsum_g\SLag_p(m,n;g\xi)\geq d^{-p/2}\SLag_p(m,n)$, and likewise~$\DLag_p(m,n;\xi)\geq d^{-p/2}\DLag_p(m,n)$. The lower bounds in Theorem~\ref{t.A}(b), with~$c/\sqrt d$ in place of~$c$, give~(b). For~(c), fix the unit vector~$\xi$. For an integer~$n$ with~$\varrho_{n+2}\leq R$, a real~$q\in[2,p_\sharp]$ and a rational~$\eta>0$,~\eqref{e.mp.upper} and Markov's inequality give, for every~$m\geq n+2$,
+\begin{equation*}
+\P\Bigl[3^{-nq}\SLagstar_q(m,n;\xi,\omega)>(C\sqrt q)^q\exp\Bigl(A_d(q)H+\frac ChA_d(q)B_R(H)+\eta H\Bigr)\Bigr]\leq e^{-\eta H}\,,
+\end{equation*}
+since~$\SLagstar_q(m,n;\xi)=\E[\SLagstar_q(m,n;\xi,\cdot)]$. By~\eqref{e.height.id}, $H=H_m(n)\geq\cgamma(m-n-2)\log3/(1+R)$, so that the right side is summable in~$m$. By the Borel--Cantelli lemma, almost surely the event in brackets occurs for finitely many~$m$ only. Since~$H\leq\cgamma(m-n)\log3$ and~$B_R(H)\leq H+\frac12\log(1+R)$, dividing the logarithm of the bound by~$(m-n)\log3$ and letting~$m\to\infty$ show that the upper limit of~$(m-n)^{-1}\log_3(3^{-nq}\SLagstar_q(m,n;\xi,\omega))$ is at most~$\cgamma A_d(q)(1+\frac Ch)+\cgamma\eta$. We intersect these events over the countably many integers~$n$ with~$\varrho_{n+2}\leq R$, the rational~$\eta>0$ and the orders~$q$ in~$(\mathbb Q\cap[2,p_\sharp])\cup\{p_\sharp\}$, and let~$\eta\downarrow0$. For fixed~$m$, $(3^{-np}\SLagstar_p(m,n;\xi,\omega))^{1/p}$ is the norm in~$L^p$ of~$3^{-n}\Mp^*_{\tau_n}$ for the probability measure under which~$x$ is uniform in~$\cu_{m-2}$ and the path has the law~$\Pp^x_\omega$; it is nondecreasing in~$p$. For~$p\in[2,p_\sharp)$ and rational~$q\in(p,p_\sharp]$, the upper limit in~\eqref{e.A.quenched} is therefore at most~$\frac pq\cgamma A_d(q)(1+\frac Ch)$, which tends to~$\cgamma A_d(p)(1+\frac Ch)$ as~$q\downarrow p$.
+\end{proof}
+
+Remark~\ref{r.A.weights} follows from~$k\fint_{\cu_{m-2}}F\leq\int_{\cu_{m-2}}\rho F\leq K\fint_{\cu_{m-2}}F$ for a nonnegative integrand~$F$ and a density~$\rho$ as there, integrated over the shells and the slope.
+
+\begin{proof}[Proof of Corollary~\textup{\ref{c.E.path}}]
+Let~$\cgamma\leq\cgamma_R$, $\varrho_{n+2}\leq R$ and~$p\in[2,p_\sharp]$. By~\eqref{e.A.two}, integrated over~$\xi$ with the law~$\sigma$, and by the third relation in~\eqref{e.height.id} with condition~(i), $c_{\rm a}3^{2n}e^{H-1}\leq\SLag_2(m,n)\leq C_{\rm a}3^{2n}e^{H+1}$. By~\eqref{e.A.law}, $p\log c+A_d(p)H-E_p\leq\log(3^{-np}\SLag_p(m,n))\leq p\log(C\sqrt p)+A_d(p)H+E_p$. Since~$\log\FLag_p=\log(3^{-np}\SLag_p)-\frac p2\log(3^{-2n}\SLag_2)$ and~$\delta_p=A_d(p)-\nf p2$, it follows that~$|\log\FLag_p-\delta_pH|\leq E_p+p\log(C\sqrt p/c)+\frac p2(1+\log(C_{\rm a}/c_{\rm a}))$, which is~\eqref{e.E.flatness} as~$p\geq2$.
+
+Let now~$H\to\infty$ along a sequence as in the statement, and let~$r\in(2,p_\sharp]$ be fixed. By~\eqref{e.E.flatness} and~$H\leq B_R(H)\leq H+\frac12\log(1+R)$, the lower and upper limits of~$\log\FLag_r/H$ lie in~$[\delta_r-Ch^{-1}A_d(r),\,\delta_r+Ch^{-1}A_d(r)]$. Moreover~$\FLag_r\geq1$, by Jensen's inequality for the probability measure under which the shells, the slope, the starting point and the path are drawn. For~$p$ and~$q$ as in the statement, the lower limit of~$\log\FLag_q/H$ is positive, and~$\log\FLag_p/H\geq0$; bounding the lower limit of the quotient~$\log\FLag_p/\log\FLag_q$ by the lower limit of its numerator divided by the upper limit of its denominator, both normalized by~$H$, and the upper limit in the same way, gives~\eqref{e.E.path.ratio}.
+
+For~\eqref{e.E.near2}, let~$p\in(2,p_\sharp]$ and~$r\coloneqq\max\{p,2+h^{-1/2}\}$, which is at most~$p_\sharp$ as~$p_\sharp\geq3$. Since~$\SLag_t(m,n)$ is the moment of order~$t$ of~$|\Mp_{\tau_n}|$ for the probability measure above, H\"older's inequality gives~$\SLag_p\leq(\SLag_2)^{1-\theta}(\SLag_r)^\theta$ with~$\theta\coloneqq(p-2)/(r-2)\in(0,1]$; as~$1-\theta-\frac p2=-\frac{\theta r}2$, this reads~$\log\FLag_p\leq\theta\log\FLag_r$. Hence, by the first part, the upper limit of~$\log\FLag_p/H$ is at most~$\theta(\delta_r+\frac ChA_d(r))=\frac{(p-2)r}{2(d+2)}(1+\frac{C(r+d)}{h(r-2)})$. Since~$r-2\geq h^{-1/2}$, $\frac{r+d}{h(r-2)}=\frac1h+\frac{d+2}{h(r-2)}\leq\frac{d+3}{\sqrt h}$, and~$r\leq p(1+\frac12h^{-1/2})$. Thus this bound is at most~$\delta_p(1+\frac12h^{-1/2})(1+C(d+3)h^{-1/2})\leq\delta_p(1+C'h^{-1/2})$. We take for~$C$ the largest of the constants in~\eqref{e.E.flatness},~\eqref{e.E.path.ratio} and~\eqref{e.E.near2}; increasing~$C$ preserves~\eqref{e.E.flatness} and~\eqref{e.E.near2}, and strengthens the hypothesis of~\eqref{e.E.path.ratio} while weakening its conclusion.
+\end{proof}

@@ -1,0 +1,33 @@
+{
+  "challenge_module": "MatrixChaosChallenges.«MC-SEP-A».Challenge",
+  "solution_module": "MatrixChaosChallenges.«MC-SEP-A».Solution",
+  "theorem_names": [
+    "MatrixChaosChallenge.MatrixChaos.existsUnique_tendstoInL2_sepChaos",
+    "MatrixChaosChallenge.MatrixChaos.exists_isSepChaosLimit",
+    "MatrixChaosChallenge.MatrixChaos.tendsto_sepM",
+    "MatrixChaosChallenge.MatrixChaos.ae_eq_of_isSepChaosLimit",
+    "MatrixChaosChallenge.MatrixChaos.tendsto_integral_frobNorm_sepM_sq_atTop",
+    "MatrixChaosChallenge.MatrixChaos.ae_iSup_matPairing_eq_top_of_isSepChaosLimit",
+    "MatrixChaosChallenge.MatrixChaos.ae_exists_matPairing_ne_zero_of_isSepChaosLimit",
+    "MatrixChaosChallenge.MatrixChaos.martingale_energyM",
+    "MatrixChaosChallenge.MatrixChaos.exists_isBrownianReal_energyDensity",
+    "MatrixChaosChallenge.MatrixChaos.energy_pair_bounds",
+    "MatrixChaosChallenge.MatrixChaos.exists_isEnergyLimit",
+    "MatrixChaosChallenge.MatrixChaos.ae_eq_of_isEnergyLimit",
+    "MatrixChaosChallenge.MatrixChaos.tendstoInL2_energyM_iff",
+    "MatrixChaosChallenge.MatrixChaos.tendsto_energyM_energyLimit",
+    "MatrixChaosChallenge.MatrixChaos.ae_mutuallySingular_energyLimit",
+    "MatrixChaosChallenge.MatrixChaos.ae_energyLimit_eq_zero",
+    "MatrixChaosChallenge.MatrixChaos.ae_rank_energyLimit_eq_one",
+    "MatrixChaosChallenge.MatrixChaos.exists_isSepNoise",
+    "MatrixChaosChallenge.MatrixChaos.exists_isJointVersion_sepChaos",
+    "MatrixChaosChallenge.MatrixChaos.exists_isContJointVersion_sepChaos"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

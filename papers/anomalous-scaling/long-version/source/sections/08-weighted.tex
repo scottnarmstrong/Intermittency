@@ -1,0 +1,733 @@
+
+This section integrates the small factors~$Y$ of Section~\ref{s.p2-root} against the cell moments~$S$ without H\"older's inequality. It proves that, in the law with density proportional to the maximal observable of a window, a factor with a root expansion has~$p$th moment bounded by the norm of its expansion, with constants independent of~$p$, $\cgamma$ and the depth (Theorem~\ref{t.wt.moments}). The proof conditions on the shells outside a window, which separates the coefficients of an expansion from its local factors, and runs a recursion over a tree of windows whose coefficient is less than one at every level.
+
+In this section~$C$ and~$c$ denote positive constants depending only on the data (Definition~\ref{d.range}); they may change from line to line. The integers~$D$, $N$, $a_*$, $q_*$, $N_*$, the cap~$E_*$ and the profile constants are those of Appendix~\ref{s.a-constants} and depend only on the data. The scale of a window is written~$l$; the letter~$j$ stays reserved for the lag.
+
+\subsection{Windows and the statements}\label{ss.wt.statements}
+
+\begin{definition}[Windows and the maximal observable]\label{d.wt.window}
+A \emph{window} is a triple~$V=(R,x,l)$ with~$R\in O(d)$, an integer~$l\geq n+2$, its \emph{scale}, and~$x\in3^{l-2}\Z^d$. Its cube, inner cube and normalized size are~$W_V=R(x+\cu_l)$, $I_V=R(x+\cu_{l-2})$ and~$\mathcal N_V=\mathcal N_{W_V}$ (Definition~\ref{d.pre.size}). For~$G\in L^1(W_V;\R^d)$, the \emph{cell moment} of~$G$ is
+\begin{equation*}
+\mathcal C_V(G)\coloneqq\avsum_{y\in3^n\Z^d\cap\cu_{l-2}}\bigl|Re'\cdot(G)_{R(x+y+\cu_n)}\bigr|^p\,.
+\end{equation*}
+For a field~$\mathbf a\in L^\infty(W_V;\R^{d\times d})$ with symmetric part~$\nu\Id$, let~$\mathcal A_V(\mathbf a)$ be the set of pairs~$(u,\mathbf g)$ with~$u\in H^1(W_V)$, $\mathbf g\in L^2(W_V;\R^d)$ and~$-\nabla\cdot\mathbf a\nabla u=\nabla\cdot\mathbf g$ weakly in~$W_V$; no boundary condition is imposed. The \emph{maximal observable} is
+\begin{equation*}
+S^*_V(\mathbf a)\coloneqq\sup\bigl\{\mathcal C_V(\nabla u):(u,\mathbf g)\in\mathcal A_V(\mathbf a),\ \mathcal N_V(u;\mathbf g)\leq1\bigr\}\in[0,\infty]\,.
+\end{equation*}
+With~$\mathbf a^V=R^t\mathbf a(R(x+\cdot))R$ on~$\cu_l$, one has~$S^*_V(\mathbf a)=S^*_{(I,0,l)}(\mathbf a^V)$, and~$\mathcal C_V(\nabla u)\leq\mathcal N_V(u;\mathbf g)^pS^*_V(\mathbf a)$ for every~$(u,\mathbf g)\in\mathcal A_V(\mathbf a)$ (Lemma~\ref{l.wt.basic}).
+\end{definition}
+
+The maximal observable dominates the cell moments of all solutions in the window, forced or not, with arbitrary traces; the remainders of Sections~\ref{s.p2-two}--\ref{s.p2-first} are such solutions. Root expansions, their admissibility and their norms~$\mathfrak n_q$ are those of Definition~\ref{d.root.expansion}. At a window of scale~$m_b$ of a residue they are formed with a set of marked scales which contains~$m_1,\ldots,m_b$, and~$m_0$ if~$b=0$; we call such a set \emph{adapted} to the window.
+
+\begin{theorem}[Weighted moments]\label{t.wt.moments}
+In the range, the following holds for every residue, with~$C$ depending only on the data.
+\begin{enumerate}[label=(\alph*)]
+\item For every integer~$b\geq0$ and every window~$V$ of scale~$m_b$,
+\begin{equation*}
+\E S^*_V(\mathbf a_{m_b})\leq C^pB_p\max\bigl\{\mathscr S_p(L_0),\mathscr S_p(m_a):0\leq a<b\bigr\}\,.
+\end{equation*}
+\item Let~$b\geq0$ be an integer such that~$\mathcal H_K(b)$ holds for some~$K\in[1,2]$, let~$V$ be a window of scale~$m_b$, and let~$S=S^*_V(\mathbf a_{m_b})$. Then~$0<\E S\leq C^pB_p\mathscr S_p(m_b)$, and every random variable~$Y\geq0$ with an admissible expansion at a root~$(V,c_V)$, $c_V\geq m_b$, satisfies
+\begin{equation*}
+\E\bigl[Y^pS\bigr]\leq\bigl(C\mathfrak n_{q_*p}(Y)\bigr)^p\,\E S\,.
+\end{equation*}
+\item Under the hypotheses of~(b), if~$V=(I,x,m_b)$, then~(b) holds with~$S$ replaced by the cell moment
+\begin{equation*}
+\mathsf Q_V\coloneqq\avsum_{y\in3^n\Z^d\cap I_V}\bigl|\mathbf Q^t_{W_V,y}e'\bigr|^p
+\end{equation*}
+of the cell matrices of Definition~\ref{d.cells}, for one variable~$Y$ common to all cells; moreover~$\E\mathsf Q_V=\mathscr S_p(m_b)$.
+\item For every integer~$b\geq1$, every window~$V$ of scale~$m_b$ and every~$c_V\in[m_b,m_b+N_*h]$, every index~$\iota$ of the root~$(V,c_V)$ of degree at most~$D$ and rate at most~$a_*$, with any radii, satisfies~$\|Y^\iota_V\|_{L^{4p}}\leq\mathfrak t(\iota)$.
+\end{enumerate}
+\end{theorem}
+
+A power~$Y^s$, $s\geq2$, is integrated against the same weight only through an admissible expansion of~$Y^s$ itself: (b) applied to the variable~$Y^s$ gives~$\E[Y^{sp}S]\leq(C\mathfrak n_{q_*p}(Y^s))^p\,\E S$. A further clause, the insertion of factors expanded at the children of~$V$, is Proposition~\ref{p.wt.children}; it needs the tree of Section~\ref{ss.wt.tree}.
+
+For~$\mathbf a$ as in Definition~\ref{d.wt.window}, the \emph{affine observable} and the \emph{defect} of~$V$ are
+\begin{equation*}
+S^\circ_V(\mathbf a)\coloneqq\sup_{|\xi|=1}\mathcal C_V\bigl(\nabla F(W_V,\xi,0;\mathbf a)\bigr)\,,\qquad
+\chi_V(\mathbf a)\coloneqq\sup_{|\xi|=1}3^{-l}\bigl\|F(W_V,\xi,0;\mathbf a)-\ell_\xi\bigr\|_{\ULtwo(W_V)}\,.
+\end{equation*}
+We write~$C_\chi=12^{-1/2}+\sqrt d$.
+
+\begin{lemma}[Elementary properties]\label{l.wt.basic}
+Let~$V=(R,x,l)$ be a window and~$\mathbf a\in L^\infty(W_V;\R^{d\times d})$ a field with symmetric part~$\nu\Id$.
+\begin{enumerate}[label=(\alph*)]
+\item The pullback identity and the homogeneity bound stated in Definition~\ref{d.wt.window} hold.
+
+\item For~$\xi\in\R^d$, the solution~$F=F(W_V,\xi,0;\mathbf a)$ satisfies~$|F-\ell_\xi|\leq\sqrt d\,3^l|\xi|$ on~$W_V$ and~$\mathcal N_V(F;0)\leq C_\chi|\xi|$. Hence~$\chi_V(\mathbf a)\leq\sqrt d$ and~$S^\circ_V(\mathbf a)\leq C_\chi^pS^*_V(\mathbf a)$.
+
+\item The sequence~$(\mathbf a^V_k)_{k\in\Z}$ has the law of~$(\mathbf a_k|_{\cu_l})_{k\in\Z}$. Moreover~$\E S^\circ_V(\mathbf a_l)\leq\mathscr S_p(l)\leq C_\chi^pB_p^{-1}\E S^*_V(\mathbf a_l)$.
+
+\item If~$R=I$, the cell moment~$\mathsf Q_V$, defined as in Theorem~\ref{t.wt.moments}(c), satisfies~$\mathsf Q_V\leq(dC_\chi)^pS^*_V(\mathbf a_l)$ and~$\E\mathsf Q_V=\mathscr S_p(l)$.
+\end{enumerate}
+\end{lemma}
+
+By~(c) and the pullback identities, the mean of every observable of this section computed from the fields~$\mathbf a^V_k$ depends only on the scale of~$V$ and on the cutoffs involved.
+
+\begin{proof}
+(a) If~$\mathcal N_V(u;\mathbf g)=0$, then~$u$ is constant and~$\mathcal C_V(\nabla u)=0$. If~$0<\mathcal N_V(u;\mathbf g)<\infty$, then~$(u,\mathbf g)/\mathcal N_V(u;\mathbf g)$ belongs to~$\mathcal A_V(\mathbf a)$ and has normalized size one, and~$\mathcal C_V$ and~$\mathcal N_V$ are homogeneous of degrees~$p$ and one.
+
+If~$\mathcal N_V(u;\mathbf g)=\infty$, it suffices to show that~$S^*_V(\mathbf a)>0$. Let~$Q_0$ be a cell of~$\mathcal C_V$; it lies in~$I_V$, at positive distance from~$\partial W_V$. Let~$v^*\in H^1_0(W_V)$ solve~$-\nabla\cdot\mathbf a^t\nabla v^*=\nabla\cdot(\indc_{Q_0}Re')$. Testing this equation with a function of~$C^\infty_c(W_V)$ equal to~$Re'\cdot x$ near~$Q_0$ shows that~$\nabla v^*\not\equiv0$, as~$|Re'|=1$.
+
+Choose~$\mathbf g\in C^\infty_c(W_V;\R^d)$ with~$\int_{W_V}\mathbf g\cdot\nabla v^*\neq0$, and let~$u\in H^1_0(W_V)$ solve~$-\nabla\cdot\mathbf a\nabla u=\nabla\cdot\mathbf g$. Testing each of the two equations with the other solution gives~$\int_{Q_0}Re'\cdot\nabla u=\int_{W_V}\mathbf g\cdot\nabla v^*\neq0$. Hence~$\mathcal C_V(\nabla u)>0$, while~$0<\mathcal N_V(u;\mathbf g)<\infty$, and the previous case gives~$S^*_V(\mathbf a)>0$.
+
+For the pullback, the change of variables in the proof of Lemma~\ref{l.pre.pullback}(b) maps~$(u,\mathbf g)\in\mathcal A_V(\mathbf a)$ bijectively to~$(u(R(x+\cdot)),R^t\mathbf g(R(x+\cdot)))\in\mathcal A_{(I,0,l)}(\mathbf a^V)$. It preserves the normalized size of Definition~\ref{d.pre.size}, since rigid motions preserve averages, normalized~$L^2$ norms, H\"older seminorms and Euclidean norms. As the gradient of~$u(R(x+\cdot))$ is~$R^t(\nabla u)(R(x+\cdot))$, it maps the pairing of~$Re'$ with the average over~$R(x+y+\cu_n)$ to the pairing of~$e'$ with the average over~$y+\cu_n$.
+
+(b) Let~$M_\pm$ be the extrema of~$\ell_\xi$ on~$\overline{W_V}$. The function~$(F-M_+)_+$ belongs to~$H^1_0(W_V)$; testing the equation with it, the antisymmetric part of~$\mathbf a$ drops out and~$\nu\int|\nabla(F-M_+)_+|^2=0$. With the same argument for~$(M_--F)_+$, both~$F$ and~$\ell_\xi$ take values in~$[M_-,M_+]$, and~$M_+-M_-\leq\sqrt d\,3^l|\xi|$.
+
+Since the mean minimizes the distance to constants and~$3^{-l}\|\ell_\xi-(\ell_\xi)_{W_V}\|_{\ULtwo(W_V)}=12^{-1/2}|\xi|$, we get~$3^{-l}\|F-(F)_{W_V}\|_{\ULtwo(W_V)}\leq C_\chi|\xi|$, which is~$\mathcal N_V(F;0)$. The homogeneity bound applied to~$(F,0)$ gives the last assertion.
+
+(c) The first assertion is Lemma~\ref{l.pre.pullback}(b). By the pullback identity for~$F$ in that lemma, $S^\circ_{(I,0,l)}(\mathbf a_l)=\sup_{|\xi|=1}\avsum_y|e'\cdot\mathbf Q_{\cu_l,y}\xi|^p\leq\avsum_y|\mathbf Q^t_{\cu_l,y}e'|^p$, whose mean is~$\mathscr S_p(l)$ by Lemma~\ref{l.haar}; the means of~$S^\circ_V(\mathbf a_l)$ for the windows of scale~$l$ coincide. For the second inequality, the integrand of~\eqref{e.intro.structure} at the rotation~$R$ is~$\mathcal C_{(R,0,l)}(\nabla u^R_l)$, with~$u^R_l=F(R\cu_l,e,0;\mathbf a_l)$, and by~(b) it is at most~$C_\chi^pS^*_{(R,0,l)}(\mathbf a_l)$. The mean of the right side does not depend on~$R$; integrating over~$\omega$ and~$R$, with the joint measurability of Section~\ref{ss.pre.conventions}, gives~$B_p\mathscr S_p(l)\leq C_\chi^p\E S^*_V(\mathbf a_l)$.
+
+(d) The cells of~$\mathcal C_V$ are the cells~$y+\cu_n$, $y\in3^n\Z^d\cap I_V$, because~$x\in3^n\Z^d$. For~$v\in\R^d$ and~$p\geq2$, $|v|^p\leq d^{p/2-1}\sum_i|v\cdot e_i|^p$. With~$v=\mathbf Q^t_{W_V,y}e'$ and~$v\cdot e_i=e'\cdot(\nabla F(W_V,e_i,0;\mathbf a_l))_{y+\cu_n}$, averaging over the cells and using~(b) gives
+\begin{equation*}
+\mathsf Q_V\leq d^{p/2-1}\sum_{i=1}^d\mathcal C_V\bigl(\nabla F(W_V,e_i,0;\mathbf a_l)\bigr)\leq d^{p/2}C_\chi^pS^*_V(\mathbf a_l)\,.
+\end{equation*}
+The mean of~$\mathsf Q_V$ is~$\mathscr S_p(l)$ by Lemma~\ref{l.haar}, both its identity and its stationarity clause.
+\end{proof}
+
+\subsection{The tree of windows}\label{ss.wt.tree}
+
+The recursion runs over windows whose scales descend along the scales of a residue. At each window we need the outside and local $\sigma$-algebras of Section~\ref{s.p2-root}, sums which measure the shells above the window, and an affine observable which does not see these shells.
+
+From Definition~\ref{d.root.expansion} we use the following features of a root~$(w,c)$ of scale~$l$. Let~$N_a(w)$ be the set of points at distance less than~$a\sqrt d\,3^l$ from~$W_w$, and let~$2\leq\rho_2<\rho_c$ be the numbers of that definition, which depend only on the dimension. The $\sigma$-algebra~$\mathcal L_w$ is generated by the restrictions of the shells of scale at most~$c$ to~$\Omega_w=N_{\rho_c+3}(w)$, and~$\mathcal U_w$ by the shells of scale larger than~$l$ and the restrictions of the other shells to the complement of~$\overline{N_{\rho_2}(w)}$.
+
+For~$r\geq0$, the class~$\mathcal K_w(r)$ consists of the antisymmetric fields~$\mathbf K\in C^{1,1}(\Omega_w;\R^{d\times d})$ with
+\begin{equation*}
+r_w(\mathbf K)\coloneqq3^{-\cgamma l}\bigl(3^l\|\nabla\mathbf K\|_{L^\infty(\Omega_w)}+3^{2l}\|\nabla^2\mathbf K\|_{L^\infty(\Omega_w)}\bigr)\leq r\,.
+\end{equation*}
+The canonical errors, the count and the profiles enter only in Section~\ref{ss.wt.split}.
+
+\begin{definition}[The tree]\label{d.wt.tree}
+A window~$w=(R,x,l)$ with~$l-h\geq n+2$ has the~$3^{dh}$ \emph{children}~$(R,x+3^{l-h-2}z,l-h)$, $z\in\Z^d$, $|z|_\infty\leq(3^h-1)/2$. Fix a residue, an integer~$b\geq0$, a window~$V$ of scale~$m_b$, a \emph{root cutoff}~$c_V\in[m_b,m_b+N_*h]$, a \emph{top}~$\bar l\geq m_b$ and a set~$\mathcal T$ of marked scales adapted to~$V$.
+
+\begin{enumerate}[label=(\alph*)]
+\item The \emph{tree}~$\mathsf T$ consists of~$V$ and, recursively, of the children of its windows of scales~$m_a$ with~$a\geq2$. Its windows of the smallest scale, $m_1$ if~$b\geq1$ and~$m_0$ if~$b=0$, are the \emph{bottom} windows.
+
+\item A window~$w\in\mathsf T$ of scale~$l_w$ has the cutoff~$c_w=l_w+h$ if~$w\neq V$, and~$c_V$ if~$w=V$. Its pure factors~$Y^\iota_w$, their profiles~$\mathfrak t(\iota)$ and the $\sigma$-algebras~$\mathcal U_w$, $\mathcal L_w$ are those of the root~$(w,c_w)$ with the marked scales~$\mathcal T$.
+
+\item The \emph{inside} $\sigma$-algebra~$\mathcal I_w$ is the completed $\sigma$-algebra generated by the restrictions of the shells of scale at most~$l_w$ to~$N_1(w)=\{y:\operatorname{dist}(y,W_w)<\sqrt d\,3^{l_w}\}$.
+
+\item The observables with cutoffs up to the top are
+\begin{equation*}
+S^\flat_w\coloneqq\max_{l_w\leq l'\leq\bar l}S^*_w(\mathbf a_{l'})\,,\qquad S^{\circ\flat}_w\coloneqq\max_{l_w\leq l'\leq\bar l}S^\circ_w(\mathbf a_{l'})\,.
+\end{equation*}
+\end{enumerate}
+\end{definition}
+
+The children of a window~$w$ of scale~$l$ are windows, and in the coordinates given by its rotation their centres satisfy~$|x_v-x_w|_\infty\leq(3^{l-2}-3^{l-h-2})/2$; hence~$W_v\subseteq W_w$. Since~$3^h$ is odd, the inner cubes of the children partition~$I_w$ up to null sets; since~$l-h-2\geq n$, each cell of~$I_w$ lies in exactly one of them, and each contains the same number of cells. Therefore, for every~$G\in L^1(W_w;\R^d)$,
+\begin{equation}\label{e.wt.tiling}
+\mathcal C_w(G)=\avsum_v\mathcal C_v(G)\,,
+\end{equation}
+the average over the children~$v$ of~$w$. The tree has the levels~$m_b,m_{b-1},\ldots$ down to the bottom, and a window of scale~$m_a$, $a\geq2$, has its children in the tree. In the range~$h$ is large, so that~$3^h\geq\rho_c+3$, the condition on~$h$ in the next three lemmas.
+
+\begin{lemma}[Outside and inside $\sigma$-algebras]\label{l.wt.sigma}
+Let~$w$ be a window of a tree, of scale~$l$.
+\begin{enumerate}[label=(\alph*)]
+\item $\mathcal I_w$ and~$\mathcal U_w$ are independent.
+
+\item If~$3^h\geq\rho_c+3$ and~$v$ is a child of~$w$ in the tree, then~$\mathcal U_w\subseteq\mathcal U_v$ and~$\Omega_v\subseteq N_1(w)\subseteq \Omega_w$. Hence~$\mathcal L_v\subseteq\mathcal I_w\subseteq\mathcal L_w$, and~$\mathcal L_v$ is independent of~$\mathcal U_w$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The set~$N_1(w)$ and the set of points at distance more than~$\rho_2\sqrt d\,3^l$ from~$W_w$ are at distance at least~$(\rho_2-1)\sqrt d\,3^l\geq\sqrt d\,3^l$. By Lemma~\ref{l.pre.pullback}(a), $\mathcal I_w$ is independent of the $\sigma$-algebra generated by the restrictions of the shells of scale at most~$l$ to the second set, and both are independent of the shells of larger scale (Assumption~\ref{a.shells}(i)). Hence~$\mathcal I_w$ is independent of~$\mathcal U_w$.
+
+(b) Every shell of scale larger than~$l-h$ is~$\mathcal U_v$-measurable. A point at distance more than~$\rho_2\sqrt d\,3^l$ from~$W_w$ is at distance more than~$\rho_2\sqrt d\,3^{l-h}$ from~$W_v\subseteq W_w$, so the restrictions generating~$\mathcal U_w$ of the shells of scale at most~$l-h$ are~$\mathcal U_v$-measurable; thus~$\mathcal U_w\subseteq\mathcal U_v$.
+
+If~$y\in \Omega_v$, then~$\operatorname{dist}(y,W_w)\leq\operatorname{dist}(y,W_v)<(\rho_c+3)\sqrt d\,3^{l-h}\leq\sqrt d\,3^l$, so~$y\in N_1(w)$; and~$N_1(w)\subseteq \Omega_w$. Since~$c_v=l$ and~$c_w\geq l$, the generators of~$\mathcal L_v$ are~$\mathcal I_w$-measurable and those of~$\mathcal I_w$ are~$\mathcal L_w$-measurable. The last assertion follows from~(a).
+\end{proof}
+
+The shells above a window are smooth on its scale, and their size is measured by weighted sums. For a window~$w$ of scale~$l\leq\bar l$ and~$k>l$, let
+\begin{gather*}
+\zeta_k(w)\coloneqq3^{-\cgamma k}\bigl(3^k\|\nabla\mathbf j_k\|_{L^\infty(\Omega_w)}+3^{2k}\|\nabla^2\mathbf j_k\|_{L^\infty(\Omega_w)}\bigr)\,,\\
+x_w\coloneqq\sum_{k=l+1}^{\bar l}3^{-(1-\cgamma)(k-l)}\zeta_k(w)\,,\qquad Z^{\rm b}_w\coloneqq\sum_{k=l+1}^{l+h}3^{-(1-\cgamma)(k-l)}\zeta_k(w)\,,
+\end{gather*}
+an empty sum being zero. Thus~$x_w$ measures the shells between the window and the top, and~$Z^{\rm b}_w$ those between the window and its parent. With the constant~$c_T\in(0,1]$ of Appendix~\ref{s.a-constants}, let
+\begin{equation*}
+q_h=3^{-(1-\cgamma)h}\,,\qquad\theta_1\coloneqq c_T\cstar^{1/2}\cgamma^{-1/2}h^{-1}\,,\qquad\theta_0=\theta_1/(2q_h)\,.
+\end{equation*}
+The base radius of Definition~\ref{d.root.expansion} is~$\mathfrak r_*=2q_h\theta_1$.
+
+\begin{lemma}[Shell sums]\label{l.wt.shells}
+Let~$w$ be a window of a tree, of scale~$l\leq\bar l$.
+\begin{enumerate}[label=(\alph*)]
+\item If~$3^h\geq\rho_c+3$, then~$x_v\leq Z^{\rm b}_v+q_hx_w$ for every child~$v$ of~$w$.
+
+\item For~$l'>l$, $r_w(\mathbf k_{l'}-\mathbf k_l)\leq\sum_{k=l+1}^{l'}3^{-(1-\cgamma)(k-l)}\zeta_k(w)$. In particular, for~$l<l'\leq\bar l$ the restriction of~$\mathbf k_{l'}-\mathbf k_l$ to~$\Omega_w$ belongs to~$\mathcal K_w(x_w)$.
+
+\item There is~$c_{\rm sg}\in(0,1]$, depending only on~$d$, such that~$\E\exp(c_{\rm sg}X^2)\leq2$ for every~$X=\sum_{k>l}\alpha_k\zeta_k(w)$ with~$\alpha_k\geq0$ and~$\sum_k\alpha_k\leq1$. In particular~$\P[x_w>t]\leq2e^{-c_{\rm sg}t^2}$ and~$\P[Z^{\rm b}_w>t]\leq2e^{-c_{\rm sg}t^2}$ for~$t\geq0$.
+
+\item $x_w$ is~$\mathcal U_w$-measurable. If~$3^h\geq\rho_c+3$ and~$v$ is a child of~$w$, then~$Z^{\rm b}_v$ is~$\mathcal U_v\cap\mathcal I_w$-measurable, hence independent of~$\mathcal U_w$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since~$\Omega_v\subseteq \Omega_w$ (Lemma~\ref{l.wt.sigma}(b)), $\zeta_k(v)\leq\zeta_k(w)$ for~$k>l$; the weights of these shells in~$x_v$ are~$q_h$ times their weights in~$x_w$, and the shells of scales in~$(l-h,l]$ form~$Z^{\rm b}_v$.
+
+(b) For~$k>l$, the two terms of~$r_w(\mathbf j_k)$ are those of~$\zeta_k(w)$ multiplied by~$3^{-(1-\cgamma)(k-l)}$ and by~$3^{-(2-\cgamma)(k-l)}$. The shells are antisymmetric and of class~$C^2$; sum over~$k\in(l,l']$.
+
+(c) By Assumption~\ref{a.shells}(i), $\zeta_k(w)$ has the law of~$\|\nabla\mathbf j_0\|_{L^\infty(U)}+\|\nabla^2\mathbf j_0\|_{L^\infty(U)}$ with~$U=3^{-k}\Omega_w$, a set of diameter at most~$(2\rho_c+7)\sqrt d$ as~$k\geq l+1$.
+
+Cover~$U$ by~$C(d)$ translates of~$\overline{\cu_0}$. If~$\zeta_k(w)>t$, one of the two suprema exceeds~$t/2$ on one of these translates, and then the quantity of Assumption~\ref{a.shells}(iii) on it exceeds~$t/\sqrt2$, as~${d\geq2}$. So Assumption~\ref{a.shells}(ii),(iii) and a union bound give~$\P[\zeta_k(w)>t]\leq C(d)e^{-t^2/2}$ for~$t\geq1$, hence~$\E\exp(c_{\rm sg}\zeta_k(w)^2)\leq2$ for some~$c_{\rm sg}(d)>0$.
+
+The function~$t\mapsto e^{c_{\rm sg}t^2}$ is convex and increasing on~$[0,\infty)$, so Jensen's inequality, with the weight~$1-\sum_k\alpha_k$ on the value zero, gives the bound for~$X$, with no independence between the~$\zeta_k(w)$; for infinitely many terms use monotone convergence. Since~$\cgamma\leq\nf14$, $\sum_{k>l}3^{-(1-\cgamma)(k-l)}\leq(3^{3/4}-1)^{-1}<1$, which covers~$x_w$ and~$Z^{\rm b}_w$. Markov's inequality gives the tails.
+
+(d) The norms are suprema over countable dense subsets of~$\Omega_w$. The sum~$x_w$ involves only shells of scale larger than~$l$. The sum~$Z^{\rm b}_v$ involves the shells of scales in~$(l-h,l]$ restricted to~$\Omega_v\subseteq N_1(w)$, by Lemma~\ref{l.wt.sigma}(b); Lemma~\ref{l.wt.sigma}(a) gives the independence.
+\end{proof}
+
+On a child, the affine-data solution of the recursion is computed in the field of the parent, which contains the shells between the two scales. A supremum over a deterministic class of smooth antisymmetric perturbations, which contains these shells when~$x_w$ is small, removes the dependence on them. For a window~$w$ of scale~$l$, the \emph{robust affine observable} is
+\begin{equation*}
+S^{\rm rob}_w\coloneqq\sup\Bigl\{\mathcal C_w\bigl(\nabla F(W_w,\xi,0;\mathbf a_l+\mathbf K)\bigr):|\xi|=1,\ \mathbf K\in\mathcal K_w(2\theta_1)\Bigr\}\,.
+\end{equation*}
+Its mean depends only on~$l$ (Lemma~\ref{l.wt.robust}); we denote it by~$\bar S^{\rm rob}_l$, and for a residue and an integer~$a\geq0$ we let
+\begin{equation*}
+\mathsf M_a\coloneqq\max\bigl\{1,\bar S^{\rm rob}_{m_1},\ldots,\bar S^{\rm rob}_{m_a}\bigr\}\in[1,\infty]\,,
+\end{equation*}
+so that~$\mathsf M_0=1$; we also put~$\mathsf M_{-1}=1$.
+
+\begin{lemma}[Robust affine observable]\label{l.wt.robust}
+Let~$w$ be a window of a tree, of scale~$l\leq\bar l$.
+\begin{enumerate}[label=(\alph*)]
+\item $S^\circ_w(\mathbf a_l)\leq S^{\rm rob}_w$, and~$S^{\circ\flat}_w\leq S^{\rm rob}_w$ on the event~$\{x_w\leq\theta_1\}$.
+
+\item $S^{\rm rob}_w$ is~$\mathcal I_w$-measurable, and its mean depends only on~$l$.
+
+\item If~$3^h\geq\rho_c+3$, $v$ is a child of~$w$ and~$U\geq0$ is~$\mathcal U_v$-measurable, then almost surely
+\begin{equation*}
+\E\bigl[U^pS^{\circ\flat}_v\indc_{\{x_v\leq\theta_1\}}\bigm|\mathcal U_w\bigr]\leq\bar S^{\rm rob}_{l-h}\,\E\bigl[U^p\bigm|\mathcal U_w\bigr]\,.
+\end{equation*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Take~$\mathbf K=0$ for the cutoff~$l$. For~$l<l'\leq\bar l$, $\mathbf a_{l'}=\mathbf a_l+(\mathbf k_{l'}-\mathbf k_l)$ on~$W_w$, and~$\mathbf k_{l'}-\mathbf k_l\in\mathcal K_w(x_w)\subseteq\mathcal K_w(2\theta_1)$ on~$\{x_w\leq\theta_1\}$ by Lemma~\ref{l.wt.shells}(b).
+
+(b) The solutions depend only on~$\mathbf a_l$ on~$W_w\subseteq N_1(w)$, which is measurable for the shells of scale at most~$l$ restricted to~$\overline{W_w}$ (Lemma~\ref{l.pre.pullback}(c)); the supremum is a countable one by the convention of Section~\ref{ss.pre.conventions}. The pullback by~$(R,x)$ maps~$\mathcal K_w(r)$ onto the class of the window~$(I,0,l)$, since~$r_w$ is invariant under rigid motions, and Lemma~\ref{l.wt.basic}(c) gives the second assertion.
+
+(c) On~$\{x_v\leq\theta_1\}$, (a) for~$v$ gives~$S^{\circ\flat}_v\leq S^{\rm rob}_v$. By~(b) and Lemma~\ref{l.wt.sigma}(a) for~$v$, $S^{\rm rob}_v$ is independent of~$\mathcal U_v$, so~$\E[S^{\rm rob}_v|\mathcal U_v]=\bar S^{\rm rob}_{l-h}$. As~$\mathcal U_w\subseteq\mathcal U_v$ (Lemma~\ref{l.wt.sigma}(b)), the tower property gives~$\E[U^pS^{\rm rob}_v|\mathcal U_w]=\bar S^{\rm rob}_{l-h}\E[U^p|\mathcal U_w]$.
+\end{proof}
+
+A child is \emph{bad} if the coarse errors of the parent field near it are not small at one of the scales between the child and the parent. Let~$c_{\rm b}\in(0,1]$ be the constant of Lemma~\ref{l.wt.recursion}, which depends only on~$d$ and~$\cstar$.
+
+\begin{definition}[Bad children]\label{d.wt.bad}
+Let~$w=(R,x,l)$ be a window and~$v$ a child of~$w$, with~$W_v=R(z+\cu_{l-h})$. Let
+\begin{equation*}
+X_{v,i}\coloneqq\mathcal E_{1/32}\bigl(R(z+\cu_i);\mathbf a_l-(\mathbf k_l-\mathbf k_i)_{R(z+\cu_i)},\shom_i\bigr)\quad(l-h\leq i<l)\,,\qquad
+X_{v,l}\coloneqq\mathcal E_{1/32}\bigl(W_v;\mathbf a_{l-h},\shom_{l-h}\bigr)\,.
+\end{equation*}
+The \emph{bad event} of~$v$ and its \emph{bad-field polynomial} are
+\begin{equation*}
+\mathcal B_v\coloneqq\Bigl\{\max_{l-h\leq i\leq l}X_{v,i}>c_{\rm b}h^{-1}\Bigr\}\,,\qquad
+\Pi_v\coloneqq C_h\sum_{i=l-h}^l\bigl(hX_{v,i}/c_{\rm b}\bigr)^N\,,\qquad C_h\coloneqq2\cdot3^{(1+d/2)h}\,.
+\end{equation*}
+\end{definition}
+
+Thus~$C_h\indc_{\mathcal B_v}\leq \Pi_v$. The variables~$X_{v,i}$ use the shells of scale at most~$l$ restricted to~$W_w$, so~$\mathcal B_v$ and~$\Pi_v$ are~$\mathcal I_w$-measurable.
+
+Each~$X_{v,i}$ is the error of a cube centred at the centre of~$v$, of scale in~$[l-h,l]$, at the cutoff~$l$ or~$l-h$; at every root~$(v,c)$ it has the expansion of Theorem~\ref{t.root.expansion}(a), and with Lemma~\ref{l.root.calculus} this gives the expansion of~$\Pi_v$ at~$(v,c)$ used below. Lemma~\ref{l.root.threshold}, whose expansion of~$C_h\indc_{\{X>t\}}$ is that of~$C_h(X/t)^N$, shows that it is admissible with~$\mathfrak n_q(\Pi_v)\leq(h+1)\cgamma^{10}$ for~$q\leq8q_*p$.
+
+\begin{proposition}[Insertion at the children]\label{p.wt.children}
+In the range, the following holds with~$C$ depending only on the data. Let~$b\geq1$ be an integer such that~$\mathcal H_K(b)$ holds for some~$K\in[1,2]$, let~$V=(I,x,m_b)$ be a window, $c_\sharp\in[m_b,m_b+(N_*-1)h]$ and~$M\geq0$. Let~$Y\geq0$ have, at every child~$v$ of~$V$ regarded as a root~$(v,c_\sharp)$, an admissible expansion with~$\mathfrak n_{8p}(Y)\leq M$ whose product with the expansion of~$\Pi_v$ is admissible. Then
+\begin{equation*}
+\E\bigl[Y^p\mathsf Q_V\bigr]\leq(CM)^p\,\E\mathsf Q_V\,,
+\end{equation*}
+with the cell moment~$\mathsf Q_V$ of Theorem~\ref{t.wt.moments}(c). Moreover~$\E Y\leq M$.
+\end{proposition}
+
+Since~$\indc_{\{Z^{\rm b}_v>\theta_1/2\}}$ is~$\mathcal U_v$-measurable, the product of an expansion at~$(v,c_\sharp)$ with it is again an admissible expansion, with the same pure factors.
+
+\subsection{One level of the tree}\label{ss.wt.level}
+
+On a child which is not bad, every normalized solution in the parent window is nearly affine at the scale of the child, with a bounded slope: this is regularity over the~$h$ scales between child and parent. The affine part is then measured by the affine observable of the child and the rest by its maximal observable with a small factor. On a bad child the volume ratio gives the factor~$C_h$.
+
+In this subsection~$C$ and~$c$ depend only on~$d$ and~$\cstar$. The excess~$E(u,U)$ and the affine fit~$\ell(u,U)$ are those of Section~\ref{ss.pre.conventions}. We use the one-step decay of the excess in the following form, given by Lemma~\ref{l.pre.homog}(g) (\cite[Lemma~4.11, (4.49)]{ABK26} with the conversion~\eqref{e.pre.holder} of the forcing).
+
+There are an integer~$k_0\geq4$ and~$\varepsilon_*\in(0,1]$, depending only on~$d$ and~$\cstar$, such that the following holds if~$\cgamma\leq\cgamma_0$ (Lemma~\ref{l.pre.homog}). Let~$U=R(y+\cu_i)$, let~$\mathbf a\in L^\infty(U;\R^{d\times d})$ have symmetric part~$\nu\Id$, let~$\mathbf H$ be a constant antisymmetric matrix with~$e=\mathcal E_{1/32}(U;\mathbf a-\mathbf H,\shom_i)\leq\varepsilon_*$, and let~$-\nabla\cdot\mathbf a\nabla u=\nabla\cdot\mathbf g$ in~$U$. Then
+\begin{equation}\label{e.wt.onestep}
+E\bigl(u,R(y+\cu_{i-k_0})\bigr)\leq3^{-k_0/4}E(u,U)+C\bigl(e\,|\nabla\ell(u,U)|+\delta_i(U;\mathbf g)\bigr)\,.
+\end{equation}
+We also use the single-cube perturbation bound of Lemma~\ref{l.pre.perturb}(b.2), with~$\delta=1$ and~$G=Q$: for a rotated cube~$Q$ of scale~$i$, a field~$\mathbf a\in L^\infty(Q;\R^{d\times d})$ with symmetric part~$\nu\Id$, $\sigma>0$ and an antisymmetric field~$\mathbf q\in C^{1,1}(Q;\R^{d\times d})$ with~$\phi=\sigma^{-1}(3^i\|\nabla\mathbf q\|_{L^\infty(Q)}+3^{2i}\|\nabla^2\mathbf q\|_{L^\infty(Q)})\leq c$,
+\begin{equation}\label{e.wt.perturb}
+\mathcal E_{1/32}\bigl(Q;\mathbf a+\mathbf q-(\mathbf q)_Q,\sigma\bigr)\leq2\,\mathcal E_{1/32}(Q;\mathbf a,\sigma)+C\phi\qquad\mbox{if }\mathcal E_{1/32}(Q;\mathbf a,\sigma)\leq1\,.
+\end{equation}
+
+The next lemma separates the affine part of a solution on a window.
+
+\begin{lemma}[Affine decomposition]\label{l.wt.affine}
+Let~$v$ be a window of scale~$l$, $\mathbf a\in L^\infty(W_v;\R^{d\times d})$ a field with symmetric part~$\nu\Id$, $(u,\mathbf g)\in\mathcal A_v(\mathbf a)$, $\xi=\nabla\ell(u,W_v)$ and~$t\geq0$. Then
+\begin{multline*}
+\mathcal C_v(\nabla u)^{1/p}\leq\min\{|\xi|,t\}\,S^\circ_v(\mathbf a)^{1/p}\\
++\Bigl((|\xi|-t)_+\bigl(12^{-1/2}+\chi_v(\mathbf a)\bigr)+E(u,W_v)+|\xi|\chi_v(\mathbf a)+C_\delta\delta_l(W_v;\mathbf g)\Bigr)S^*_v(\mathbf a)^{1/p}\,.
+\end{multline*}
+\end{lemma}
+
+\begin{proof}
+Let~$\xi^{(1)}=\xi\min\{1,t/|\xi|\}$ and~$\xi^{(2)}=\xi-\xi^{(1)}$, and let~$F^{(i)}=F(W_v,\xi^{(i)},0;\mathbf a)$; by linearity~$F^{(1)}+F^{(2)}=F(W_v,\xi,0;\mathbf a)$. The pair~$(\tilde u,\mathbf g)$, $\tilde u=u-F^{(1)}$, belongs to~$\mathcal A_v(\mathbf a)$. With~$\ell(u,W_v)=\ell_\xi+c$ we have~$\tilde u-c=(u-\ell_\xi-c)-(F(W_v,\xi,0;\mathbf a)-\ell_\xi)+F^{(2)}$. Since the mean minimizes the distance to constants, the definitions of~$E$ and~$\chi_v$ give
+\begin{equation*}
+3^{-l}\|\tilde u-(\tilde u)_{W_v}\|_{\ULtwo(W_v)}\leq E(u,W_v)+|\xi|\chi_v(\mathbf a)+3^{-l}\|F^{(2)}-(F^{(2)})_{W_v}\|_{\ULtwo(W_v)}\,,
+\end{equation*}
+and the last term is at most~$|\xi^{(2)}|(12^{-1/2}+\chi_v(\mathbf a))$, by comparison with~$\ell_{\xi^{(2)}}$. Hence~$\mathcal N_v(\tilde u;\mathbf g)$ is at most the factor of~$S^*_v(\mathbf a)^{1/p}$ in the assertion. Minkowski's inequality for~$\mathcal C_v^{1/p}$, the definition of~$S^\circ_v$ and the homogeneity bound of Definition~\ref{d.wt.window} conclude.
+\end{proof}
+
+\begin{lemma}[Good children]\label{l.wt.goodchild}
+There are~$C_{\rm sl}\geq1$ and~$c_{\rm sl}\in(0,1]$, depending only on~$d$ and~$\cstar$, with the following property if~$\cgamma\leq\cgamma_0$. Let~$h\geq k_0+1$, let~$w=(R,x,l)$ be a window with a child~$v$, $W_v=R(z+\cu_{l-h})$, and let~$\mathbf a\in L^\infty(W_w;\R^{d\times d})$ have symmetric part~$\nu\Id$.
+
+Suppose that, for every~$i\in[l-h,l-1]$, some constant antisymmetric matrix~$\mathbf H_i$ satisfies~$\mathcal E_{1/32}(R(z+\cu_i);\mathbf a-\mathbf H_i,\shom_i)\leq c_{\rm sl}h^{-1}$. Then every~$(u,\mathbf g)\in\mathcal A_w(\mathbf a)$ with~$\mathcal N_w(u;\mathbf g)\leq1$ satisfies, with~$B=R(z+\cu_{l-h+1})$,
+\begin{equation*}
+|\nabla\ell(u,W_v)|\leq C_{\rm sl}\,,\qquad E(u,W_v)\leq C\bigl(3^{-h/4}+h^{-1}+C_\delta^{-1}\bigr)\,,\qquad3^{-(l-h)}\|u-(u)_B\|_{\ULtwo(B)}\leq C\,.
+\end{equation*}
+Moreover, if~$V$ is a window of scale~$l'$, $\mathbf a\in L^\infty(W_V;\R^{d\times d})$ has symmetric part~$\nu\Id$ and~$\mathbf H$ is a constant antisymmetric matrix, then~$\chi_V(\mathbf a)\leq Ce(1+e)$ with~$e=\mathcal E_{1/16}(W_V;\mathbf a-\mathbf H,\shom_{l'})$.
+\end{lemma}
+
+\begin{proof}
+Work in the coordinates given by~$R$. A constant antisymmetric matrix~$\mathbf H$ does not change the solutions, as~$\nabla\cdot\mathbf H\nabla v=0$. Let~$U_i=z+\cu_i$ for~$i<l$ and~$U_i=x+\cu_l=W_w$ for~$i\geq l$; these cubes are nested, because~$|z-x|_\infty\leq(3^{l-2}-3^{l-h-2})/2$. Write~$E_i=E(u,U_i)$ and~$\ell_i=\ell(u,U_i)$. If~$c_{\rm sl}\leq\varepsilon_*$, \eqref{e.wt.onestep} on~$U_i$ with~$\mathbf H=\mathbf H_i$ gives, for~$l-h+k_0\leq i\leq l-1$,
+\begin{equation*}
+E_{i-k_0}\leq3^{-k_0/4}E_i+Cc_{\rm sl}h^{-1}|\nabla\ell_i|+C\delta_i(U_i;\mathbf g)\,.
+\end{equation*}
+This is the hypothesis~(4.50) of~\cite[Lemma~4.13]{ABK26}, on the scales~$[l-h,l]$, with the step~$k_0$, $\theta=3^{-1/4}$, the exceptional scales~$[l-h,l-h+k_0)\cup\{l\}$, the coefficients~$Cc_{\rm sl}h^{-1}$ of the slopes and the forcing terms~$C\delta_i(U_i;\mathbf g)$. By Lemma~\ref{l.pre.regularity}(a), $\delta_i(U_i;\mathbf g)\leq2\cdot3^{-(1/2-\cgamma)(l-i)}\delta_l(W_w;\mathbf g)$, and~$C_\delta\delta_l(W_w;\mathbf g)\leq\mathcal N_w(u;\mathbf g)\leq1$; so the forcing terms sum to at most~$CC_\delta^{-1}$.
+
+We choose~$c_{\rm sl}$ so that also~$Cc_{\rm sl}\leq1$; then the exponent of that lemma is at most a constant. Its estimate~(4.51), at the bottom scales~$l-h$ and~$l-h+1$, with~$3^{-l}\|u-(u)_{W_w}\|_{\ULtwo(W_w)}\leq1$ and~$C_\delta\geq1$, gives~$3^{-i}\|u-(u)_{U_i}\|_{\ULtwo(U_i)}\leq C$ for~$i\in\{l-h,l-h+1\}$; as~$U_{l-h+1}=B$, this is the third bound.
+
+Its estimate~(4.52), with~$E_l\leq1$, gives~$E_{l-h}\leq C(3^{-h/4}+h^{-1}+C_\delta^{-1})$. Finally, the linear part of~$\ell_{l-h}-(u)_{W_v}$ is the orthogonal projection of~$u-(u)_{W_v}$ onto the centred linear functions, and a centred linear function of slope~$\xi$ has normalized norm~$12^{-1/2}3^{l-h}|\xi|$ on~$W_v$; so~$|\nabla\ell_{l-h}|\leq\sqrt{12}\,C$, which defines~$C_{\rm sl}$.
+
+For the defect, let~$F=F(W_V,\xi,0;\mathbf a)$ with~$|\xi|=1$, which is also the solution in the field~$\mathbf a-\mathbf H$. The solution of the constant-coefficient problem with the trace of~$F$ is~$\ell_\xi$. Lemma~\ref{l.pre.compare}(a), with~$s_{\rm f}=\nf18$, no forcing, the field~$\mathbf a-\mathbf H$, $\sigma=\shom_{l'}$, $u=F$ and~$u_0=\ell_\xi$, and its energy bound at the index~$\nf1{16}$ give
+\begin{equation*}
+3^{-l'}\|F-\ell_\xi\|_{\ULtwo(W_V)}\leq Ce\,\shom_{l'}^{-1/2}\nu^{1/2}\|\nabla F\|_{\ULtwo(W_V)}\leq Ce(1+2e)\,.
+\end{equation*}
+\end{proof}
+
+\begin{lemma}[One level]\label{l.wt.recursion}
+There are~$C_{\rm ex}\geq1$ and~$c_{\rm b}\in(0,1]$, depending only on~$d$ and~$\cstar$, such that the following holds if~$c_T\leq c_{\rm b}$ and~$h\geq C_{\rm ex}$. Let~$w$ be a window of scale~$l$ with~$l-h\geq n+2$, and~$\bar l\geq l$. Then, at every sample point,
+\begin{equation}\label{e.wt.recursion}
+\bigl(S^\flat_w\bigr)^{1/p}\leq C_{\rm sl}\Bigl(\avsum_vS^{\circ\flat}_v\Bigr)^{1/p}+\Bigl(\avsum_v\upsilon_v^pS^\flat_v\Bigr)^{1/p}\,,\qquad
+\upsilon_v=\epsilon+C_h\bigl(\indc_{\{x_w>\theta_1\}}+\indc_{\{Z^{\rm b}_v>\theta_1/2\}}+\indc_{\mathcal B_v}\bigr)\,,
+\end{equation}
+the averages over the children~$v$ of~$w$, where~$\epsilon=C_{\rm ex}(3^{-h/4}+h^{-1}+C_\delta^{-1})$ and all observables have the top~$\bar l$.
+\end{lemma}
+
+\begin{proof}
+Since~$h=\lceil\kappa|\log_3\cgamma|\rceil<|\log_3\cgamma|+1$, the condition~$h\geq C_{\rm ex}$ gives~$\cgamma<3^{1-h}\leq\cgamma_0$ and~$3^{\cgamma h}\leq2$, for~$C_{\rm ex}$ large; so Lemmas~\ref{l.pre.regularity} and~\ref{l.wt.goodchild} apply. Fix~$l'\in[l,\bar l]$ and~$(u,\mathbf g)\in\mathcal A_w(\mathbf a_{l'})$ with~$\mathcal N_w(u;\mathbf g)\leq1$, and a child~$v$ of~$w$. Its restriction to~$W_v$ belongs to~$\mathcal A_v(\mathbf a_{l'})$.
+
+\emph{Step 1.} Since the mean minimizes the distance to constants and~$|W_w|=3^{dh}|W_v|$, the first term of~$\mathcal N_v(u;\mathbf g)$ is at most~$3^{(1+d/2)h}$ times the first term of~$\mathcal N_w(u;\mathbf g)$. By Lemma~\ref{l.pre.regularity}(a) and~$\cgamma\leq\nf14$, $C_\delta\delta_{l-h}(W_v;\mathbf g)\leq2\cdot3^{-h/4}C_\delta\delta_l(W_w;\mathbf g)$. Hence~$\mathcal N_v(u;\mathbf g)\leq3^{(1+d/2)h}+1\leq C_h$, and the homogeneity bound gives~$\mathcal C_v(\nabla u)\leq C_h^pS^*_v(\mathbf a_{l'})$.
+
+\emph{Step 2.} Suppose that~$x_w\leq\theta_1$, $Z^{\rm b}_v\leq\theta_1/2$ and~$\mathcal B_v$ fails. Let~$Q=R(z+\cu_i)$, $l-h\leq i\leq l-1$, be a cube of Definition~\ref{d.wt.bad}. The field~$\mathbf a_{l'}-(\mathbf k_{l'}-\mathbf k_i)_Q$ is the field of~$X_{v,i}$ plus~$\mathbf q-(\mathbf q)_Q$, with~$\mathbf q=\mathbf k_{l'}-\mathbf k_l$.
+
+As~$Q\subseteq \Omega_w$ and~$i\leq l$, Lemma~\ref{l.wt.shells}(b), \eqref{e.pre.ratio} and~$3^{\cgamma(l-i)}\leq2$ bound the quantity~$\phi$ of~\eqref{e.wt.perturb}, with~$\sigma=\shom_i$, by~$\shom_i^{-1}3^{\cgamma l}x_w\leq4\cstar^{-1/2}\cgamma^{1/2}\theta_1=4c_Th^{-1}$. By~\eqref{e.wt.perturb},
+\begin{equation*}
+\mathcal E_{1/32}\bigl(Q;\mathbf a_{l'}-(\mathbf k_{l'}-\mathbf k_i)_Q,\shom_i\bigr)\leq2c_{\rm b}h^{-1}+Cc_Th^{-1}\leq c_{\rm sl}h^{-1}
+\end{equation*}
+once~$c_{\rm b}$ is small; we choose it so small that this holds also with~$2Cc_Th^{-1}$, for Lemma~\ref{l.wt.leaf}.
+
+Similarly, on~$W_v$ the field~$\mathbf a_{l'}-(\mathbf k_{l'}-\mathbf k_{l-h})_{W_v}$ is the field of~$X_{v,l}$ plus the mean-free part of~$\mathbf k_{l'}-\mathbf k_{l-h}$, whose radius at~$v$ is at most~$x_v\leq Z^{\rm b}_v+q_hx_w\leq\theta_1$ (Lemma~\ref{l.wt.shells}(a),(b), with~$3^h\geq\rho_c+3$ for~$h\geq C_{\rm ex}$). So~\eqref{e.wt.perturb}, with~$\sigma=\shom_{l-h}$ and~$\phi\leq2c_Th^{-1}$ by~\eqref{e.pre.ratio}, bounds its error of index~$\nf1{32}$ by~$Ch^{-1}$, and hence also its error of index~$\nf1{16}$, as errors decrease in the index.
+
+Lemma~\ref{l.wt.goodchild} with~$\mathbf a=\mathbf a_{l'}$, and its defect bound for the window~$v$, give~$|\nabla\ell(u,W_v)|\leq C_{\rm sl}$, $E(u,W_v)\leq C(3^{-h/4}+h^{-1}+C_\delta^{-1})$ and~$\chi_v(\mathbf a_{l'})\leq Ch^{-1}$. Lemma~\ref{l.wt.affine} with~$t=C_{\rm sl}$ and Step~1 for the forcing term give
+\begin{equation*}
+\mathcal C_v(\nabla u)^{1/p}\leq C_{\rm sl}S^\circ_v(\mathbf a_{l'})^{1/p}+\epsilon\,S^*_v(\mathbf a_{l'})^{1/p}
+\end{equation*}
+for a suitable~$C_{\rm ex}$.
+
+\emph{Step 3.} Off the event of Step~2, $\upsilon_v\geq C_h$, and Step~1 applies. In both cases~$\mathcal C_v(\nabla u)^{1/p}\leq C_{\rm sl}(S^{\circ\flat}_v)^{1/p}+\upsilon_v(S^\flat_v)^{1/p}$, because~$l'\in[l-h,\bar l]$. Average over the children with~\eqref{e.wt.tiling}, apply Minkowski's inequality in~$\ell^p$ of the normalized counting measure, and take the supremum over~$(u,\mathbf g)$ and the maximum over~$l'$.
+\end{proof}
+
+\subsection{Windows at the bottom}\label{ss.wt.base}
+
+A bottom window has at most~$2h+2$ scales above the cells, and its maximal observable is bounded by regularity alone, with no recursion. The cells are smaller than the window by a factor~$3^{2h+2}$, so the regularity must have the H\"older exponent~$1-h^{-1}$ for its constant to be bounded; and the conditional moment given~$\mathcal U_w$ requires a minimal scale built from the shells near the window. We localize the minimal scale of~\cite[Section~4]{ABK26} accordingly; the shells above the window enter only through~$x_w$.
+
+\begin{lemma}[Bottom windows]\label{l.wt.base}
+There are~$C\geq1$ and~$c>0$, depending only on~$d$ and~$\cstar$, such that, if~$\cgamma\leq c$ and~$p\leq c\cgamma^{-1}h^{-3}$, then for every window~$w$ of a tree, of scale~$l\leq\bar l$ with~$l-n\leq2h+2$,
+\begin{equation*}
+\E\bigl[(S^\flat_w)^2\bigm|\mathcal U_w\bigr]^{1/2}\leq C^p\bigl(1+x_w/\theta_1\bigr)^{Cp}\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+In this proof~$C$ and~$c$ depend only on~$d$ and~$\cstar$, and we take~$c\leq\cgamma_0$; the proof uses~$c_T$, $C_\delta$ and~$\kappa$ only through~$c_T\leq1$, $C_\delta\geq1$ and~$\nf23|\log_3\cgamma|\leq h<|\log_3\cgamma|+1$.
+
+We work in the coordinates given by the window, so that~$W_w=\cu_l$; the pulled-back shells have the law of the shells (Lemma~\ref{l.pre.pullback}(b)). We use the good events~$\mathcal G_0$, $\mathcal G_1$, $\mathcal G_2$ of~\cite[Definition~4.1]{ABK26}, translated by~$z\in\R^d$, with~$s=\nf1{32}$. With the normalization of~\cite{ABK26}, the term of a shell~$\mathbf j_k$ in the first sum defining~$\mathcal G_1(i,z;s,T)$ is~$3^{-\cgamma i}(3^i\|\nabla\mathbf j_k\|_{L^\infty(z+\cu_i)}+3^{2i}\|\nabla^2\mathbf j_k\|_{L^\infty(z+\cu_i)})$; for~$k>l$, $i\leq l$ and~$z\in\cu_l$ it is at most~$3^{-(1-\cgamma)(k-i)}\zeta_k(w)$, by the computation in Lemma~\ref{l.wt.shells}(b).
+
+\emph{Step 1.} Let~$\delta_{\rm sep}=c_{\rm sep}h^{-1}$, with~$c_{\rm sep}\in(0,1]$ chosen in Step~4, and~$t_{\rm b}=s\delta_{\rm sep}\cstar^{1/2}\cgamma^{-1/2}$. For~$i\leq l$ and~$z\in\cu_l$, let~$\mathcal G^{\rm loc}(i,z)$ be the intersection of~$\mathcal G_0(i,z)$, $\mathcal G_2(i,z;s,\delta_{\rm sep})$ and the event~$\mathcal G_1(i,z;s,t_{\rm b}/2)$ in which the first sum runs only over the shells of scales~$k\in[i,l]$. These events involve the shells of scale at most~$l$ on~$z+\cu_i\subseteq N_1(w)$. Let~$Z^{\rm loc}_w$ be the least integer~$Z\geq1$ such that
+\begin{equation*}
+\max_{z\in3^{i_0-1}\Z^d\cap\cu_l}\ \avsum_{i_0\leq i\leq l}\bigl(1-\indc_{\mathcal G^{\rm loc}(i,z)}\bigr)\leq\delta_{\rm sep}\qquad\mbox{for every }i_0\leq l-Z\,,
+\end{equation*}
+and let~$\mathsf h_w$ be the least integer~$\mathsf h\geq0$ with~$3^{(1-\cgamma)\mathsf h}\geq4x_w/t_{\rm b}$. Then~$Z^{\rm loc}_w$ is~$\mathcal I_w$-measurable, hence independent of~$\mathcal U_w$ (Lemma~\ref{l.wt.sigma}(a)), while~$\mathsf h_w$ is~$\mathcal U_w$-measurable; and~$\mathsf h_w\leq C+C\log(1+x_w/\theta_1)$, since~$t_{\rm b}=(sc_{\rm sep}/c_T)\,\theta_1$.
+
+\emph{Step 2.} The event~$\mathcal G^{\rm loc}(i,z)$ contains the full event~$\mathcal G(i,z;s,\delta_{\rm sep}/2)$ of~\cite[(4.1)]{ABK26}: its derivative sums are sub-sums of those of the full event, with the same thresholds, and its error threshold is larger. Hence~\cite[Proposition~4.3, (4.5)]{ABK26}, with~$(s,\varepsilon,\theta)=(s,\delta_{\rm sep}/2,\delta_{\rm sep})$, translated by~$z$, bounds the probability that the average in Step~1 exceeds~$\delta_{\rm sep}$ for one centre and one~$i_0$ by~$6\exp(-c\,(l-i_0+1)/(\cgamma h^3))$; its conditions hold since~$\cgamma h^3$ is small. A union bound over the~$3^{d(l-i_0+1)}$ centres and over~$i_0$ gives
+\begin{equation*}
+\P\bigl[Z^{\rm loc}_w>r\bigr]\leq C\exp\bigl(-cr/(\cgamma h^3)\bigr)\qquad(r\geq1)\,.
+\end{equation*}
+
+\emph{Step 3.} Let~$l\leq l'\leq\bar l$, $i\leq l-\mathsf h_w$ and~$z\in\bigcup_{j\leq l-1}(3^{j-1}\Z^d\cap\cu_l)$, a countable set, and suppose that~$\mathcal G^{\rm loc}(i,z)$ holds. We claim that
+\begin{equation*}
+\mathcal E_{1/32}\bigl(z+\cu_i;\mathbf a_{l'}-(\mathbf k_{l'}-\mathbf k_i)_{z+\cu_i},\shom_i\bigr)\leq C\delta_{\rm sep}\,.
+\end{equation*}
+Replace the shells of scales larger than~$\bar l$ by an independent copy, which leaves the left side unchanged. Let~$x'_w$ be the sum~$\sum_{k>\bar l}3^{-(1-\cgamma)(k-\bar l)}\zeta'_k(w)$ for the copy; by Lemma~\ref{l.wt.shells}(c), $x'_w\leq C_0$ with probability at least one half, for a constant~$C_0$. On this event, the first sum of~$\mathcal G_1(i,z;s,\cdot)$ for the completed sequence is at most~$t_{\rm b}/2+3^{-(1-\cgamma)(l-i)}x_w+C_0\leq t_{\rm b}$, by the choice of~$\mathsf h_w$ and as~$t_{\rm b}\geq4C_0$ for small~$\cgamma$. So the full event~$\mathcal G(i,z;s,\delta_{\rm sep})$ holds for the completed sequence, and~\cite[Proposition~4.2, (4.3)]{ABK26} gives the claim for it. By Fubini's theorem, outside a null set of the original shells such a completion exists, simultaneously for the countably many~$(i,z,l')$.
+
+\emph{Step 4.} Fix~$l'\in[l,\bar l]$ and~$(u,\mathbf g)\in\mathcal A_w(\mathbf a_{l'})$ with~$\mathcal N_w(u;\mathbf g)\leq1$. Let~$i_0\leq l-1$, $z\in3^{i_0-1}\Z^d\cap\cu_{l-2}$, and consider the chain~$U_i=z+\cu_i$, $i_0\leq i<l$, topped by~$U_l=\cu_l$; its length is~$q=l-i_0+1$. Mark the scales where~$\mathcal G^{\rm loc}(i,z)$ fails, the scales above~$l-\mathsf h_w$, the~$k_0$ lowest scales and the top. If~$q>Z^{\rm loc}_w$, at most~$\delta_{\rm sep}q+\mathsf h_w+k_0+1$ scales are marked; otherwise mark all of them.
+
+On an unmarked scale, Step~3 and~\eqref{e.wt.onestep}, with~$C\delta_{\rm sep}\leq\varepsilon_*$, give the hypothesis~(4.50) of~\cite[Lemma~4.13]{ABK26} with coefficients~$C\delta_{\rm sep}$ of the slopes and forcing terms bounded as in the proof of Lemma~\ref{l.wt.goodchild}. The exponent of that lemma is therefore at most~$C(\mathsf h_w+Z^{\rm loc}_w)+Cc_{\rm sep}q/h$, which is at most~$C(\mathsf h_w+Z^{\rm loc}_w)+q\log3/h$ for a suitable~$c_{\rm sep}$. Its estimate~(4.51) gives
+\begin{equation*}
+3^{-i_0}\bigl\|u-(u)_{U_{i_0}}\bigr\|_{\ULtwo(U_{i_0})}\leq M\,3^{(l-i_0)/h}\,,\qquad M=C\exp\bigl(C(\mathsf h_w+Z^{\rm loc}_w)\bigr)\,.
+\end{equation*}
+Every cube~$y+\cu_{i-2}$ with~$y\in\cu_{l-2}$ and~$i\leq l-1$ lies in a cube~$z+\cu_i$ of this kind. By Campanato's characterization of H\"older continuity, whose constant is uniform for exponents in~$[\nf12,1]$, $u$ has a representative with~$|u(y)-u(y')|\leq CM3^{l/h}|y-y'|^{1-1/h}$ on~$\cu_{l-2}$.
+
+For a cell~$Q$ of~$\mathcal C_w$, the divergence theorem gives~$|(\nabla u)_Q|\leq2d\,3^{-n}\operatorname{osc}_Qu\leq CM3^{(l-n)/h}\leq CM$, since~$l-n\leq2h+2$. Taking the supremum over~$(u,\mathbf g)$ and the maximum over~$l'$, $S^\flat_w\leq(CM)^p$.
+
+\emph{Step 5.} By Step~1, $M^{2p}\leq C^pe^{Cp\mathsf h_w}e^{CpZ^{\rm loc}_w}$, with~$e^{Cp\mathsf h_w}\leq C^p(1+x_w/\theta_1)^{Cp}$ measurable for~$\mathcal U_w$. By Step~2 and the independence, $\E[e^{CpZ^{\rm loc}_w}|\mathcal U_w]=\E e^{CpZ^{\rm loc}_w}\leq C^p$ when~$Cp\leq c/(2\cgamma h^3)$. Taking square roots proves the lemma.
+\end{proof}
+
+\subsection{Pure factors seen from a child}\label{ss.wt.split}
+
+A pure factor of a window is a function of the shells near the window, and so is the maximal observable of a child. To integrate over one level, we write the factor, relative to a child~$v$, as a variable measurable for~$\mathcal U_v$ plus such variables times pure factors of~$v$. A canonical error splits into the cubes far from~$v$, whose errors are measurable for~$\mathcal U_v$, and the cubes near~$v$, which carry the weight~$3^{-sh}$ relative to the child and are compared with a canonical error of~$v$ at a larger radius.
+
+In this subsection~$w$ is a window of scale~$l$ with a cutoff~$c_w\in[l,l+N_*h]$, and the marked scales contain~$l$. Whenever a child~$v$ of~$w$ appears, we assume in addition that~$l-h\geq n+2$, that~$v$ has the cutoff~$l$ and that the marked scales contain~$l-h$. This covers every window of a tree, and every window of a tree which is not a bottom window, with its children.
+
+We use the canonical errors~$\mathfrak E^{\diamond,s}_w(\mathfrak r)$ of Definition~\ref{d.root.expansion}, with their families of cubes, field cutoffs~$c^\diamond_w$, subtracted matrices~$\mathbf H^\diamond_w$ and the cube~$G_w$, as well as the count~$\mathcal X_w$ and the profiles~$\mathfrak t_{\mathfrak r}$ and~$c_X(a)$ defined there. The shells between the scale and the field cutoff are measured by
+\begin{equation*}
+Z^\diamond_w=\sum_{k=l+1}^{c^\diamond_w}3^{-(1-\cgamma)(k-l)}\zeta_k(w)\,,
+\end{equation*}
+which is measurable for~$\mathcal U_w\cap\mathcal L_w$ and satisfies~$\|Z^\diamond_w\|_{L^m}\leq C\sqrt m$, by Lemma~\ref{l.wt.shells}(c).
+
+\begin{lemma}[Transfer of canonical errors]\label{l.wt.transfer}
+There is~$C_{\rm fr}\geq1$, depending only on the data, such that the following holds in the range if~$C_{\mathfrak t}\geq C_{\rm fr}$. Let~$\diamond\in\{{\rm pl},+,{\rm cor}\}$, $s\in\{\nf1{32},s_0\}$, $\mathfrak r\in\{\mathfrak r_*,2\mathfrak r_*,4\mathfrak r_*,\ldots\}$, $E=\mathfrak E^{\diamond,s}_w(\mathfrak r)$ and~$1\leq m\leq8q_*p$.
+\begin{enumerate}[label=(\alph*)]
+\item $\|E\|_{L^m}\leq\nf14\mathfrak t_{\mathfrak r}$, and the same holds for the canonical errors of the root~$(v,l)$.
+
+\item There are~$\mathcal U_v\cap\mathcal L_w$-measurable~$u,G\geq0$ and a $\mathcal U_w\cap\mathcal L_w$-measurable random radius~$\mathfrak r'$ with values in~$\{\mathfrak r_*,2\mathfrak r_*,\ldots\}$ such that
+\begin{equation*}
+E\leq u+3^{-sh}G\,\mathfrak E^{{\rm pl},s}_v(\mathfrak r')\,,\qquad\|u\|_{L^m}\leq\nf14\mathfrak t_{\mathfrak r}\,,\qquad\|G\,\mathfrak t_{\mathfrak r'}\|_{L^m}\leq C_{\rm fr}\mathfrak t_{\mathfrak r}\,.
+\end{equation*}
+
+\item $X_{v,l}\leq\mathfrak E^{{\rm cor},1/32}_v(\mathfrak r_*)$, and for~$l-h\leq i<l$ there are~$\mathcal U_v\cap\mathcal L_w$-measurable~$u_i,G_i\geq0$ with~$X_{v,i}\leq u_i+G_i\,\mathfrak E^{{\rm pl},1/32}_v(\mathfrak r_*)$, $\|u_i\|_{L^m}\leq Ch\sqrt{p\cgamma}$ and~$\|G_i\|_{L^m}\leq C$.
+\end{enumerate}
+\end{lemma}
+
+Here~$\mathfrak E^{{\rm pl},s}_v(\mathfrak r')$ is the variable equal to~$\mathfrak E^{{\rm pl},s}_v(2^i\mathfrak r_*)$ on the event~$\{\mathfrak r'=2^i\mathfrak r_*\}$, and~$\mathfrak t_{\mathfrak r'}$ is defined in the same way.
+
+\begin{proof}
+We work in the coordinates given by the rotation of~$w$, which is also that of~$v$. The family of~$E$ consists of the triadic subcubes of its \emph{top cubes}: at most~$C$ triadic cubes of scale~$l-2$ or~$l+2$ near~$w$, or~$W_w$ if~$\diamond={\rm cor}$.
+
+(a) For~$\mathbf K\in\mathcal K_w(\mathfrak r)$ let~$\mathbf K'=\mathbf K+\mathbf k_{c^\diamond_w}-\mathbf k_l$ on~$\Omega_w$. As~$\mathbf H^\diamond_w=(\mathbf k_{c^\diamond_w}-\mathbf k_l)_{G_w}$, the field of~$E$ is~$\mathbf a_l+\mathbf K'-(\mathbf K')_{G_w}$, and~$r_w(\mathbf K')\leq\mathfrak r+Z^\diamond_w$ by Lemma~\ref{l.wt.shells}(b).
+
+We apply Lemma~\ref{l.pre.perturb}(b.1) on the convex set~$U=\Omega_w$, with~$G=G_w$, the field~$\mathbf a_l$, $\sigma=\shom_l$ and the family of~$E$, which is closed under subdivision and has scales at most~$l+2$. By~\eqref{e.pre.ratio}, the size of~$\mathbf K'$ is at most~$\shom_l^{-1}3^{\cgamma l}r_w(\mathbf K')\leq B$, where~$B=2\cstar^{-1/2}\sqrt\cgamma(\mathfrak r+Z^\diamond_w)$. The last assertion of~(b.1), with the supremum over~$\mathbf K$ taken cube by cube, gives
+\begin{equation*}
+E\leq Cs_0^{-1}(1+E_\circ+B)^2(E_\circ+B)\,,\qquad E_\circ=\mathcal E_{\mathcal A}(\mathbf a_l,\shom_l)\,,
+\end{equation*}
+where~$\mathcal A$ is the family of~$E$ with its weights. A cube of the family lies in a triadic cube of scale~$l$, or is the union of at most~$9^d$ of them, or is a subcube of~$W_w$; so the subadditivity of~$\mathfrak J$~\cite[(2.15)]{ABK26} gives~$E_\circ^2\leq C\sum_Q\mathcal E_s(Q;\mathbf a_l,\shom_l)^2$, over at most~$C$ rotated cubes~$Q$ of scale~$l$, among them~$W_w$ if~$\diamond={\rm cor}$.
+
+Lemma~\ref{l.pre.homog}(b), with~$s\geq s_0\geq8\cgamma$, gives~$\|E_\circ\|_{L^{3m}}\leq C\sqrt{p\cgamma}$, and~$\|B\|_{L^{3m}}\leq C\sqrt\cgamma(\mathfrak r+\sqrt p)$ as~$m\leq8q_*p$. By H\"older's inequality and~$(1+x)^3\leq e^{3x}\leq e^3e^{x^2}$,
+\begin{equation*}
+\|E\|_{L^m}\leq C\sqrt{p\cgamma}\,(1+\mathfrak r/\sqrt p)^3\leq C'\sqrt{p\cgamma}\,e^{\mathfrak r^2/p}\,,
+\end{equation*}
+with~$C'$ depending only on the data. This is at most~$\nf18\mathfrak t_{\mathfrak r}$ if~$C_{\rm fr}\geq8C'$. The same argument applies at the root~$(v,l)$.
+
+(b) Let~$\mathfrak r'$ be the least~$2^i\mathfrak r_*$, $i\in\N_0$, which is at least~$q_h(\mathfrak r+Z^\diamond_w)$; it is measurable for~$\mathcal U_w\cap\mathcal L_w$. Since~$\Omega_v\subseteq \Omega_w$ (Lemma~\ref{l.wt.sigma}(b)), the definition of the radius gives~$r_v(\mathbf K')\leq q_hr_w(\mathbf K')\leq\mathfrak r'$; so the restriction of~$\mathbf K'$ to~$\Omega_v$ belongs to~$\mathcal K_v(\mathfrak r')$.
+
+Fix a top cube~$W'$ and apply Lemma~\ref{l.pre.perturb}(c) to~$W'$, with~$M(Q)=\sup_{\mathbf K}\mathfrak J(Q;\mathbf a_l+\mathbf K'-(\mathbf K')_{G_w},\shom_l)$, which is subadditive because~$\mathfrak J$ is~\cite[(2.15)]{ABK26}, with~$N=N_{\rho_2}(v)$, $c=l-h$ and~$C_N=\rho_2$; let~$F_{W'}$ and~$N_{*,W'}$ be the quantities defined there.
+
+The weights of~$E$ and of~$E_M$ differ by factors at most~$3^{4s}\leq3$, and the scale of~$W'$ exceeds~$l-h$ by at least~$h-2$. Hence
+\begin{equation*}
+E\leq C\sum_{W'}\bigl(F_{W'}+3^{-sh}N_{*,W'}\bigr)\,,\qquad F_{W'}\leq3E\,.
+\end{equation*}
+The variable~$F_{W'}$ involves only the cubes which do not meet~$N_{\rho_2}(v)$. On such a cube the field is a function of~$\mathbf a_l$, which is $\mathcal U_v$-measurable there, as noted after Definition~\ref{d.root.expansion}, and of shells of scales in~$(l,c^\diamond_w]$; so~$F_{W'}$ is $\mathcal U_v$-measurable. It is $\mathcal L_w$-measurable, since the cubes lie in~$\Omega_w$ and~$c^\diamond_w\leq c_w$.
+
+The cubes which meet~$N_{\rho_2}(v)$ and have scale at most~$l-h-2$ are triadic and belong to~$\mathcal A^{\rm pl}_v$, and the weights of~$N_{*,W'}^2$ are those of~$\mathfrak E^{{\rm pl},s}_v$. On such a cube, the field of~$E$ is the field of~$\mathfrak E^{{\rm pl},s}_v$ for the perturbation~$\mathbf K'$, plus the constant skew matrix
+\begin{equation*}
+H_{\mathbf K}=(\mathbf K')_{G_v}-(\mathbf K')_{G_w}+(\mathbf k_l-\mathbf k_{l-h})_{G_v}\,.
+\end{equation*}
+Let~$\mathfrak s=\sum_{k=l-h+1}^l3^{-\cgamma k}\|\mathbf j_k\|_{L^\infty(G_v)}$. The mean value inequality on~$G_w\supseteq G_v$, \eqref{e.pre.ratio} and~$3^{\cgamma h}\leq2$ give~$\shom_{l-h}^{-1}|H_{\mathbf K}|\leq\psi$, with~$\psi=C\sqrt\cgamma(\mathfrak r+Z^\diamond_w+\mathfrak s)$. By~\eqref{e.intro.sigma} and~$|\log\cgamma|\leq2h$, the comparators satisfy~$|\shom_l/\shom_{l-h}-1|\leq\vartheta_h$, with~$\vartheta_h=C\sqrt\cgamma\,h\leq\nf14$. Lemma~\ref{l.pre.perturb}(a), applied to each near cube and each~$\mathbf K$ with~$\sigma=\shom_{l-h}$ and~$\sigma'=\shom_l$, followed by the supremum over~$\mathbf K$ and the weighted sum, gives
+\begin{equation*}
+N_{*,W'}\leq\sqrt5(1+\psi)\,\mathfrak E^{{\rm pl},s}_v(\mathfrak r')+\sqrt5\,\psi+2\vartheta_h\,.
+\end{equation*}
+This proves the first assertion with~$u=C\sum_{W'}F_{W'}+C3^{-sh}(\psi+\vartheta_h)$ and~$G=C(1+\psi)$. The variable~$\mathfrak s$ involves the shells of scales in~$(l-h,l]$ on~$G_v\subseteq \Omega_w$, so~$u$ and~$G$ are $\mathcal U_v\cap\mathcal L_w$-measurable.
+
+By~(a), $\|\sum_{W'}F_{W'}\|_{L^m}\leq CC'\sqrt{p\cgamma}\,e^{\mathfrak r^2/p}$. By Assumption~\ref{a.shells}(i)--(iii) and a union bound over the at most~$C$ cubes of scale~$k$ which cover~$G_v$, $\|3^{-\cgamma k}\|\mathbf j_k\|_{L^\infty(G_v)}\|_{L^m}\leq C\sqrt m$ for~$k>l-h$; hence~$\|\psi+\vartheta_h\|_{L^m}\leq Ch\sqrt{p\cgamma}\,(1+\mathfrak r/\sqrt p)$. With~$h3^{-s_0h}\leq1$ we obtain~$\|u\|_{L^m}\leq C''\sqrt{p\cgamma}\,e^{\mathfrak r^2/p}$, which is at most~$\nf14\mathfrak t_{\mathfrak r}$ if~$C_{\rm fr}\geq4C''$.
+
+For~$G$, note that~$\mathfrak r'\leq\max\{\mathfrak r_*,2q_h(\mathfrak r+Z^\diamond_w)\}$ and~$8q_h^2\leq\nf12$, so~$\mathfrak r'^2-\mathfrak r^2\leq\mathfrak r_*^2-\nf12\mathfrak r^2+8q_h^2(Z^\diamond_w)^2$; and~$\mathfrak r_*\leq1$ for small~$\cgamma$, as~$2\kappa(1-\cgamma)>1$. Since~$\sqrt\cgamma\,\mathfrak re^{-\mathfrak r^2/(2p)}\leq\sqrt{p\cgamma}$,
+\begin{equation*}
+\frac{G\,\mathfrak t_{\mathfrak r'}}{\mathfrak t_{\mathfrak r}}\leq C\bigl(1+\sqrt\cgamma\,(\sqrt p+Z^\diamond_w+\mathfrak s)\bigr)\exp\Bigl(\frac{8q_h^2}p\,(Z^\diamond_w)^2\Bigr)\,.
+\end{equation*}
+As~$16mq_h^2/p\leq128q_*q_h^2\leq c_{\rm sg}$ for large~$h$, the exponential has $L^{2m}$ norm at most two by Lemma~\ref{l.wt.shells}(c), and H\"older's inequality gives the bound on~$G\,\mathfrak t_{\mathfrak r'}$.
+
+(c) By Definition~\ref{d.root.expansion}, $\mathfrak E^{{\rm cor},1/32}_v(0)=\mathcal E_{1/32}(W_v;\mathbf a_{l-h},\shom_{l-h})=X_{v,l}$, and canonical errors increase in the radius.
+
+For~$i<l$ let~$Q=z+\cu_i$, with~$z$ the centre of~$v$, so that~$Q\subseteq W_w$. The proof of~(a), with the triadic subcubes of~$Q$, the field~$\mathbf a_i$, $\sigma=\shom_i$, $U=G=Q$ and~$\mathbf K'=\mathbf k_l-\mathbf k_i$, gives~$\|X_{v,i}\|_{L^m}\leq C\sqrt{p\cgamma}$; the size of~$\mathbf K'$ is bounded through the shells on~$Q$ as in Lemma~\ref{l.wt.shells}(c).
+
+The proof of~(b), with the single top cube~$Q$ and the radius zero, gives the decomposition with
+\begin{equation*}
+u_i=C\bigl(F_Q+\psi_i+\vartheta_h\bigr)\,,\qquad G_i=C(1+\psi_i)\,,\qquad\psi_i=C\sqrt\cgamma\,(\mathfrak s+\mathfrak s_Q)\,.
+\end{equation*}
+Here~$F_Q\leq X_{v,i}$, the factor~$3^{-s(i-l+h)}\leq1$ replaces~$3^{-sh}$, and the near cubes are triadic because~$z\in3^{l-h-2}\Z^d$. The sum~$\mathfrak s_Q$ is the sum defining~$\mathfrak s$ over the scales~$k\in(i,l]$, with~$Q$ in place of~$G_v$; it comes from the matrix~$(\mathbf k_l-\mathbf k_i)_Q$ subtracted in~$X_{v,i}$. The bounds follow as in~(b).
+\end{proof}
+
+\emph{Rare multipliers.} From now on~$C_{\mathfrak t}\geq C_{\rm fr}$; this is a condition of~(Q5) in Appendix~\ref{s.a-constants}. Let~$E_8=(2+d)\log3+2a_*C_X$, the exponent of a cap in the sense of~(Q3), so that~$E_8\leq E_*$. A \emph{rare multiplier} of~$v$ is a variable~$e^{E_8h}\indc_{\{Y>t\}}$, where~$(Y,t)$ is one of~$(X_{v,i}/h,c_{\rm b}h^{-2})$ with~$l-h\leq i<l$, $(X_{v,l},c_{\rm b}h^{-1})$ and~$(\mathfrak E^{+,1/32}_v(\mathfrak r_*),c_\varepsilon\varepsilon_0)$, with~$c_\varepsilon$ of Lemma~\ref{l.root.count}.
+
+By Lemma~\ref{l.wt.transfer}(c), each such~$Y$ has, at the root~$(v,l)$, an admissible expansion of rate zero and degree one, with $\mathcal U_v\cap\mathcal L_w$-measurable coefficients and~$\mathfrak n_q(Y)\leq C\sqrt{p\cgamma}$ for~$q\leq8q_*p$. Lemma~\ref{l.root.threshold}(i), with~$\Phi=1$, then gives each rare multiplier an admissible expansion of rate zero and degree~$N$, with $\mathcal U_v\cap\mathcal L_w$-measurable coefficients and~$\mathfrak n_q\leq\cgamma^{10}$ for~$q\leq16p$. Since~$(1+e^{2a_*C_Xh})C_h\leq e^{E_8h}$, the variable~$(1+e^{2a_*C_Xh})C_h\indc_{\mathcal B_v}$ is at most the sum of the~$h+1$ rare multipliers of the first two kinds.
+
+\emph{The count.} Lemma~\ref{l.root.count}(a) applies to the chain~$(w,v)$, with~$g=h$. Its variable~$\mathcal X^{\rm in}\leq2h$ vanishes unless~$\mathfrak E^{+,1/32}_v(\mathfrak r_*)>c_\varepsilon\varepsilon_0$, as canonical errors increase in the radius. Hence, for~$1\leq a\leq a_*$, with~$O_a=e^{aC_XO}$ and~$\varpi_a=e^{aC_X(O-\delta_{\rm cnt}h)}$,
+\begin{equation*}
+e^{aC_X\mathcal X_w}\leq(1+H)\bigl(O_a+\varpi_ae^{aC_X\mathcal X_v}\bigr)\,,\qquad H=e^{2a_*C_Xh}\indc_{\{\mathfrak E^{+,1/32}_v(\mathfrak r_*)>c_\varepsilon\varepsilon_0\}}\,.
+\end{equation*}
+Here~$H$ is at most a rare multiplier, and~$O_a,\varpi_a$ are $\mathcal U_v\cap\mathcal L_w$-measurable, with~$\|O_a\|_{L^m}\leq\nf12c_X(a)$ and~$\|\varpi_a\|_{L^m}\leq\nf12c_X(a)e^{-C_X\delta_{\rm cnt}h}$ for~$m\leq8q_*p$. For~$a=0$ put~$O_0=1$ and~$\varpi_0=H=0$.
+
+In the coordinates of its window, the count of a root of scale~$l'$ with the cutoff~$c'$ is the variable~$\mathcal X$ of Lemma~\ref{l.pre.count}(b) with~$l_1=l'$, $m=c'$, $\vartheta=\delta_{\rm cnt}$, $\varepsilon=\varepsilon_0$, the thresholds~$\varepsilon_i$ and a set~$\mathcal Z$ of diameter at most~$C3^{l'}$. Hence~$\|e^{aC_X\mathcal X_w}\|_{L^m},\|e^{aC_X\mathcal X_v}\|_{L^m}\leq2$ for~$a\leq a_*$ and~$m\leq8q_*p$.
+
+\emph{Decompositions.} A \emph{decomposition} of a variable~$Y\geq0$ at the child~$v$ consists of finitely many \emph{branches}~$\mathsf b$, indices~$\iota_{\mathsf b}(z)$ of~$v$ of degree at most~$D$ and rate at most~$a_*$, $\mathcal U_w\cap\mathcal L_w$-measurable \emph{selectors}~$I_{\mathsf b,z}\in\{0,1\}$ with~$\sum_zI_{\mathsf b,z}=1$, and nonnegative $\mathcal U_v\cap\mathcal L_w$-measurable~$U$ and~$M_{\mathsf b}$, such that
+\begin{equation}\label{e.wt.split}
+Y\leq U+\sum_{\mathsf b}M_{\mathsf b}\sum_zI_{\mathsf b,z}Y^{\iota_{\mathsf b}(z)}_v\,.
+\end{equation}
+The \emph{selected profile} of a branch is~$\mathfrak t^{\rm sel}_{\mathsf b}=\sum_zI_{\mathsf b,z}\mathfrak t(\iota_{\mathsf b}(z))$. We use the variables
+\begin{equation*}
+Q^{(0)}_v=1\,,\qquad Q^{(1)}_v=\indc_{\{Z^{\rm b}_v>\theta_1/2\}}\,,\qquad Q^{(2)}_v=C_h\indc_{\mathcal B_v}\,,\qquad(\bar Q^{(0)},\bar Q^{(1)},\bar Q^{(2)})=(1,\cgamma C_h^{-1},\cgamma)\,.
+\end{equation*}
+
+\begin{lemma}[Splitting at a child]\label{l.wt.split}
+There is~$\varsigma\leq C\cgamma^c$ such that the following holds in the range. Let~$\iota$ be an index of~$w$ of degree at most~$D$ and rate at most~$a_*$, with any radii. Then~$\|Y^\iota_w\|_{L^{4p}}\leq\mathfrak t(\iota)$, and the same holds for the indices of~$v$. For~$\mathsf a\in\{0,1,2\}$, the variable~$Y^\iota_wQ^{(\mathsf a)}_v$ has a decomposition at~$v$, with~$U=0$ if~$\mathsf a=2$, such that
+\begin{equation*}
+\|U\|_{L^{4p}}\leq\bar Q^{(\mathsf a)}\mathfrak t(\iota)\,,\qquad\sum_{\mathsf b}\bigl\|\mathfrak t^{\rm sel}_{\mathsf b}M_{\mathsf b}\bigr\|_{L^{4p}}\leq\varsigma\bar Q^{(\mathsf a)}\mathfrak t(\iota)\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Let~$\iota$ have rate~$a$ and the canonical errors~$E_1,\ldots,E_r$, $r\leq D$, with radii~$\mathfrak r_1,\ldots,\mathfrak r_r$, so that~$\mathfrak t(\iota)=c_X(a)\prod_{\mathsf f}\mathfrak t_{\mathfrak r_{\mathsf f}}$. Lemma~\ref{l.wt.transfer}(a), the moment bound of the count and H\"older's inequality with at most~$D+1$ factors give~$\|Y^\iota_w\|_{L^{4p}}\leq\mathfrak t(\iota)$, as~$2\leq c_X(a)$ if~$a\geq1$; the same argument applies at~$v$. The \emph{size} of a term below is the norm of its coefficient times its selected profile, at the order indicated, divided by~$\mathfrak t(\iota)$; all orders used are at most~$8q_*p$.
+
+\emph{Step 1.} Insert Lemma~\ref{l.wt.transfer}(b) for each factor~$E_{\mathsf f}$ and expand the product. The term of a set of~$k$ factors keeps them as canonical errors of~$v$ at their selected radii, with the multipliers~$3^{-s_{\mathsf f}h}G_{\mathsf f}$, and the variables~$u_{\mathsf f}$ for the other factors. Its selectors are the indicators of the values of the selected radii, so its selected profile is the product of the~$\mathfrak t_{\mathfrak r'_{\mathsf f}}$ over the kept factors, with no factor for the number of values.
+
+By H\"older's inequality with at most~$D$ factors, its norm at the order~$32p$, divided by~$\prod_{\mathsf f}\mathfrak t_{\mathfrak r_{\mathsf f}}$, is at most~$4^{-(r-k)}\delta_h^k$, where~$\delta_h=C_{\rm fr}3^{-s_0h}$. If~$4D\delta_h\leq1$, the terms with~$k\geq1$ give at most~$(1+4\delta_h)^D-1\leq8D\delta_h$, and those with~$k\geq N$ at most~$2^D\delta_h^N$.
+
+\emph{Step 2.} Let~$\mathsf a=0$, and multiply the terms of Step~1 by~$(1+H)(O_a+\varpi_ae^{aC_X\mathcal X_v})$; H\"older's inequality halves the order. The term~$k=0$ times~$O_a$ is~$U$, of size at most~$4^{-r}\leq1$ at the order~$16p$. The other terms without~$H$ are branches; the pure factor~$e^{aC_X\mathcal X_v}$ of~$v$ has the profile~$c_X(a)$, and these branches have total size at most~$8D\delta_h+c_X(a_*)e^{-C_X\delta_{\rm cnt}h}$.
+
+\emph{Step 3.} Consider a term of Step~2 of size~$\sigma$ at the order~$16p$, multiplied by a rare multiplier~$\mathsf R$. If it keeps~$k<N$ factors, multiply it by the expansion of~$\mathsf R$: as profiles are submultiplicative, this gives branches of degree at most~$k+N\leq D$ and of total size at most~$\cgamma^{10}\sigma$ at the order~$8p$. If~$k\geq N$, bound~$\mathsf R$ by~$e^{E_8h}$.
+
+In Step~2, the multiplications by~$O_a$ and by~$\varpi_ae^{aC_X\mathcal X_v}$ do not increase sizes, for large~$h$. So, by Step~1, the terms of Step~2 with~$k\geq N$ have total size at most~$2\cdot2^D\delta_h^N$, and at most~$2\cdot2^DC_{\rm fr}^Ne^{E_*h}3^{-Ns_0h}\leq\cgamma^{10}$ after the bound on~$\mathsf R$, by the first condition of~(Q4) in Appendix~\ref{s.a-constants} and~$3^{-h}\leq\cgamma^\kappa$, for small~$\cgamma$. This treats the terms with~$H$, and gives the lemma for~$\mathsf a=0$, at the order~$8p$, with~$\varsigma_0=8D\delta_h+c_X(a_*)e^{-C_X\delta_{\rm cnt}h}+4\cgamma^{10}$.
+
+\emph{Step 4.} For~$\mathsf a=1$, multiply the decomposition for~$\mathsf a=0$ by the $\mathcal U_v\cap\mathcal L_w$-measurable~$Q^{(1)}_v$ and use H\"older's inequality from the order~$8p$ to~$4p$. By Lemma~\ref{l.wt.shells}(c), $\P[Z^{\rm b}_v>\theta_1/2]^{1/(8p)}\leq(2e^{-c_{\rm sg}\theta_1^2/4})^{1/(8p)}\leq\cgamma C_h^{-1}$, because~$\theta_1^2/p\geq c\cgamma^{-1/2}h^{-3/2}$ when~$p^2\cgamma h\leq1$.
+
+For~$\mathsf a=2$, bound~$(1+H)Q^{(2)}_v$ by the sum of~$h+1$ rare multipliers and apply Step~3 to all terms of Step~2, with~$U=0$; the total size is at most~$4(h+1)\cgamma^{10}$. The lemma follows with~$\varsigma=C(3^{-s_0h}+e^{-C_X\delta_{\rm cnt}h}+h\cgamma^9)$, and~$\varsigma\leq C\cgamma^c$ because~$3^{-h}\leq\cgamma^\kappa$.
+\end{proof}
+
+Given~$\mathcal U_w$, the sizes of the pure factors and of the variables of~\eqref{e.wt.split} are random. We record them, normalized by their unconditional sizes. Fix the decompositions of Lemma~\ref{l.wt.split} for all windows of a tree which are not bottom windows, all their children and all indices. For such a window~$w$, a child~$v$ and an index~$\iota$ of~$w$, let~$\Xi_{w,v}(\iota)$ be the maximum of~$1$ and of the six numbers
+\begin{equation*}
+\Bigl(\frac{\E[U^{4p}|\mathcal U_w]^{1/(4p)}}{\bar Q^{(\mathsf a)}\mathfrak t(\iota)}\Bigr)^p\,,\qquad\Bigl(\frac{\sum_{\mathsf b}\mathfrak t^{\rm sel}_{\mathsf b}\E[M_{\mathsf b}^{4p}|\mathcal U_w]^{1/(4p)}}{\varsigma\bar Q^{(\mathsf a)}\mathfrak t(\iota)}\Bigr)^p\,,\qquad\mathsf a\in\{0,1,2\}\,,
+\end{equation*}
+formed with the decompositions of~$Y^\iota_wQ^{(\mathsf a)}_v$. Let~$\Xi_w(\iota)$ be the maximum of~$\E[(Y^\iota_w)^{2p}|\mathcal U_w]^{1/2}/\mathfrak t(\iota)^p$ and of~$\avsum_v\Xi_{w,v}(\iota)$; at a bottom window only the first number is kept. All indices here have degree at most~$D$ and rate at most~$a_*$.
+
+\begin{lemma}[Conditional sizes]\label{l.wt.sizes}
+In the range, let~$w$ be a window of a tree which is not a bottom window, $v$ a child of~$w$ and~$\iota$ an index of~$v$. Then~$\E[\Xi_v(\iota)^2|\mathcal U_w]\leq8$ almost surely. Moreover~$\E\Xi_w(\iota)^2\leq8$ for every window~$w$ of the tree and every index~$\iota$ of~$w$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{l.wt.sigma}, $\mathcal U_w\subseteq\mathcal U_v$, and~$\mathcal L_v$ is independent of~$\mathcal U_w$. For a nonnegative~$\mathcal L_v$-measurable variable~$\Theta$, conditional Jensen, the tower property and the independence give
+\begin{equation*}
+\E\bigl[\E[\Theta^{4p}|\mathcal U_v]^{1/2}\bigm|\mathcal U_w\bigr]\leq\E[\Theta^{4p}|\mathcal U_w]^{1/2}=\|\Theta\|_{L^{4p}}^{2p}\,.
+\end{equation*}
+The pure factors of~$v$ are~$\mathcal L_v$-measurable, so the square of the first number of~$\Xi_v$ has conditional mean at most~$\|Y^\iota_v\|^{2p}_{L^{2p}}/\mathfrak t(\iota)^{2p}\leq1$, by Lemma~\ref{l.wt.split}. For a child~$u$ of~$v$, the variables~$U$ of the decompositions at~$(v,u)$ are~$\mathcal L_v$-measurable, so the squares of the corresponding numbers have conditional mean at most one.
+
+For the multipliers, $\alpha_{\mathsf b}=\mathfrak t^{\rm sel}_{\mathsf b}/(\varsigma\bar Q^{(\mathsf a)}\mathfrak t(\iota))$ is~$\mathcal U_v\cap\mathcal L_v$-measurable, so~$\alpha_{\mathsf b}\E[M_{\mathsf b}^{4p}|\mathcal U_v]^{1/(4p)}=\E[(\alpha_{\mathsf b}M_{\mathsf b})^{4p}|\mathcal U_v]^{1/(4p)}$. Minkowski's inequality in~$L^{2p}$ of the conditional law given~$\mathcal U_w$, and the display, bound the conditional mean of the squared number by~$(\sum_{\mathsf b}\|\alpha_{\mathsf b}M_{\mathsf b}\|_{L^{4p}})^{2p}\leq1$. Hence~$\E[\Xi_{v,u}^2|\mathcal U_w]\leq7$, and~$\Xi_v^2\leq(\mbox{first number})^2+\avsum_u\Xi_{v,u}^2$ gives~$8$; the average over the children introduces no factor of their number. At the root the same computation without conditioning gives~$\E\Xi_V^2\leq8$, and every other window has a parent.
+\end{proof}
+
+\subsection{Integration over the tree}\label{ss.wt.tree.estimate}
+
+The recursion of Lemma~\ref{l.wt.recursion} is integrated level by level, conditionally on the outside $\sigma$-algebra of each window. A window with large shells above it, $x_w>\theta_1$, loses the factor~$C_h$ at every child. Such windows are rare, and a weight~$\Phi(x_w)$ pays for them. A child inherits only the fraction~$q_h$ of the shell sum of its parent (Lemma~\ref{l.wt.shells}(a)), so the weights of the children are integrable given the outside of the parent, uniformly in the depth.
+
+From now on~$c_T\leq c_{\rm b}$ and~$C_\delta\geq48C_{\rm ex}$; these are conditions of~(Q1) in Appendix~\ref{s.a-constants}. Then~$\epsilon\leq\nf1{16}$ in the range, since~$h$ is large. Let~$C_{\rm bw}\geq1$ be the constant of Lemma~\ref{l.wt.base}, so that its bound reads~$C_{\rm bw}^p(1+x_w/\theta_1)^{C_{\rm bw}p}$. Let~$c_\Psi=c_{\rm sg}/128$ and~$C_\Phi=4(1+C_{\rm sl}C_\chi+2C_h)$, and for~$x\geq0$ let
+\begin{equation*}
+\Psi(x)=\exp\bigl(c_\Psi(x^2-\theta_1^2)_+\bigr)\,,\qquad\Phi(x)=\Psi(x)+C_\Phi^p\indc_{\{x>\theta_1\}}\,,\qquad\bar\Phi(x)=\begin{cases}3&\mbox{if }x\leq\theta_0\,,\\4C_\Phi^p\Psi(x)^{1/2}&\mbox{if }x>\theta_0\,.\end{cases}
+\end{equation*}
+Note that~$\theta_0=\theta_1/(2q_h)\geq2\theta_1$.
+
+\begin{lemma}[Weights]\label{l.wt.weights}
+In the range, the following hold for every window~$w$ of a tree and every child~$v$ of~$w$ in the tree.
+\begin{enumerate}[label=(\alph*)]
+\item $\|\Phi(x_w)\|_{L^8}\leq3$.
+\item $\E[\Phi(x_v)^8|\mathcal U_w]^{1/8}\leq\bar\Phi(x_w)$ almost surely.
+\item $\bar\Phi(x)\leq C_\Phi^{-2p}\Psi(x)$ for~$x>\theta_0$.
+\item $(1+x/\theta_1)^{C_{\rm bw}p}\leq3^{C_{\rm bw}p}\Phi(x)$ for~$x\geq0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+In the range, $p^2\cgamma h\leq1$ gives~$\theta_1^2/p\geq c\cgamma^{-1/2}h^{-3/2}$; hence~$\theta_1^2\geq Cph$ for every constant~$C$ depending only on the data, if~$\cgamma$ is small. As~$\log C_\Phi\leq Ch$, this gives~$C_\Phi^p\cdot2e^{-c_{\rm sg}\theta_1^2/32}\leq1$, which we use twice.
+
+(a) By Lemma~\ref{l.wt.shells}(c), $\E e^{c_{\rm sg}x_w^2}\leq2$; as~$8c_\Psi\leq c_{\rm sg}$, Jensen's inequality gives~$\E\Psi(x_w)^8\leq2$. The same lemma gives~$C_\Phi^p\P[x_w>\theta_1]^{1/8}\leq C_\Phi^p\cdot2e^{-c_{\rm sg}\theta_1^2/8}\leq1$, and Minkowski's inequality gives~(a).
+
+(b) Let~$Z=Z^{\rm b}_v$, which is independent of~$\mathcal U_w$ by Lemma~\ref{l.wt.shells}(d), while~$x_w$ is $\mathcal U_w$-measurable, and~$x_v\leq Z+q_hx_w$ by Lemma~\ref{l.wt.shells}(a). If~$x_w\leq\theta_0$, then~$q_hx_w\leq\theta_1/2$; so~$x_v>\theta_1$ implies~$Z>\theta_1/2$, and~$(x_v^2-\theta_1^2)_+\leq4Z^2$. Hence~$\E[\Psi(x_v)^8|\mathcal U_w]\leq\E e^{32c_\Psi Z^2}\leq2$, and~$C_\Phi^p\P[Z>\theta_1/2]^{1/8}\leq1$; the conditional norm is at most~$2^{1/8}+1\leq3$.
+
+If~$x_w>\theta_0$, then~$x_v^2\leq2Z^2+2q_h^2x_w^2$, and~$2q_h^2x_w^2\leq\nf14x_w^2\leq\nf12(x_w^2-\theta_1^2)$ as~$x_w\geq2\theta_1$. Hence~$\E[\Psi(x_v)^8|\mathcal U_w]^{1/8}\leq\Psi(x_w)^{1/2}(\E e^{16c_\Psi Z^2})^{1/8}\leq2\Psi(x_w)^{1/2}$, while the indicator contributes at most~$C_\Phi^p$; both terms are at most~$2C_\Phi^p\Psi(x_w)^{1/2}$.
+
+(c) For~$x>\theta_0$, $x^2-\theta_1^2\geq\nf34x^2\geq\theta_1^2$, so~$\Psi(x)^{1/2}\geq e^{c_\Psi\theta_1^2/2}\geq4C_\Phi^{3p}$, which is~(c).
+
+(d) If~$x\leq2\theta_1$, the left side is at most~$3^{C_{\rm bw}p}$, and~$\Phi\geq1$. If~$x>2\theta_1$, then~$\log(1+x/\theta_1)\leq x/\theta_1\leq x^2/(2\theta_1^2)$ and~$x^2-\theta_1^2\geq\nf34x^2$; so the left side is at most~$\Psi(x)$, as~$C_{\rm bw}p\leq\nf32c_\Psi\theta_1^2$.
+\end{proof}
+
+The weights enter the main estimate of the section. Its constant does not depend on the depth of the tree: integrated against the weights, the coefficient of the recursion is less than one at every level.
+
+\begin{proposition}[Integration over the tree]\label{p.wt.tree}
+There is~$C_{\rm tr}\geq1$, depending only on~$d$ and~$\cstar$, such that the following holds in the range. Let~$w$ be a window of scale~$m_a$ of a tree, and~$\iota$ an index of~$w$ of degree at most~$D$ and rate at most~$a_*$, with any radii. Then, almost surely,
+\begin{equation*}
+\E\bigl[(Y^\iota_w)^pS^\flat_w\bigm|\mathcal U_w\bigr]\leq\bigl(C_{\rm tr}\mathfrak t(\iota)\bigr)^p\mathsf M_{a-1}\,\Xi_w(\iota)\,\Phi(x_w)\,.
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+Let~$C_{\rm tr}=\max\{8C_{\rm sl},3^{C_{\rm bw}}C_{\rm bw}\}$. We argue by induction on~$a$, from the bottom of the tree, and write~$Y=Y^\iota_w$, $\mathfrak t=\mathfrak t(\iota)$ and~$\Xi_w=\Xi_w(\iota)$.
+
+\emph{Bottom windows.} A bottom window~$w$ has a scale~$l$ with~$l-n\leq2h+1$, and the condition~$p\leq c\cgamma^{-1}h^{-3}$ of Lemma~\ref{l.wt.base} holds in the range. By the conditional Cauchy--Schwarz inequality, the definition of~$\Xi_w$, Lemma~\ref{l.wt.base} and Lemma~\ref{l.wt.weights}(d),
+\begin{equation*}
+\E\bigl[Y^pS^\flat_w\bigm|\mathcal U_w\bigr]\leq\E\bigl[Y^{2p}\bigm|\mathcal U_w\bigr]^{1/2}\,\E\bigl[(S^\flat_w)^2\bigm|\mathcal U_w\bigr]^{1/2}\leq\mathfrak t^p\,\Xi_w\,C_{\rm bw}^p3^{C_{\rm bw}p}\,\Phi(x_w)\,,
+\end{equation*}
+which is the assertion, as~$\mathsf M_{a-1}\geq1$.
+
+\emph{Inner windows.} Let~$w$ have the scale~$l=m_a$ with~$a\geq2$, and assume the assertion for its children, of scale~$m_{a-1}=l-h$. Let
+\begin{equation*}
+\Upsilon=\bigl(\sqrt8\,\bar\Phi(x_w)\bigr)^{1/p}\,,\qquad\mathcal N=C_{\rm tr}\,\mathfrak t\,\mathsf M_{a-1}^{1/p}\,\Xi_w^{1/p}\,,
+\end{equation*}
+which are $\mathcal U_w$-measurable. Let~$v$ be a child, $G\geq0$ a $\mathcal U_v$-measurable variable and~$\iota'$ an index of~$v$, possibly empty. The induction hypothesis at~$v$, the tower property for~$\mathcal U_w\subseteq\mathcal U_v$, the conditional H\"older inequality with the exponents~$4,2,4$, and Lemmas~\ref{l.wt.sizes} and~\ref{l.wt.weights}(b) give
+\begin{equation}\label{e.wt.child}
+\E\bigl[G^p(Y^{\iota'}_v)^pS^\flat_v\bigm|\mathcal U_w\bigr]\leq\bigl(C_{\rm tr}\mathfrak t(\iota')\bigr)^p\mathsf M_{a-1}\Upsilon^p\,\E\bigl[G^{4p}\bigm|\mathcal U_w\bigr]^{1/4}\,.
+\end{equation}
+
+\emph{The factors~$Q^{(\mathsf a)}_v$.} For~$\mathsf a\in\{0,1,2\}$ let
+\begin{equation*}
+\mathfrak T_{\mathsf a}=\Bigl(\avsum_v\E\bigl[(YQ^{(\mathsf a)}_v)^pS^\flat_v\bigm|\mathcal U_w\bigr]\Bigr)^{1/p}\,.
+\end{equation*}
+We claim that~$\mathfrak T_{\mathsf a}\leq(1+\varsigma)\bar Q^{(\mathsf a)}\Upsilon\mathcal N$. Fix~$v$ and the decomposition of~$YQ^{(\mathsf a)}_v$ of Lemma~\ref{l.wt.split}, and let~$\nu_U$ and~$\nu_M$ be its two numbers in the definition of~$\Xi_{w,v}(\iota)$. By~\eqref{e.wt.child} with~$G=U$ and the empty index, $\E[U^pS^\flat_v|\mathcal U_w]\leq(C_{\rm tr}\bar Q^{(\mathsf a)}\mathfrak t)^p\mathsf M_{a-1}\Upsilon^p\nu_U$. In a branch~$\mathsf b$ exactly one selector equals one, and the selectors are $\mathcal U_w$-measurable; so~\eqref{e.wt.child} with~$G=M_{\mathsf b}$ gives
+\begin{equation*}
+\E\Bigl[M_{\mathsf b}^p\Bigl(\sum_zI_{\mathsf b,z}Y^{\iota_{\mathsf b}(z)}_v\Bigr)^pS^\flat_v\Bigm|\mathcal U_w\Bigr]\leq\bigl(C_{\rm tr}\mathfrak t^{\rm sel}_{\mathsf b}\bigr)^p\mathsf M_{a-1}\Upsilon^p\,\E\bigl[M_{\mathsf b}^{4p}\bigm|\mathcal U_w\bigr]^{1/4}\,.
+\end{equation*}
+The sum over the branches of the $p$th roots of these bounds is~$C_{\rm tr}\mathsf M_{a-1}^{1/p}\Upsilon\varsigma\bar Q^{(\mathsf a)}\mathfrak t\,\nu_M^{1/p}$. By~\eqref{e.wt.split} and Minkowski's inequality in~$L^p$ of the measure~$S^\flat_v\,d\P(\cdot|\mathcal U_w)$,
+\begin{equation*}
+\E\bigl[(YQ^{(\mathsf a)}_v)^pS^\flat_v\bigm|\mathcal U_w\bigr]^{1/p}\leq C_{\rm tr}\mathsf M_{a-1}^{1/p}\Upsilon\,\bar Q^{(\mathsf a)}\mathfrak t\,\bigl(\nu_U^{1/p}+\varsigma\nu_M^{1/p}\bigr)\leq(1+\varsigma)\bar Q^{(\mathsf a)}\Upsilon\,C_{\rm tr}\mathfrak t\,\mathsf M_{a-1}^{1/p}\,\Xi_{w,v}(\iota)^{1/p}\,.
+\end{equation*}
+Averaging the $p$th powers over~$v$ proves the claim, since~$\avsum_v\Xi_{w,v}(\iota)\leq\Xi_w$.
+
+\emph{The affine term.} Let~$\mathfrak A=(\avsum_v\E[Y^pS^{\circ\flat}_v|\mathcal U_w])^{1/p}$. By Lemma~\ref{l.wt.shells}(a), $x_v>\theta_1$ implies~$Z^{\rm b}_v>\theta_1/2$ or~$x_w>\theta_0$, and~$S^{\circ\flat}_v\leq C_\chi^pS^\flat_v$ by Lemma~\ref{l.wt.basic}(b). Hence
+\begin{equation*}
+Y^pS^{\circ\flat}_v\leq Y^pS^{\circ\flat}_v\indc_{\{x_v\leq\theta_1\}}+C_\chi^p\bigl(YQ^{(1)}_v\bigr)^pS^\flat_v+C_\chi^p\indc_{\{x_w>\theta_0\}}Y^pS^\flat_v\,.
+\end{equation*}
+In the first term we insert the decomposition of~$Y=YQ^{(0)}_v$. Lemma~\ref{l.wt.robust}(c), with the $\mathcal U_v$-measurable~$U$, and~$\bar S^{\rm rob}_{l-h}\leq\mathsf M_{a-1}$ give
+\begin{equation*}
+\E\bigl[U^pS^{\circ\flat}_v\indc_{\{x_v\leq\theta_1\}}\bigm|\mathcal U_w\bigr]\leq\mathsf M_{a-1}\E\bigl[U^{4p}\bigm|\mathcal U_w\bigr]^{1/4}=\mathsf M_{a-1}\mathfrak t^p\nu_U\,,
+\end{equation*}
+and the branches are bounded as above, with the factor~$C_\chi$. Minkowski's inequality and the average over~$v$ give
+\begin{equation*}
+\mathfrak A\leq\mathcal N/C_{\rm tr}+C_\chi\varsigma\Upsilon\mathcal N+C_\chi\mathfrak T_1+C_\chi\indc_{\{x_w>\theta_0\}}\mathfrak T_0\,.
+\end{equation*}
+
+\emph{Conclusion.} Multiply~\eqref{e.wt.recursion} by~$Y$ and take the $L^p$ norm for the conditional law given~$\mathcal U_w$. As~$Y\upsilon_v=(\epsilon+C_h\indc_{\{x_w>\theta_1\}})YQ^{(0)}_v+C_hYQ^{(1)}_v+YQ^{(2)}_v$, where~$\indc_{\{x_w>\theta_1\}}$ is $\mathcal U_w$-measurable, Minkowski's inequality and the claim give
+\begin{equation*}
+\E\bigl[Y^pS^\flat_w\bigm|\mathcal U_w\bigr]^{1/p}\leq C_{\rm sl}\mathfrak A+\bigl(\epsilon+C_h\indc_{\{x_w>\theta_1\}}\bigr)\mathfrak T_0+C_h\mathfrak T_1+\mathfrak T_2\leq\mathcal N\bigl(\tfrac18+\Upsilon\Gamma\bigr)\,,
+\end{equation*}
+where, since~$\varsigma\leq1$, $C_{\rm sl}\leq C_{\rm tr}/8$ and~$C_h\bar Q^{(1)}=\bar Q^{(2)}=\cgamma$,
+\begin{equation*}
+\Gamma=\Gamma_0+2C_{\rm sl}C_\chi\indc_{\{x_w>\theta_0\}}+2C_h\indc_{\{x_w>\theta_1\}}\,,\qquad\Gamma_0=C_{\rm sl}C_\chi(\varsigma+2\cgamma)+2\epsilon+4\cgamma\leq\tfrac14\,.
+\end{equation*}
+It remains to show that~$\nf18+\Upsilon\Gamma\leq\Phi(x_w)^{1/p}$. As~$p\geq2$, $\Upsilon\leq3$ if~$x_w\leq\theta_0$. If~$x_w\leq\theta_1$, then~$\Gamma=\Gamma_0$ and~$\Phi(x_w)=1$, and~$\nf18+\nf34\leq1$. If~$\theta_1<x_w\leq\theta_0$, then~$\Gamma\leq\nf14+2C_h$ and~$\Phi(x_w)^{1/p}\geq C_\Phi\geq1+6C_h$.
+
+If~$x_w>\theta_0$, Lemma~\ref{l.wt.weights}(c) gives~$\Upsilon\leq2C_\Phi^{-2}\Psi(x_w)^{1/p}$, while~$\Gamma\leq\nf14+2C_{\rm sl}C_\chi+2C_h\leq\nf12C_\Phi$. So~$\Upsilon\Gamma\leq C_\Phi^{-1}\Phi(x_w)^{1/p}\leq\nf14\Phi(x_w)^{1/p}$, and~$\Phi(x_w)\geq1$.
+\end{proof}
+
+At the root, with the top equal to the scale of the root, the weight is one and the sizes integrate to a constant.
+
+\begin{corollary}[Weighted moments at the root]\label{c.wt.root}
+In the range, let~$V$ be a window of scale~$m_b$, and let~$Y\geq0$ have a root expansion at a root~$(V,c_V)$, with marked scales adapted to~$V$, whose degrees are at most~$D$ and rates at most~$a_*$. Then
+\begin{equation*}
+\E\bigl[Y^pS^*_V(\mathbf a_{m_b})\bigr]\leq\bigl(\sqrt8\,C_{\rm tr}\,\mathfrak n_{2p}(Y)\bigr)^p\,\mathsf M_{b-1}\,.
+\end{equation*}
+\end{corollary}
+
+\begin{proof}
+Consider the tree of~$V$ with the top~$\bar l=m_b$; then~$S^\flat_V=S^*_V(\mathbf a_{m_b})$, $x_V=0$ and~$\Phi(x_V)=1$. Let~$(F_\alpha,\iota_\alpha)_\alpha$ be the expansion. By Minkowski's inequality in~$L^p$ of the measure~$S^\flat_V\,d\P$, the $\mathcal U_V$-measurability of~$F_\alpha$, Proposition~\ref{p.wt.tree}, the Cauchy--Schwarz inequality and Lemma~\ref{l.wt.sizes},
+\begin{align*}
+\E\bigl[Y^pS^\flat_V\bigr]^{1/p}&\leq\sum_\alpha\E\bigl[F_\alpha^p\,\E[(Y^{\iota_\alpha}_V)^pS^\flat_V|\mathcal U_V]\bigr]^{1/p}\\
+&\leq C_{\rm tr}\mathsf M_{b-1}^{1/p}\sum_\alpha\mathfrak t(\iota_\alpha)\,\E\bigl[F_\alpha^p\,\Xi_V(\iota_\alpha)\bigr]^{1/p}\leq8^{1/(2p)}C_{\rm tr}\mathsf M_{b-1}^{1/p}\,\mathfrak n_{2p}(Y)\,.\qedhere
+\end{align*}
+\end{proof}
+
+\subsection{Robust means and the proof of the theorem}\label{ss.wt.proofs}
+
+The factor~$\mathsf M_{b-1}$ of Corollary~\ref{c.wt.root} is a maximum of robust affine means. On a window of scale~$m_a$, the affine solution in a perturbed field is, on each child, a solution in the field~$\mathbf a_{m_{a-1}}$ with a forcing, the drift of the shells between the two scales. By localized regularity this forcing has the size~$\sqrt\cgamma$. Hence a robust mean is at most the structure function one level lower plus a small multiple of the maximal observables of the children, which Corollary~\ref{c.wt.root} bounds.
+
+\begin{lemma}[Robust means]\label{l.wt.leaf}
+In the range, for every residue and every integer~$a\geq1$,
+\begin{equation*}
+\bigl(\bar S^{\rm rob}_{m_a}\bigr)^{1/p}\leq C_\chi C_{\rm sl}\,\mathscr S_p(m_{a-1})^{1/p}+\tfrac12\,\mathsf M_{a-2}^{1/p}\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Let~$L=m_a$, $L'=m_{a-1}=L-h$ and~$w=(I,0,L)$, so that~$\bar S^{\rm rob}_L=\E S^{\rm rob}_w$ by Lemma~\ref{l.wt.robust}(b). The marked scales~$\mathcal T=\{m_0,\ldots,m_{a-1}\}$ are adapted to the children of~$w$.
+
+Fix~$|\xi|=1$ and~$\mathbf K\in\mathcal K_w(2\theta_1)$, and let~$\hat u=F(W_w,\xi,0;\mathbf a_L+\mathbf K)/C_\chi$. As~$\mathbf a_L+\mathbf K$ has the symmetric part~$\nu\Id$, Lemma~\ref{l.wt.basic}(b) gives~$\mathcal N_w(\hat u;0)\leq1$. Let~$v$ be a child of~$w$, with centre~$z$; on~$W_w$, $\mathbf a_L+\mathbf K=\mathbf a_{L'}+\mathbf K_v$ with the antisymmetric field~$\mathbf K_v=\mathbf k_L-\mathbf k_{L'}+\mathbf K$.
+
+The divergence~$\mathbf f$ of the skew field~$\mathbf K_v^t$, taken row by row, satisfies~$\nabla\cdot(\mathbf K_v\nabla\hat u)=\mathbf f\cdot\nabla\hat u$ and~$\nabla\cdot\mathbf f=0$, by antisymmetry. With~$c_v=(\hat u)_{W_v}$ this gives~$-\nabla\cdot\mathbf a_{L'}\nabla\hat u=\nabla\cdot\mathbf g_v$ for~$\mathbf g_v=\mathbf f(\hat u-c_v)$; so~$(\hat u,\mathbf g_v)\in\mathcal A_v(\mathbf a_{L'})$.
+
+\emph{Good children.} Let~$L-h\leq i<L$ and~$Q=z+\cu_i$. With~$\mathbf H_i=(\mathbf k_L-\mathbf k_i+\mathbf K)_Q$, the field~$\mathbf a_L+\mathbf K-\mathbf H_i$ on~$Q$ is the field of~$X_{v,i}$ (Definition~\ref{d.wt.bad}) plus~$\mathbf K-(\mathbf K)_Q$, whose quantity~$\phi$ in~\eqref{e.wt.perturb} is at most~$\shom_i^{-1}3^{\cgamma L}r_w(\mathbf K)\leq8c_Th^{-1}$.
+
+As in Step~2 of the proof of Lemma~\ref{l.wt.recursion}, outside~$\mathcal B_v$ Lemma~\ref{l.wt.goodchild} applies to~$\hat u$ with~$\mathbf a=\mathbf a_L+\mathbf K$ and these~$\mathbf H_i$, and its defect bound with~$\mathbf H=0$ gives~$\chi_v(\mathbf a_{L'})\leq Ch^{-1}$, as~$\mathcal E_{1/16}(W_v;\mathbf a_{L'},\shom_{L'})\leq X_{v,L}\leq c_{\rm b}h^{-1}$. Lemma~\ref{l.wt.affine} for~$(\hat u,\mathbf g_v)$ in the field~$\mathbf a_{L'}$, with~$t=C_{\rm sl}$, gives, for a suitable~$C_{\rm ex}$,
+\begin{equation*}
+\mathcal C_v(\nabla\hat u)^{1/p}\leq C_{\rm sl}S^\circ_v(\mathbf a_{L'})^{1/p}+\bigl(\epsilon+C_\delta\delta_{L'}(W_v;\mathbf g_v)\bigr)S^*_v(\mathbf a_{L'})^{1/p}\qquad\mbox{outside }\mathcal B_v\,.
+\end{equation*}
+Lemma~\ref{l.wt.goodchild} also gives~$\mathcal N_B(\hat u;0)\leq C$ outside~$\mathcal B_v$, on the cube~$B=z+\cu_{L'+1}$; in any case~$\mathcal N_B(\hat u;0)\leq3^{(1+d/2)h}$, by comparison with~$W_w$.
+
+\emph{The drift.} Lemma~\ref{l.pre.regularity}(b) applies to~$\hat u$ on~$B\subseteq W_w$, with~$l_1=L'$, $m=L$, the perturbation~$\mathbf K$ and~$\mathbf g=0$. Indeed~$\|\mathbf K\|_{(L)}\leq\shom_L^{-1}3^{\cgamma L}r_w(\mathbf K)\leq3c_Th^{-1}\leq t_0$ by~\eqref{e.pre.ratio}, and its count, with~$\mathcal Z=N_{\rho_c}(v)$, is the count~$\mathcal X_v$ of the root~$(v,L)$. Then Lemma~\ref{l.pre.regularity}(c) on~$W_v$, with~$M=e^{C_X(\mathcal X_v+1)}\mathcal N_B(\hat u;0)$, which is finite almost surely as the count is, and with~$Z\leq d^{3/2}r_v(\mathbf K_v)$ in its last clause, gives
+\begin{equation*}
+C_\delta\delta_{L'}(W_v;\mathbf g_v)\leq Y^{\rm dr}_v\bigl(1+C_h\indc_{\mathcal B_v}\bigr)\,,\qquad Y^{\rm dr}_v=CC_\delta\sqrt\cgamma\,\bigl(Z^{\rm b}_v+q_h\theta_1\bigr)e^{C_X\mathcal X_v}\,,
+\end{equation*}
+since~$r_v(\mathbf K_v)\leq Z^{\rm b}_v+q_hr_w(\mathbf K)\leq Z^{\rm b}_v+2q_h\theta_1$ by Lemma~\ref{l.wt.shells}(b) and~$\Omega_v\subseteq \Omega_w$.
+
+\emph{Bad children.} On~$\mathcal B_v$, Step~1 of the proof of Lemma~\ref{l.wt.recursion} and the drift bound give~$\mathcal N_v(\hat u;\mathbf g_v)\leq3^{(1+d/2)h}+(1+C_h)Y^{\rm dr}_v\leq C_h(1+2Y^{\rm dr}_v)$, and the homogeneity bound of Definition~\ref{d.wt.window} applies. In all cases, therefore,
+\begin{equation*}
+\mathcal C_v(\nabla\hat u)^{1/p}\leq C_{\rm sl}S^\circ_v(\mathbf a_{L'})^{1/p}+Y_vS^*_v(\mathbf a_{L'})^{1/p}\,,\qquad Y_v=\epsilon+Y^{\rm dr}_v+C_h\indc_{\mathcal B_v}\bigl(1+2Y^{\rm dr}_v\bigr)\,,
+\end{equation*}
+and~$Y_v$ depends neither on~$\xi$ nor on~$\mathbf K$.
+
+\emph{Integration.} By~\eqref{e.wt.tiling}, Minkowski's inequality and the supremum over~$(\xi,\mathbf K)$,
+\begin{equation*}
+\bigl(\bar S^{\rm rob}_L\bigr)^{1/p}\leq C_\chi C_{\rm sl}\Bigl(\avsum_v\E S^\circ_v(\mathbf a_{L'})\Bigr)^{1/p}+C_\chi\Bigl(\avsum_v\E\bigl[Y_v^pS^*_v(\mathbf a_{L'})\bigr]\Bigr)^{1/p}\,.
+\end{equation*}
+The first mean is at most~$\mathscr S_p(L')$, by Lemma~\ref{l.wt.basic}(c). For the second we expand~$Y_v$ at the root~$(v,L)$, with the marked scales~$\mathcal T$. The coefficient of~$Y^{\rm dr}_v$ is $\mathcal U_v$-measurable, as~$Z^{\rm b}_v$ involves only shells of scale larger than~$L'$, and~$e^{C_X\mathcal X_v}$ is a pure factor of rate one; so~$\mathfrak n_q(Y^{\rm dr}_v)\leq CC_\delta\sqrt{q\cgamma}$ by Lemma~\ref{l.wt.shells}(c). The variables~$X_{v,i}$ have the expansions of Theorem~\ref{t.root.expansion}(a) at~$(v,L)$, as noted after Definition~\ref{d.wt.bad}.
+
+Lemma~\ref{l.root.threshold}(i), with~$1+2Y^{\rm dr}_v$, $C_h$ and~$c_{\rm b}h^{-1}$ in the places of~$\Phi$, $Z$ and~$t$, then gives an admissible expansion of~$C_h\indc_{\mathcal B_v}(1+2Y^{\rm dr}_v)$ with~$\mathfrak n_{2p}\leq(h+1)\cgamma^{10}$. Hence Corollary~\ref{c.wt.root} at~$(v,L)$ bounds the second mean by~$(\sqrt8C_{\rm tr}\mathfrak n_{2p}(Y_v))^p\mathsf M_{a-2}$, and the lemma follows from
+\begin{equation*}
+\sqrt8\,C_\chi C_{\rm tr}\,\mathfrak n_{2p}(Y_v)\leq\sqrt8\,C_\chi C_{\rm tr}\bigl(\epsilon+CC_\delta\sqrt{p\cgamma}+(h+1)\cgamma^{10}\bigr)\leq\tfrac12\,.
+\end{equation*}
+The last inequality holds in the range if~$C_\delta\geq8\sqrt8\,C_\chi C_{\rm tr}C_{\rm ex}$, a condition of~(Q1) in Appendix~\ref{s.a-constants}, because~$\epsilon\leq C_{\rm ex}(3^{-h/4}+h^{-1})+C_{\rm ex}C_\delta^{-1}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.wt.moments}]
+For an integer~$a\geq-1$ let~$\mathsf S_a=\max\{\mathscr S_p(L_0),\mathscr S_p(m_{a'}):0\leq a'<a\}$, which is nondecreasing in~$a$, with~$\mathsf S_{-1}=\mathsf S_0=\mathscr S_p(L_0)$. We show that~$\mathsf M_a^{1/p}\leq2+2C_\chi C_{\rm sl}\mathsf S_a^{1/p}$. This holds for~$a\leq0$, as~$\mathsf M_a=1$. For~$a\geq1$, $\mathsf M_a^{1/p}$ is the maximum of~$\mathsf M_{a-1}^{1/p}$ and of~$(\bar S^{\rm rob}_{m_a})^{1/p}\leq C_\chi C_{\rm sl}\mathsf S_a^{1/p}+\nf12\mathsf M_{a-2}^{1/p}$ (Lemma~\ref{l.wt.leaf}), and the bound follows by induction. By Proposition~\ref{p.inner}(b), $\mathsf S_a\geq(\nf34)^p$; hence~$\mathsf M_a\leq C^p\mathsf S_a$.
+
+Since~$e'$ is a unit vector, $B_p=\kappa_{d,p}$ is at least~$2^{-p}$ times the Haar measure of the set of rotations~$R$ with~$|Re_1\cdot e_1|\geq\nf12$, which depends only on~$d$; so~$1\leq C^pB_p$.
+
+(a) Corollary~\ref{c.wt.root} with~$Y=1$ gives~$\E S^*_V(\mathbf a_{m_b})\leq(\sqrt8C_{\rm tr})^p\mathsf M_{b-1}\leq C^p\mathsf S_{b-1}\leq C^pB_p\mathsf S_b$.
+
+(b) By~$\mathcal H_K(b)$, $\mathsf S_b\leq K\mathscr S_p(m_b)\leq2\mathscr S_p(m_b)$, so~(a) gives the upper bound, and Lemma~\ref{l.wt.basic}(c) gives~$\E S\geq C_\chi^{-p}B_p\mathscr S_p(m_b)>0$. Let~$Y$ have an admissible expansion at a root~$(V,c_V)$; its marked scales are adapted to~$V$, by the convention stated after Definition~\ref{d.wt.window}. Corollary~\ref{c.wt.root}, the bound on~$\mathsf M_{b-1}$, $\mathcal H_K(b)$ and the lower bound on~$\E S$ give
+\begin{equation*}
+\E\bigl[Y^pS\bigr]\leq\bigl(\sqrt8C_{\rm tr}\mathfrak n_{2p}(Y)\bigr)^pC^p\mathsf S_b\leq\bigl(C\mathfrak n_{2p}(Y)\bigr)^p\mathscr S_p(m_b)\leq\bigl(C\mathfrak n_{2p}(Y)\bigr)^pB_p^{-1}\E S\,,
+\end{equation*}
+and~$B_p^{-1}\leq C^p$, $\mathfrak n_{2p}(Y)\leq\mathfrak n_{q_*p}(Y)$.
+
+(c) By Lemma~\ref{l.wt.basic}(d), $\mathsf Q_V\leq(dC_\chi)^pS$ and~$\E\mathsf Q_V=\mathscr S_p(m_b)$. So~(b), its upper bound on~$\E S$ and~$B_p\leq1$ give~(c).
+
+(d) This is the first assertion of Lemma~\ref{l.wt.split} at~$w=V$, with~$c_w=c_V$ and the marked scales of the root.
+\end{proof}
+
+\subsection{Insertion at the children}\label{ss.wt.children}
+
+A factor expanded at the children of~$V$, rather than at~$V$, is integrated by one step of the recursion at~$V$ followed by Proposition~\ref{p.wt.tree} at each child, regarded as the root of its own tree.
+
+\begin{proof}[Proof of Proposition~\ref{p.wt.children}]
+By Lemma~\ref{l.wt.basic}(d), $\mathsf Q_V\leq(dC_\chi)^pS^*_V(\mathbf a_{m_b})$. We use~\eqref{e.wt.recursion} at~$V$ with the top~$\bar l=m_b$. Then~$x_V=0$, $S^\flat_V=S^*_V(\mathbf a_{m_b})$ and~$\upsilon_v=\epsilon+C_h\indc_{\{Z^{\rm b}_v>\theta_1/2\}}+C_h\indc_{\mathcal B_v}$. Multiplying by~$Y$ and taking~$L^p$ norms,
+\begin{equation*}
+\E\bigl[Y^pS^*_V(\mathbf a_{m_b})\bigr]^{1/p}\leq C_{\rm sl}\Bigl(\avsum_v\E\bigl[Y^pS^{\circ\flat}_v\bigr]\Bigr)^{1/p}+\Bigl(\avsum_v\E\bigl[(Y\upsilon_v)^pS^\flat_v\bigr]\Bigr)^{1/p}\,.
+\end{equation*}
+Fix a child~$v$, of scale~$m_{b-1}$, and consider the tree of~$v$ with the root cutoff~$c_\sharp$, the top~$m_b$ and the marked scales of the expansions of~$Y$. Its observable~$S^\flat_v$ is the one above, and~$x_v=Z^{\rm b}_v$. Let~$Y'\geq0$ have an admissible expansion~$(F_\alpha,\iota_\alpha)_\alpha$ at~$(v,c_\sharp)$. Minkowski's inequality, Proposition~\ref{p.wt.tree} at the root~$v$, the H\"older inequality with the exponents~$4,2,4$, Lemma~\ref{l.wt.sizes} and Lemma~\ref{l.wt.weights}(a) give
+\begin{equation*}
+\E\bigl[Y'^pS^\flat_v\bigr]^{1/p}\leq C_{\rm tr}\mathsf M_{b-2}^{1/p}\sum_\alpha\mathfrak t(\iota_\alpha)\,\E\bigl[F_\alpha^p\,\Xi_v(\iota_\alpha)\,\Phi(x_v)\bigr]^{1/p}\leq(3\sqrt8)^{1/p}C_{\rm tr}\mathsf M_{b-2}^{1/p}\,\mathfrak n_{4p}(Y')\,.
+\end{equation*}
+We apply this to~$Y'=Y$, to~$Y'=C_hY\indc_{\{Z^{\rm b}_v>\theta_1/2\}}$ and to~$Y'=Y\Pi_v\geq C_hY\indc_{\mathcal B_v}$. The indicator is $\mathcal U_v$-measurable, so it multiplies the coefficients; as in Step~4 of the proof of Lemma~\ref{l.wt.split}, $\mathfrak n_{4p}(C_hY\indc_{\{Z^{\rm b}_v>\theta_1/2\}})\leq\cgamma M$. By Lemma~\ref{l.root.calculus}(a) and the bound on~$\Pi_v$ stated after Definition~\ref{d.wt.bad}, $\mathfrak n_{4p}(Y\Pi_v)\leq\mathfrak n_{8p}(Y)\,\mathfrak n_{8p}(\Pi_v)\leq(h+1)\cgamma^{10}M$.
+
+With~$S^{\circ\flat}_v\leq C_\chi^pS^\flat_v$ (Lemma~\ref{l.wt.basic}(b)), we obtain~$\E[Y^pS^*_V(\mathbf a_{m_b})]\leq(CM)^p\mathsf M_{b-2}$. By the bound on~$\mathsf M_{b-2}$ in the proof of Theorem~\ref{t.wt.moments}, $\mathcal H_K(b)$ and Lemma~\ref{l.wt.basic}(d), $\mathsf M_{b-2}\leq C^p\mathsf S_b\leq2C^p\mathscr S_p(m_b)=2C^p\E\mathsf Q_V$, which proves the main assertion.
+
+For the last assertion, let~$(F_\alpha,\iota_\alpha)_\alpha$ be the expansion of~$Y$ at a child root~$(v,c_\sharp)$. Lemma~\ref{l.wt.split}, at the top~$v$ of the tree of~$v$ above, gives~$\|Y^{\iota_\alpha}_v\|_{L^{4p}}\leq\mathfrak t(\iota_\alpha)$, so~$\E Y\leq\sum_\alpha\|F_\alpha\|_{L^2}\|Y^{\iota_\alpha}_v\|_{L^2}\leq\mathfrak n_{8p}(Y)\leq M$.
+\end{proof}

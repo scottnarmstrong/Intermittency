@@ -1,0 +1,308 @@
+This section proves Theorem~\ref{t.A}, Remark~\ref{r.A.ninth} and the assertions of Definition~\ref{d.inviscid}. The derivative of the solution in the viscosity, tested against a bounded function, is the integral of the product of its gradient with that of an adjoint solution. The local pairing estimate of~\cite{SS} bounds the expectation of this integral, tested on cells, summably up to the boundary, and the H\"older estimates of~\cite{ABK26} turn the resulting convergence in~$L^1(D)$ into uniform convergence. The gradients are controlled through their cell averages, by the coarse-grained ellipticity of~\cite{ABK26}, and the energy through a local balance, which also shows that the limit belongs to~$H^{1-\cgamma/2}_{\rm loc}(V)$ only for open sets~$V$ on which it is locally constant.
+
+\subsection{Conventions and bounds at positive viscosity}\label{ss.inv.pre}
+
+Throughout this section~$\cgamma\leq\cgamma_A$, where~$\cgamma_A>0$ depends only on~$d$ and~$\cstar$, is at most the threshold~$\gamma_0$ of~\cite[Section~3.2]{SS} and the thresholds of~\cite[Proposition~3.8 and Lemma~5.2]{AZ}, and is so small that the constant of~\cite[Proposition~3.8(a)]{AZ} satisfies~$C\sqrt\cgamma\leq\nf14$ and the moment of order~$16$ is admissible in~\cite[(5.8)]{ABK26}. We also require that~$C_{\rm reg}\sqrt\cgamma+\cgamma\leq\nf14$, $8\sqrt\cgamma\log3\leq1$, $32dC_{\rm reg}\cgamma\log3\leq1$ and~$8\cgamma\leq\nf1{512}$, with the constant~$C_{\rm reg}(d,\cstar)$ of~\cite[Proposition~3.11]{SS}. By~\cite[Assumption~1.1]{AZ} the law is a shell model of~\cite[Section~1.5]{ABK26}, which is the setting of~\cite[Section~1.2]{SS}, so the results of both papers apply. As in Theorem~\ref{t.A}, the constants~$C$ and~$c$ of this section may depend on~$\cgamma$ as well as on~$d$ and~$\cstar$; a constant written~$C(d)$ or~$C(d,\cstar)$ depends only on the quantities shown. All statements are made on the event~$\Omega_{\rm reg}$ of probability one of~\cite[Proposition~3.2]{SS}, on which the series defining the fields~$\mathbf k_m$ converge locally uniformly and which is invariant under the maps~$T_k$ of Theorem~\ref{t.A}(b); these maps preserve~$\P$ \cite[Lemma~3.1]{SS}, and~$T_k\circ T_{k'}=T_{k+k'}$.
+
+By~\cite[(3.2)]{SS}, $\mathbf k_0$ differs from the stream of~\cite{SS} by a locally Lipschitz field. Hence, by~\cite[(3.3)]{SS}, for every~$r\geq1$ there is~$C(\omega,r)<\infty$ such that
+\begin{equation}\label{e.inv.modulus}
+|\mathbf k_0(x)-\mathbf k_0(x')|\leq C(\omega,r)\,|x-x'|^\cgamma\bigl(1+\bigl|\log|x-x'|\bigr|\bigr)^{1/2}\qquad(x,x'\in B_r\,,\ 0<|x-x'|\leq1)\,.
+\end{equation}
+In particular~$\mathbf k_0$ is H\"older continuous on~$\overline D$. For~$\nu>0$ and~$\xi\in\R^d$, the function~$u^\nu_0[\xi]-\ell_\xi\in H^1_0(D)$ solves the equation with the field~$\mathbf a_0$ and the forcing~$\nabla\cdot(\mathbf k_0\xi)$, in which the vector field~$\mathbf k_0\xi$ is bounded on~$D$. By~\cite[Lemma~3.6]{SS}, on~$\Omega_{\rm reg}$ the function~$u^\nu_0[\xi]$ is therefore continuous on~$\overline D$ and equal to~$\ell_\xi$ on~$\partial D$, for every~$\nu>0$ and~$\xi$.
+
+Let~$C_{\rm reg}\geq1$ and~$\kappa_1\in(0,1)$ be the constants of~\cite[Propositions~3.11 and~2.5]{SS}, which depend only on~$d$ and~$\cstar$. The numbers of Theorem~\ref{t.A} are
+\begin{equation}\label{e.inv.parameters}
+\alpha\coloneqq1-C_{\rm reg}\sqrt\cgamma\,,\qquad\kappa_0\coloneqq\frac{\kappa_1\alpha}{d+\alpha}\,,\qquad\kappa'\coloneqq\frac{\kappa_1}{2(2d+1)}\,.
+\end{equation}
+By the choice of~$\cgamma_A$, $1-\alpha+\cgamma\leq\nf14$, $8(1-\alpha)\log3\leq C_{\rm reg}$ and~$32dC_{\rm reg}\cgamma\log3\leq1$; in particular~$\alpha\in[\nf34,1)$. By~\cite[Theorem~1.6 and Lemma~3.8]{SS}, the limit~$\shom_m(0)$ exists, $\shom_m(0)=3^{\cgamma m}\shom_0(0)>0$, and for all~$\nu>0$ and integers~$n\leq m$, with~$S_m$ as in~\eqref{e.model.profile},
+\begin{equation}\label{e.inv.shom}
+\shom_m(\nu)=3^{\cgamma m}\shom_0(3^{-\cgamma m}\nu)\,,\qquad\tfrac12S_m\leq\shom_m(\nu)\leq2S_m\,,\qquad\tfrac12\shom_n(\nu)\leq\shom_m(\nu)\leq2\cdot3^{\cgamma(m-n)}\shom_n(\nu)\,.
+\end{equation}
+Hence~$\shom_0(\nu)\geq\nf12(\cstar/\cgamma)^{1/2}$ for every~$\nu$, and~$\nf14\shom_0(0)\leq\shom_0(\nu)\leq9\shom_0(0)$ for~$0<\nu\leq\shom_0(0)$.
+
+For~$k,m\in\Z$ and~$\nu>0$, the function~$y\mapsto3^{-k}u^\nu_{m+k}[\xi](3^ky;\omega)$ equals~$\ell_\xi$ on~$\partial\cu_m$ and solves the equation with the field~$3^{-\cgamma k}\mathbf a_{m+k}(3^k\cdot\,;\omega)=3^{-\cgamma k}\nu\Id+\mathbf k_m(\cdot\,;T_k\omega)$. By uniqueness and~\eqref{e.inv.shom},
+\begin{equation}\label{e.inv.scaling}
+3^{-k}u^\nu_{m+k}[\xi](3^ky;\omega)=u_m^{3^{-\cgamma k}\nu}[\xi](y;T_k\omega)\quad(y\in\overline{\cu}_m)\,,\qquad\eta_{m+k}(\nu)=\eta_m(3^{-\cgamma k}\nu)\,.
+\end{equation}
+
+For~$g\in L^\infty(D)$ with~$\|g\|_{L^\infty(D)}\leq1$, let~$v^\nu_g\in H^1_0(D)$ be the solution of the adjoint problem~$-\nabla\cdot(\nu\Id-\mathbf k_0)\nabla v^\nu_g=g$ in~$D$, and let~$G(x)\coloneqq|\partial B_1|^{-1}\int_D(x-y)|x-y|^{-d}g(y)\,dy$. By~\cite[Lemma~3.7]{SS}, $\nabla\cdot G=g$ in~$D$ and~$[G]_{C^{0,1/2}(\overline D)}+(1-\alpha)[G]_{C^{0,\alpha}(\overline D)}\leq C(d)$. The homogenization error~$\mathcal E_s(Q;\mathbf a,\sigma)$ is that of~Section~\ref{ss.setting.model}, and~$X_m(y,\vartheta;\nu)$ is the scale separation of~\cite[(3.28)]{SS}, which serves both fields~$\nu\Id\pm\mathbf k_m$ on~$y+\cu_m$. We put
+\begin{equation}\label{e.inv.rv}
+R_\nu\coloneqq1+2\mathcal E_{1/16}\bigl(D;\mathbf a_0,\shom_0(\nu)\bigr)\,,\qquad X_\nu\coloneqq X_0(0,\alpha;\nu)\,,\qquad X'_\nu\coloneqq X_0(0,\nf12;\nu)\,.
+\end{equation}
+
+\begin{lemma}[Bounds at positive viscosity]\label{l.inv.pre}
+There are random variables~$E_\nu\geq0$, $\nu>0$, such that, for every~$q<\infty$ and~$j\in\N$,
+\begin{equation}\label{e.inv.pre.moments}
+\sup_{\nu>0}\Bigl(\E\bigl[R_\nu^q\bigr]+\E\bigl[E_\nu^{16}\bigr]+\E\bigl[3^{4(1-\alpha)X_\nu}\bigr]+\E\bigl[3^{4dX'_\nu}\bigr]\Bigr)\leq C_q\,,\qquad\sup_{\nu>0}\P\bigl[X_\nu>j\bigr]\leq Ce^{-j}\,,
+\end{equation}
+and, almost surely, for all~$\xi\in\R^d$ and~$g$ as above, with~$u=u^\nu_0[\xi]$ and~$v=v^\nu_g$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\|u\|_{L^\infty(D)}\leq\nf12\sqrt d\,|\xi|$ and~$\nu\int_D|\nabla u|^2\leq\shom_0(\nu)R_\nu^2|\xi|^2$.
+\item $[u]_{C^{0,\alpha}(\overline D)}\leq C3^{(1-\alpha)X_\nu/2}|\xi|$ and~$[u]_{C^{0,1/2}(\overline D)}\leq C3^{X'_\nu/4}|\xi|$.
+\item $\shom_0(\nu)\|v\|_{L^\infty(D)}\leq C(1+E_\nu)$, $\nu\int_D|\nabla v|^2\leq\|v\|_{L^\infty(D)}$ and~$[v]_{C^{0,\alpha}(\overline D)}\leq C3^{(1-\alpha)X_\nu/2}(1+E_\nu)$.
+\item $\int_{(x+\cu_{-j})\cap D}\nu|\nabla u|^2\leq C\shom_0(\nu)(1+R_\nu^2)\,3^{-(d-2+2\alpha)j}|\xi|^2$ for all~$x\in D$ and integers~$j\geq X_\nu$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If~$t\geq\max_{\partial D}\ell_\xi$, then~$(u-t)_+\in H^1_0(D)$ and~$0=\int_D\mathbf a_0\nabla u\cdot\nabla(u-t)_+=\nu\int_D|\nabla(u-t)_+|^2$, because~$\mathbf k_0$ is antisymmetric; hence~$u\leq\max_{\partial D}\ell_\xi$, and likewise from below. The second bound of~(i) is the last assertion of~\cite[Lemma~5.7(a)]{AZ} for~$V=D$, $\sigma=\shom_0(\nu)$ and~$t=\nf1{16}$. The tail bounds of~\cite[Lemma~5.2(a)]{AZ} with~$s=\nf1{16}\geq8\cgamma$ and~\cite[Lemma~A.4]{ABK26} bound every moment of~$R_\nu$. The bounds for~$X_\nu$ and~$X'_\nu$ follow from the tail~$\P[X_0(0,\vartheta;\nu)\geq k]\leq C_{\rm reg}\exp(-(1-\vartheta)^2(k-C_{\rm reg})/(C_{\rm reg}\cgamma))$ of~\cite[Proposition~2.2]{SS} and the inequalities after~\eqref{e.inv.parameters}.
+
+For~(ii) we keep the boundary term in the proof of~\cite[Proposition~3.11]{SS}, which is given in~\cite[Appendix~B]{SS} and in which the estimates up to the boundary are for zero boundary values. Let~$\vartheta\in\{\alpha,\nf12\}$ and~$X\coloneqq X_0(0,\vartheta;\nu)$. On the event~\cite[(3.29)]{SS} of probability one, the scale separations of~\cite[Theorem~C]{ABK26} for the two fields~$\nu\Id\pm\mathbf k_0$ on~$D$ are at most~$X$, and the grid estimate~\cite[Section~4.4, Step~6, (4.65)]{ABK26} applies to them~\cite[Appendix~B, Step~2]{SS}. For the field~$\mathbf a_0$, zero forcing, the datum~$\ell_\xi$ and the outer scale~$m'=0$ it gives, for all integers~$n\leq n'\leq0$ with~$n\leq-X$ and all~$z\in3^n\Z^d\cap D$, with~$W\coloneqq(z+\cu_{n'})\cap D$ and~$W_0\coloneqq(z+\cu_0)\cap D$,
+\begin{equation*}
+3^{-n'}\|u-(u)_W\|_{\ULtwo(W)}\leq C3^{-(1-\vartheta)n/2}\bigl(\|u-(u)_{W_0}\|_{\ULtwo(W_0)}+|\xi|\bigr)\leq C3^{-(1-\vartheta)n/2}|\xi|\,,
+\end{equation*}
+by~(i); the term~$|\xi|=\|\nabla\ell_\xi\|_{\underline W^{1/2,\infty}(D)}$ is the boundary term of~\cite[(4.65)]{ABK26}, present for~$z\notin\cu_{-1}$. This is the grid bound~\cite[(B.3)]{SS} with~$C|\xi|$ in place of its bracket, and Steps~4 and~5 of~\cite[Appendix~B]{SS} use nothing else about the solution. Hence, with~$V=\overline D$ there, $[u]_{C^{0,\vartheta}(\overline D)}\leq C3^{(1-\vartheta)X/2}|\xi|$.
+
+For~(iii), let~$\bar v\in H^1_0(D)$ solve~$-\shom_0(\nu)\Delta\bar v=g$; comparison with~$\pm(\nf14-x_1^2)/(2\shom_0(\nu))$ gives~$\shom_0(\nu)|\bar v|\leq\nf18$. Let~$E_\nu$ be the random variable~$E(\cu_0)$ of~\cite[(5.6)]{ABK26} for the shells~$(-\mathbf j_k)_k$, which have the law of~$(\mathbf j_k)_k$. Then~$\shom_0(\nu)\|v-\bar v\|_{L^\infty(D)}\leq E_\nu[G]_{C^{0,1/2}(D)}$ for every~$g$, and~$\E[E_\nu^{16}]\leq C$ by~\cite[(5.8)]{ABK26}. This gives the first bound, and the second follows by testing the equation with~$v$. Since~$v\in H^1_0(D)$, the estimate~\cite[(2.4)]{SS} holds on~$\overline D$ for the field~$\nu\Id-\mathbf k_0$ and the forcing~$G$; it bounds~$[v]_{C^{0,\alpha}(\overline D)}$ by~$C_{\rm reg}3^{(1-\alpha)X_\nu/2}(\|v-(v)_D\|_{\ULtwo(D)}+\shom_0(\nu)^{-1}[G]_{C^{0,1/2}(D)})$, which is at most~$C3^{(1-\alpha)X_\nu/2}(1+E_\nu)$ by the first bound and the lower bound for~$\shom_0(\nu)$.
+
+Finally, on the same event the energy estimate~\cite[Section~4.4, Step~7, (1.17)]{ABK26} applies to the field~$\mathbf a_0$ on~$D$ at the scales~$n\leq-X_\nu$ \cite[Lemma~5.2(h)]{AZ}. With zero forcing and the boundary datum~$\ell_\xi$ it gives, for~$n=-j$,
+\begin{equation*}
+\sqrt\nu\,\|\nabla u\|_{\ULtwo((x+\cu_{-j})\cap D)}\leq C3^{(1-\alpha)j}\bigl(\sqrt\nu\,\|\nabla u\|_{\ULtwo(D)}+\shom_0(\nu)^{1/2}|\xi|\bigr)\leq C3^{(1-\alpha)j}\shom_0(\nu)^{1/2}(1+R_\nu)|\xi|\,,
+\end{equation*}
+by~(i). Squaring and multiplying by~$|(x+\cu_{-j})\cap D|\leq3^{-dj}$ gives~(iv).
+\end{proof}
+
+\subsection{Selection}\label{ss.inv.a}
+
+\begin{proof}[Proof of Theorem~\ref{t.A}\textup{(a)}]
+By~\eqref{e.inv.scaling}, the invariance of~$\P$ under~$T_k$ and linearity, it suffices to treat~$m=0$ and a unit vector~$\xi=e$. Let~$u^t\coloneqq u^t_0[e]$, and fix~$0<\nu\leq\shom_0(0)$ and~$\eta\coloneqq\eta_0(\nu)\leq1$.
+
+\smallskip
+\emph{Step 1: The derivative in the viscosity.} We adapt~\cite[Proposition~2.3]{SS}, which concerns resolvents with a positive discount. For~$t>0$ let~$L_t\colon H^1_0(D)\to H^{-1}(D)$, $L_tw\coloneqq-\nabla\cdot(t\Id+\mathbf k_0)\nabla w$. With the norm~$\|\nabla w\|_{L^2(D)}$ on~$H^1_0(D)$ we have~$\|L_t^{-1}\|\leq t^{-1}$, and~$L_t-L_{t'}=-(t-t')\Delta$ gives~$L_t^{-1}-L_{t'}^{-1}=(t-t')L_t^{-1}\Delta L_{t'}^{-1}$, so~$t\mapsto L_t^{-1}$ is continuously differentiable in the operator norm. Since~$u^t-\ell_e=L_t^{-1}\nabla\cdot(\mathbf k_0e)$, the map~$t\mapsto u^t-\ell_e\in H^1_0(D)$ is continuously differentiable on~$(0,\infty)$, and its derivative~$\dot u^t$ solves~$L_t\dot u^t=\Delta u^t$. For each~$t$, $u^t-\ell_e\in H^1_0(D)$ depends continuously on the bounded field~$\mathbf k_0$ on~$D$ \cite[Lemma~3.5]{SS}, hence measurably on the shells; being continuous in~$t$, it is jointly measurable in~$t$ and the shells, and so is the limit~$\dot u^t$ of its difference quotients. Testing the equation of~$\dot u^t$ with~$v^t_g$ and the equation of~$v^t_g$ with~$\dot u^t$ gives
+\begin{equation}\label{e.inv.derivative}
+\int_Dg\,\dot u^t\,dx=-\int_D\nabla v^t_g\cdot\nabla u^t\,dx\,.
+\end{equation}
+The supremum of the left side over~$g$ is~$\|\dot u^t\|_{L^1(D)}$. Both sides are continuous in~$g$ for the norm of~$L^2(D)$, so this supremum, and the suprema over~$g$ below, may be taken over a countable family. By the Cauchy--Schwarz inequality and Lemma~\ref{l.inv.pre}(i) and~(iii),
+\begin{equation}\label{e.inv.derivative.L2}
+t\,\|\dot u^t\|_{L^1(D)}\leq CR_t(1+E_t)^{1/2}\,,\qquad\text{hence}\qquad\bigl\|\,t\,\|\dot u^t\|_{L^1(D)}\bigr\|_{L^2(\P)}\leq C\qquad(t>0)\,.
+\end{equation}
+
+\emph{Step 2: The pairing on one cell.} Steps~2 and~3 adapt the proof of~\cite[(2.11)]{SS} in~\cite[Section~6.2]{SS}. Let~$n\leq0$ and~$Q=z+\cu_n$ with~$3Q\coloneqq z+\cu_{n+1}\subseteq D$. Let~$\delta\mathbf k\coloneqq\mathbf k_0-\mathbf k_n$ and~$H\coloneqq3^n\|\nabla\delta\mathbf k\|_{L^\infty(3Q)}+3^{2n}\|\nabla^2\delta\mathbf k\|_{L^\infty(3Q)}$. We claim that, for~$\chi\in C^1_c(Q)$ with~$\|\chi\|_{L^\infty}+3^n\|\nabla\chi\|_{L^\infty}\leq C(d)$,
+\begin{equation}\label{e.inv.cell}
+\E\Bigl[\,\sup_g\,\Bigl|\nu\int_Q\chi\,\nabla u^\nu\cdot\nabla v^\nu_g\,dx\Bigr|\Bigr]\leq C|Q|\,3^{-2(1-\alpha)n}\,\eta^{\kappa_1}\,.
+\end{equation}
+For~$i>n$ the cube~$3Q$ lies in a translate of~$\cu_i$. By scaling, stationarity and the tail of~$\mathbf j_0$ \cite[Assumption~1.1]{AZ}, $\|\,\|\nabla^l\mathbf j_i\|_{L^\infty(3Q)}\|_{L^q(\P)}\leq C(d)\sqrt q\,3^{(\cgamma-l)i}$ for~$l\in\{1,2\}$ and~$q\geq1$. Since~$\delta\mathbf k=\sum_{n<i\leq0}\mathbf j_i$, summation and~\eqref{e.inv.shom} give, as in the proof of~\cite[(3.19)]{SS},
+\begin{equation}\label{e.inv.upper}
+\bigl\|H/\shom_n(\nu)\bigr\|_{L^q(\P)}\leq C\sqrt q\qquad(q\geq1)\,.
+\end{equation}
+Write~$(\nabla\cdot\delta\mathbf k)_j\coloneqq\sum_i\partial_i(\delta\mathbf k)_{ij}$. By~\cite[Lemma~4.11]{SS}, the functions~$u=u^\nu$ and~$v=v^\nu_g$ solve in~$3Q$ the equations~$-\nabla\cdot\mathbf a_n\nabla u=\nabla\cdot F$ and~$-\nabla\cdot\mathbf a_n^t\nabla v=\nabla\cdot G'$ with~$F\coloneqq(u-(u)_{3Q})\nabla\cdot\delta\mathbf k$ and~$G'\coloneqq G-(v-(v)_{3Q})\nabla\cdot\delta\mathbf k$. Let~$N(w,f)\coloneqq3^{-(1-\alpha)n}[w]_{C^{0,\alpha}(3Q)}+\shom_n(\nu)^{-1}3^{\alpha n}[f]_{C^{0,\alpha}(3Q)}$ for a function~$w$ and a vector field~$f$ on~$3Q$, as in~\cite[(2.8)]{SS}. Since~$\|w-(w)_{3Q}\|_{L^\infty(3Q)}\leq C3^{\alpha n}[w]_{C^{0,\alpha}(3Q)}$, $\|\nabla\cdot\delta\mathbf k\|_{L^\infty(3Q)}\leq C3^{-n}H$ and~$[\nabla\cdot\delta\mathbf k]_{C^{0,\alpha}(3Q)}\leq C3^{-(1+\alpha)n}H$, the seminorms in~$C^{0,\alpha}(3Q)$ of the products in~$F$ and~$G'$ are at most~$C3^{-n}H[w]_{C^{0,\alpha}(3Q)}$ with~$w=u$ and~$w=v$. Moreover~$\shom_n(\nu)^{-1}3^{\alpha n}[G]_{C^{0,\alpha}(\overline D)}\leq C$ by~\eqref{e.inv.shom}, since~$\alpha>\cgamma$. With Lemma~\ref{l.inv.pre}(ii) and~(iii),
+\begin{equation}\label{e.inv.normalization}
+N(u,F)+(1+E_\nu)^{-1}N(v,G')\leq C3^{-(1-\alpha)n}\,3^{(1-\alpha)X_\nu/2}\bigl(1+H/\shom_n(\nu)\bigr)\,.
+\end{equation}
+Let~$\Theta_n(Q)$ be the supremum in~\cite[(2.8)]{SS}, translated to~$Q$, that is, the supremum of the numbers~$(\nu/\shom_n(\nu))|\fint_Q\phi\,\nabla w\cdot\nabla w'|$ over~$\phi\in C^1_c(Q)$ with~$\|\phi\|_{L^\infty}+3^n\|\nabla\phi\|_{L^\infty}\leq1$ and over the solutions of~$-\nabla\cdot\mathbf a_n\nabla w=\nabla\cdot f$ and~$-\nabla\cdot\mathbf a_n^t\nabla w'=\nabla\cdot f'$ in~$3Q$ with~$N(w,f)\leq1$ and~$N(w',f')\leq1$. By~\cite[Lemma~4.16 and~(2.10)]{SS}, $\|\Theta_n(Q)\|_{L^4(\P)}\leq C(\nu/\shom_n(\nu))^{\kappa_1}$. The equations are linear, so dividing~$(u,F)$, $(v,G')$ and~$\chi$ by their norms gives~$|\nu\int_Q\chi\,\nabla u\cdot\nabla v|\leq C|Q|\,\shom_n(\nu)\,\Theta_n(Q)\,N(u,F)\,N(v,G')$ for every~$g$; if one of the two norms vanishes, the corresponding function is constant on~$3Q$ and the left side is zero. By~\eqref{e.inv.normalization} the right side is bounded uniformly in~$g$. H\"older's inequality in~$\P$, \eqref{e.inv.upper} and~\eqref{e.inv.pre.moments} give~\eqref{e.inv.cell} with~$\shom_n(\nu)\|\Theta_n(Q)\|_{L^4(\P)}$ in place of~$\eta^{\kappa_1}$, and~$\shom_n(\nu)\|\Theta_n(Q)\|_{L^4(\P)}\leq C\nu^{\kappa_1}\shom_n(\nu)^{1-\kappa_1}\leq C\eta^{\kappa_1}$, because~$\shom_n(\nu)\leq2\shom_0(\nu)\leq18\shom_0(0)$ by~\eqref{e.inv.shom}.
+
+\emph{Step 3: Summation up to the boundary.} Let~$\zeta\in C^\infty(\R)$ be nondecreasing with~$\zeta=0$ on~$(-\infty,6]$ and~$\zeta=1$ on~$[10,\infty)$, and for~$j\geq0$ and~$x\in D$ let~$\varphi_j(x)\coloneqq\prod_F\zeta(3^jd_F(x))$, where~$d_F$ is the distance to the hyperplane containing the face~$F$ of~$D$. Then~$\varphi_0=0$, $\varphi_j\uparrow1$, and~$\varphi_j-\varphi_{j-1}\geq0$ is supported where the distance to~$\partial D$ lies in~$[6\cdot3^{-j},30\cdot3^{-j}]$. Multiplying it by a smooth partition of unity subordinate to the cubes~$z+\cu_{-j}$, $z\in3^{-j-1}\Z^d$, we obtain~$\chi_{j,z}\in C^1_c(z+\cu_{-j})$ with~$\sum_{j\geq1}\sum_z\chi_{j,z}=1$ in~$D$ and~$\|\chi_{j,z}\|_{L^\infty}+3^{-j}\|\nabla\chi_{j,z}\|_{L^\infty}\leq C(d)$, at most~$C(d)3^{(d-1)j}$ of them nonzero for each~$j$. If~$\chi_{j,z}\neq0$, then~$z+\cu_{-j+1}\subseteq D$, since each point of this cube is within~$2\cdot3^{-j}$, in the maximum norm, of a point at distance at least~$6\cdot3^{-j}$ from~$\partial D$. By~\eqref{e.inv.derivative} and dominated convergence, $\int_Dg\,\dot u^\nu=-\sum_{j,z}\int_D\chi_{j,z}\nabla v^\nu_g\cdot\nabla u^\nu$ for every~$g$. Taking the supremum over~$g$ and the expectation, we get from~\eqref{e.inv.cell} with~$n=-j$ and~$|Q|=3^{-dj}$, since~$2\alpha-1\geq\nf12$, and then, integrating over the viscosities in~$(0,\nu]$ by Tonelli's theorem and the measurability of Step~1,
+\begin{equation}\label{e.inv.L1}
+\nu\,\E\|\dot u^\nu\|_{L^1(D)}\leq C\eta^{\kappa_1}\sum_{j\geq1}3^{-(2\alpha-1)j}\leq C\eta^{\kappa_1}\,,\qquad\E\int_0^\nu\|\dot u^t\|_{L^1(D)}\,dt\leq C\eta_0(\nu)^{\kappa_1}\,.
+\end{equation}
+
+\emph{Step 4: Proof of~\eqref{e.A.pair}.} Steps~4 and~5 follow~\cite[Lemma~7.2 and Proposition~7.3]{SS}, with the increments in the viscosity measured in~$L^1(D)$. Let~$\vartheta\in(0,1]$, $w\in C^{0,\vartheta}(\overline D)$ and~$r\in(0,1]$. Averaging~$w$ over the intersection of~$D$ with a cube of side~$r$ centred at a point where~$|w|$ is maximal, an intersection of volume at least~$(r/2)^d$, gives
+\begin{equation}\label{e.inv.interpolation}
+\|w\|_{L^\infty(D)}\leq C(d)\bigl(r^{-d}\|w\|_{L^1(D)}+r^\vartheta[w]_{C^{0,\vartheta}(\overline D)}\bigr)\,.
+\end{equation}
+For~$0<\mu\leq\nu$ we apply this to~$w=u^\nu-u^\mu$ with~$\vartheta=\alpha$ and~$r=\eta^{\kappa_1/(d+\alpha)}$. Since~$\|w\|_{L^1(D)}\leq\int_\mu^\nu\|\dot u^t\|_{L^1(D)}\,dt$, \eqref{e.inv.L1} and Lemma~\ref{l.inv.pre}(ii) give~$\E\|u^\nu-u^\mu\|_{L^\infty(D)}\leq C\eta^{\kappa_1\alpha/(d+\alpha)}$, which is~\eqref{e.A.pair}.
+
+\emph{Step 5: Proof of~\eqref{e.A.osc}.} Let~$0<b\leq\shom_0(0)$. For~$j\geq0$ let~$t_i\coloneqq\nf b2(1+i2^{-j})$, $0\leq i\leq2^j$, let~$w_i\coloneqq u^{t_i}-u^{t_{i-1}}$ and~$Z_j\coloneqq\max_i\|w_i\|_{L^1(D)}$. By~\eqref{e.inv.L1}, $\E Z_j\leq C\eta_0(b)^{\kappa_1}$. By~\eqref{e.inv.derivative.L2} and Minkowski's inequality, $\|\,\|w_i\|_{L^1(D)}\|_{L^2(\P)}\leq C2^{-j}$, so that~$\E Z_j\leq(\sum_i\E\|w_i\|_{L^1(D)}^2)^{1/2}\leq C2^{-j/2}$. Hence~$\E Z_j\leq C\eta_0(b)^{\kappa_1/2}2^{-j/4}$. Let~$Y_j\coloneqq\sqrt d+2\max_i[u^{t_i}]_{C^{0,1/2}(\overline D)}$; by Lemma~\ref{l.inv.pre}(ii) and the last moment in~\eqref{e.inv.pre.moments}, $\E Y_j\leq C2^{j/(16d)}$. Put~$q_0\coloneqq1/(2d+1)$. By Lemma~\ref{l.inv.pre}(i), $\|w_i\|_{L^1(D)}\leq\sqrt d\leq Y_j$, and~\eqref{e.inv.interpolation} with~$\vartheta=\nf12$ and~$r=(\|w_i\|_{L^1(D)}/Y_j)^{2q_0}$ gives~$\|w_i\|_{L^\infty(D)}\leq C\|w_i\|_{L^1(D)}^{q_0}Y_j^{1-q_0}$. By H\"older's inequality, and since~$(1-q_0)/(16d)=q_0/8$,
+\begin{equation}\label{e.inv.chain}
+\E\max_i\|w_i\|_{L^\infty(D)}\leq C\bigl(\E Z_j\bigr)^{q_0}\bigl(\E Y_j\bigr)^{1-q_0}\leq C\eta_0(b)^{\kappa_1q_0/2}\,2^{-q_0j/8}\,.
+\end{equation}
+Every point~$t=\nf b2(1+i2^{-J})$ is joined to~$\nf b2$ by a chain which uses at most one increment of each level~$j\leq J$. Hence the sum~$\Sigma_b$ over~$j\geq0$ of the maxima in~\eqref{e.inv.chain} satisfies~$\|u^t-u^{t'}\|_{L^\infty(D)}\leq2\Sigma_b$ for all such~$t$ and~$t'$, and~$\E\Sigma_b\leq C\eta_0(b)^{\kappa_1q_0/2}$. The same bound holds for all~$t,t'\in[\nf b2,b]$, because~$t\mapsto u^t$ is continuous into~$L^2(D)$ by Step~1 and the norm of~$L^\infty(D)$ is lower semicontinuous under convergence in~$L^2(D)$. With~$b=2^{-i}\nu$, $i\geq0$, and the triangle inequality across the common endpoints, the supremum of~$\|u^t-u^{t'}\|_{L^\infty(D)}$ over~$0<t,t'\leq\nu$ has expectation at most~$2\sum_{i\geq0}\E\Sigma_{2^{-i}\nu}\leq C\eta_0(\nu)^{\kappa'}$, with~$\kappa'=\kappa_1q_0/2$. This supremum is at most~$\sqrt d$ by Lemma~\ref{l.inv.pre}(i), so its~$p$th moment is at most~$d^{p/2}$ times its expectation; this gives~\eqref{e.A.osc} with~$C$ independent of~$p$.
+
+\emph{Step 6: The limit.} The supremum in~\eqref{e.A.osc} is nondecreasing in~$\nu$ and its expectation tends to zero, so it tends to zero almost surely as~$\nu\downarrow0$. Each~$u^\nu$ is continuous on~$\overline D$ and equal to~$\ell_e$ on~$\partial D$ (Section~\ref{ss.inv.pre}), so on this event the functions~$u^\nu$ converge uniformly on~$\overline D$ to a continuous function~$u^0_0[e]$ which equals~$\ell_e$ on~$\partial D$. By Fatou's lemma and Lemma~\ref{l.inv.pre}(ii), the lower limit of~$[u^\nu]_{C^{0,\alpha}(\overline D)}$ along~$\nu=2^{-i}$ is almost surely finite, and the seminorm is lower semicontinuous under uniform convergence; hence~$u^0_0[e]\in C^{0,\alpha}(\overline D)$. Let~$\Omega_0\subseteq\Omega_{\rm reg}$ be the event on which this holds for the coordinate vectors~$e_a$, so that~$u_0^0[\xi]\coloneqq\sum_a\xi_au^0_0[e_a]$ is the uniform limit of~$u_0^\nu[\xi]$ for every~$\xi$, and let~$\Omega_1\coloneqq\bigcap_{k\in\Z}T_k^{-1}\Omega_0$, an event of probability one with~$T_k^{-1}\Omega_1=\Omega_1$ for every~$k$. By~\eqref{e.inv.scaling}, on~$\Omega_1$ the assertions hold for every~$m$, with~$u^0_m[\xi](x;\omega)\coloneqq3^mu^0_0[\xi](3^{-m}x;T_m\omega)$.
+\end{proof}
+
+\subsection{Cells, scaling and the signed gradient}\label{ss.inv.bc}
+
+\begin{proof}[Proof of Theorem~\ref{t.A}\textup{(b)}]
+Let~$Q\subseteq D$ be a cube of side~$3^n$ and~$0<\mu\leq\nu$. Since~$u^\nu_0[\xi]\in H^1(Q)\cap C(\overline Q)$, the divergence theorem gives~$|Q|\bB^{(0,\nu)}_Q\xi=\int_{\partial Q}u^\nu_0[\xi]\,n_Q\,dS$. Hence, by Lemma~\ref{l.inv.pre}(i),
+\begin{equation}\label{e.inv.faces}
+\bigl|\bB^{(0,\nu)}_Q\xi-\bB^{(0,\mu)}_Q\xi\bigr|\leq2d\,3^{-n}\bigl\|u^\nu_0[\xi]-u^\mu_0[\xi]\bigr\|_{L^\infty(D)}\,,\qquad\bigl|\bB^{(0,\nu)}_Q\xi\bigr|\leq d^{3/2}3^{-n}|\xi|\,.
+\end{equation}
+By~(a), $\bB^{(0,\nu)}_Q\xi$ converges almost surely to the integral over~$\partial Q$ in~\eqref{e.A.cells}, and in~$L^p(\P)$ by dominated convergence. This is~\eqref{e.A.cells} for~$m=0$. On~$\Omega_1$, letting~$\nu\downarrow0$ in~\eqref{e.inv.scaling} gives~\eqref{e.A.scaling}, and a change of variables gives, for all~$m,k\in\Z$ and every cell~$Q\subseteq\cu_m$,
+\begin{equation}\label{e.inv.cells.scaling}
+\bB^{(m+k,\nu)}_{3^kQ}(\omega)=\bB^{(m,3^{-\cgamma k}\nu)}_Q(T_k\omega)\quad(\nu>0)\,,\qquad\bB^{(m+k,0)}_{3^kQ}(\omega)=\bB^{(m,0)}_Q(T_k\omega)\,.
+\end{equation}
+Since~$T_k$ preserves~$\P$, \eqref{e.A.cells} follows for every~$m$. By Definition~\ref{d.cells}, $\bB^{(0,\nu)}_{A_*}$ is the inner matrix~$\mathbf Q_{\cu_0}$ of~\cite[Definition~3.2]{AZ}, so by~\cite[Proposition~3.8]{AZ}, $\E\bB^{(0,\nu)}_{A_*}=b(\nu)\Id$ with~$|b(\nu)-1|\leq C(d,\cstar)\sqrt\cgamma\leq\nf14$ for every~$\nu>0$. By~\eqref{e.inv.faces} and~\eqref{e.A.pair}, $b(\nu)$ converges as~$\nu\downarrow0$ to a number~$b_\cgamma$, and~$\E\bB^{(0,0)}_{A_*}=b_\cgamma\Id$ by dominated convergence.
+\end{proof}
+
+For a cube~$Q$ let~$\mathbf s_*(Q)\coloneqq\mathbf s_*(Q;\mathbf a_0)$ be the coarse-grained matrix of~\cite[(2.5)]{ABK26}. For~$n\leq0$ let~$P_n$ be the orthogonal projection of~$L^2(D)$ onto the functions constant on the cells of~$\mathcal C_n(D)$, acting componentwise on vector fields: $P_nf=(f)_Q$ on~$Q\in\mathcal C_n(D)$. For~$a\in(\cgamma,1)$ and~$\nu>0$ let
+\begin{equation}\label{e.inv.K}
+K_{a,\nu}\coloneqq1+\sup_{n\leq0}\,\max_{Q\in\mathcal C_n(D)}3^{an}\,\shom_0(\nu)\,\bigl|\mathbf s_*^{-1}(Q)\bigr|\,.
+\end{equation}
+
+\begin{lemma}[Coarse-grained ellipticity]\label{l.inv.coarse}
+For every~$a\in(\cgamma,1)$ and~$q<\infty$, $\sup_{\nu>0}\E[K_{a,\nu}^q]\leq C_{a,q}$. For every~$\nu>0$, $n\leq0$ and~$\xi\in\R^d$, and every union~$W$ of cells of~$\mathcal C_n(D)$,
+\begin{equation}\label{e.inv.coarse}
+\bigl\|P_n\nabla u^\nu_0[\xi]\bigr\|_{L^2(W)}^2\leq3^{-an}K_{a,\nu}\,\frac{\nu}{\shom_0(\nu)}\int_W\bigl|\nabla u^\nu_0[\xi]\bigr|^2\,dx\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let~$Q\in\mathcal C_n(D)$ and let~$w\in H^1(Q)$ solve~$-\nabla\cdot\mathbf a_0\nabla w=0$ in~$Q$. The symmetric part of~$\mathbf a_0$ is~$\nu\Id$, so~\cite[(2.18)]{ABK26} gives~$(\nabla w)_Q\cdot\mathbf s_*(Q)(\nabla w)_Q\leq\fint_Q\nu|\nabla w|^2$, hence~$|(\nabla w)_Q|^2\leq|\mathbf s_*^{-1}(Q)|\fint_Q\nu|\nabla w|^2$, and~\eqref{e.inv.coarse} follows by summing over the cells of~$W$. For the moments we follow the proof of~\cite[Lemma~10.2]{SS}, with the finite sum~$\delta\mathbf k=\mathbf k_0-\mathbf k_n$ in place of all the upper shells. Let~$Q=z+\cu_n$ and let~$\lambda^{-1}(\mathbf a)\coloneqq\lambda^{-1}_{1/4,2}(Q;\mathbf a)$ be the constant of~\cite[Definition~2.2]{ABK26}. By~\cite[(2.52)]{ABK26}, $|\mathbf s_*^{-1}(Q)|\leq\lambda^{-1}(\mathbf a_0)$, and~$\mathbf a_0=\mathbf a_n+\delta\mathbf k$ on~$Q$. By~\cite[Lemma~2.20, (2.116)]{ABK26} with both indices equal to~$\nf14$, for which the exponent is one and no smallness of the perturbation is required, applied after the dilation of~$Q$ onto~$\cu_0$,
+\begin{equation*}
+\lambda^{-1}(\mathbf a_0)\leq6\bigl(1+CH\lambda^{-1}(\mathbf a_n)\bigr)\lambda^{-1}(\mathbf a_n)\,,\qquad H\coloneqq3^n\|\nabla\delta\mathbf k\|_{L^\infty(Q)}+3^{2n}\|\nabla^2\delta\mathbf k\|_{L^\infty(Q)}\,.
+\end{equation*}
+By~\cite[Lemma~2.6, (2.63)]{ABK26}, $\shom_n(\nu)\lambda^{-1}(\mathbf a_n)\leq1+\sqrt2\,\mathcal E+2\mathcal E^2$ with~$\mathcal E\coloneqq\mathcal E_{1/4}(Q;\mathbf a_n,\shom_n(\nu))$, whose moments are bounded uniformly in~$n$, $z$ and~$\nu$ by~\cite[Lemma~5.2(a)]{AZ}. By~\eqref{e.inv.upper}, which holds for this~$H$ by the same proof, so are the moments of~$\shom_n(\nu)|\mathbf s_*^{-1}(Q)|$. Since~$\shom_0(\nu)\leq2\cdot3^{-\cgamma n}\shom_n(\nu)$ by~\eqref{e.inv.shom} and~$\mathcal C_n(D)$ has~$3^{-dn}$ elements, for~$b\geq\max\{q,(d+1)/(a-\cgamma)\}$,
+\begin{equation*}
+\E\bigl[(K_{a,\nu}-1)^b\bigr]\leq\sum_{n\leq0}\,\sum_{Q\in\mathcal C_n(D)}3^{(a-\cgamma)bn}\,\E\bigl[\bigl(2\shom_n(\nu)|\mathbf s_*^{-1}(Q)|\bigr)^b\bigr]\leq C_b\sum_{n\leq0}3^{((a-\cgamma)b-d)n}<\infty\,.\qedhere
+\end{equation*}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.A}\textup{(c)} below the critical exponents]
+We adapt the proof of~\cite[Theorem~1.8]{SS} to the affine datum, with the cell projections of~\cite[Section~10.1]{SS}. The norm of~$H^s(\R^d)$ is~$\|f\|_{H^s(\R^d)}^2\coloneqq\int(1+|\zeta|^2)^s|\hat f(\zeta)|^2\,d\zeta$. Let~$e$ be a unit vector and~$F^\nu\coloneqq\nabla u^\nu_0[e]$.
+
+\smallskip
+\emph{Step 1: A bound in~$H^{-s_1}$.} Let~$0<s_1<1$, $\cgamma<a<\min\{1,2s_1\}$, $\nu>0$ and~$n_0\leq0$. Then
+\begin{equation}\label{e.inv.negative}
+\bigl\|\mathbf 1_D\bigl(F^\nu-P_{n_0}F^\nu\bigr)\bigr\|_{H^{-s_1}(\R^d)}\leq C_{a,s_1}3^{(s_1-a/2)n_0}K_{a,\nu}^{1/2}R_\nu\,,\qquad P_0F^\nu=e\,.
+\end{equation}
+The identity holds because~$\int_D\nabla u^\nu_0[e]=\int_{\partial D}\ell_e\,n_D\,dS=e$. Let~$f\in H^{s_1}(\R^d)$. For~$Q\in\mathcal C_n(D)$, $\int_Q|f-(f)_Q|^2\leq|Q|^{-1}\int_Q\int_Q|f(x)-f(y)|^2\,dx\,dy$ and~$|x-y|\leq\sqrt d\,3^n$ on~$Q\times Q$, so~$\|f-P_nf\|_{L^2(D)}\leq C3^{s_1n}\|f\|_{H^{s_1}(\R^d)}$ by the Gagliardo form of the norm. In~$L^2(D)$, $F^\nu-P_{n_0}F^\nu=\sum_{n\leq n_0}(P_{n-1}-P_n)F^\nu$. Since~$P_nP_{n-1}=P_{n-1}P_n=P_n$, the bound in~\eqref{e.inv.negative} follows by summing over~$n\leq n_0$ the bounds, which hold by~\eqref{e.inv.coarse} with~$W=D$ and Lemma~\ref{l.inv.pre}(i),
+\begin{equation*}
+\Bigl|\int_D(P_{n-1}-P_n)F^\nu\cdot f\,dx\Bigr|\leq\|P_{n-1}F^\nu\|_{L^2(D)}\,\|f-P_nf\|_{L^2(D)}\leq C3^{(s_1-a/2)n}K_{a,\nu}^{1/2}R_\nu\|f\|_{H^{s_1}(\R^d)}\,.
+\end{equation*}
+
+\emph{Step 2: Proof of~\eqref{e.A.signed}.} Let~$s\in(\nf\cgamma2,1)$, $s_1\coloneqq\nf12(s+\nf\cgamma2)$, $a\in(\cgamma,\min\{1,2s_1\})$ and~$\theta\coloneqq(s-s_1)/(1-s_1)$. For~$0<\mu\leq\nu\leq\shom_0(0)$ let~$w$ be the extension by zero of~$u^\nu_0[e]-u^\mu_0[e]\in H^1_0(D)$, so that~$\nabla w=\mathbf 1_D(F^\nu-F^\mu)$. By H\"older's inequality for the Fourier integrals,
+\begin{equation}\label{e.inv.interpolate}
+\|\nabla w\|_{H^{-s}(\R^d)}\leq\|\nabla w\|_{H^{-s_1}(\R^d)}^{1-\theta}\,\|\nabla w\|_{H^{-1}(\R^d)}^\theta\leq\|\nabla w\|_{H^{-s_1}(\R^d)}^{1-\theta}\,\|w\|_{L^2(D)}^\theta\,.
+\end{equation}
+By~\eqref{e.inv.negative} with~$n_0=0$ and Lemmas~\ref{l.inv.pre} and~\ref{l.inv.coarse}, the moments of~$\|\nabla w\|_{H^{-s_1}(\R^d)}$ are bounded uniformly in~$\mu$ and~$\nu$. By~\eqref{e.A.pair} and Lemma~\ref{l.inv.pre}(i), $\E\|w\|_{L^2(D)}^p\leq d^{p/2}\,\E\|w\|_{L^\infty(D)}\leq C_p\eta_0(\nu)^{\kappa_0}$ for~$p\geq1$. H\"older's inequality in~$\P$ with the exponents~$1/(1-\theta)$ and~$1/\theta$ therefore gives
+\begin{equation}\label{e.inv.cauchy}
+\bigl\|\mathbf 1_D(J^\nu_0-J^\mu_0)e\bigr\|_{L^p(\P;H^{-s}(\R^d))}\leq C_{s,p}\,\eta_0(\nu)^{c}\,,\qquad c\coloneqq\kappa_0\theta/p\,.
+\end{equation}
+Hence~$\mathbf 1_DJ^\nu_0e=\nabla w^\nu_e+\mathbf 1_De$, where~$w^\nu_e$ is the extension by zero of~$u^\nu_0[e]-\ell_e$, converges in~$L^p(\P;H^{-s}(\R^d))$ as~$\nu\downarrow0$. By~(a), $w^\nu_e\to w_e$ uniformly, almost surely, so~$\nabla w^\nu_e\to\nabla w_e$ in the sense of distributions, and the limit is~$\mathbf 1_DJ^0_0e$. Letting~$\mu\downarrow0$ in~\eqref{e.inv.cauchy} gives~\eqref{e.A.signed} for~$s<1$; for~$s\geq1$ the norm is smaller.
+
+\emph{Step 3: Regularity.} For~$f\in L^2(\R^d)$ and~$s\in(0,1)$, since~$(1+|\zeta|^2)^{1-s}=(1+|\zeta|^2)(1+|\zeta|^2)^{-s}$,
+\begin{equation}\label{e.inv.lift}
+\|f\|_{H^{1-s}(\R^d)}^2=\|f\|_{H^{-s}(\R^d)}^2+\|\nabla f\|_{H^{-s}(\R^d)}^2\leq\|f\|_{L^2(\R^d)}^2+\|\nabla f\|_{H^{-s}(\R^d)}^2\,.
+\end{equation}
+With~$f=w^\nu_e-w_e$, \eqref{e.A.signed}, \eqref{e.A.pair} and Lemma~\ref{l.inv.pre}(i) give, for~$s\in(\nf\cgamma2,1)$, $p<\infty$ and some~$c>0$,
+\begin{equation}\label{e.inv.potential}
+\bigl\|w^\nu_e-w_e\bigr\|_{L^p(\P;H^{1-s}(\R^d))}\leq C_{s,p}\,\eta_0(\nu)^{c}\qquad(0<\nu\leq\shom_0(0))\,.
+\end{equation}
+Since~$w^\nu_e\in H^1(\R^d)$, almost surely~$w_e\in H^{1-s}(\R^d)$ for a sequence~$s\downarrow\nf\cgamma2$. Hence~$u^0_0[\xi]=\ell_\xi+\sum_a\xi_aw_{e_a}\in H^r(D)$ for all~$r<1-\nf\cgamma2$ and~$\xi$, and likewise for every~$m$ by~\eqref{e.A.scaling}.
+
+\emph{Step 4: The matrix~$M_\cgamma$.} In~$D$ the columns of~$M_\cgamma$ are the gradients of the functions~$b_\cgamma^{-1}u^0_0[e_a]$, hence curl-free. The function~$\mathbf 1_{A_*}$ belongs to~$H^s(\R^d)$ for~$0<s<\nf12$: its squared Gagliardo seminorm is twice the integral of~$|x-y|^{-d-2s}$ over~$A_*\times(\R^d\setminus A_*)$, which is at most~$C_{d,s}\int_{A_*}\operatorname{dist}(x,\partial A_*)^{-2s}\,dx$, and this is finite. Moreover~$\langle\mathbf 1_DJ^\nu_0e,\mathbf 1_{A_*}\rangle=|A_*|\bB^{(0,\nu)}_{A_*}e$. By~\eqref{e.A.signed} and~\eqref{e.A.cells}, the pairing of~$\mathbf 1_DJ^0_0e$ with~$\mathbf 1_{A_*}$ between~$H^{-s}(\R^d)$ and~$H^s(\R^d)$, $\nf\cgamma2<s<\nf12$, is almost surely~$|A_*|\bB^{(0,0)}_{A_*}e$. This is the meaning of~$\langle M_\cgamma,\mathbf 1_{A_*}\rangle$, and~$\E\langle M_\cgamma,\mathbf 1_{A_*}\rangle=b_\cgamma^{-1}|A_*|\,\E\bB^{(0,0)}_{A_*}=|A_*|\Id$ by~(b).
+\end{proof}
+
+\subsection{The local energy balance and the critical exponent}\label{ss.inv.balance}
+
+We now prove the remaining assertions of Theorem~\ref{t.A}(c) and prepare the proof of~(d), adapting the proofs of~\cite[Lemma~10.9(iii), (iv) and Proposition~2.16]{SS} in~\cite[Section~10.4]{SS} to the affine problem, which has neither source nor discount. Throughout, $s_0\coloneqq\nf34\cgamma$, $\nu_i\coloneqq2^{-i}\shom_0(0)$ for~$i\in\N$, $u_\xi\coloneqq u^0_0[\xi]$, and~$w^\nu_\xi$ and~$w_\xi$ are the extensions by zero of~$u^\nu_0[\xi]-\ell_\xi$ and~$u_\xi-\ell_\xi$.
+
+By~\eqref{e.inv.modulus}, $\mathbf k_0$ is locally H\"older continuous with the exponent~$\nf78\cgamma>s_0$. For a bounded function~$b\in C^{0,7\cgamma/8}(\R^d)$, the multiplication by~$b$ is bounded on~$H^{s_0}(\R^d)$ and on~$H^{-s_0}(\R^d)$, with norm at most~$C(\|b\|_{L^\infty}+[b]_{C^{0,7\cgamma/8}})$ \cite[(10.30)]{SS}. Hence, for~$\xi\in\R^d$,
+\begin{equation}\label{e.inv.flux}
+\langle j_\xi,\psi\rangle\coloneqq\bigl\langle\mathbf 1_DJ^0_0\xi\,,\,\mathbf k_0^t\psi\bigr\rangle\,,
+\end{equation}
+with the pairing between~$H^{-s_0}(\R^d)$ and~$H^{s_0}(\R^d)$ on the right, is defined for every~$\psi\in H^{s_0}(\R^d;\R^d)$ with compact support in~$D$, because~$\mathbf k_0^t\psi=(\zeta\mathbf k_0)^t\psi$ for~$\zeta\in C^\infty_c(D)$ equal to one on the support of~$\psi$. This defines the distribution~$j_\xi=\mathbf k_0\nabla u_\xi$ in~$D$; for~$\xi=e_a$ it is~$j_a$ of Theorem~\ref{t.A}(d). For~$\chi\in C^\infty_c(D)$ the field~$\psi=u_\xi\nabla\chi$ is admissible, since~$\zeta u_\xi=\zeta w_\xi+\zeta\ell_\xi\in H^{1-s_0}(\R^d)\subseteq H^{s_0}(\R^d)$ by~\eqref{e.inv.potential}. Let
+\begin{equation}\label{e.inv.I}
+\mathcal I_\xi(\chi)\coloneqq-\bigl\langle j_\xi,u_\xi\nabla\chi\bigr\rangle\,.
+\end{equation}
+
+\begin{lemma}[Local energy balance]\label{l.inv.balance}
+There is an event~$\Omega_2\subseteq\Omega_1$ of probability one on which
+\begin{equation}\label{e.inv.liminf}
+\liminf_{i\to\infty}\bigl(K_{9\cgamma/8,\nu_i}+R_{\nu_i}^2+X_{\nu_i}\bigr)<\infty
+\end{equation}
+and, for every~$\xi\in\R^d$ and~$\chi\in C^\infty_c(D)$, with~$S_\epsilon$ as in Theorem~\ref{t.A}\textup{(d)},
+\begin{equation}\label{e.inv.balance}
+\nabla\cdot j_\xi=0\ \text{ in }D\,,\qquad\lim_{i\to\infty}\int_D\chi\,\nu_i\bigl|\nabla u^{\nu_i}_0[\xi]\bigr|^2\,dx=\mathcal I_\xi(\chi)=\lim_{\epsilon\downarrow0}\int_D\chi\,[S_\epsilon,\mathbf k_0]\nabla u_\xi\cdot\nabla S_\epsilon u_\xi\,dx\,.
+\end{equation}
+Moreover, $\int_D\chi\,\nu|\nabla u^\nu_0[\xi]|^2\to\mathcal I_\xi(\chi)$ in~$L^p(\P)$ as~$\nu\downarrow0$, for every~$\xi$, $\chi$ and~$p<\infty$.
+\end{lemma}
+
+\begin{proof}
+The lower limit in~\eqref{e.inv.liminf} is almost surely finite by Fatou's lemma and Lemmas~\ref{l.inv.pre} and~\ref{l.inv.coarse}. Testing the equation of~$u^\nu\coloneqq u^\nu_0[\xi]$ with~$\chi u^\nu$, with~$\mathbf k_0\nabla u^\nu\cdot\nabla u^\nu=0$ and~$u^\nu\nabla u^\nu=\nf12\nabla(u^\nu)^2$, gives
+\begin{equation}\label{e.inv.viscous}
+\int_D\chi\,\nu|\nabla u^\nu|^2\,dx=\frac\nu2\int_D(u^\nu)^2\Delta\chi\,dx-\bigl\langle\mathbf 1_DJ^\nu_0\xi\,,\,\mathbf k_0^t\nabla\chi\,u^\nu\bigr\rangle\,.
+\end{equation}
+The first term on the right is at most~$C\nu|\xi|^2\|\Delta\chi\|_{L^1}$ by Lemma~\ref{l.inv.pre}(i). Let~$\zeta\in C^\infty_c(D)$ be equal to one on a neighbourhood of the support of~$\chi$. By the multiplier bound, the difference between the last term of~\eqref{e.inv.viscous} and~$\mathcal I_\xi(\chi)$ is at most, with norms on~$\R^d$,
+\begin{equation}\label{e.inv.error}
+C_\chi\bigl(\|\zeta\mathbf k_0\|_{L^\infty}+[\zeta\mathbf k_0]_{C^{0,7\cgamma/8}}\bigr)\Bigl(\bigl\|\mathbf 1_D(J^\nu_0-J^0_0)\xi\bigr\|_{H^{-s_0}}\bigl\|\zeta u^\nu\bigr\|_{H^{1-s_0}}+\bigl\|\mathbf 1_DJ^0_0\xi\bigr\|_{H^{-s_0}}\bigl\|\zeta(u^\nu-u_\xi)\bigr\|_{H^{1-s_0}}\Bigr)\,,
+\end{equation}
+and~$\|\zeta(u^\nu-u_\xi)\|_{H^{1-s_0}}\leq C_\zeta\|w^\nu_\xi-w_\xi\|_{H^{1-s_0}}$. By~\eqref{e.A.signed} and~\eqref{e.inv.potential} with~$s=s_0$ and~$p=1$, the sums over~$i$ of~$\|\mathbf 1_D(J^{\nu_i}_0-J^0_0)e_a\|_{H^{-s_0}}$ and of~$\|w^{\nu_i}_{e_a}-w_{e_a}\|_{H^{1-s_0}}$ have finite expectation, for each coordinate vector~$e_a$. Let~$\Omega_2$ be the event in~$\Omega_1$ on which these sums and the lower limit in~\eqref{e.inv.liminf} are finite and the assertions of Lemma~\ref{l.inv.pre} hold at every~$\nu_i$. On~$\Omega_2$, by linearity in~$\xi$, \eqref{e.inv.error} tends to zero along~$(\nu_i)$ for every~$\xi$ and~$\chi$; this is the first limit in~\eqref{e.inv.balance}. For~$\phi\in C^\infty_c(D)$, the equation gives~$\nu\int_D\nabla u^\nu\cdot\nabla\phi+\langle\mathbf 1_DJ^\nu_0\xi,\mathbf k_0^t\nabla\phi\rangle=0$; the first term is~$-\nu\int_Du^\nu\Delta\phi\to0$ and the second converges to~$\langle j_\xi,\nabla\phi\rangle$ along~$(\nu_i)$. Hence~$\nabla\cdot j_\xi=0$.
+
+As~$\nu\downarrow0$, the second factor of~\eqref{e.inv.error} tends to zero in~$L^1(\P)$, by the Cauchy--Schwarz inequality, \eqref{e.A.signed}, \eqref{e.inv.potential} and the bound~\eqref{e.inv.negative} with~$n_0=0$ and~$s_1=s_0$, and the first factor is almost surely finite; hence~\eqref{e.inv.error} tends to zero in probability. The left side of~\eqref{e.inv.viscous} is at most~$\|\chi\|_{L^\infty}\shom_0(\nu)R_\nu^2|\xi|^2$, which is bounded in every~$L^q(\P)$, so the convergence holds in every~$L^p(\P)$.
+
+For the second limit in~\eqref{e.inv.balance}, let~$u=u_\xi$ and~$j=j_\xi$, and let~$\epsilon$ be smaller than the distance from the support of~$\chi$ to~$\{\zeta\neq1\}$. On the support of~$\chi$ we have~$S_\epsilon\nabla u=\nabla S_\epsilon u$, $\nabla\cdot S_\epsilon j=0$ and~$\mathbf k_0\nabla S_\epsilon u\cdot\nabla S_\epsilon u=0$, so that~$[S_\epsilon,\mathbf k_0]\nabla u\cdot\nabla S_\epsilon u=S_\epsilon j\cdot\nabla S_\epsilon u$ there. Integrating by parts,
+\begin{equation*}
+\int_D\chi\,[S_\epsilon,\mathbf k_0]\nabla u\cdot\nabla S_\epsilon u\,dx=-\int_DS_\epsilon j\cdot\nabla\chi\,S_\epsilon u\,dx=-\bigl\langle S_\epsilon(\zeta j)\,,\,\nabla\chi\,S_\epsilon(\zeta u)\bigr\rangle\,,
+\end{equation*}
+which converges to~$\mathcal I_\xi(\chi)$ as~$\epsilon\downarrow0$, because~$\zeta j\in H^{-s_0}(\R^d)$, $\zeta u\in H^{1-s_0}(\R^d)\subseteq H^{s_0}(\R^d)$, and~$S_\epsilon$ converges strongly to the identity on these spaces.
+\end{proof}
+
+\begin{lemma}[Rigidity]\label{l.inv.rigidity}
+On~$\Omega_2$, for every~$\xi\in\R^d$ and every open set~$V\subseteq D$: if~$\mathcal I_\xi(\chi)=0$ for every nonnegative~$\chi\in C^\infty_c(V)$, then~$u_\xi$ is constant on each connected component of~$V$.
+\end{lemma}
+
+\begin{proof}
+Let~$a\coloneqq\nf98\cgamma$, $\nu>0$ and~$F\coloneqq\nabla u^\nu_0[\xi]$. Let~$\psi\in C^\infty_c(V;\R^d)$, and let~$\chi\in C^\infty_c(V)$ with~$0\leq\chi\leq1$ be equal to one on a neighbourhood of the support of~$\psi$. Fix~$n\leq0$ such that the union~$W$ of the cells of~$\mathcal C_n(D)$ which meet the support of~$\psi$ lies in~$\{\chi=1\}$. As in the proof of~\eqref{e.inv.negative}, $\int_DF\cdot\psi=\int_WP_nF\cdot\psi+\sum_{k\leq n}\int_W(P_{k-1}-P_k)F\cdot(\psi-P_k\psi)$, and~$\|\psi-P_k\psi\|_{L^2(D)}\leq C3^k\|\nabla\psi\|_{L^2}$ by the Poincar\'e inequality on the cells. By~\eqref{e.inv.coarse} on~$W$, at the scales~$k-1\leq n$, and since~$a<2$,
+\begin{equation}\label{e.inv.rigid}
+\Bigl|\int_DF\cdot\psi\,dx\Bigr|\leq CK_{a,\nu}^{1/2}\Bigl(\frac{\nu}{\shom_0(\nu)}\int_D\chi|F|^2\,dx\Bigr)^{1/2}3^{-an/2}\bigl(\|\psi\|_{L^2}+3^n\|\nabla\psi\|_{L^2}\bigr)\,.
+\end{equation}
+By~\eqref{e.inv.liminf} there is a subsequence of~$(\nu_i)$ along which~$K_{a,\nu_i}$ is bounded. Along it, the energy factor in~\eqref{e.inv.rigid} tends to~$(\mathcal I_\xi(\chi)/\shom_0(0))^{1/2}=0$ by~\eqref{e.inv.balance}, and the left side tends to~$-\int_Du_\xi\nabla\cdot\psi$ by the uniform convergence of Theorem~\ref{t.A}(a). Hence~$\nabla u_\xi=0$ in~$V$ in the sense of distributions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.A}\textup{(c)} at the critical exponent]
+Let~$\omega\in\Omega_2$, let~$V\subseteq D$ be open and connected, and suppose that~$u=u_\xi\in H^{1-\cgamma/2}_{\rm loc}(V)$. Let~$\chi\in C^\infty_c(V)$, and let~$\chi'\in C^\infty_c(V)$ be equal to one on a neighbourhood of the support of~$\chi$. The field~$\mathbf k'\coloneqq\chi'\mathbf k_0$ satisfies~\cite[(10.31)]{SS} by~\eqref{e.inv.modulus}, and~$w\coloneqq\chi'u\in H^{1-\cgamma/2}(\R^d)$ satisfies~\cite[(10.32)]{SS}. In~\cite[Lemma~10.8]{SS} the mollifier is any fixed smooth nonnegative function of integral one supported in the unit ball; with~$\rho$ it gives~$\sum_{n\geq0}(1+n)^{-1}\|[S_{2^{-n}},\mathbf k']\nabla w\|_{L^2(\R^d)}\|\nabla S_{2^{-n}}w\|_{L^2(\R^d)}<\infty$. For~$n$ large, the integrand in~\eqref{e.inv.balance} with~$\epsilon=2^{-n}$ does not change on the support of~$\chi$ when~$\mathbf k_0$ and~$u$ are replaced by~$\mathbf k'$ and~$w$. Hence the integrals~$I_n$ in~\eqref{e.inv.balance} with~$\epsilon=2^{-n}$ satisfy~$\sum_n(1+n)^{-1}|I_n|<\infty$, while~$I_n\to\mathcal I_\xi(\chi)$. Since the harmonic series diverges, $\mathcal I_\xi(\chi)=0$. By Lemma~\ref{l.inv.rigidity}, $u$ is constant on~$V$. This proves the assertion for~$m=0$, and for every~$m$ on the event~$\bigcap_kT_k^{-1}\Omega_2$, by~\eqref{e.A.scaling}.
+
+For the last assertion of~(c), let~$\xi\neq0$ and suppose that~$T\coloneqq\mathbf 1_DJ^0_0\xi\in H^{-\cgamma/2}(\R^d)$. For~$\phi\in C^\infty_c(D)$, $\nabla(\phi u_\xi)=\phi T+u_\xi\nabla\phi\in H^{-\cgamma/2}(\R^d)$, since~$T=\nabla u_\xi$ in~$D$, and then~$\phi u_\xi\in H^{1-\cgamma/2}(\R^d)$ by~\eqref{e.inv.lift}. Thus~$u_\xi\in H^{1-\cgamma/2}_{\rm loc}(D)$, so~$u_\xi$ is constant on~$D$, which contradicts~$u_\xi=\ell_\xi$ on~$\partial D$.
+\end{proof}
+
+\subsection{The energy measure}\label{ss.inv.d}
+
+For~$\nu>0$ let~$\Mg^\nu\coloneqq(\nu/\shom_0(\nu))(J^\nu_0)^tJ^\nu_0\,dx$, a measure on~$\overline D$ with values in the symmetric nonnegative matrices, and let~$\tau^\nu\coloneqq\tr\Mg^\nu$. By Lemma~\ref{l.inv.pre}(i), $\tau^\nu(\overline D)\leq dR_\nu^2$, and each entry of~$\int f\,d\Mg^\nu$ is at most~$\int|f|\,d\tau^\nu$ in absolute value. For a cube~$Q\subseteq\overline D$ and~$\delta>0$ let~$N_\delta(\partial Q)$ be the set of points of~$\overline D$ at distance less than~$\delta$ from~$\partial Q$.
+
+\begin{proof}[Proof of Theorem~\ref{t.A}\textup{(d)}]
+\emph{Step 1: Interior test functions.} For~$\chi\in C^\infty_c(D)$ let~$\mathcal I_{ab}(\chi)\coloneqq-\nf12(\langle j_a,u_b\nabla\chi\rangle+\langle j_b,u_a\nabla\chi\rangle)$, so that~$\mathcal I_\xi(\chi)=\sum_{a,b}\xi_a\xi_b\mathcal I_{ab}(\chi)$, while~$\int_D\chi\,\nu|\nabla u^\nu_0[\xi]|^2=\shom_0(\nu)\,\xi\cdot(\int\chi\,d\Mg^\nu)\xi$. Since~$\shom_0(\nu)\to\shom_0(0)>0$, Lemma~\ref{l.inv.balance} gives
+\begin{equation}\label{e.inv.interior}
+\int\chi\,d\Mg^\nu\longrightarrow\shom_0(0)^{-1}\bigl(\mathcal I_{ab}(\chi)\bigr)_{a,b}
+\end{equation}
+on~$\Omega_2$ along the sequence~$(\nu_i)$, and in~$L^p(\P)$ as~$\nu\downarrow0$, for every~$p<\infty$.
+
+\emph{Step 2: Neighbourhoods of faces.} Let~$j\in\N$ and~$3^{-j-1}<\delta\leq3^{-j}$. For every cube~$Q\subseteq\overline D$, $N_\delta(\partial Q)$ is covered by the closures of at most~$C(d)3^{(d-1)j}$ cells of~$\mathcal C_{-j}(D)$, each within~$(1+\sqrt d)3^{-j}$ of one of the~$2d$ hyperplanes containing the faces of~$Q$. By Lemma~\ref{l.inv.pre}(iv), on~$\{X_\nu\leq j\}$,
+\begin{equation}\label{e.inv.faces.pathwise}
+\sup_{Q}\,\tau^\nu\bigl(N_\delta(\partial Q)\bigr)\leq C(1+R_\nu^2)\,3^{-(2\alpha-1)j}\leq C(1+R_\nu^2)\,\delta^{2\alpha-1}\,,
+\end{equation}
+the supremum being over all cubes~$Q\subseteq\overline D$. On the complement we use~$\tau^\nu(\overline D)\leq dR_\nu^2$ and~$\P[X_\nu>j]\leq Ce^{-j}$. By~\eqref{e.inv.pre.moments}, for every~$p<\infty$, with~$c_p\coloneqq1/(2p\log3)$,
+\begin{equation}\label{e.inv.faces.moments}
+\sup_{\nu>0}\,\sup_Q\,\bigl\|\tau^\nu\bigl(N_\delta(\partial Q)\bigr)\bigr\|_{L^p(\P)}\leq\varepsilon_p(\delta)\coloneqq C_p\bigl(\delta^{2\alpha-1}+\delta^{c_p}\bigr)\,.
+\end{equation}
+
+\emph{Step 3: The measure.} By~\eqref{e.inv.liminf}, on~$\Omega_2$ there are an integer~$j_*(\omega)$ and indices~$i_1(\omega)<i_2(\omega)<\cdots$, depending measurably on~$\omega$, such that~$R^2_{\nu_{i_k}}+X_{\nu_{i_k}}\leq j_*$ for every~$k$: take for~$j_*$ the least integer which exceeds the lower limit, and for~$(i_k)$ the indices at which the sum is below~$j_*$. The measures~$\Mg^{\nu_{i_k}}$ have bounded mass, so every subsequence of them has a further subsequence which converges weakly on~$\overline D$. Let~$\mathcal M$ be such a limit and~$\tau\coloneqq\tr\mathcal M$. Its values are symmetric nonnegative matrices. Since~$N_\delta(\partial Q)$ is relatively open in~$\overline D$, \eqref{e.inv.faces.pathwise} gives
+\begin{equation}\label{e.inv.faces.limit}
+\tau\bigl(N_\delta(\partial Q)\bigr)\leq C(1+j_*)\,\delta^{2\alpha-1}\qquad\text{for every cube }Q\subseteq\overline D\text{ and every }\delta\leq3^{-j_*}\,,
+\end{equation}
+so that~$\tau(\partial Q)=0$. By~\eqref{e.inv.interior}, $\int\chi\,d\mathcal M=\shom_0(0)^{-1}(\mathcal I_{ab}(\chi))_{a,b}$ for every~$\chi\in C^\infty_c(D)$. This determines~$\mathcal M$ on~$D$, and~$\tau(\partial D)=0$. Hence the limit is unique and the sequence~$\Mg^{\nu_{i_k}}$ converges weakly to it. We call it~$\Mg$; it is measurable in~$\omega$, as a limit along measurable indices, and we put~$\Mg\coloneqq0$ off~$\Omega_2$. The identity for~$\int\chi\,d\Mg$ is the first line of~\eqref{e.A.DR}, and the second line follows from the second limit in~\eqref{e.inv.balance}, which is a quadratic form in~$\xi$.
+
+\emph{Step 4: Moments of the limit.} Let~$\tau\coloneqq\tr\Mg$ and let~$U\subseteq\overline D$ be relatively open. Since~$\tau(\partial D)=0$, $\tau(U)$ is the increasing limit of~$\int\chi_k\,d\tau$ for suitable~$\chi_k\in C^\infty_c(U\cap D)$ with~$0\leq\chi_k\leq1$, and by Step~1, $\int\chi_k\,d\tau$ is the limit in~$L^p(\P)$ of~$\int\chi_k\,d\tau^\nu\leq\tau^\nu(U)$. By monotone convergence and~\eqref{e.inv.faces.moments},
+\begin{equation}\label{e.inv.limit.moments}
+\|\tau(\overline D)\|_{L^p(\P)}\leq\sup_{\nu>0}\|dR_\nu^2\|_{L^p(\P)}\leq C_p\,,\qquad\bigl\|\tau\bigl(N_\delta(\partial Q)\bigr)\bigr\|_{L^p(\P)}\leq\varepsilon_p(\delta)\,.
+\end{equation}
+
+\emph{Step 5: Convergence.} Let~$f\in C(\overline D)$ and~$\delta\in(0,1)$. Choose~$f_\delta\in C^\infty(\R^d)$ with~$\|f-f_\delta\|_{L^\infty(\overline D)}\leq\delta$, and~$\phi_\delta\in C^\infty_c(D)$ with~$0\leq\phi_\delta\leq1$ and~$\phi_\delta=1$ on~$\overline D\setminus N_\delta(\partial D)$. For each of the measures~$\mathcal N=\Mg^\nu$ and~$\mathcal N=\Mg$, with trace~$\tau_{\mathcal N}$, the entries of~$\int f\,d\mathcal N-\int\phi_\delta f_\delta\,d\mathcal N$ are at most~$\delta\,\tau_{\mathcal N}(\overline D)+\|f\|_{L^\infty}\tau_{\mathcal N}(N_\delta(\partial D))$ in absolute value, and the norm of this bound in~$L^p(\P)$ is at most~$C_p\delta+\|f\|_{L^\infty}\varepsilon_p(\delta)$ by~\eqref{e.inv.faces.moments} and~\eqref{e.inv.limit.moments}. By~\eqref{e.inv.interior} for~$\chi=\phi_\delta f_\delta$, letting first~$\nu\downarrow0$ and then~$\delta\downarrow0$ gives the first convergence in~\eqref{e.A.measure}. For a cube~$Q\subseteq\overline D$ we argue in the same way with a function~$\chi_\delta\in C^\infty_c(D)$ supported in the interior of~$Q$, with~$0\leq\chi_\delta\leq1$ and~$\chi_\delta=1$ on~$Q\setminus N_\delta(\partial Q)$: the entries of~$\mathcal N(Q)-\int\chi_\delta\,d\mathcal N$ are at most~$\tau_{\mathcal N}(N_\delta(\partial Q))$. This is the second convergence, and~$\Mg(\partial Q)=0$ on~$\Omega_2$ by~\eqref{e.inv.faces.limit}.
+
+\emph{Step 6: Positivity and the mean.} Let~$\omega\in\Omega_2$, let~$V\subseteq D$ be open and connected, and suppose that~$\xi\cdot\Mg(V)\xi=0$. For nonnegative~$\chi\in C^\infty_c(V)$, $0\leq\mathcal I_\xi(\chi)=\shom_0(0)\,\xi\cdot(\int\chi\,d\Mg)\xi\leq\shom_0(0)\|\chi\|_{L^\infty}\,\xi\cdot\Mg(V)\xi=0$, and~$u_\xi$ is constant on~$V$ by Lemma~\ref{l.inv.rigidity}. For~$\xi\neq0$, $u_\xi$ is continuous on~$\overline D$ and equal to~$\ell_\xi$ on~$\partial D$, so it is not constant on~$D$; hence~$\Mg(D)$ is positive definite.
+
+For~\eqref{e.A.mean}, let~$e$ be a unit vector. The estimate~\cite[Theorem~B, (1.15)]{ABK26} is proved in~\cite[Section~4.5, Steps~1 and~4]{ABK26} for the fields with a finite cutoff~$L\geq m$, uniformly in~$L$. For~$L=m=0$, zero forcing and the datum~$\ell_e$, the solution of the homogenized problem is~$\ell_e$, and it reads~$|\int_D\nu|\nabla u^\nu_0[e]|^2-\shom_0(\nu)|\leq\mathcal E(0)\,\shom_0(\nu)$, that is, $|e\cdot\Mg^\nu(\overline D)e-1|\leq\mathcal E(0)$, where~$\E\,\mathcal E(0)\leq C(d,\cstar)\sqrt\cgamma\,|\log\cgamma|^{7/2}$ by~\cite[(1.12)]{ABK26}. The law of the shells is invariant under signed permutations~\cite[Assumption~1.1(iv)]{AZ}, so by the pullback~\cite[Lemma~5.1(b)]{AZ}, $\E\Mg^\nu(\overline D)$ commutes with the signed permutation matrices and is a multiple of~$\Id$. Hence~$\E\Mg^\nu(\overline D)=(1+\delta^\nu)\Id$ with~$|\delta^\nu|\leq C(d,\cstar)\sqrt\cgamma\,|\log\cgamma|^{7/2}$, and~\eqref{e.A.mean} follows from~\eqref{e.A.measure} with~$f=1$, since~$\Mg(\partial D)=0$.
+\end{proof}
+
+\subsection{The central ninth and the objects at zero viscosity}\label{ss.inv.ninth}
+
+\begin{proof}[Proof of Remark~\ref{r.A.ninth}]
+Let~$u\coloneqq u^0_0[e]$ and~$F^\nu\coloneqq\nabla u^\nu_0[e]$, and let~$s\in(\nf\cgamma2,1)$ and~$\cgamma<a<\min\{1,2s\}$. The proof of~\eqref{e.inv.negative}, applied to the cells contained in~$A_*$, gives~$\|\mathbf 1_{A_*}(F^\nu-P_nF^\nu)\|_{H^{-s}(\R^d)}\leq C3^{(s-a/2)n}K_{a,\nu}^{1/2}R_\nu$ for~$n\leq-2$, and~$\|P_n(F^\nu-F^\mu)\|_{L^2(A_*)}\leq C3^{-n}\|u^\nu_0[e]-u^\mu_0[e]\|_{L^\infty(D)}$ by~\eqref{e.inv.faces}. Taking norms in~$L^p(\P)$, $p<\infty$, and using~\eqref{e.A.pair} as in the proof of~\eqref{e.inv.cauchy}, we get
+\begin{equation*}
+\bigl\|\mathbf 1_{A_*}(F^\nu-F^\mu)\bigr\|_{L^p(\P;H^{-s}(\R^d))}\leq C3^{(s-a/2)n}+C3^{-n}\eta_0(\nu)^{\kappa_0/p}\qquad(0<\mu\leq\nu\leq\shom_0(0)\,,\ n\leq-2)\,.
+\end{equation*}
+With~$3^{-n}$ comparable to~$\eta_0(\nu)^{-\kappa_0/(2p)}$ the right side tends to zero as~$\nu\downarrow0$, so~$\mathbf 1_{A_*}J^\nu_0e=\mathbf 1_{A_*}F^\nu$ converges in~$L^p(\P;H^{-s}(\R^d))$. The norms decrease in~$s$, so it converges for every~$s>\nf\cgamma2$, to the same distribution~$T_{A_*}e$. An integration by parts at positive viscosity and the uniform convergence of Theorem~\ref{t.A}(a) identify the limit: almost surely, for every~$\psi\in C^\infty_c(\R^d;\R^d)$,
+\begin{equation}\label{e.inv.ninth}
+\langle T_{A_*}e,\psi\rangle=-\int_{A_*}u\,\nabla\cdot\psi\,dx+\int_{\partial A_*}u\,\psi\cdot n_{A_*}\,dS\,.
+\end{equation}
+If~$u$ is constant on~$A_*$, then~\eqref{e.inv.ninth} gives~$T_{A_*}e=0$. Conversely, suppose that~$T\coloneqq T_{A_*}e\in H^{-\cgamma/2}(\R^d)$. By~\eqref{e.inv.ninth}, $T=\nabla u$ in~$A_*$, so for~$\phi\in C^\infty_c(A_*)$ we have~$\nabla(\phi u)=\phi T+u\nabla\phi\in H^{-\cgamma/2}(\R^d)$, and~$\phi u\in H^{1-\cgamma/2}(\R^d)$ by~\eqref{e.inv.lift}. Hence~$u\in H^{1-\cgamma/2}_{\rm loc}(A_*)$, and~$u$ is constant on~$A_*$ by Theorem~\ref{t.A}(c). Finally, if~$u$ is constant on~$A_*$, then~$\bB^{(0,0)}_{A_*}e=0$ by~\eqref{e.A.cells}, whereas~$\E[e\cdot\bB^{(0,0)}_{A_*}e]=b_\cgamma\geq\nf34$; so this event has probability less than one. On its complement~$T_{A_*}e\notin H^{-s}(\R^d)$ for every~$s\leq\nf\cgamma2$, and the moments of the norm are infinite.
+\end{proof}
+
+\begin{proof}[Proof of the assertions in Definition~\ref{d.inviscid}]
+Let~$m\in\Z$, $\nu>0$, $\nu'\coloneqq3^{-\cgamma m}\nu$. By~\eqref{e.inv.scaling} and~\eqref{e.inv.shom}, $J^\nu_m(3^my;\omega)=J^{\nu'}_0(y;T_m\omega)$ for almost all~$y\in D$, and~$\nu/\shom_m(\nu)=\nu'/\shom_0(\nu')$. Hence, for Borel~$E\subseteq\overline D$,
+\begin{equation*}
+\frac{\nu}{\shom_m(\nu)}\int_{3^mE}(J^\nu_m)^tJ^\nu_m(x;\omega)\,dx=3^{dm}\,\frac{\nu'}{\shom_0(\nu')}\int_E(J^{\nu'}_0)^tJ^{\nu'}_0(y;T_m\omega)\,dy\,,
+\end{equation*}
+and likewise for the integrals of continuous functions. Since~$T_m$ preserves~$\P$, Theorem~\ref{t.A}(d) gives the convergence~\eqref{e.A.measure} on~$\overline{\cu}_m$, with the limit~$\mathcal M_{\cgamma,m}(3^mE;\omega)\coloneqq3^{dm}\Mg(E;T_m\omega)$. The map~$Q\mapsto3^kQ$ is a bijection of~$\mathcal C_n(\cu_{m-2})$ onto~$\mathcal C_{n+k}(\cu_{m+k-2})$ and~$T_k$ preserves~$\P$, so by~\eqref{e.inv.cells.scaling} the structure function~\eqref{e.cells.S} at~$\nu=0$ takes the same value at~$(m,n)$ and at~$(m+k,n+k)$; it is finite, because the second bound in~\eqref{e.inv.faces} passes to~$\nu=0$ by~\eqref{e.A.cells} and to every~$m$ by~\eqref{e.inv.cells.scaling}. At~$\nu=0$, \eqref{e.model.profile} reads~$S_l=(\cstar/\cgamma)^{1/2}3^{\cgamma l}$, which gives the formula for~$H_m(l)$. Finally, for~$m=0$, a cell~$Q\subseteq A_*$ and a unit vector~$\xi$, $0\leq\xi\cdot\bY_Q\xi\leq|Q|^{-1}\tr\Mg(\overline D)$, so the moments~\eqref{e.inviscid.D} are finite by~\eqref{e.inv.limit.moments}.
+\end{proof}

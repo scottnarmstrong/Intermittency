@@ -1,0 +1,1239 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Intermittency"
+  description: >-
+    Lean 4 / Mathlib formalizations of six papers on a passive scalar in a self-similar random incompressible flow, which
+    are included as PDFs. The main paper is formalized with its entire proof. It computes the anomalous exponents of the
+    structure functions of the scalar to leading order in the Hurst exponent of the flow. The companion papers treat the
+    joint law of the gradient in several cells, the dissipation and the observations of a diffusing particle, the products
+    of random matrices behind the exponents, the limit of zero viscosity in a single realization of the flow, and the
+    multifractal structure of the scalar.
+  authors: ["Scott Armstrong", "Shayan Zahedi"]
+  responsible_maintainers: ["Scott Armstrong", "Shayan Zahedi"]
+  license: "Apache-2.0"
+  affiliations:
+    - >-
+      Scott Armstrong: CNRS and Laboratoire Jacques-Louis Lions, Sorbonne Université; Courant Institute of Mathematical
+      Sciences, New York University
+    - >-
+      Shayan Zahedi: Département de mathématiques, CNRS, École Polytechnique, Institut Polytechnique de Paris; Laboratoire
+      Jacques-Louis Lions, Sorbonne Université
+
+classification:
+  arxiv: ["math.PR", "math.AP", "math-ph"]
+  msc2020: ["35B27", "60K37", "76F25", "76F55", "60G57", "28A80", "82C70"]
+
+sources:
+  - title: "Anomalous scaling of structure functions in self-similar random incompressible flows"
+    authors: ["Scott Armstrong", "Shayan Zahedi"]
+    type: "article"
+    location: >-
+      papers/anomalous-scaling/anomalous-scaling.pdf: Theorems 1.1 and 1.2 and Corollary 1.3, which are Theorems 9.2 and 9.3 and Corollary 9.4 of the text
+    relationship: "formalizes"
+    note: "The page lean/docs/anomalous-scaling.md has the correspondence with the paper and the differences."
+    license: "all rights reserved; included for reference, not covered by the Apache-2.0 license of the code"
+    author_endorsement: "participated"
+  - title: "Anomalous scaling of structure functions in self-similar random incompressible flows (long version)"
+    authors: ["Scott Armstrong", "Shayan Zahedi"]
+    type: "article"
+    location: >-
+      papers/anomalous-scaling/long-version/anomalous-scaling-long-version.pdf: Theorems 1.3 and 1.5 and Corollary 1.4
+    relationship: "formalizes"
+    note: "The page lean/docs/anomalous-scaling-long-version.md has the correspondence with the paper and the differences."
+    license: "all rights reserved; included for reference, not covered by the Apache-2.0 license of the code"
+    author_endorsement: "participated"
+  - title: "The intermittent field of a self-similar random incompressible flow"
+    authors: ["Scott Armstrong", "Shayan Zahedi"]
+    type: "article"
+    location: >-
+      papers/intermittent-field/intermittent-field.pdf: Theorems 3.2 and 3.11, Corollaries 3.3 to 3.8, and the other numbered results listed in the table
+    relationship: "formalizes"
+    note: "The page lean/docs/intermittent-field.md has the correspondence with the paper and the differences."
+    license: "all rights reserved; included for reference, not covered by the Apache-2.0 license of the code"
+    author_endorsement: "participated"
+  - title: "Lagrangian intermittency and refined similarity in self-similar random incompressible flows"
+    authors: ["AI agents"]
+    type: "article"
+    location: >-
+      papers/lagrangian-intermittency/lagrangian-intermittency.pdf: the theorems, corollaries and propositions of Section 3, and the other numbered results listed in the table
+    relationship: "formalizes"
+    note: "The page lean/docs/lagrangian-intermittency.md has the correspondence with the paper and the differences."
+    license: "all rights reserved; included for reference, not covered by the Apache-2.0 license of the code"
+    author_endorsement: "n/a"
+  - title: "Non-symmetric matrix multiplicative chaos and isotropic stochastic flows"
+    authors: ["AI agents"]
+    type: "article"
+    location: >-
+      papers/matrix-chaos/matrix-chaos.pdf: the theorems and propositions of Sections 3 to 5, and the other numbered results listed in the table
+    relationship: "formalizes"
+    note: "The page lean/docs/matrix-chaos.md has the correspondence with the paper and the differences."
+    license: "all rights reserved; included for reference, not covered by the Apache-2.0 license of the code"
+    author_endorsement: "n/a"
+  - title: "Quenched intermittency"
+    authors: ["AI agents"]
+    type: "article"
+    location: >-
+      papers/quenched-intermittency/quenched-intermittency.pdf: the theorems, corollaries and propositions of Sections 3 and 4, and the other numbered results listed in the table
+    relationship: "formalizes"
+    note: "The page lean/docs/quenched-intermittency.md has the correspondence with the paper and the differences."
+    license: "all rights reserved; included for reference, not covered by the Apache-2.0 license of the code"
+    author_endorsement: "n/a"
+  - title: "The multifractal structure of a scalar in a self-similar random incompressible flow"
+    authors: ["AI agents"]
+    type: "article"
+    location: >-
+      papers/multifractal-structure/multifractal-structure.pdf: the theorems and corollaries of Section 3, and the other numbered results listed in the table
+    relationship: "formalizes"
+    note: "The page lean/docs/multifractal-structure.md has the correspondence with the paper and the differences."
+    license: "all rights reserved; included for reference, not covered by the Apache-2.0 license of the code"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/scottnarmstrong/Superdiffusion"
+    relationship: "builds-on"
+    note: "A dependency: the model and the homogenization estimates."
+  - id: "https://github.com/scottnarmstrong/CoarseGraining"
+    relationship: "builds-on"
+    note: "A dependency."
+  - id: "https://github.com/scottnarmstrong/EllipticRegularityLean"
+    relationship: "builds-on"
+    note: "A dependency: the regularity theory of elliptic equations in divergence form."
+  - id: "https://github.com/scottnarmstrong/MarkovProcess"
+    relationship: "builds-on"
+    note: "A dependency."
+  - id: "https://github.com/scottnarmstrong/SpontaneousStochasticity"
+    relationship: "builds-on"
+    note: "The part which the companion papers need is included in the folder lean/SpontaneousStochasticity."
+
+status:
+  scope: >-
+    Complete. The main paper is formalized with its entire proof, and every numbered statement of it is proved. The theorems
+    of the five companion papers are proved, and so are their other numbered results, with the exception of a few remarks,
+    one choice of constants and the open problems. The pages in lean/docs lead from each statement to its Lean counterpart
+    and describe the differences in form.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "AZCondensed.fixed_p_growth"
+      file: "lean/AZCondensed/Frozen/fixed_p_growth.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/AZC/comparator.json"
+      literature_dependencies: []
+    - declaration: "AZCondensed.increments"
+      file: "lean/AZCondensed/Frozen/increments.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/AZC/comparator.json"
+      literature_dependencies: []
+    - declaration: "AZCondensed.as_upper"
+      file: "lean/AZCondensed/Frozen/as_upper.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/AZC/comparator.json"
+      literature_dependencies: []
+    - declaration: "AnomalousScaling.fixed_p_growth"
+      file: "lean/AnomalousScaling/Frozen/fixed_p_growth.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/AS/comparator.json"
+      literature_dependencies: []
+    - declaration: "AnomalousScaling.increments"
+      file: "lean/AnomalousScaling/Frozen/increments.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "AnomalousScaling.as_upper"
+      file: "lean/AnomalousScaling/Frozen/as_upper.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/AS/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_cells_translated"
+      file: "lean/IntermittentField/Frozen/tendsto_cells_translated.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-C/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_cells_hierarchical"
+      file: "lean/IntermittentField/Frozen/tendsto_cells_hierarchical.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-C/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_cell_uniform"
+      file: "lean/IntermittentField/Frozen/tendsto_cell_uniform.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-C/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_cells_nested"
+      file: "lean/IntermittentField/Frozen/tendsto_cells_nested.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-C/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_cells_separated"
+      file: "lean/IntermittentField/Frozen/tendsto_cells_separated.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-C/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_moments_translated"
+      file: "lean/IntermittentField/Frozen/tendsto_moments_translated.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-D/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_moments_hierarchical"
+      file: "lean/IntermittentField/Frozen/tendsto_moments_hierarchical.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-D/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_moments_fusion"
+      file: "lean/IntermittentField/Frozen/tendsto_moments_fusion.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-D/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_wedge"
+      file: "lean/IntermittentField/Frozen/tendsto_wedge.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-C/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_log_sin_angle"
+      file: "lean/IntermittentField/Frozen/tendsto_log_sin_angle.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-C/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_dissipation_equipartition"
+      file: "lean/IntermittentField/Frozen/tendsto_dissipation_equipartition.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-D/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_dissipation_pair"
+      file: "lean/IntermittentField/Frozen/tendsto_dissipation_pair.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-D/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_isotropy"
+      file: "lean/IntermittentField/Frozen/tendsto_isotropy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-D/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_isotropy_sectors"
+      file: "lean/IntermittentField/Frozen/tendsto_isotropy_sectors.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-D/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_separations"
+      file: "lean/IntermittentField/Frozen/tendsto_separations.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-D/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_cellAvg_L2"
+      file: "lean/IntermittentField/Frozen/tendsto_cellAvg_L2.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-D/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.variance_cellAvg_le"
+      file: "lean/IntermittentField/Frozen/variance_cellAvg_le.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-D/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.secondVariation_rate"
+      file: "lean/IntermittentField/Frozen/secondVariation_rate.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-F/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_secondVariation"
+      file: "lean/IntermittentField/Frozen/tendsto_secondVariation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-F/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_composition_signedDerivative"
+      file: "lean/IntermittentField/Frozen/tendsto_composition_signedDerivative.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-F/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.coefficient_difference"
+      file: "lean/IntermittentField/Frozen/coefficient_difference.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-F/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.markedMoment_witness"
+      file: "lean/IntermittentField/Frozen/markedMoment_witness.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-F/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.exists_markedMoment_ne"
+      file: "lean/IntermittentField/Frozen/exists_markedMoment_ne.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-F/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_markedMoment_gradMatrix"
+      file: "lean/IntermittentField/Frozen/tendsto_markedMoment_gradMatrix.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-F/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_markedMoment_composition"
+      file: "lean/IntermittentField/Frozen/tendsto_markedMoment_composition.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-F/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.block_decomposition"
+      file: "lean/IntermittentField/Frozen/block_decomposition.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "IntermittentField.block_mean_startup"
+      file: "lean/IntermittentField/Frozen/block_mean_startup.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "IntermittentField.designAverage_one_block"
+      file: "lean/IntermittentField/Frozen/designAverage_one_block.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_designLaw"
+      file: "lean/IntermittentField/Frozen/tendsto_designLaw.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_designPairLaw"
+      file: "lean/IntermittentField/Frozen/tendsto_designPairLaw.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LagrangianIntermittency.lagStructureFn_two_comparable"
+      file: "lean/LagrangianIntermittency/Frozen/lagStructureFn_two_comparable.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LagrangianIntermittency.lagStructureFn_moments"
+      file: "lean/LagrangianIntermittency/Frozen/lagStructureFn_moments.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LagrangianIntermittency.lagStructureFn_molecular"
+      file: "lean/LagrangianIntermittency/Frozen/lagStructureFn_molecular.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/LAG-AE/comparator.json"
+      literature_dependencies: []
+    - declaration: "LagrangianIntermittency.lagMaxStructureFn_fixed_upper"
+      file: "lean/LagrangianIntermittency/Frozen/lagMaxStructureFn_fixed_upper.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LagrangianIntermittency.lagStructureFn_axis_lower_v2"
+      file: "lean/LagrangianIntermittency/Frozen/lagStructureFn_axis_lower_v2.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LagrangianIntermittency.lagMaxStructureFn_quenched_limsup"
+      file: "lean/LagrangianIntermittency/Frozen/lagMaxStructureFn_quenched_limsup.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LagrangianIntermittency.lagStructureFn_two_near_two"
+      file: "lean/LagrangianIntermittency/Frozen/lagStructureFn_two_near_two.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/LAG-AE/comparator.json"
+      literature_dependencies: []
+    - declaration: "LagrangianIntermittency.log_structureFn_ess"
+      file: "lean/LagrangianIntermittency/Frozen/log_structureFn_ess.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/LAG-AE/comparator.json"
+      literature_dependencies: []
+    - declaration: "LagrangianIntermittency.tendsto_ess_ratio"
+      file: "lean/LagrangianIntermittency/Frozen/tendsto_ess_ratio.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/LAG-AE/comparator.json"
+      literature_dependencies: []
+    - declaration: "LagrangianIntermittency.lagFlatness_log"
+      file: "lean/LagrangianIntermittency/Frozen/lagFlatness_log.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LagrangianIntermittency.log_dissipation_moment_sub_le"
+      file: "lean/LagrangianIntermittency/Frozen/log_dissipation_moment_sub_le.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/LAG-AE/comparator.json"
+      literature_dependencies: []
+    - declaration: "LagrangianIntermittency.wings_fixed_gradient"
+      file: "lean/LagrangianIntermittency/Frozen/wings_fixed_gradient.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LagrangianIntermittency.wings_joint_gradient"
+      file: "lean/LagrangianIntermittency/Frozen/wings_joint_gradient.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LagrangianIntermittency.wings_fixed_dissipation"
+      file: "lean/LagrangianIntermittency/Frozen/wings_fixed_dissipation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LagrangianIntermittency.wings_joint_dissipation"
+      file: "lean/LagrangianIntermittency/Frozen/wings_joint_dissipation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LagrangianIntermittency.wings_fixed_pathIncrement_v2"
+      file: "lean/LagrangianIntermittency/Frozen/wings_fixed_pathIncrement_v2.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LagrangianIntermittency.wings_joint_pathIncrement_v2"
+      file: "lean/LagrangianIntermittency/Frozen/wings_joint_pathIncrement_v2.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LagrangianIntermittency.wings_fixed_pathMaxIncrement_v2"
+      file: "lean/LagrangianIntermittency/Frozen/wings_fixed_pathMaxIncrement_v2.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LagrangianIntermittency.wings_joint_pathMaxIncrement_v2"
+      file: "lean/LagrangianIntermittency/Frozen/wings_joint_pathMaxIncrement_v2.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LagrangianIntermittency.wings_fixed_pathDissipation_v2"
+      file: "lean/LagrangianIntermittency/Frozen/wings_fixed_pathDissipation_v2.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LagrangianIntermittency.wings_joint_pathDissipation_v2"
+      file: "lean/LagrangianIntermittency/Frozen/wings_joint_pathDissipation_v2.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LagrangianIntermittency.tendsto_share_intense"
+      file: "lean/LagrangianIntermittency/Frozen/tendsto_share_intense.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/LAG-AE/comparator.json"
+      literature_dependencies: []
+    - declaration: "LagrangianIntermittency.pointwiseGradMoment_peclet"
+      file: "lean/LagrangianIntermittency/Frozen/pointwiseGradMoment_peclet.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/LAG-AE/comparator.json"
+      literature_dependencies: []
+    - declaration: "LagrangianIntermittency.quenchedExponent_floor"
+      file: "lean/LagrangianIntermittency/Frozen/quenchedExponent_floor.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/LAG-AE/comparator.json"
+      literature_dependencies: []
+    - declaration: "LagrangianIntermittency.quenchedExponent_range"
+      file: "lean/LagrangianIntermittency/Frozen/quenchedExponent_range.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/LAG-AE/comparator.json"
+      literature_dependencies: []
+    - declaration: "LagrangianIntermittency.tendsto_law_path"
+      file: "lean/LagrangianIntermittency/Frozen/tendsto_law_path.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/LAG-L/comparator.json"
+      literature_dependencies: []
+    - declaration: "LagrangianIntermittency.tendsto_law_mixture"
+      file: "lean/LagrangianIntermittency/Frozen/tendsto_law_mixture.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/LAG-L/comparator.json"
+      literature_dependencies: []
+    - declaration: "LagrangianIntermittency.tendsto_lagMoments"
+      file: "lean/LagrangianIntermittency/Frozen/tendsto_lagMoments.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LagrangianIntermittency.tendsto_lagStructureFn_normalized"
+      file: "lean/LagrangianIntermittency/Frozen/tendsto_lagStructureFn_normalized.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "LagrangianIntermittency.tendsto_refined_similarity_law"
+      file: "lean/LagrangianIntermittency/Frozen/tendsto_refined_similarity_law.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/LAG-L/comparator.json"
+      literature_dependencies: []
+    - declaration: "LagrangianIntermittency.tendsto_increments_tree"
+      file: "lean/LagrangianIntermittency/Frozen/tendsto_increments_tree.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/LAG-L/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.exists_tendstoInL2_eulerProduct_jacobian_compNoise"
+      file: "lean/MatrixChaos/Frozen/exists_tendstoInL2_eulerProduct_jacobian_compNoise.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-COMP/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.integral_frobNorm_compE_sub_le"
+      file: "lean/MatrixChaos/Frozen/integral_frobNorm_compE_sub_le.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-COMP/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.isTreeData_of_doubleLimitHyp"
+      file: "lean/MatrixChaos/Frozen/isTreeData_of_doubleLimitHyp.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-COMP/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.tendsto_integral_compE_tree"
+      file: "lean/MatrixChaos/Frozen/tendsto_integral_compE_tree.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-COMP/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.tendsto_integral_cellAverage_compE_tree"
+      file: "lean/MatrixChaos/Frozen/tendsto_integral_cellAverage_compE_tree.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-COMP/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.isTreeData_of_crossDoubleLimitHyp"
+      file: "lean/MatrixChaos/Frozen/isTreeData_of_crossDoubleLimitHyp.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-COMP/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.tendsto_integral_compE_tree_cross"
+      file: "lean/MatrixChaos/Frozen/tendsto_integral_compE_tree_cross.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-COMP/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.tendsto_integral_cellAverage_compE_tree_cross"
+      file: "lean/MatrixChaos/Frozen/tendsto_integral_cellAverage_compE_tree_cross.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-COMP/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.tendsto_sepM"
+      file: "lean/MatrixChaos/Frozen/tendsto_sepM.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-SEP-A/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.exists_isSepChaosLimit"
+      file: "lean/MatrixChaos/Frozen/exists_isSepChaosLimit.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-SEP-A/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.ae_eq_of_isSepChaosLimit"
+      file: "lean/MatrixChaos/Frozen/ae_eq_of_isSepChaosLimit.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-SEP-A/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.tendsto_integral_frobNorm_sepM_sq_atTop"
+      file: "lean/MatrixChaos/Frozen/tendsto_integral_frobNorm_sepM_sq_atTop.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-SEP-A/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.ae_iSup_matPairing_eq_top_of_isSepChaosLimit"
+      file: "lean/MatrixChaos/Frozen/ae_iSup_matPairing_eq_top_of_isSepChaosLimit.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-SEP-A/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.ae_exists_matPairing_ne_zero_of_isSepChaosLimit"
+      file: "lean/MatrixChaos/Frozen/ae_exists_matPairing_ne_zero_of_isSepChaosLimit.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-SEP-A/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.martingale_energyM"
+      file: "lean/MatrixChaos/Frozen/martingale_energyM.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-SEP-A/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.exists_isBrownianReal_energyDensity"
+      file: "lean/MatrixChaos/Frozen/exists_isBrownianReal_energyDensity.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-SEP-A/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.energy_pair_bounds"
+      file: "lean/MatrixChaos/Frozen/energy_pair_bounds.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-SEP-A/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.exists_isEnergyLimit"
+      file: "lean/MatrixChaos/Frozen/exists_isEnergyLimit.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-SEP-B/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.ae_eq_of_isEnergyLimit"
+      file: "lean/MatrixChaos/Frozen/ae_eq_of_isEnergyLimit.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-SEP-A/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.tendstoInL2_energyM_iff"
+      file: "lean/MatrixChaos/Frozen/tendstoInL2_energyM_iff.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-SEP-A/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.tendsto_energyM_energyLimit"
+      file: "lean/MatrixChaos/Frozen/tendsto_energyM_energyLimit.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-SEP-A/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.ae_mutuallySingular_energyLimit"
+      file: "lean/MatrixChaos/Frozen/ae_mutuallySingular_energyLimit.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-SEP-A/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.ae_energyLimit_eq_zero"
+      file: "lean/MatrixChaos/Frozen/ae_energyLimit_eq_zero.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-SEP-A/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.ae_rank_energyLimit_eq_one"
+      file: "lean/MatrixChaos/Frozen/ae_rank_energyLimit_eq_one.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-SEP-A/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.noiseConst_pos"
+      file: "lean/MatrixChaos/Frozen/noiseConst_pos.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-SEP-B/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.tendsto_integral_mul_sepM_stable"
+      file: "lean/MatrixChaos/Frozen/tendsto_integral_mul_sepM_stable.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-SEP-B/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.not_isTightMeasureSet_sepM"
+      file: "lean/MatrixChaos/Frozen/not_isTightMeasureSet_sepM.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-SEP-B/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.tendstoInMeasure_sepM"
+      file: "lean/MatrixChaos/Frozen/tendstoInMeasure_sepM.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-SEP-B/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.tendsto_integral_sepChaos_tree"
+      file: "lean/MatrixChaos/Frozen/tendsto_integral_sepChaos_tree.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-SEP-B/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.isExactDimensional_energyLimit"
+      file: "lean/MatrixChaos/Frozen/isExactDimensional_energyLimit.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "MatrixChaos.traceSpectrum_energyLimit"
+      file: "lean/MatrixChaos/Frozen/traceSpectrum_energyLimit.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "MatrixChaos.directionSpectrum_energyLimit"
+      file: "lean/MatrixChaos/Frozen/directionSpectrum_energyLimit.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "MatrixChaos.variance_sepChaos_lower_bound"
+      file: "lean/MatrixChaos/Frozen/variance_sepChaos_lower_bound.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-DIV/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.exists_not_identDistrib_sepChaos_compChaos"
+      file: "lean/MatrixChaos/Frozen/exists_not_identDistrib_sepChaos_compChaos.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-DIV/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.variance_triadic_lower_bound"
+      file: "lean/MatrixChaos/Frozen/variance_triadic_lower_bound.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-DIV/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.exists_not_identDistrib_triadic_compChaos"
+      file: "lean/MatrixChaos/Frozen/exists_not_identDistrib_triadic_compChaos.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-DIV/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.variance_sepChaos_lower_bound_of_radius"
+      file: "lean/MatrixChaos/Frozen/variance_sepChaos_lower_bound_of_radius.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-DIV/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.exists_not_identDistrib_sepChaos_compChaos_of_radius"
+      file: "lean/MatrixChaos/Frozen/exists_not_identDistrib_sepChaos_compChaos_of_radius.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-DIV/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.variance_triadic_lower_bound_of_radius"
+      file: "lean/MatrixChaos/Frozen/variance_triadic_lower_bound_of_radius.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-DIV/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.exists_not_identDistrib_triadic_compChaos_of_radius"
+      file: "lean/MatrixChaos/Frozen/exists_not_identDistrib_triadic_compChaos_of_radius.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-DIV/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.integral_matPairing_skew_sq_pos"
+      file: "lean/MatrixChaos/Frozen/integral_matPairing_skew_sq_pos.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-SYM/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.exists_measure_matPairing_skew_compLimit_ne_zero_pos"
+      file: "lean/MatrixChaos/Frozen/exists_measure_matPairing_skew_compLimit_ne_zero_pos.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-SYM/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.matPairing_smul_skew_eq_zero"
+      file: "lean/MatrixChaos/Frozen/matPairing_smul_skew_eq_zero.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-SYM/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.exists_not_identDistrib_matPairing_of_symm"
+      file: "lean/MatrixChaos/Frozen/exists_not_identDistrib_matPairing_of_symm.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-SYM/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.exists_not_identDistrib_matPairing_of_symPosRadon"
+      file: "lean/MatrixChaos/Frozen/exists_not_identDistrib_matPairing_of_symPosRadon.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-SYM/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.exists_not_identDistrib_compLimit_of_symm"
+      file: "lean/MatrixChaos/Frozen/exists_not_identDistrib_compLimit_of_symm.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-SYM/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.exists_not_identDistrib_compLimit_of_symPosRadon"
+      file: "lean/MatrixChaos/Frozen/exists_not_identDistrib_compLimit_of_symPosRadon.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-SYM/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.energyLimit_ball_moment_bounds"
+      file: "lean/MatrixChaos/Frozen/energyLimit_ball_moment_bounds.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-SYM/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.lintegral_energyLimit_ball_sq_eq_top"
+      file: "lean/MatrixChaos/Frozen/lintegral_energyLimit_ball_sq_eq_top.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/MatrixChaosChallenges/MC-SYM/comparator.json"
+      literature_dependencies: []
+    - declaration: "MatrixChaos.lintegral_trace_energyLimit_sq_ne_crv"
+      file: "lean/MatrixChaos/Frozen/lintegral_trace_energyLimit_sq_ne_crv.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "MatrixChaos.not_identDistrib_crv_energyLimit"
+      file: "lean/MatrixChaos/Frozen/not_identDistrib_crv_energyLimit.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "IntermittentField.existsUnique_tendsto_sigmaBar"
+      file: "lean/IntermittentField/Frozen/existsUnique_tendsto_sigmaBar.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-AB/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.existsUnique_isInviscidLimit"
+      file: "lean/IntermittentField/Frozen/existsUnique_isInviscidLimit.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-D/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.inviscidSolution_eq"
+      file: "lean/IntermittentField/Frozen/inviscidSolution_eq.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-AB/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.inviscid_selection"
+      file: "lean/IntermittentField/Frozen/inviscid_selection.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-AB/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_cubeMatrix_inviscidCellMatrix"
+      file: "lean/IntermittentField/Frozen/tendsto_cubeMatrix_inviscidCellMatrix.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-AB/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.integral_inviscidCellMatrix"
+      file: "lean/IntermittentField/Frozen/integral_inviscidCellMatrix.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-AB/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.inviscidSolution_scaling"
+      file: "lean/IntermittentField/Frozen/inviscidSolution_scaling.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-AB/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.signedGradient_rate"
+      file: "lean/IntermittentField/Frozen/signedGradient_rate.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-AB/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.signedGradient_curl_free"
+      file: "lean/IntermittentField/Frozen/signedGradient_curl_free.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-AB/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.integral_sobolevPairing_signedGradient"
+      file: "lean/IntermittentField/Frozen/integral_sobolevPairing_signedGradient.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-AB/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.inviscidSolution_sobolev"
+      file: "lean/IntermittentField/Frozen/inviscidSolution_sobolev.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-AB/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.sobolevNegNorm_signedGradient_eq_top"
+      file: "lean/IntermittentField/Frozen/sobolevNegNorm_signedGradient_eq_top.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-AB/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.exists_isEnergyMeasure"
+      file: "lean/IntermittentField/Frozen/exists_isEnergyMeasure.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-D/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.isEnergyMeasure_ae_eq"
+      file: "lean/IntermittentField/Frozen/isEnergyMeasure_ae_eq.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-AB/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.isEnergyMeasure_properties"
+      file: "lean/IntermittentField/Frozen/isEnergyMeasure_properties.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-AB/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.energyMeasure_duchonRobert"
+      file: "lean/IntermittentField/Frozen/energyMeasure_duchonRobert.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-AB/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.log_inviscidStructureFn_sub_le"
+      file: "lean/IntermittentField/Frozen/log_inviscidStructureFn_sub_le.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-AB/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.inviscidStructureFn_joining"
+      file: "lean/IntermittentField/Frozen/inviscidStructureFn_joining.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-AB/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.exists_inviscidExponent"
+      file: "lean/IntermittentField/Frozen/exists_inviscidExponent.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-AB/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.inviscidStructureFn_two"
+      file: "lean/IntermittentField/Frozen/inviscidStructureFn_two.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-AB/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.dissipationMoment_exponent"
+      file: "lean/IntermittentField/Frozen/dissipationMoment_exponent.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-AB/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.quenched_exponents"
+      file: "lean/IntermittentField/Frozen/quenched_exponents.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-AB/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.dimension_energyMeasure"
+      file: "lean/IntermittentField/Frozen/dimension_energyMeasure.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/IF-AB/comparator.json"
+      literature_dependencies: []
+    - declaration: "IntermittentField.inviscidIncrements"
+      file: "lean/IntermittentField/Frozen/inviscidIncrements.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_cells_translated_inviscid"
+      file: "lean/IntermittentField/Frozen/tendsto_cells_translated_inviscid.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_cells_hierarchical_inviscid"
+      file: "lean/IntermittentField/Frozen/tendsto_cells_hierarchical_inviscid.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_cell_uniform_inviscid"
+      file: "lean/IntermittentField/Frozen/tendsto_cell_uniform_inviscid.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_cells_nested_inviscid"
+      file: "lean/IntermittentField/Frozen/tendsto_cells_nested_inviscid.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_cells_separated_inviscid"
+      file: "lean/IntermittentField/Frozen/tendsto_cells_separated_inviscid.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_moments_translated_inviscid"
+      file: "lean/IntermittentField/Frozen/tendsto_moments_translated_inviscid.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_moments_hierarchical_inviscid"
+      file: "lean/IntermittentField/Frozen/tendsto_moments_hierarchical_inviscid.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_moments_fusion_inviscid"
+      file: "lean/IntermittentField/Frozen/tendsto_moments_fusion_inviscid.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_wedge_inviscid"
+      file: "lean/IntermittentField/Frozen/tendsto_wedge_inviscid.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_log_sin_angle_inviscid"
+      file: "lean/IntermittentField/Frozen/tendsto_log_sin_angle_inviscid.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_dissipation_equipartition_inviscid"
+      file: "lean/IntermittentField/Frozen/tendsto_dissipation_equipartition_inviscid.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_dissipation_pair_inviscid"
+      file: "lean/IntermittentField/Frozen/tendsto_dissipation_pair_inviscid.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_isotropy_inviscid"
+      file: "lean/IntermittentField/Frozen/tendsto_isotropy_inviscid.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_isotropy_sectors_inviscid"
+      file: "lean/IntermittentField/Frozen/tendsto_isotropy_sectors_inviscid.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_separations_inviscid"
+      file: "lean/IntermittentField/Frozen/tendsto_separations_inviscid.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "IntermittentField.tendsto_cellAvg_L2_inviscid"
+      file: "lean/IntermittentField/Frozen/tendsto_cellAvg_L2_inviscid.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "IntermittentField.variance_cellAvg_le_inviscid"
+      file: "lean/IntermittentField/Frozen/variance_cellAvg_le_inviscid.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "QuenchedIntermittency.lower_bound_interior"
+      file: "lean/QuenchedIntermittency/Frozen/lower_bound_interior.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "QuenchedIntermittency.lower_bound_ninth"
+      file: "lean/QuenchedIntermittency/Frozen/lower_bound_ninth.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "QuenchedIntermittency.inviscidExponents_wellDefined"
+      file: "lean/QuenchedIntermittency/Frozen/inviscidExponents_wellDefined.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "QuenchedIntermittency.exponents_one_realization"
+      file: "lean/QuenchedIntermittency/Frozen/exponents_one_realization.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "QuenchedIntermittency.centralNinthLimit_wellDefined"
+      file: "lean/QuenchedIntermittency/Frozen/centralNinthLimit_wellDefined.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "QuenchedIntermittency.no_flat_zones_and_centralNinthLimit_v2"
+      file: "lean/QuenchedIntermittency/Frozen/no_flat_zones_and_centralNinthLimit_v2.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "QuenchedIntermittency.no_flat_zones"
+      file: "lean/QuenchedIntermittency/Frozen/no_flat_zones.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/QI/comparator.json"
+      literature_dependencies: []
+    - declaration: "QuenchedIntermittency.centralNinthLimit_not_mem"
+      file: "lean/QuenchedIntermittency/Frozen/centralNinthLimit_not_mem.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/QI/comparator.json"
+      literature_dependencies: []
+    - declaration: "QuenchedIntermittency.every_slope_v2"
+      file: "lean/QuenchedIntermittency/Frozen/every_slope_v2.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "QuenchedIntermittency.separation"
+      file: "lean/QuenchedIntermittency/Frozen/separation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/QuenchedIntermittencyChallenges/QI/comparator.json"
+      literature_dependencies: []
+    - declaration: "QuenchedIntermittency.bounded_shells_rate"
+      file: "lean/QuenchedIntermittency/Frozen/bounded_shells_rate.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "QuenchedIntermittency.no_separation_bounded_shells"
+      file: "lean/QuenchedIntermittency/Frozen/no_separation_bounded_shells.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "QuenchedIntermittency.quenched_increments_upper_rates_roughest_cells"
+      file: "lean/QuenchedIntermittency/Frozen/quenched_increments_upper_rates_roughest_cells.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "QuenchedIntermittency.localDim_energyMeasure"
+      file: "lean/QuenchedIntermittency/Frozen/localDim_energyMeasure.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "QuenchedIntermittency.order_of_separation"
+      file: "lean/QuenchedIntermittency/Frozen/order_of_separation.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "QuenchedIntermittency.terminal_order"
+      file: "lean/QuenchedIntermittency/Frozen/terminal_order.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "QuenchedIntermittency.laplacian_shells"
+      file: "lean/QuenchedIntermittency/Frozen/laplacian_shells.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "QuenchedIntermittency.divForm_shells_and_positive_covariance"
+      file: "lean/QuenchedIntermittency/Frozen/divForm_shells_and_positive_covariance.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "QuenchedIntermittency.spatialAvg_second_moment_le"
+      file: "lean/QuenchedIntermittency/Frozen/spatialAvg_second_moment_le.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "ScalarMultifractal.dim_lower"
+      file: "lean/ScalarMultifractal/Frozen/dim_lower.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "ScalarMultifractal.dim_upper"
+      file: "lean/ScalarMultifractal/Frozen/dim_upper.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "ScalarMultifractal.dim_twoSided"
+      file: "lean/ScalarMultifractal/Frozen/dim_twoSided.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "ScalarMultifractal.moments_order_one"
+      file: "lean/ScalarMultifractal/Frozen/moments_order_one.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "ScalarMultifractal.pressure_fixed_intensity"
+      file: "lean/ScalarMultifractal/Frozen/pressure_fixed_intensity.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "ScalarMultifractal.levels_supergradient"
+      file: "lean/ScalarMultifractal/Frozen/levels_supergradient.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "ScalarMultifractal.levels_quadratic_band"
+      file: "lean/ScalarMultifractal/Frozen/levels_quadratic_band.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "ScalarMultifractal.pointwise_meanSquare_exponents"
+      file: "lean/ScalarMultifractal/Frozen/pointwise_meanSquare_exponents.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "ScalarMultifractal.holder_spectrum"
+      file: "lean/ScalarMultifractal/Frozen/holder_spectrum.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "ScalarMultifractal.thin_levels_parabola"
+      file: "lean/ScalarMultifractal/Frozen/thin_levels_parabola.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "ScalarMultifractal.thin_envelope"
+      file: "lean/ScalarMultifractal/Frozen/thin_envelope.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "ScalarMultifractal.thin_negative_orders"
+      file: "lean/ScalarMultifractal/Frozen/thin_negative_orders.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "ScalarMultifractal.thin_rates"
+      file: "lean/ScalarMultifractal/Frozen/thin_rates.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "ScalarMultifractal.typical_points"
+      file: "lean/ScalarMultifractal/Frozen/typical_points.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "ScalarMultifractal.dimension_constancy"
+      file: "lean/ScalarMultifractal/Frozen/dimension_constancy.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "ScalarMultifractal.pressure_curvature"
+      file: "lean/ScalarMultifractal/Frozen/pressure_curvature.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "ScalarMultifractal.increments_every_direction"
+      file: "lean/ScalarMultifractal/Frozen/increments_every_direction.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "ScalarMultifractal.increments_every_direction_of_AN"
+      file: "lean/ScalarMultifractal/Frozen/increments_every_direction_of_AN.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "ScalarMultifractal.path_exponents_fixed"
+      file: "lean/ScalarMultifractal/Frozen/path_exponents_fixed.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "ScalarMultifractal.existsUnique_forcedScalarSetting"
+      file: "lean/ScalarMultifractal/Frozen/existsUnique_forcedScalarSetting.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "ScalarMultifractal.forced_damped_scalar"
+      file: "lean/ScalarMultifractal/Frozen/forced_damped_scalar.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "ScalarMultifractal.one_local_dimension"
+      file: "lean/ScalarMultifractal/Frozen/one_local_dimension.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "ScalarMultifractal.differentiable_at_one"
+      file: "lean/ScalarMultifractal/Frozen/differentiable_at_one.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []

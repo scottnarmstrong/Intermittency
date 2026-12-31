@@ -1,0 +1,34 @@
+{
+  "challenge_module": "QuenchedIntermittencyChallenges.«LAG-AE».Challenge",
+  "solution_module": "QuenchedIntermittencyChallenges.«LAG-AE».Solution",
+  "theorem_names": [
+    "IntermittencyChallenge.exists_isShellModel",
+    "IntermittencyChallenge.ae_summable_shells",
+    "IntermittencyChallenge.solution_wellPosed",
+    "IntermittencyChallenge.existsUnique_effectiveDiffusivity",
+    "IntermittencyChallenge.existsUnique_diffusion",
+    "IntermittencyChallenge.existsUnique_continuousSolution",
+    "IntermittencyChallenge.lagStructureFn_moments_fixed_and_averaged",
+    "IntermittencyChallenge.lagStructureFn_molecular",
+    "IntermittencyChallenge.lagStructureFn_two_near_two",
+    "IntermittencyChallenge.log_structureFn_ess",
+    "IntermittencyChallenge.tendsto_ess_ratio",
+    "IntermittencyChallenge.log_dissipation_moment_sub_le",
+    "IntermittencyChallenge.wings_fixed",
+    "IntermittencyChallenge.wings_joint",
+    "IntermittencyChallenge.tendsto_share_intense",
+    "IntermittencyChallenge.pointwiseGradMoment_peclet",
+    "IntermittencyChallenge.quenchedExponent_floor",
+    "IntermittencyChallenge.quenchedExponent_range",
+    "IntermittencyChallenge.face_increment_moment",
+    "IntermittencyChallenge.refined_similarity_cell",
+    "IntermittencyChallenge.annealedExponent_floor"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

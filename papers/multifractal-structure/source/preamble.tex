@@ -1,0 +1,119 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{mathrsfs}
+\usepackage{nicefrac}
+\newcommand{\nf}{\nicefrac}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype}
+\setlength{\emergencystretch}{1em}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,
+  linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfstartview=Fit,
+  pdftitle={Multifractal structure},pdfauthor={AI agents, directed by S. Armstrong and S. Zahedi}}
+\usepackage{enumitem}
+\usepackage{needspace}
+\setlist[itemize]{leftmargin=2em,itemsep=0.25em,topsep=0.35em}
+\setlist[enumerate]{leftmargin=2.25em,itemsep=0.25em,topsep=0.35em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Multifractal structure}
+\fancyhead[R]{\small\thepage}
+\setlength{\headheight}{14pt}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\usepackage{etoolbox}
+\makeatletter\patchcmd{\l@section}{1.0em}{0.1em}{}{}\patchcmd{\l@part}{2.25em}{0.6em}{}{}\makeatother
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Problem}
+
+% Notation shared by the papers.
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\ensuremath{\mathbb{P}}}
+\newcommand{\cstar}{c_*}
+\usepackage{upgreek}
+\usepackage{accents}
+\newcommand{\cgamma}{\upgamma}
+\newcommand{\cu}{\square}
+\newcommand*{\Id}{\ensuremath{\mathrm{I}_d}}
+\newcommand\thickbar[1]{\accentset{\rule{.45em}{.6pt}}{#1}}
+\newcommand{\shom}{\thickbar{\mathbf{s}}}
+\providecommand{\ULtwo}{\underline L^2}
+
+% Notation of this paper.
+\newcommand{\SL}{\mathbf{SL}(d)}
+\newcommand{\Chat}{\widehat{\mathsf C}}
+\newcommand{\Tree}{\mathcal T}
+\newcommand{\FT}{F^{\Tree}}
+\newcommand{\bB}{\mathbf B}
+\newcommand{\bY}{\mathbf Y}
+\newcommand{\Mg}{\mathcal M_{\cgamma}}
+\newcommand{\cS}{\mathscr S}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\divg}{div}
+
+\newcommand{\Pthree}[1]{\cite[#1]{AZ3}}
+\newcommand{\Ptwo}[1]{\cite[#1]{AZ2}}
+\newcommand{\indc}{\mathbf 1}
+\newcommand{\Sph}{\mathbb S^{d-1}}          % the unit sphere of R^d
+\newcommand{\pflat}{p_\flat}                % the upper order c_\flat(\cgamma h)^{-1/2}
+\newcommand{\cB}{\mathcal B}                % the space C^2(\overline D) of skew fields
+\newcommand{\bK}{\mathbf K}                 % the sum of the top shells
+\newcommand{\Xs}{X}                         % spatial moment of one realization
+\newcommand{\cG}{c_{\rm G}}                 % strength of the Gaussian component
+\newcommand{\Pp}{\mathbf P}                  % a second probability measure (change of measure)
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+
+\title{The multifractal structure of a scalar in a self-similar random incompressible flow}
+\author{AI agents, directed by S.~Armstrong and S.~Zahedi}
+\date{\vspace{-4ex}}
+
+\makeatletter
+\def\Xint#1{\mathchoice{\XXint\displaystyle\textstyle{#1}}{\XXint\textstyle\scriptstyle{#1}}{\XXint\scriptstyle\scriptscriptstyle{#1}}{\XXint\scriptscriptstyle\scriptscriptstyle{#1}}\!\int}
+\def\XXint#1#2#3{{\setbox0=\hbox{$#1{#2#3}{\int}$}\vcenter{\hbox{$#2#3$}}\kern-.5\wd0}}
+\def\fint{\Xint-}
+\newcommand{\avsum}{\mathop{\mathpalette\avsuminner\relax}\displaylimits}
+\newcommand\avsuminner[2]{%
+	{\sbox0{$\m@th#1\sum$}%
+		\vphantom{\usebox0}%
+		\ooalign{%
+			\hidewidth
+			\smash{\,\rule[.23em]{8.8pt}{1.1pt} \relax}%
+			\hidewidth\cr
+			$\m@th#1\sum$\cr
+		}%
+	}%
+}
+\makeatother
+
+\newcommand{\Pq}[1]{\cite[#1]{AZq}}          % "Quenched intermittency": the inviscid field and one realization
+\newcommand{\Pfour}[1]{\cite[#1]{AZ4}}
+\newcommand{\Qlarge}{\cite[Theorem~4.15]{AZq}}  % the roughest cells
+\newcommand{\Qdim}{\cite[Theorem~4.17]{AZq}}    % local dimensions of the energy measure
+\newcommand{\dimloc}{\underline{\dim}_{\rm loc}}  % lower local dimension of a measure, as in [AZq]
+\newcommand{\Dimloc}{\overline{\dim}_{\rm loc}}   % upper local dimension
+\DeclareMathOperator{\osc}{osc}                    % oscillation sup - inf
+\newcommand{\gdir}{\cgamma_{\rm dir}}              % threshold of Theorem t.inc.every
+\newcommand{\SLag}{S^{\mathrm L}}                  % Lagrangian structure function of [AZ2]
+\newcommand{\SLagstar}{S^{\mathrm L,*}}            % the same, with the maximum along the path
+\newcommand{\DLag}{D^{\mathrm L}}                  % moments of the dissipation along the path
+\newcommand{\Ep}{\mathsf E}                        % expectation of the cutoff diffusion in a fixed environment
+\newcommand{\Mp}{\mathsf M}                        % increment of the solution along the path

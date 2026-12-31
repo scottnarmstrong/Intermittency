@@ -1,0 +1,94 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{nicefrac}
+\newcommand{\nf}{\nicefrac}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{microtype}
+\setlength{\emergencystretch}{1em}
+\usepackage{xcolor}
+\definecolor{paperlink}{RGB}{0,0,114}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linktoc=all,
+  linkcolor=paperlink,citecolor=paperlink,urlcolor=paperlink,pdfstartview=Fit}
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=2em,itemsep=0.25em,topsep=0.35em}
+\setlist[enumerate]{leftmargin=2.25em,itemsep=0.25em,topsep=0.35em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0pt}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Non-symmetric matrix multiplicative chaos}
+\fancyhead[R]{\small\thepage}
+\setlength{\headheight}{14pt}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\usepackage{etoolbox}
+\makeatletter\patchcmd{\l@section}{1.0em}{0.5em}{}{}\makeatother
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Notation shared by the papers.
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\ensuremath{\mathbb{P}}}
+\newcommand*{\Id}{\ensuremath{\mathrm{I}_d}}
+\DeclareMathAlphabet{\mathmybb}{U}{bbold}{m}{n}
+\newcommand{\indc}{{\mathmybb{1}}}
+\makeatletter
+\def\Xint#1{\mathchoice{\XXint\displaystyle\textstyle{#1}}{\XXint\textstyle\scriptstyle{#1}}{\XXint\scriptstyle\scriptscriptstyle{#1}}{\XXint\scriptscriptstyle\scriptscriptstyle{#1}}\!\int}
+\def\XXint#1#2#3{{\setbox0=\hbox{$#1{#2#3}{\int}$}\vcenter{\hbox{$#2#3$}}\kern-.5\wd0}}
+\def\fint{\Xint-}
+\makeatother
+% A statement whose body begins with a list: its label is set inside the first item, on an anchor of its own.
+\makeatletter
+\newcommand{\thmlabel}[1]{\leavevmode\phantomsection\begingroup\edef\@currentlabel{\thetheorem}\label{#1}\endgroup\ignorespaces}
+\makeatother
+
+% Notation of this paper.
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\renewcommand{\div}{\operatorname{div}}
+\newcommand{\F}{\mathrm{F}}                         % Frobenius norm: |M|_\F
+\newcommand{\Cs}{\mathsf{C}}                        % the covariance tensor C(sigma_S^2, sigma_Omega^2)
+\newcommand{\Chat}{\widehat{\mathsf{C}}}            % the tensor of an isotropic divergence-free field
+\newcommand{\bF}{\mathbf{F}}                        % Brownian motion on SL(d)
+\newcommand{\bG}{\mathbf{G}}                        % Brownian motion on sl(d)
+\newcommand{\bH}{\mathbf{H}}                        % left Brownian motion with covariance C and coupling beta
+\newcommand{\cT}{\mathcal{T}}                       % a finite rooted metric tree
+\newcommand{\cF}{\mathcal{F}}                       % sigma-algebras
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cM}{\mathcal{M}}                       % energy measure
+\newcommand{\cP}{\mathcal{P}}                       % energy density
+\newcommand{\cL}{\mathcal{L}}                       % generators
+\newcommand{\cN}{\mathcal{N}}                       % Gaussian laws
+\newcommand{\cD}{\mathcal{D}}                       % distributions
+\newcommand{\mfp}{\mathfrak{p}}                     % symmetric trace-free matrices
+\newcommand{\so}{\mathfrak{so}(d)}                  % skew-symmetric matrices
+\newcommand{\sld}{\mathfrak{sl}(d)}                 % trace-free matrices
+\newcommand{\SL}{\mathrm{SL}(d)}
+\newcommand{\Od}{\mathrm{O}(d)}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\Sph}{\mathbb{S}^{d-1}}
+\newcommand{\comp}{\mathrm{comp}}                   % composition chaos
+\newcommand{\sep}{\mathrm{sep}}                     % separable chaos
+\newcommand{\Xd}{X^{\mathrm{disc}}}                % the independent fields of the triadic product
+\newcommand{\eqlaw}{\overset{\mathrm{law}}{=}}
+\newcommand{\dimloc}{\underline{\dim}_{\rm loc}}       % lower local dimension
+\newcommand{\Dimloc}{\overline{\dim}_{\rm loc}}        % upper local dimension
+
+\title{Non-symmetric matrix multiplicative chaos and isotropic stochastic flows}
+\author{AI agents, directed by S.~Armstrong and S.~Zahedi}
+\date{\vspace{-4ex}}

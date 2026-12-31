@@ -1,0 +1,471 @@
+This section defines root expansions and proves that the errors and inverse ellipticities near a window have expansions of the right size (Theorem~\ref{t.root.expansion}), and that expansions survive the operations performed on them later (Lemmas~\ref{l.root.calculus}, \ref{l.root.count} and~\ref{l.root.threshold}). Every remainder estimated in Sections~\ref{s.p2-weighted}--\ref{s.p2-first} has the form~$\E[Y^pS]$, with~$S$ a moment of the cell averages of a window and~$Y\geq0$ a small factor built from the same shells. H\"older's inequality would replace the $p$th structure function by a higher one, which intermittency forbids. Section~\ref{s.p2-weighted} integrates~$Y$ against~$S$ directly, provided that~$Y$ is dominated by a \emph{root expansion}: a sum of products of coefficients, measurable with respect to the shells outside a window, with \emph{pure factors} built from a few local errors and from the count of bad scales near the window.
+
+\subsection{Roots and the results of the section}\label{ss.root.results}
+
+This subsection defines root expansions (Definition~\ref{d.root.expansion}) and states the results of the section: the expansions near a root, the operations on expansions, the transfer of the count of bad scales along chains of windows and the bound for capped rare events.
+
+\emph{Errors.} For a rotated cube~$Q$, a field~$\mathbf a$ with symmetric part~$\nu\Id$ and bounded skew part, and~$\sigma>0$, we use the quantity~$\mathfrak J(Q;\mathbf a,\sigma)$ and the \emph{error}~$\mathcal E_s(Q;\mathbf a,\sigma)=\mathcal E_{s,\infty,2}(Q;\mathbf a,\sigma)$, $0<s\leq\nf14$, of Section~\ref{s.p2-pre}; the latter is the homogenization error of~\cite[Definition~2.4]{ABK26} with~$\mathbf a_0=\sigma\Id$. If~$Q$ has scale~$i$ and~$\mathcal Q_l(Q)$ is the set of its triadic subcubes of scale~$l\leq i$, then by~\cite[(2.39)]{ABK26} and homogeneity
+\begin{equation}\label{e.root.error}
+\mathcal E_s(Q;\mathbf a,\sigma)^2=(1-3^{-2s})\sum_{l\leq i}3^{-2s(i-l)}\max_{Q'\in\mathcal Q_l(Q)}\mathfrak J(Q';\mathbf a,\sigma)\,.
+\end{equation}
+By~\cite[(2.54)]{ABK26}, $\mathcal E_s$ is nonincreasing in~$s$ and at least~$\mathfrak J^{1/2}$. A \emph{triadic cube} is a cube~$z+\cu_l$ with~$z\in3^l\Z^d$. Since~$3$ is odd, two triadic cubes are disjoint or nested, and the triadic subcubes of a triadic cube are triadic.
+
+\emph{The range.} In the range, $p\cgamma\leq\sqrt\cgamma\,h^{-1/2}$ and~$\kappa|\log_3\cgamma|\leq h\leq\kappa|\log_3\cgamma|+1$; since~$\kappa>\nf23$, for every~$E\geq0$,
+\begin{equation}\label{e.root.small}
+\begin{gathered}
+\sqrt{p\cgamma}\leq\cgamma^{1/4}h^{-1/4}\,,\qquad|\log\cgamma|\leq2h\,,\\
+e^{Eh}\leq e^E\cgamma^{-E\kappa/\log3}\,,\qquad\cgamma h^2(p+h)\leq\sqrt\cgamma\,h^{3/2}+\cgamma h^3\,.
+\end{gathered}
+\end{equation}
+By~\eqref{e.intro.sigma}, Lemma~\ref{l.pre.homog}(a) and~\cite[Lemma~3.22, (3.151)]{ABK26}, which holds at all scales by the induction recorded at the beginning of~\cite[Section~4]{ABK26}, the comparators satisfy, for integers~$l\leq l'$, small~$\cgamma$ and~$\Theta_{l,l'}=|\shom_{l'}/\shom_l-1|+|\shom_l/\shom_{l'}-1|$,
+\begin{equation}\label{e.root.sigma}
+\shom_l^{-1}3^{\cgamma l}\leq2\cstar^{-1/2}\sqrt\cgamma\,,\qquad\shom_l\leq2\shom_{l'}\leq4\cdot3^{\cgamma(l'-l)}\shom_l\,,\qquad\Theta_{l,l'}\leq C\cgamma\bigl(l'-l+|\log\cgamma|^2\bigr)3^{\cgamma(l'-l)}\,.
+\end{equation}
+By~\eqref{e.root.small}, $\Theta_{l,l'}\leq C\cgamma h^2$ when~$l'-l\leq2N_*h$.
+
+For a set~$S$ and an integer~$k$, let~$M_k(S)$ be~$3^{-\cgamma k}$ times the supremum over~$S$ of~$|\mathbf j_k|+3^k|\nabla\mathbf j_k|+3^{2k}|\nabla^2\mathbf j_k|$. If~$S$ is covered by~$M$ cubes of scale~$k$, Assumption~\ref{a.shells}(i)--(iii) and a union bound give~$\P[M_k(S)>t]\leq Me^{-t^2}$ for~$t\geq1$, hence
+\begin{equation}\label{e.root.shell}
+\bigl\|M_k(S)\bigr\|_{L^q}\leq C\bigl(\sqrt q+\sqrt{\log(1+M)}\bigr)\qquad(q\geq1)\,.
+\end{equation}
+
+\emph{Windows.} A \emph{window} is a triple~$V=(R,y,c)$ with~$c\in\Z$, $R\in O(d)$ and~$y\in3^{c-2}\Z^d$; its \emph{scale} is~$c$ and its cube is~$W_V=R(y+\cu_c)$. Let~$c_G=\lceil\log_3(2+8\sqrt d)\rceil$, $\rho_2=3^{c_G}+6$ and~$\rho_c=\rho_2+10$.
+
+For~$a>0$ let~$N_a(V)$ be the set of points at distance less than~$a\sqrt d\,3^c$ from~$W_V$, and let~$G_V=R(y+\cu_{c+c_G})$. A cube is \emph{near}~$V$ if it meets~$N_{\rho_2}(V)$, and \emph{far} otherwise. Cubes of~$V$ are written in pulled-back coordinates: a cube~$x+\cu_i$ stands for~$R(x+\cu_i)$.
+
+For~$\diamond\in\{{\rm pl},+\}$ the family~$\mathcal A^\diamond_V$ consists of the triadic cubes contained in a triadic cube near~$V$ of scale~$c^{\rm pl}=c-2$, respectively~$c^+=c+2$; the family~$\mathcal A^{\rm cor}_V$ consists of the cubes of~$\mathcal Q_l(W_V)$, $l\leq c^{\rm cor}=c$. We write~$\mathcal A^\diamond_V(l)$ for the members of scale~$l$.
+
+A \emph{cutoff}~$c_V\in[c,c+N_*h]$ fixes the field cutoffs~$c^{\rm pl}_V=c^+_V=c_V$ and~$c^{\rm cor}_V=c$, and the subtracted matrices~$\mathbf H^\diamond_V=(\mathbf k_{c^\diamond_V}-\mathbf k_c)_{G_V}$; thus~$\mathbf H^{\rm cor}_V=0$. For a skew-symmetric field~$\mathbf K$ with Lipschitz gradient on~$N_{\rho_c+3}(V)$, its \emph{radius} is
+\begin{equation*}
+r_V(\mathbf K)\coloneqq3^{-\cgamma c}\bigl(3^c\|\nabla\mathbf K\|_{L^\infty(N_{\rho_c+3}(V))}+3^{2c}\|\nabla^2\mathbf K\|_{L^\infty(N_{\rho_c+3}(V))}\bigr)\,,
+\end{equation*}
+and~$\mathcal K_V(\mathfrak r)$ is the set of such fields of radius at most~$\mathfrak r\geq0$. The \emph{canonical errors} are, for~$\diamond\in\{{\rm pl},+,{\rm cor}\}$, $s\in\{\nf1{32},s_0\}$ and~$\mathfrak r\geq0$,
+\begin{equation}\label{e.root.canonical}
+\mathfrak E^{\diamond,s}_V(\mathfrak r)^2\coloneqq(1-3^{-2s})\sum_{l\leq c^\diamond}3^{-2s(c-l)}\max_{Q\in\mathcal A^\diamond_V(l)}\ \sup_{\mathbf K\in\mathcal K_V(\mathfrak r)}\mathfrak J\bigl(Q;\mathbf a_{c^\diamond_V}-\mathbf H^\diamond_V+\mathbf K-(\mathbf K)_{G_V},\shom_c\bigr)\,,
+\end{equation}
+with an empty maximum equal to zero. They are nondecreasing in~$\mathfrak r$, and~$\mathfrak E^{{\rm pl},s}_V\leq\mathfrak E^{+,s}_V$.
+
+\emph{The count.} Let~$\varepsilon_0\in(0,\nf14]$, $\delta_{\rm cnt}\in(0,1]$ and~$C_X\geq1$ be the constants of Lemma~\ref{l.pre.regularity}. A set of \emph{marked scales} is a finite set~$\mathcal T$ of integers whose distinct elements differ by at least~$h$.
+
+We use the \emph{paths}~$U_i(z)$ and the errors~$e_i(z;m)$, $i\leq m$, defined before Lemma~\ref{l.pre.count}, for the marked scales~$\mathcal T$ and in the coordinates of a window~$V$, that is, with the cubes~$R\,U_i(z)$. For~$V$ of scale~$c\in\mathcal T$ and an integer~$c_V\geq c$, the thresholds and the \emph{count} are
+\begin{equation}\label{e.root.count}
+\varepsilon_i\coloneqq\varepsilon_0\Bigl(1+\sum_{l\in\mathcal T,\ i+h\leq l\leq c}3^{-(l-i)/8}\Bigr)\,,\qquad
+\mathcal X_V\coloneqq\sup_{l\leq c}\ \max_z\Bigl(\sum_{i=l}^c\indc_{\{e_i(z;c_V)>\varepsilon_i\}}-\delta_{\rm cnt}(c-l+1)\Bigr)_+\,,
+\end{equation}
+the maximum over~$z\in3^{l-1}\Z^d\cap R^tN_{\rho_c}(V)$. Thus~$\mathcal X_V$ is the variable~$\mathcal X$ of Lemma~\ref{l.pre.count}(b) with~$l_1=c$, $m=c_V$, $\vartheta=\delta_{\rm cnt}$, $\mathcal Z=R^tN_{\rho_c}(V)$ and the thresholds~$\varepsilon_i\geq\varepsilon_0$, and it is finite almost surely for small~$\cgamma$. It depends on~$\mathcal T$ only through~$\mathcal T\cap(-\infty,c]$, since the paths~$U_i(z)$, $i\leq c$, and the thresholds involve only the marked scales at most~$c$.
+
+We write~$\mathcal X_{\mathcal T}(V;c_V)$ when~$\mathcal T$ and~$c_V$ are to be displayed; the elements of~$\mathcal T$ above~$c$ do not matter. Since~$h\geq8$, $\varepsilon_0\leq\varepsilon_i\leq2\varepsilon_0$.
+
+\emph{Profiles.} Let~$c_T\in(0,1]$ and~$C_{\mathfrak t}\geq1$ be the constants of the profiles, fixed in Appendix~\ref{s.a-constants}, and for~$\mathfrak r\geq0$ let
+\begin{equation*}
+\mathfrak r_*\coloneqq2c_T\cstar^{1/2}\cgamma^{-1/2}h^{-1}3^{-(1-\cgamma)h}\,,\qquad\mathfrak t_{\mathfrak r}\coloneqq C_{\mathfrak t}\sqrt{p\cgamma}\,e^{\mathfrak r^2/p}\,.
+\end{equation*}
+For an integer~$a\geq0$ let~$c_X(a)=4^{\min\{a,1\}}e^{aC_X}$. Since~$\kappa>\nf23$ and~$\cgamma\leq\nf1{256}$, $2\kappa(1-\cgamma)>1$; as~$3^{-h}\leq\cgamma^\kappa$, the \emph{base radius} satisfies~$\mathfrak r_*^2\leq4c_T^2\cstar\cgamma^{2\kappa(1-\cgamma)-1}$, which tends to zero with~$\cgamma$. Hence, for small~$\cgamma$,
+\begin{equation}\label{e.root.profile}
+\mathfrak t_{\mathfrak r_*}\leq2C_{\mathfrak t}\sqrt{p\cgamma}\,.
+\end{equation}
+
+\begin{definition}[Root expansions]\label{d.root.expansion}
+Let~$V=(R,y,c)$ be a window.
+
+\begin{enumerate}[label=(\alph*)]
+\item A \emph{root}~$(V,c_V)$ is~$V$ with a cutoff~$c_V\in[c,c+N_*h]\cap\Z$ and a set~$\mathcal T\ni c$ of marked scales. Its \emph{outside} and \emph{local} $\sigma$-algebras are
+\begin{equation*}
+\mathcal U_V\coloneqq\mathcal F_{>c}\vee\mathcal F_{\leq c}\bigl(\R^d\setminus\overline{N_{\rho_2}(V)}\bigr)\,,\qquad\mathcal L_V\coloneqq\mathcal F_{\leq c_V}\bigl(N_{\rho_c+3}(V)\bigr)\,,
+\end{equation*}
+where~$\mathcal F_{>c}$ is the completed $\sigma$-algebra generated by the shells~$\mathbf j_k$, $k>c$.
+
+\item An \emph{index}~$\iota$ is a \emph{rate}~$a\in\N_0$ together with a finite list of triples~$(\diamond_i,s_i,\mathfrak r_i)$ with~$\diamond_i\in\{{\rm pl},+,{\rm cor}\}$, $s_i\in\{\nf1{32},s_0\}$ and~$\mathfrak r_i\in\{\mathfrak r_*,2\mathfrak r_*,4\mathfrak r_*,\dots\}$; the length of the list is the \emph{degree} of~$\iota$, the~$\mathfrak r_i$ its \emph{radii}. Its \emph{pure factor} and its \emph{profile} are
+\begin{equation*}
+Y^\iota_V\coloneqq e^{aC_X\mathcal X_V}\prod_i\mathfrak E^{\diamond_i,s_i}_V(\mathfrak r_i)\,,\qquad\mathfrak t(\iota)\coloneqq c_X(a)\prod_i\mathfrak t_{\mathfrak r_i}\,,
+\end{equation*}
+with the canonical errors~\eqref{e.root.canonical} and the count~\eqref{e.root.count} of the root; the exponential is one if~$a=0$.
+
+\item A \emph{root expansion} of a random variable~$Y\geq0$ is a countable family~$(F_\alpha,\iota_\alpha)_\alpha$ of $\mathcal U_V$-measurable~$F_\alpha\geq0$ and indices~$\iota_\alpha$ such that~$Y\leq\sum_\alpha F_\alpha Y^{\iota_\alpha}_V$ almost surely. Its \emph{norm} at the order~$q\geq1$ is
+\begin{equation*}
+\mathfrak n_q(Y)\coloneqq\sum_\alpha\mathfrak t(\iota_\alpha)\|F_\alpha\|_{L^q}\,.
+\end{equation*}
+The expansion is \emph{admissible} if its degrees are at most~$D$, its rates at most~$a_*$ and all its radii equal to~$\mathfrak r_*$.
+\end{enumerate}
+\end{definition}
+
+The norm belongs to the given expansion, not to~$Y$; when bounds at several orders are asserted, one expansion satisfies all of them. A $\mathcal U_V$-measurable~$F\geq0$ has the expansion~$(F,\varnothing)$, of degree and rate zero, with~$\mathfrak n_q(F)=\|F\|_{L^q}$. By the measurability convention of Section~\ref{s.p2-pre}, the suprema in~\eqref{e.root.canonical} are countable suprema.
+
+The cubes of the families lie in~$N_{\rho_2+9}(V)$, and the cube~$G_V$ and the paths of the count lie in~$N_{\rho_c+1}(V)$, as~$R\,U_i(z)$ lies within~$\sqrt d\,3^i$ of~$Rz\in N_{\rho_c}(V)$; hence the canonical errors and the count are $\mathcal L_V$-measurable. The field~$\mathbf a_L$ on a cube far from~$V$, and every average of shells of scales above~$c$, are $\mathcal U_V$-measurable.
+
+\begin{theorem}[Errors near a root]\label{t.root.expansion}
+In the range the following holds at every root~$(V,c_V)$ of scale~$c$, for every~$s\in[s_0,\nf14]$ and~$1\leq q\leq c_0/(\cgamma h^2)$. Let~$c_s=\min\{s,c_H\}$, with~$c_H=(2C_{\rm hom}\log3)^{-1}$ of Appendix~\ref{s.a-constants}, let~$\Pi_s(t)=(1+t_+)3^{-c_st_+}+\sqrt\cgamma$ for~$t\in\R$, and let~$\mathfrak E=\mathfrak E^{+,s_0}_V(\mathfrak r_*)$.
+
+\begin{enumerate}[label=(\alph*)]
+\item Let~$Q=x+\cu_i$ with~$x\in3^{c-2}\Z^d$ and~$c\leq i\leq c+N_*h+10$, and let~$L\geq c$ be an integer. Let~$\mathbf H_{Q,L}=(\mathbf k_L-\mathbf k_i)_Q$ if~$L\geq i$, and~$\mathbf H_{Q,L}=0$ if~$L<i$. Then~$\mathcal E_s(Q;\mathbf a_L-\mathbf H_{Q,L},\shom_{\min\{i,L\}})$ has an admissible expansion of rate zero which is a polynomial of degree at most three in~$\mathfrak E$, with
+\begin{equation*}
+\mathfrak n_q\leq C\sqrt{(p\vee q)\cgamma}\;\Pi_s(i-L)\,.
+\end{equation*}
+If~$Q$ is far from~$V$, the expansion has degree zero.
+
+\item Let~$L\geq c$ and~$C_Q\geq1$, and let~$l_1\leq l_2$ and~$l_3$ be integers with~$c<l_1$, $l_2\leq c+N_*h+9$ and~$l_1\leq l_3\leq l_1+N_*h$.
+
+For each integer~$l\leq l_2$ let~$\mathcal Q_l$ be a finite family of cubes~$x_Q+\cu_{l+1}$, $l+1\leq L-1$, with~$x_Q\in3^l\Z^d$ if~$l\leq c$ and~$x_Q\in3^{c-2}\Z^d$ if~$l>c$; we require~$\#\mathcal Q_l\leq C_Q3^{d(l_3-l)_+}$, and at most~$C_Q$ near members if~$l>c$.
+
+Let~$w_l\geq0$ with~$w_l\leq9\cdot3^{-(l_1-l)}$ for~$l\leq l_1$ and~$w_l\leq9\cdot3^{-(l_2-l)}$ for~$l_1<l\leq l_2$, and
+\begin{equation*}
+\mathcal W=\sum_{l\leq l_2}w_l\max_{Q\in\mathcal Q_l}\shom_l\lambda_{1/8,2}^{-1}(Q;\mathbf a_L)\,,
+\end{equation*}
+with~$\lambda_{1/8,2}$ of~\cite[(2.48)]{ABK26} and an empty maximum equal to zero. Then~$(1+\mathcal W)^{1/2}$ has an admissible expansion of rate zero which is a polynomial of degree at most three in~$\mathfrak E$, with~$\mathfrak n_q\leq C$, where~$C$ depends also on~$C_Q$.
+\end{enumerate}
+\end{theorem}
+
+\begin{lemma}[Operations on root expansions]\label{l.root.calculus}
+Let~$(V,c_V)$ be a root, let~$Y,Y'\geq0$ have root expansions~$(F_\alpha,\iota_\alpha)_\alpha$ and~$(F'_{\alpha'},\iota'_{\alpha'})_{\alpha'}$ at it, and let~$q\geq1$.
+
+\begin{enumerate}[label=(\alph*)]
+\item The concatenation of the two families is an expansion of~$Y+Y'$, and~$(F_\alpha F'_{\alpha'},\iota_\alpha\iota'_{\alpha'})_{\alpha,\alpha'}$ is one of~$YY'$, where~$\iota\iota'$ has the sum of the rates and the concatenation of the lists; products of~$b\geq1$ copies give an expansion of~$Y^b$. Then
+\begin{equation*}
+\mathfrak n_q(Y+Y')\leq\mathfrak n_q(Y)+\mathfrak n_q(Y')\,,\qquad\mathfrak n_q(YY')\leq\mathfrak n_{2q}(Y)\,\mathfrak n_{2q}(Y')\,,\qquad\mathfrak n_q(Y^b)\leq\mathfrak n_{bq}(Y)^b\,.
+\end{equation*}
+
+\item Let~$M\geq1$ and~$q^\sharp=q\vee(1+\log M)$, and let~$Y_1,\dots,Y_M\geq0$ satisfy~$Y_i\leq\sum_\alpha F_{i,\alpha}Y^{\iota_\alpha}_V$ with $\mathcal U_V$-measurable~$F_{i,\alpha}\geq0$ and common indices~$\iota_\alpha$. Then~$(\max_iF_{i,\alpha},\iota_\alpha)_\alpha$ is an expansion of~$\max_iY_i$ with
+\begin{equation*}
+\mathfrak n_q\bigl(\max_iY_i\bigr)\leq e\sum_\alpha\mathfrak t(\iota_\alpha)\max_i\|F_{i,\alpha}\|_{L^{q^\sharp}}\,.
+\end{equation*}
+
+\item For~$r\geq1$, $\E[Y^r|\mathcal F_{\leq c_V}]^{1/r}\leq\sum_\alpha\E[F_\alpha^r|\mathcal F_{\leq c_V}]^{1/r}Y^{\iota_\alpha}_V$; the coefficients on the right are $\mathcal U_V$-measurable, and the norm of this expansion at the order~$q$ is at most~$\mathfrak n_{q\vee r}(Y)$.
+\end{enumerate}
+Under products, degrees and rates add; the expansions of~(a) are admissible when those of~$Y$ and~$Y'$ are and the resulting degrees and rates are at most~$D$ and~$a_*$, and in~(b) and~(c) the indices do not change.
+\end{lemma}
+
+\emph{Chains of windows.} A \emph{chain} is a sequence of windows~$w_k=(R,y_k,l_k)$, $0\leq k\leq b$, with one rotation, $b\geq1$, scales in a set~$\mathcal T$ of marked scales with~$l_{k-1}-l_k\geq h$ and~$l_0-l_b\leq N_*h$, and centres~$y_k\in3^{l_k-2}\Z^d\cap(y_{k-1}+\cu_{l_{k-1}-2})$.
+
+Its cutoffs are an integer~$c_0\geq l_0$ and~$c_k=l_{k-1}$ for~$k\geq1$, and its counts are~$\mathcal X_k=\mathcal X_{\mathcal T}(w_k;c_k)$. For~$k\geq1$, $(w_k,c_k)$ is a root; $\mathcal L_{w_0}$ denotes~$\mathcal F_{\leq c_0}(N_{\rho_c+3}(w_0))$.
+
+\begin{lemma}[Counts along chains]\label{l.root.count}
+Let~$C_\circ\geq1$. In the range, with~$\cgamma_0$ depending also on~$C_\circ$, the following holds for every chain, every rate~$0\leq a\leq a_*$ and~$1\leq q\leq c_0/(\cgamma h^2)$, with a constant~$c_\varepsilon\in(0,1]$ depending only on~$d$ and~$\cstar$, and~$E_{\rm al}=N_*a_*C_X$.
+
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Heredity.} Let~$b=1$, $g=l_0-l_1$ and~$\mathcal X^{\rm in}\coloneqq g\indc_{\{\mathfrak E^{+,1/32}_{w_1}(0)>c_\varepsilon\varepsilon_0\}}$, with the canonical error of the root~$(w_1,l_0)$. There is a $\mathcal U_{w_1}\cap\mathcal L_{w_0}$-measurable~$O\geq0$ with~$\|e^{aC_XO}\|_{L^q}\leq2e^{aC_X}$ such that
+\begin{equation*}
+\mathcal X_0\leq O+\mathcal X^{\rm in}+(\mathcal X_1-\delta_{\rm cnt}g)_+\,.
+\end{equation*}
+
+\item \emph{Terminal cutoff.} Let~$b=1$ and~$\Upsilon\coloneqq(e^{aC_Xg}-1)\indc_{\{\mathfrak E^{+,1/32}_{w_1}(0)>c_\varepsilon\varepsilon_0\}}$. Then~$0\leq\Upsilon\leq e^{E_{\rm al}h}$, $\Upsilon$ has an admissible expansion of rate zero and degree~$N$ at the root~$(w_1,l_0)$ with~$\mathfrak n_q(\Upsilon)\leq\cgamma^{10}$ for every~$q\geq1$, and
+\begin{equation*}
+e^{aC_X\mathcal X_0}\leq(1+\Upsilon)\bigl(e^{aC_XO}+e^{aC_X(O-\delta_{\rm cnt}g)}e^{aC_X\mathcal X_1}\bigr)\,.
+\end{equation*}
+The right side has an admissible expansion at the root~$(w_1,l_0)$.
+
+\item \emph{Chains.} There are $\mathcal U_{w_b}$-measurable~$O_b,\varpi_b\geq0$ with~$\|O_b\|_{L^q}\leq2^{b+1}e^{aC_X}$ and~$\|\varpi_b\|_{L^q}\leq2^be^{-aC_X(\delta_{\rm cnt}(l_0-l_b)-b)}$, and~$\Upsilon_b$ with~$0\leq\Upsilon_b\leq e^{E_{\rm al}h}$ and an admissible expansion of rate zero and degree at most~$3N$ at the root~$(w_b,c_b)$ with~$\mathfrak n_q(\Upsilon_b)\leq\cgamma^{10}$ for~$q\leq C_\circ p$, such that
+\begin{equation*}
+e^{aC_X\mathcal X_0}\leq(1+\Upsilon_b)\bigl(O_b+\varpi_be^{aC_X\mathcal X_b}\bigr)\,.
+\end{equation*}
+
+\item \emph{Last band.} Let~$b\geq1$, let~$r$ be a residue with its scales~$m_k$, let~$w_0=(R,y_0,m_b)$ be a window, $l\in\{m_0,L_0\}$ with~$m_b-l\leq N_*h$, and~$y\in3^{l-2}\Z^d\cap(y_0+\cu_{m_b-2})$.
+
+There is exactly one chain~$w_0,\dots,w_b$ with marked scales~$\{l,m_1,\dots,m_b\}$, $l_k=m_{b-k}$ for~$k<b$ and~$w_b=(R,y,l)$; its last gap~$m_1-l$ is~$h$ or~$h+r$.
+\end{enumerate}
+\end{lemma}
+
+\begin{lemma}[Capped rare events]\label{l.root.threshold}
+Let~$C_\circ\geq1$. In the range, with~$\cgamma_0$ depending also on~$C_\circ$, the following holds at every root.
+
+Let~$Y,\Phi\geq0$ have admissible expansions, $Y$ of rate zero, such that~$N$ times the degree of~$Y$ plus the degree of~$\Phi$ is at most~$D$. Let~$0\leq Z\leq e^{Eh}$ with~$0\leq E\leq E_*$, and let~$q\geq1$ and~$t>0$ satisfy~$\mathfrak n_{2q}(\Phi)\leq C_\circ$ and either
+
+\begin{enumerate}[label=(\roman*)]
+\item $\mathfrak n_{2Nq}(Y)\leq C_\circ\sqrt{p\cgamma}$ and~$t\geq h^{-C_\circ}$, or
+
+\item $\mathfrak n_{2Nq}(Y)\leq C_\circ3^{-s_0h}$ and~$t\geq C_\circ^{-1}$.
+\end{enumerate}
+
+Then~$Z\Phi\indc_{\{Y>t\}}\leq e^{Eh}t^{-N}\Phi Y^N$, and the product expansion on the right is admissible with~$\mathfrak n_q\leq\cgamma^{10}$. The same holds with~$Z\Phi\indc_{\{Y>t\}}\indc_{\mathsf B}$ on the left, for every event~$\mathsf B$.
+\end{lemma}
+
+For a sum of at most~$h$ variables~$Y_i$ as in~(i), $\indc_{\{\sum_iY_i>t\}}\leq\sum_i\indc_{\{Y_i>t/h\}}$ and~$t/h\geq h^{-C_\circ-1}$, so the lemma applies with~$C_\circ+1$ in place of~$C_\circ$.
+
+\emph{Copies.} Let some shells~$\mathbf j_k$, $k>c_V$, be replaced by independent copies. The resulting family of shells has the joint law of the shells, and the canonical errors and the count of~$(V,c_V)$, which are $\mathcal L_V$-measurable, do not change. Hence Theorem~\ref{t.root.expansion} holds for the fields with copies, with coefficients measurable with respect to~$\mathcal U_V$ and the copies, and Lemmas~\ref{l.root.calculus} and~\ref{l.root.threshold} hold for such expansions with the same proofs; in Lemma~\ref{l.root.calculus}(c) the coefficients on the right are $\mathcal U_V$-measurable, since the copies are independent of~$\mathcal F_{\leq c_V}$.
+
+\subsection{Operations on expansions and rare events}\label{ss.root.calculus}
+
+This subsection proves Lemmas~\ref{l.root.calculus} and~\ref{l.root.threshold}. Both are bookkeeping: the profiles are submultiplicative, the coefficients are estimated by H\"older's inequality, and a rare event is paid for by the high power~$N$ of the profile~$\sqrt{p\cgamma}$.
+
+\begin{proof}[Proof of Lemma~\ref{l.root.calculus}]
+(a) Pure factors multiply, $Y^\iota_VY^{\iota'}_V=Y^{\iota\iota'}_V$: the exponentials of the count multiply, also where~$\mathcal X_V=\infty$, an exponential of rate zero being one. Since~$4^{\min\{a+a',1\}}\leq4^{\min\{a,1\}}4^{\min\{a',1\}}$, we have~$c_X(a+a')\leq c_X(a)c_X(a')$, hence~$\mathfrak t(\iota\iota')\leq\mathfrak t(\iota)\mathfrak t(\iota')$. Multiplying the inequalities for~$Y$ and~$Y'$ gives~$YY'\leq\sum_{\alpha,\alpha'}F_\alpha F'_{\alpha'}Y^{\iota_\alpha\iota'_{\alpha'}}_V$ with $\mathcal U_V$-measurable coefficients, and by H\"older's inequality
+\begin{equation*}
+\mathfrak n_q(YY')\leq\sum_{\alpha,\alpha'}\mathfrak t(\iota_\alpha)\mathfrak t(\iota'_{\alpha'})\|F_\alpha\|_{L^{2q}}\|F'_{\alpha'}\|_{L^{2q}}=\mathfrak n_{2q}(Y)\,\mathfrak n_{2q}(Y')\,.
+\end{equation*}
+The same computation with~$b$ factors and H\"older's inequality with~$b$ equal exponents gives the bound for~$Y^b$; the bound for the sum is immediate. Countable sums are handled by monotone convergence.
+
+(b) Since the indices are common, $\max_iY_i\leq\sum_\alpha(\max_iF_{i,\alpha})Y^{\iota_\alpha}_V$, and~$\max_iF_{i,\alpha}$ is $\mathcal U_V$-measurable. As~$(\max_iF_{i,\alpha})^{q^\sharp}\leq\sum_iF_{i,\alpha}^{q^\sharp}$,
+\begin{equation*}
+\bigl\|\max_iF_{i,\alpha}\bigr\|_{L^q}\leq\bigl\|\max_iF_{i,\alpha}\bigr\|_{L^{q^\sharp}}\leq M^{1/q^\sharp}\max_i\|F_{i,\alpha}\|_{L^{q^\sharp}}\,,
+\end{equation*}
+and~$M^{1/q^\sharp}\leq e$ because~$q^\sharp\geq\log M$.
+
+(c) Let~$\mathcal G=\mathcal F_{\leq c_V}$. The pure factors are $\mathcal L_V$-measurable, hence $\mathcal G$-measurable, and the conditional Minkowski inequality for the finite partial sums, with monotone convergence, gives the inequality.
+
+A coefficient~$F_\alpha$ is $\mathcal U_V$-measurable, so~$F_\alpha=\phi(\omega_1,\omega_2)$ for a measurable~$\phi$, where~$\omega_1$ consists of the shells of scales in~$(c,c_V]$ and of the restrictions to~$\R^d\setminus\overline{N_{\rho_2}(V)}$ of the shells of scales at most~$c$, and~$\omega_2$ of the shells of scales above~$c_V$.
+
+By Assumption~\ref{a.shells}(i), $\omega_2$ is independent of~$\mathcal G$, while~$\omega_1$ is $\mathcal G$-measurable; hence~$\E[F_\alpha^r|\mathcal G]=\psi(\omega_1)$, where~$\psi(x)=\E[\phi(x,\omega_2)^r]$, a $\mathcal U_V$-measurable variable.
+
+Finally~$\|\E[F^r|\mathcal G]^{1/r}\|_{L^q}\leq\|F\|_{L^{q\vee r}}$: for~$q\geq r$ by the conditional Jensen inequality and the tower property, and for~$q<r$ because~$L^q$ norms increase with~$q$ and~$\E\,\E[F^r|\mathcal G]=\E F^r$. The assertions on degrees, rates and admissibility follow from the definitions.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{l.root.threshold}]
+On~$\{Y>t\}$ we have~$1\leq(Y/t)^N$, and~$Z\leq e^{Eh}$; this gives the pointwise bound, also with~$\indc_{\mathsf B}\leq1$ on the left. By Lemma~\ref{l.root.calculus}(a), $\Phi Y^N$ has an expansion with degrees at most~$D$, the rates of~$\Phi$ and all radii equal to~$\mathfrak r_*$, so it is admissible, and
+\begin{equation*}
+\mathfrak n_q\bigl(e^{Eh}t^{-N}\Phi Y^N\bigr)\leq e^{Eh}t^{-N}\mathfrak n_{2q}(\Phi)\,\mathfrak n_{2Nq}(Y)^N\,.
+\end{equation*}
+In case~(i), by~\eqref{e.root.small} and~$E\leq E_*$, the right side is at most~$C_\circ^{N+1}e^{E_*}h^{C_\circ N}\cgamma^{N/4-E_*\kappa/\log3}\leq C_\circ^{N+1}e^{E_*}h^{C_\circ N}\cgamma^{20}$, because~$N/4-E_*\kappa/\log3>20$ by Appendix~\ref{s.a-constants}, (Q4); this is at most~$\cgamma^{10}$ for small~$\cgamma$. In case~(ii) it is at most~$C_\circ^{2N+1}e^{(E_*-Ns_0\log3)h}\leq C_\circ^{2N+1}3^{-20h/\kappa}\leq C_\circ^{2N+1}\cgamma^{20}$, because~$Ns_0\log3>E_*+20\log3/\kappa$ by~(Q4) and~$3^{-h/\kappa}\leq\cgamma$.
+\end{proof}
+
+\subsection{Errors near a root}\label{ss.root.errors}
+
+This subsection proves Theorem~\ref{t.root.expansion}. The dilution of Lemma~\ref{l.pre.perturb}(c) splits an error near a root into a part carried by the subcubes far from the window, which is measurable for the outside $\sigma$-algebra and is estimated by ordinary moments (Lemma~\ref{l.root.moments}), and a part carried by the subcubes near the window, which is cubic in a canonical error (Lemma~\ref{l.root.near}). Inverse ellipticities are reduced to errors by~\cite[Lemma~2.6, (2.63)]{ABK26}.
+
+For a root~$(V,c_V)$ of scale~$c$, $\diamond\in\{{\rm pl},+\}$, $s\in(0,\nf14]$, a field~$\mathbf b$ and~$\sigma>0$, let~$\mathcal E^{\diamond,s}_V(\mathbf b,\sigma)$ be the error~$\mathcal E_{\mathcal A}(\mathbf b,\sigma)$ of Section~\ref{s.p2-pre} of the family~$\mathcal A^\diamond_V$, with the weights~$(1-3^{-2s})3^{-2s(c-l)}$ at the scales~$l\leq c^\diamond$.
+
+Since~$\mathcal K_V(0)$ consists of the constant skew fields, $\mathfrak E^{\diamond,s}_V(0)=\mathcal E^{\diamond,s}_V(\mathbf a_{c_V}-\mathbf H^\diamond_V,\shom_c)$.
+
+\begin{lemma}[Moments of errors]\label{l.root.moments}
+In the range, let~$Q$ be a rotated cube of scale~$i$, let~$L$ be an integer with~$i-L\leq N_*h+10$, and let~$s\in[s_0,\nf14]$ and~$1\leq q\leq c_0/\cgamma$. With~$\mathbf H_{Q,L}$ and~$\Pi_s$ as in Theorem~\ref{t.root.expansion},
+\begin{equation*}
+\bigl\|\mathcal E_s\bigl(Q;\mathbf a_L-\mathbf H_{Q,L},\shom_{\min\{i,L\}}\bigr)\bigr\|_{L^q}\leq C\sqrt{q\cgamma}\,\Pi_s(i-L)\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Let~$t=i-L$, and let~$\mathcal E$ be the error on the left. By Lemma~\ref{l.pre.homog}(b) with the index~$s_0/2\geq8\cgamma$, every rotated cube~$Q'$ of scale~$k$ satisfies~$\|\mathcal E_{s_0/2}(Q';\mathbf a_k,\shom_k)\|_{L^m}\leq C\sqrt{m\cgamma}$ for~$1\leq m\leq(C\cgamma)^{-1}$.
+
+A maximum of~$n$ variables~$X_j\geq0$ satisfies~$\|\max_jX_j\|_{L^m}\leq n^{1/m'}\max_j\|X_j\|_{L^{m'}}\leq3\max_j\|X_j\|_{L^{m'}}$ for~$m'\geq m\vee\log_3n$. We use it with~$\log_3n\leq d(N_*h+10)$, so that~$m'\leq(C\cgamma)^{-1}$ if~$c_0$ and~$\cgamma_0$ are small.
+
+\emph{The case~$t\leq0$.} On~$Q$ we have~$\mathbf a_L-\mathbf H_{Q,L}=\mathbf a_i+\mathbf K-(\mathbf K)_Q$ with~$\mathbf K=\mathbf k_L-\mathbf k_i$, and~$\mathcal E\leq\mathcal E_{s_0/2}(Q;\mathbf a_i+\mathbf K-(\mathbf K)_Q,\shom_i)$.
+
+Lemma~\ref{l.pre.perturb}(b.1), with~$U=G=Q$, $l=i$ and the triadic subcubes of~$Q$ with the weights of~$\mathcal E_{s_0/2}$, gives~$\mathcal E\leq C(1+E+B)^2(E+B)$, where~$E=\mathcal E_{s_0/2}(Q;\mathbf a_i,\shom_i)$ and~$B=\|\mathbf K\|_{(i)}$ with~$\sigma=\shom_i$. By~\eqref{e.root.sigma},
+\begin{equation*}
+B\leq\shom_i^{-1}\sum_{k>i}3^{\cgamma k}\bigl(3^{i-k}+3^{2(i-k)}\bigr)M_k(Q)\leq C\sqrt\cgamma\sum_{k>i}3^{-(1-\cgamma)(k-i)}M_k(Q)\,,
+\end{equation*}
+so~$\|B\|_{L^m}\leq C\sqrt{m\cgamma}$ by~\eqref{e.root.shell}, as~$Q$ is covered by~$C$ cubes of each scale~$k>i$. By H\"older's inequality, $\|\mathcal E\|_{L^q}\leq C\sqrt{q\cgamma}$, which is the claim, as~$\Pi_s(t)\geq1$.
+
+\emph{The case~$t\geq1$.} Now~$\mathbf H_{Q,L}=0$, the comparator is~$\shom_L$, and~$\mathcal E^2=(1-3^{-2s})\sum_{l\leq i}3^{-2s(i-l)}\Gamma_l$ by~\eqref{e.root.error}, where~$\Gamma_l$ is the maximum of~$\mathfrak J(Q';\mathbf a_L,\shom_L)$ over~$Q'\in\mathcal Q_l(Q)$. Let~$Z$ be the maximum of~$\mathcal E_{s_0/2}(Q'';\mathbf a_L,\shom_L)^2$ over the~$3^{dt}$ cubes~$Q''\in\mathcal Q_L(Q)$; then~$\|Z\|_{L^q}\leq C(q+t)\cgamma$.
+
+For~$l\leq L$, every~$Q'\in\mathcal Q_l(Q)$ lies in some~$Q''\in\mathcal Q_L(Q)$, and~\eqref{e.root.error} for~$\mathcal E_{s_0/2}(Q'')$ gives~$\Gamma_l\leq(1-3^{-s_0})^{-1}3^{s_0(L-l)}Z$. For~$L<l<L+C_{\rm hom}\log2$, the subadditivity~\cite[(2.15)]{ABK26} gives~$\Gamma_l\leq\Gamma_L\leq Z$. As~$2s-s_0\geq s_0$, these scales contribute at most~$C3^{-2st}Z$ to~$\mathcal E^2$.
+
+For~$l\geq L+C_{\rm hom}\log2$, let~$\varepsilon_l=\max\{3^{-2c_H(l-L)},C\cgamma\}$, with the constant~$C$ of Lemma~\ref{l.pre.homog}(c). Then~$\varepsilon_l\leq\nf12$, $\cgamma\leq\varepsilon_l/C$ and~$L\leq l-C_{\rm hom}|\log\varepsilon_l|$, as~$3^{-2c_H}=e^{-1/C_{\rm hom}}$.
+
+Lemma~\ref{l.pre.homog}(c) for the cubes of~$\mathcal Q_l(Q)$ and~\cite[Lemma~A.4]{ABK26} give~$\|\mathfrak J(Q';\mathbf a_L,\shom_L)\|_{L^m}\leq Cm\varepsilon_l\cgamma$ for~$m\leq(C\cgamma)^{-1}$, hence~$\|\Gamma_l\|_{L^q}\leq C(q+i-l)\varepsilon_l\cgamma$. Since~$3^{-2s(i-l)}3^{-2c_H(l-L)}\leq3^{-2c_st}$, these scales contribute at most~$Cq\cgamma((1+t)^23^{-2c_st}+\cgamma)$ in~$L^q$.
+
+Altogether~$\|\mathcal E^2\|_{L^q}\leq Cq\cgamma((1+t)^23^{-2c_st}+\cgamma)$, as~$q+t\leq q(1+t)$ and~$3^{-2st}\leq3^{-2c_st}$. Hence~$\|\mathcal E\|_{L^{2q}}\leq C\sqrt{q\cgamma}\,\Pi_s(t)$, which gives the claim for~$q\geq2$, and for~$q<2$ by monotonicity.
+\end{proof}
+
+\begin{lemma}[Near families]\label{l.root.near}
+In the range, let~$(V,c_V)$ be a root of scale~$c$, $\diamond\in\{{\rm pl},+\}$, $s\in\{\nf1{32},s_0\}$ and~$\mathfrak E_\diamond=\mathfrak E^{\diamond,s}_V(0)$. Let~$L\geq c$ be an integer, $H$ a constant skew matrix and~$\sigma>0$ with~$|\sigma/\shom_c-1|\leq\vartheta\leq\nf14$, and let
+\begin{equation*}
+\theta=\shom_c^{-1}\bigl|H-(\mathbf k_L-\mathbf k_c)_{G_V}\bigr|\,,\qquad B=\shom_c^{-1}3^{\cgamma c}r_V(\mathbf k_L-\mathbf k_{c_V})\,.
+\end{equation*}
+Then~$\mathcal E^{\diamond,s}_V(\mathbf a_L-H,\sigma)\leq C(1+\theta)(1+B+\mathfrak E_\diamond)^2(B+\mathfrak E_\diamond)+C(\theta+\vartheta)$. Moreover~$B$ is $\mathcal U_V$-measurable, $B\leq2\cstar^{-1/2}\sqrt\cgamma\,r_V(\mathbf k_L-\mathbf k_{c_V})$ and~$\|B\|_{L^m}\leq C\sqrt{m\cgamma}$ for~$m\geq1$.
+\end{lemma}
+
+\begin{proof}
+On~$U=N_{\rho_c+3}(V)$ write~$\mathbf a_L-H=\mathbf b+\mathbf K-(\mathbf K)_{G_V}+H'$, with~$\mathbf b=\mathbf a_{c_V}-\mathbf H^\diamond_V$, $\mathbf K=\mathbf k_L-\mathbf k_{c_V}$ and the constant skew matrix~$H'=(\mathbf k_L-\mathbf k_c)_{G_V}-H$, so that~$\shom_c^{-1}|H'|=\theta$.
+
+The set~$U$ is convex, contains~$G_V$ and the cubes of~$\mathcal A^\diamond_V$, and has diameter at most~$(2\rho_c+7)\sqrt d\,3^c$; the family is closed under subdivision, its scales are at most~$c+2$, and~$\mathcal E^{\diamond,s}_V(\mathbf b,\shom_c)=\mathfrak E_\diamond$. With~$\sigma=\shom_c$, the size of~$\mathbf K$ at the scale~$c$ is~$\|\mathbf K\|_{(c)}=B$, by the definition of the radius.
+
+Lemma~\ref{l.pre.perturb}(b.1), with~$l=c$ and~$G=G_V$, gives~$\mathcal E^{\diamond,s}_V(\mathbf b+\mathbf K-(\mathbf K)_{G_V},\shom_c)\leq C(1+\mathfrak E_\diamond+B)^2(\mathfrak E_\diamond+B)$. Lemma~\ref{l.pre.perturb}(a) adds~$H'$ and replaces~$\shom_c$ by~$\sigma$; as the weights have sum at most~$3^{4s}\leq2$, this gives the first assertion.
+
+The radius of~$\mathbf K$ involves only shells of scales above~$c$, and~\eqref{e.root.sigma} gives the bound on~$B$. Bounding the derivatives of each shell in~$\mathbf K$ by~$M_k(U)$, we get~$r_V(\mathbf K)\leq2\sum_k3^{-(1-\cgamma)(k-c)}M_k(U)$ over the scales~$k>c$ of these shells, and~\eqref{e.root.shell}, with~$U$ covered by~$C$ cubes of each scale~$k\geq c$, gives the moment bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.root.expansion}(a)]
+Let~$\varsigma=\min\{i,L\}-c$ and~$t=i-L$, so that~$i-c=\varsigma+t_+$ and~$\varsigma\leq N_*h+10$.
+
+Let~$\mathcal E$ be the error of the theorem, and~$M(Q')=\mathfrak J(Q';\mathbf a_L-\mathbf H_{Q,L},\shom_{c+\varsigma})$ for rotated cubes~$Q'$; by~\cite[(2.15)]{ABK26}, $M$ satisfies the subadditivity of Lemma~\ref{l.pre.perturb}(c). That lemma, with~$W=Q$, the scale~$c$, the neighbourhood~$N_{\rho_2}(V)$ of~$W_V$ and~$C_N=\rho_2$, gives
+\begin{equation}\label{e.root.dilution}
+\mathcal E\leq C\bigl(F+3^{-s(i-c)}N_*\bigr)\,,
+\end{equation}
+with~$F$ and~$N_*$ defined there.
+
+The variable~$F$ involves only the subcubes of~$Q$ which do not meet~$N_{\rho_2}(V)$. On these the field~$\mathbf a_L$ is $\mathcal U_V$-measurable, and~$\mathbf H_{Q,L}$ is an average of shells of scales above~$i\geq c$; hence~$F$ is $\mathcal U_V$-measurable.
+
+As~$F\leq\mathcal E$, Lemma~\ref{l.root.moments} gives~$\|F\|_{L^q}\leq C\sqrt{q\cgamma}\,\Pi_s(t)$. If~$Q$ is far from~$V$, then~$N_*=0$, and~\eqref{e.root.dilution} is an expansion of degree zero with~$\mathfrak n_q\leq C\sqrt{q\cgamma}\,\Pi_s(t)$.
+
+Let~$Q$ be near~$V$. As~$x\in3^{c-2}\Z^d$, the subcubes of~$Q$ of scale at most~$c-2$ are triadic, and those which meet~$N_{\rho_2}(V)$ belong to~$\mathcal A^{\rm pl}_V$. Since~$s\geq s_0$, the weights of~$N_*^2$ are at most~$(1-3^{-2s_0})^{-1}$ times those of~$\mathcal E^{{\rm pl},s_0}_V$, so~$N_*\leq C\mathcal E^{{\rm pl},s_0}_V(\mathbf a_L-\mathbf H_{Q,L},\shom_{c+\varsigma})$.
+
+We apply Lemma~\ref{l.root.near} with~$H=\mathbf H_{Q,L}$, $\sigma=\shom_{c+\varsigma}$ and~$\vartheta=\Theta_{c,c+\varsigma}$, which is at most~$C\cgamma h^2$ by~\eqref{e.root.sigma}; as~$\mathfrak E^{{\rm pl},s_0}_V(0)\leq\mathfrak E$, we obtain
+\begin{equation*}
+\mathcal E\leq CF+C3^{-s(\varsigma+t_+)}\Bigl((1+\theta)(1+B+\mathfrak E)^2(B+\mathfrak E)+\theta+\cgamma h^2\Bigr)\,,
+\end{equation*}
+with~$\theta$ and~$B$ of that lemma. They involve only shells of scales above~$c$, so the right side is a polynomial of degree three in~$\mathfrak E$ with $\mathcal U_V$-measurable coefficients.
+
+\emph{The shift~$\theta$.} The matrix~$\mathbf H_{Q,L}-(\mathbf k_L-\mathbf k_c)_{G_V}$ is the sum over~$c<k\leq L$ of~$-(\mathbf j_k)_{G_V}$ if~$k\leq c+\varsigma$, and of~$(\mathbf j_k)_Q-(\mathbf j_k)_{G_V}$ if~$k>c+\varsigma$; the latter occur only if~$L\geq i$.
+
+Let~$S$ be the closure of~$N_{\rho_c+3}(V)$, together with~$Q$ if~$L\geq i$; it is covered by~$C3^{d(c+\varsigma-k)_+}$ cubes of scale~$k$. For~$k>c+\varsigma$, join a point of~$Q\cap N_{\rho_2}(V)$ to the points of~$Q$ and of~$G_V\subseteq N_{\rho_2}(V)$ by segments in these convex sets; the mean value inequality gives~$|(\mathbf j_k)_Q-(\mathbf j_k)_{G_V}|\leq C3^{c+\varsigma}\|\nabla\mathbf j_k\|_{L^\infty(S)}$. With~\eqref{e.root.sigma} and~$3^{\cgamma\varsigma}\leq2$,
+\begin{equation*}
+\theta\leq C\sqrt\cgamma\Bigl(\sum_{c<k\leq c+\varsigma}M_k(S)+\sum_{k>c+\varsigma}3^{-(1-\cgamma)(k-c-\varsigma)}M_k(S)\Bigr)\,.
+\end{equation*}
+By~\eqref{e.root.shell}, $\|\theta\|_{L^m}\leq C\sqrt\cgamma\,(\varsigma\sqrt m+\varsigma^{3/2}+\sqrt m)\leq C(1+\varsigma)^{3/2}\sqrt{m\cgamma}$ for~$m\geq1$.
+
+\emph{The norm.} Expand in powers of~$\mathfrak E$. The coefficient of~$\mathfrak E^0$ is~$f_0=CF+C3^{-s(\varsigma+t_+)}((1+\theta)(1+B)^2B+\theta+\cgamma h^2)$, and that of~$\mathfrak E^k$, $k=1,2,3$, is at most~$C3^{-s(\varsigma+t_+)}(1+\theta)(1+B)^2$. By H\"older's inequality and~$q\cgamma\leq1$,
+\begin{equation*}
+\|f_0\|_{L^q}\leq C\sqrt{q\cgamma}\,\Pi_s(t)+C3^{-s(\varsigma+t_+)}\bigl((1+\varsigma)^{3/2}\sqrt{q\cgamma}+\cgamma h^2\bigr)\,,\qquad\bigl\|(1+\theta)(1+B)^2\bigr\|_{L^q}\leq C(1+\varsigma)^{3/2}\,.
+\end{equation*}
+Now~$3^{-s\varsigma}(1+\varsigma)^{3/2}\leq C$, $\cgamma h^2\leq\sqrt\cgamma$ as~$\cgamma h^4\leq1$, $3^{-st_+}\leq\Pi_s(t)$, and~$\mathfrak t_{\mathfrak r_*}^k\leq C\sqrt{p\cgamma}$ for~$k=1,2,3$ by~\eqref{e.root.profile}. Hence the norm of the expansion is at most~$C\sqrt{q\cgamma}\,\Pi_s(t)+C\sqrt{p\cgamma}\,3^{-st_+}\leq C\sqrt{(p\vee q)\cgamma}\,\Pi_s(t)$. It is admissible: its degree is at most three, its rate zero and its radius~$\mathfrak r_*$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.root.expansion}(b)]
+Two facts reduce inverse ellipticities to errors. For a rotated cube~$U$, a constant skew matrix~$H$ and~$\sigma>0$, Lemma~\ref{l.pre.perturb}(a) and~\cite[Lemma~2.6, (2.63)]{ABK26} give
+\begin{equation}\label{e.root.lambda}
+\sigma\lambda^{-1}_{1/8,2}(U;\mathbf a_L)=\sigma\lambda^{-1}_{1/8,2}(U;\mathbf a_L-H)\leq2\bigl(1+\mathcal E_{1/8}(U;\mathbf a_L-H,\sigma)\bigr)^2\,.
+\end{equation}
+If~$U$ has the children~$U^\nu$, then~$|\mathbf s_*^{-1}(U)|\leq\max_\nu|\mathbf s_*^{-1}(U^\nu)|$ by~\cite[(2.15)]{ABK26}, and the definition~\cite[(2.48)]{ABK26} gives~$\lambda^{-1}_{1/8,2}(U)\leq(1+3^d)\max_\nu\lambda^{-1}_{1/8,2}(U^\nu)$.
+
+For~$l\leq l_2$ let~$\mathcal P_l=\mathcal Q_l$ if~$l\geq c$, and let~$\mathcal P_l$ be the set of the children of the members of~$\mathcal Q_l$ if~$l<c$; these are triadic cubes of scale~$l$, as~$x_Q\in3^l\Z^d$.
+
+Let~$\Phi_l$ and~$\Psi_l$ be the maxima of~$\shom_l\lambda^{-1}_{1/8,2}(U;\mathbf a_L)$ over the members~$U$ of~$\mathcal P_l$ far from~$V$ and near~$V$, respectively; $\Phi_l$ is $\mathcal U_V$-measurable. By the children inequality,
+\begin{equation*}
+(1+\mathcal W)^{1/2}\leq1+(1+3^d)^{1/2}\sum_{l\leq l_2}\sqrt{w_l}\,\bigl(\Phi_l^{1/2}+\Psi_l^{1/2}\bigr)\,.
+\end{equation*}
+
+\emph{Near cubes below the scale~$c$.} Let~$l<c$ and let~$U\in\mathcal P_l$ be near~$V$. Then~$U$ and its subcubes belong to~$\mathcal A^+_V$.
+
+By~\eqref{e.root.sigma}, $\shom_l\leq2\shom_c$, and~\eqref{e.root.lambda} with~$H=(\mathbf k_L-\mathbf k_c)_{G_V}$ and~$\sigma=\shom_c$ gives~$\shom_l\lambda^{-1}_{1/8,2}(U;\mathbf a_L)\leq4(1+\mathcal E_{1/8}(U;\mathbf a_L-H,\shom_c))^2$. Comparing the weights~$3^{-(l-k)/4}$ of~$\mathcal E_{1/8}(U)$ with those of~$\mathcal E^{+,s_0}_V$, and using~$2s_0<\nf14$,
+\begin{equation*}
+\mathcal E_{1/8}(U;\mathbf a_L-H,\shom_c)\leq C3^{s_0(c-l)}\mathcal E^{+,s_0}_V(\mathbf a_L-H,\shom_c)\leq C3^{s_0(c-l)}(1+B+\mathfrak E)^2(B+\mathfrak E)\,,
+\end{equation*}
+the second inequality by Lemma~\ref{l.root.near} with~$\theta=\vartheta=0$ and~$\mathfrak E^{+,s_0}_V(0)\leq\mathfrak E$. Hence~$\Psi_l^{1/2}\leq2+C3^{s_0(c-l)}(1+B+\mathfrak E)^2(B+\mathfrak E)$ for~$l<c$.
+
+\emph{Near cubes above the scale~$c$.} Let~$c\leq l\leq l_2$. There are at most~$C_Q+C$ members of~$\mathcal P_l$ near~$V$.
+
+For such a member~$U$, of scale~$l+1\leq L-1$, \eqref{e.root.sigma} gives~$\shom_l\leq2\shom_{l+1}$, and~\eqref{e.root.lambda} with~$H=\mathbf H_{U,L}$ and~$\sigma=\shom_{l+1}$ gives~$(\shom_l\lambda^{-1}_{1/8,2}(U;\mathbf a_L))^{1/2}\leq2+2\mathcal E_{1/8}(U;\mathbf a_L-\mathbf H_{U,L},\shom_{l+1})$. By part~(a) with~$s=\nf18$ and~$i=l+1<L$, the last error has an admissible expansion of rate zero, cubic in~$\mathfrak E$, with~$\mathfrak n_q\leq C$; we bound~$\Psi_l^{1/2}$ by the sum of these bounds over the near members.
+
+\emph{Far cubes.} The members of~$\mathcal P_l$ are rotated cubes of scale~$l+1$ if~$l\geq c$, and of scale~$l$ if~$l<c$. In both cases Lemma~\ref{l.pre.homog}(b) with~$t=\nf18$ and~\eqref{e.root.sigma} give~$\|\shom_l\lambda^{-1}_{1/8,2}(U;\mathbf a_L)\|_{L^m}\leq C$ for~$m\leq(C\cgamma)^{-1}$, as~$L\geq l+1$.
+
+Moreover~$\#\mathcal P_l\leq3^dC_Q3^{d(l_3-l)_+}$. If~$l\geq l_1-N_*h$, then~$(l_3-l)_+\leq2N_*h$, and the bound for maxima in the proof of Lemma~\ref{l.root.moments}, at the order~$q+2dN_*h+C$, gives~$\|\Phi_l\|_{L^q}\leq C$. If~$l<l_1-N_*h$, then~$\#\mathcal P_l\leq C3^{2d(l_1-l)}$, and the order~$q+16d$ gives~$\|\Phi_l\|_{L^q}\leq C3^{(l_1-l)/8}$.
+
+\emph{Summation.} Since~$\sqrt{w_l}\leq3\cdot3^{-(l_1-l)/2}$ for~$l\leq l_1$, $\sqrt{w_l}\leq3\cdot3^{-(l_2-l)/2}$ for~$l_1<l\leq l_2$, $c<l_1$ and~$s_0<\nf18$, the sums over~$l$ of~$\sqrt{w_l}$ and of~$\sqrt{w_l}\,3^{(l_1-l)_+/8}$, and the sum over~$l<c$ of~$\sqrt{w_l}\,3^{s_0(c-l)}$, are bounded.
+
+By Lemma~\ref{l.root.calculus}(a), inserting the bounds for~$\Phi_l$ and~$\Psi_l$ gives an expansion of~$(1+\mathcal W)^{1/2}$ of rate zero whose pure factors are the powers~$\mathfrak E^k$, $k\leq3$. Since~$\|\Phi_l^{1/2}\|_{L^q}\leq\|\Phi_l\|_{L^q}^{1/2}$, its norm is at most~$1+C\sum_{l\leq l_2}\sqrt{w_l}\,(\|\Phi_l\|_{L^q}^{1/2}+\mathfrak n_q(\Psi_l^{1/2}))$, for the expansions of~$\Psi_l^{1/2}$ given by the bounds above.
+
+Here~$\mathfrak n_q(\Psi_l^{1/2})\leq C$ if~$c\leq l\leq l_2$, by part~(a) and the bound on the number of near members. If~$l<c$, then~$\mathfrak n_q(\Psi_l^{1/2})\leq C3^{s_0(c-l)}$, by~\eqref{e.root.profile} and~$\|(1+B)^3\|_{L^q}\leq C$, which follows from Lemma~\ref{l.root.near} as~$q\cgamma\leq1$. By the summation, the norm is at most~$C$, where~$C$ depends also on~$C_Q$. Collecting the powers of~$\mathfrak E$ gives a polynomial of degree at most three in~$\mathfrak E$, and does not increase the norm, by Minkowski's inequality.
+\end{proof}
+
+\subsection{Counts along chains}\label{ss.root.count}
+
+This subsection proves Lemma~\ref{l.root.count}. The heart is the heredity~(a): a bad scale of the parent count is a bad scale of the child count, or one of a few exceptional scales, or a scale at which the part of the error carried by the cubes far from the child is large. The exceptional scales come from the shells between the two cutoffs, whose effect on the errors decays geometrically below the child scale, and from the near part of the errors between the two scales, which is small unless a canonical error of the child is large.
+
+\begin{proof}[Proof of Lemma~\ref{l.root.count}(a)]
+We work in the coordinates of~$w_0$, in which~$R=I$; let~$\delta=\delta_{\rm cnt}$, and let~$\varepsilon^0_i$ and~$\varepsilon^1_i$ be the thresholds~\eqref{e.root.count} of the roots~$(w_0,c_0)$ and~$(w_1,l_0)$. As~$l_0\in\mathcal T$ and~$l_0\geq i+h$ for~$i\leq l_1$,
+\begin{equation}\label{e.root.thr}
+\varepsilon^0_i\geq\varepsilon^1_i+\varepsilon_03^{-(l_0-i)/8}\qquad(i\leq l_1)\,.
+\end{equation}
+
+\emph{Geometry.} Since~$y_1\in y_0+\cu_{l_0-2}$ and~$l_1\leq l_0-h$, we have~$W_{w_1}\subseteq W_{w_0}$, and~$N_{\rho_c+3}(w_1)\subseteq N_1(w_0)$ for large~$h$.
+
+A path cube~$U_i(z)$, $i\leq l_0$, lies within distance~$\sqrt d\,3^i$ of~$z$, since rounding moves each coordinate by at most~$\nf12\,3^{i-1}$. So the paths of the count of~$w_0$ lie in~$S=N_{\rho_c+1}(w_0)$, a convex set of diameter at most~$C3^{l_0}$. Let
+\begin{equation*}
+\mathfrak m\coloneqq\sqrt\cgamma\sum_{k=l_1+1}^{c_0}3^{-(1-\cgamma)(k-l_0)_+}M_k(S)\,,
+\end{equation*}
+a $\mathcal U_{w_1}\cap\mathcal L_{w_0}$-measurable variable, as it involves the shells of scales in~$(l_1,c_0]$ on~$S$. By~\eqref{e.root.shell} and~$g\leq N_*h$, $\|\mathfrak m\|_{L^m}\leq C\sqrt\cgamma\,h(\sqrt m+\sqrt h)$ for~$m\geq1$.
+
+\emph{Transfer below the child.} Let~$i\leq l_1$, $x=l_0-i\geq h$ and~$z\in N_{\rho_c}(w_1)$. On~$U=U_i(z)$, the field of~$e_i(z;c_0)$ is that of~$e_i(z;l_0)$ plus~$\mathbf K-(\mathbf K)_U$, with~$\mathbf K=\mathbf k_{c_0}-\mathbf k_{l_0}$. By~\eqref{e.root.sigma}, its size at the scale~$i$, with~$\sigma=\shom_i$, is at most~$\zeta=C3^{-(1-\cgamma)x}\mathfrak m$.
+
+Let~$c'\leq\varepsilon_0/C$ be small, to be fixed below, and assume~$e_i(z;l_0)\leq\varepsilon^1_i$ and~$\zeta\leq c'3^{-x/8}$. Lemma~\ref{l.pre.perturb}(b.2), with~$U=G$ and~$\delta=3^{-x/8}/8$, together with~$\varepsilon^1_i\leq2\varepsilon_0$ and~\eqref{e.root.thr}, gives
+\begin{equation*}
+e_i(z;c_0)^2\leq\bigl(1+3^{-x/8}/8+C\zeta\bigr)(\varepsilon^1_i)^2+8C3^{x/8}\zeta^2\leq(\varepsilon^1_i)^2+2\varepsilon_0^2\,3^{-x/8}\leq(\varepsilon^0_i)^2\,.
+\end{equation*}
+Hence a scale~$i\leq l_1$ with~$e_i(z;c_0)>\varepsilon^0_i$ has~$e_i(z;l_0)>\varepsilon^1_i$ or~$C\mathfrak m>c'3^{(7/8-\cgamma)x}$. If~$\mathfrak m\leq c'$, the second alternative never occurs, as~$x\geq h$ and~$h$ is large; otherwise it occurs for at most~$C(1+\log(1+\mathfrak m))$ values of~$x$.
+
+\emph{The band between the two scales.} Let~$l_1+2\leq i\leq l_0$ and~$z\in N_{\rho_c}(w_0)$. The largest marked scale~$t$ with~$t+2\leq i$ is at least~$l_1$, so~$U=U_i(z)$ is centred in~$3^{l_1+1}\Z^d$, and its subcubes of scales at most~$l_1-2$ which meet~$N_{\rho_2}(w_1)$ belong to~$\mathcal A^{\rm pl}_{w_1}$.
+
+Lemma~\ref{l.pre.perturb}(c), applied as in~\eqref{e.root.dilution} to~$W=U$ with the scale~$l_1$ and~$C_N=\rho_2$, gives
+\begin{equation*}
+e_i(z;c_0)\leq C_{\rm dil}\Bigl(F_i(z)+3^{-(i-l_1)/32}\mathcal E^{{\rm pl},1/32}_{w_1}\bigl(\mathbf a_{c_0}-H,\shom_i\bigr)\Bigr)\,,\qquad H=(\mathbf k_{c_0}-\mathbf k_i)_U\,,
+\end{equation*}
+where~$F_i(z)$, the part of the far subcubes, is $\mathcal U_{w_1}\cap\mathcal L_{w_0}$-measurable and at most~$e_i(z;c_0)$, and~$C_{\rm dil}$ depends only on~$d$.
+
+Lemma~\ref{l.root.near} at the root~$(w_1,l_0)$, with~$L=c_0$, $\sigma=\shom_i$ and~$\vartheta=\Theta_{l_1,i}\leq C\cgamma h^2$, bounds the last error. Its variable~$B$ is at most~$C\mathfrak m$, as~$N_{\rho_c+3}(w_1)\subseteq S$.
+
+Its variable~$\theta$ is~$\shom_{l_1}^{-1}$ times the norm of the sum of~$(\mathbf j_k)_U-(\mathbf j_k)_{G_{w_1}}$ over~$i<k\leq c_0$ and of~$-(\mathbf j_k)_{G_{w_1}}$ over~$l_1<k\leq i$. Bounding these averages directly for~$k\leq l_0$, and by the mean value inequality on the convex set~$S\supseteq U\cup G_{w_1}$ for~$k>l_0$, gives~$\theta\leq C\mathfrak m$. Hence, if~$\mathfrak E_1=\mathfrak E^{+,1/32}_{w_1}(0)\leq c_\varepsilon\varepsilon_0$, then
+\begin{equation*}
+e_i(z;c_0)\leq C_{\rm dil}F_i(z)+C_{\rm dil}C_{\rm nr}3^{-(i-l_1)/32}\bigl(c_\varepsilon\varepsilon_0+\mathfrak m+\cgamma h^2\bigr)(2+\mathfrak m)^3\,,
+\end{equation*}
+with~$C_{\rm nr}$ depending only on~$d$ and~$\cstar$.
+
+Fix~$c_\varepsilon=(108C_{\rm dil}C_{\rm nr})^{-1}$ and~$c'\leq\varepsilon_0(216C_{\rm dil}C_{\rm nr})^{-1}$, and let~$\varepsilon_{\rm far}=\varepsilon_0/(2C_{\rm dil})$. If~$F_i(z)\leq\varepsilon_{\rm far}$, $\mathfrak E_1\leq c_\varepsilon\varepsilon_0$ and~$\mathfrak m\leq c'$, then~$e_i(z;c_0)\leq\varepsilon_0\leq\varepsilon^0_i$, as~$\cgamma h^2\leq c'$.
+
+If~$F_i(z)\leq\varepsilon_{\rm far}$, $\mathfrak E_1\leq c_\varepsilon\varepsilon_0$ and~$\mathfrak m>c'$, then~$e_i(z;c_0)>\varepsilon^0_i$ forces~$3^{(i-l_1)/32}<C(2+\mathfrak m)^4$, which holds for at most~$C(1+\log(1+\mathfrak m))$ values of~$i$.
+
+\emph{Assembly.} Let~$\mathcal X^{\rm far}$ be the supremum of~$(\sum_{i=l}^{l_1}\indc_{\{e_i(z;c_0)>\varepsilon^0_i\}}-\delta(l_1-l+1))_+$ over~$l\leq l_1$ and~$z\in3^{l-1}\Z^d\cap N_{\rho_c}(w_0)\setminus N_{\rho_c}(w_1)$. For these~$z$, the cubes~$U_i(z)$, $i\leq l_1$, lie at distance more than~$(\rho_c-1)\sqrt d\,3^{l_1}$ from~$W_{w_1}$, so they do not meet~$N_{\rho_2}(w_1)$; hence~$\mathcal X^{\rm far}$ is $\mathcal U_{w_1}\cap\mathcal L_{w_0}$-measurable.
+
+Let~$N^{\rm b}$ be the maximum over~$z\in N_{\rho_c}(w_0)$ of the number of~$i\in[l_1+2,l_0]$ with~$F_i(z)>\varepsilon_{\rm far}$, let~$T=C(1+\log(1+\mathfrak m))\indc_{\{\mathfrak m>c'\}}$ with the larger of the two constants above, and let~$O=1+\mathcal X^{\rm far}+N^{\rm b}+2T$. These variables are $\mathcal U_{w_1}\cap\mathcal L_{w_0}$-measurable.
+
+Fix~$l\leq l_0$ and~$z\in3^{l-1}\Z^d\cap N_{\rho_c}(w_0)$, and let~$n(l',l'')$ be the number of scales~$i\in[l',l'']$ with~$e_i(z;c_0)>\varepsilon^0_i$. By the analysis of the band, $n(l_1+1,l_0)\leq1+N^{\rm b}+T+\mathcal X^{\rm in}$. If~$l\leq l_1$, then
+\begin{equation*}
+n(l,l_1)-\delta(l_1-l+1)\leq\begin{cases}\mathcal X^{\rm far}&\text{if }z\notin N_{\rho_c}(w_1)\,,\\T+\mathcal X_1&\text{if }z\in N_{\rho_c}(w_1)\,,\end{cases}
+\end{equation*}
+the second by the transfer, as~$(l,z)$ occurs in the definition~\eqref{e.root.count} of~$\mathcal X_1$. Since~$\delta(l_0-l+1)=\delta(l_1-l+1)+\delta g$, in all cases the term of~$(l,z)$ in~$\mathcal X_0$ is at most~$O+\mathcal X^{\rm in}+(\mathcal X_1-\delta g)_+$, which proves the inequality.
+
+\emph{Tails.} Let~$m_0=c''/(\cgamma h^2)$, with~$c''$ so small that~$\|\mathfrak m\|_{L^{m_0}}\leq c'/e$; then~$\P[\mathfrak m>c']\leq e^{-m_0}$. For~$1\leq m\leq c''/(C\cgamma h^2)$, H\"older's inequality and the moment bound of~$\mathfrak m$ give~$\E[e^{mT}]\leq1+e^{Cm}\P[\mathfrak m>c']^{1/2}\leq1+e^{-m_0/4}$.
+
+The variable~$\mathcal X^{\rm far}$ is at most the variable~$\mathcal X$ of Lemma~\ref{l.pre.count}(b) with~$l_1$, $m=c_0$, $\vartheta=\delta$, the set~$\mathcal Z=N_{\rho_c}(w_0)$, which lies in a cube of scale~$l_0+C$, and the thresholds~$\varepsilon^0_i\geq\varepsilon_0$.
+
+Hence~$\P[\mathcal X^{\rm far}>t]\leq C3^{dg}e^{-t/(C\cgamma)}$, and integrating the tail beyond~$t_0=C\cgamma g$ gives~$\E[e^{m\mathcal X^{\rm far}}]\leq e^{mt_0}(1+Cm\cgamma)$ for~$m\leq(C\cgamma)^{-1}$.
+
+For~$z\in N_{\rho_c}(w_0)$, let~$x$ be the rounding of~$z$ to~$3^{l_1+1}\Z^d$. Then~$x\in S$, and~$U_i(z)=U_i(x)$ for~$i\geq l_1+2$, since roundings to the nested lattices~$3^k\Z^d$, with odd ratios, are consistent.
+
+As~$F_i(z)\leq e_i(z;c_0)$, Lemma~\ref{l.pre.count}(b) with~$\varepsilon=\varepsilon_{\rm far}$, the top scale~$l_0$, $m=c_0$, the smallest admissible~$\vartheta\leq C\cgamma$ and~$\mathcal Z=S$, applied to its term at the lowest scale~$l_1+2$ and the point~$x$, gives~$N^{\rm b}\leq\mathcal X^{\rm b}+C\cgamma g$, with~$\P[\mathcal X^{\rm b}>t]\leq Ce^{-t/(C\cgamma)}$.
+
+As~$N^{\rm b}$ is an integer and~$C\cgamma g\leq\nf12$, we have~$N^{\rm b}\leq2\mathcal X^{\rm b}$, so~$\E[e^{mN^{\rm b}}]\leq1+Cm\cgamma$ for~$m\leq(C\cgamma)^{-1}$.
+
+Now let~$m=6aC_Xq$, which is at most~$(C\cgamma)^{-1}$ and~$c''/(C\cgamma h^2)$ if~$q\leq c_0/(\cgamma h^2)$ with~$c_0$ small. Then~$mt_0\leq Cc_0/h$ and~$m\cgamma\leq Cc_0$, so the three expectations above, at the order~$m$, are at most~$1.1$, and H\"older's inequality with three factors gives~$\|e^{aC_XO}\|_{L^q}\leq1.1\,e^{aC_X}\leq2e^{aC_X}$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{l.root.count}(b)]
+Let~$\chi=\indc_{\{\mathfrak E^{+,1/32}_{w_1}(0)>c_\varepsilon\varepsilon_0\}}$. By~(a) and~$e^{x_+}\leq1+e^x$,
+\begin{equation*}
+e^{aC_X\mathcal X_0}\leq e^{aC_XO}e^{aC_Xg\chi}\bigl(1+e^{aC_X(\mathcal X_1-\delta_{\rm cnt}g)}\bigr)\,,
+\end{equation*}
+and~$e^{aC_Xg\chi}=1+\Upsilon$; this is the inequality. As~$g\leq N_*h$, $\Upsilon\leq e^{E_{\rm al}h}$, a cap in the sense of Appendix~\ref{s.a-constants}, (Q3), so that~$E_{\rm al}\leq E_*$. Since canonical errors increase in the radius, $\Upsilon\leq(e^{aC_Xg}-1)\indc_{\{Y>1\}}$, where~$Y=(c_\varepsilon\varepsilon_0)^{-1}\mathfrak E^{+,1/32}_{w_1}(\mathfrak r_*)$ is a pure factor times a constant, with~$\mathfrak n_m(Y)\leq2C_{\mathfrak t}(c_\varepsilon\varepsilon_0)^{-1}\sqrt{p\cgamma}$ for every~$m$, by~\eqref{e.root.profile}.
+
+Lemma~\ref{l.root.threshold}(i), with~$Z=e^{aC_Xg}-1$, $E=E_{\rm al}$, $\Phi=1$, $t=1$ and~$2C_{\mathfrak t}(c_\varepsilon\varepsilon_0)^{-1}$ in place of~$C_\circ$, gives the expansion~$e^{E_{\rm al}h}Y^N$ of~$\Upsilon$, of rate zero and degree~$N$, with~$\mathfrak n_q\leq\cgamma^{10}$ for every~$q\geq1$.
+
+With this expansion in place of~$\Upsilon$, the right side of the inequality has an admissible expansion at the root~$(w_1,l_0)$, by Lemma~\ref{l.root.calculus}(a): $O$ is $\mathcal U_{w_1}$-measurable, and~$e^{aC_X\mathcal X_1}$ is the pure factor of rate~$a$ and degree zero of this root.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{l.root.count}(c)]
+For~$1\leq k\leq b$, the windows~$w_{k-1},w_k$ form a chain with the cutoffs~$c_{k-1}$ and~$c_k=l_{k-1}$, whose counts are~$\mathcal X_{k-1}$ and~$\mathcal X_k$; note that~$b\leq N_*$.
+
+Part~(a), at the order~$bq$, gives $\mathcal U_{w_k}$-measurable~$O^{(k)}$ with~$\|e^{aC_XO^{(k)}}\|_{L^{bq}}\leq2e^{aC_X}$ and~$\mathcal X_{k-1}\leq O^{(k)}+g_k\chi_k+(\mathcal X_k-\delta g_k)_+$, where~$\delta=\delta_{\rm cnt}$, $g_k=l_{k-1}-l_k$, and~$\chi_k$ is the indicator that~$\mathfrak E^{(k)}=\mathfrak E^{+,1/32}_{w_k}(0)$, at the root~$(w_k,c_k)$, exceeds~$c_\varepsilon\varepsilon_0$.
+
+Let~$u_k=e^{aC_XO^{(k)}}$, $r_k=e^{-aC_X\delta g_k}u_k$ and~$X_k=e^{aC_X\mathcal X_k}$. As in~(b), $X_{k-1}\leq e^{aC_Xg_k\chi_k}(u_k+r_kX_k)$, and by induction on~$b$,
+\begin{equation*}
+X_0\leq e^{aC_X\sum_kg_k\chi_k}\Bigl(\sum_{k=1}^br_1\cdots r_{k-1}u_k+r_1\cdots r_bX_b\Bigr)\,.
+\end{equation*}
+This is the inequality, with~$O_b$ the sum, $\varpi_b=r_1\cdots r_b$ and~$\Upsilon_b=e^{aC_X\sum_kg_k\chi_k}-1$. Since~$N_{\rho_2}(w_b)\subseteq N_{\rho_2}(w_k)$ and~$l_b\leq l_k$, we have~$\mathcal U_{w_k}\subseteq\mathcal U_{w_b}$, so~$O_b$ and~$\varpi_b$ are $\mathcal U_{w_b}$-measurable.
+
+As~$\delta g_k\geq\delta h\geq1$, $\|r_k\|_{L^{bq}}\leq2$, and H\"older's inequality gives~$\|r_1\cdots r_{k-1}u_k\|_{L^q}\leq2^ke^{aC_X}$ and the bound on~$\varpi_b$; summing over~$k$ gives the bound on~$O_b$.
+
+It remains to expand~$\Upsilon_b$, which is at most~$e^{E_{\rm al}h}$ and vanishes unless some~$\chi_k=1$. Let~$\mathcal P_k$ be the set of the at most~$C$ triadic cubes of scale~$l_k+2$ near~$w_k$. Every member of~$\mathcal A^+_{w_k}$ is a subcube of some~$U\in\mathcal P_k$, so~\eqref{e.root.error} gives
+\begin{equation*}
+\mathfrak E^{(k)}\leq3^{1/16}\sum_{U\in\mathcal P_k}\mathcal E_{1/32}\bigl(U;\mathbf a_{c_k}-\mathbf H^+_{w_k},\shom_{l_k}\bigr)\,.
+\end{equation*}
+
+For~$U\in\mathcal P_k$ let~$\mathcal E_U=\mathcal E_{1/32}(U;\mathbf a_{c_k}-\mathbf H_{U,c_k},\shom_{l_k+2})$ and~$\theta_U=\shom_{l_k+2}^{-1}|\mathbf H_{U,c_k}-\mathbf H^+_{w_k}|$. Lemma~\ref{l.pre.perturb}(a), with~$\vartheta=\Theta_{l_k,l_k+2}\leq C\cgamma h^2$, bounds the error in the sum by~$\sqrt5(1+\theta_U)\mathcal E_U+\sqrt5\theta_U+2\vartheta$.
+
+As in the proof of Theorem~\ref{t.root.expansion}(a), $\theta_U$ involves only shells of scales above~$l_k\geq l_b$ near~$w_k$, so it is $\mathcal U_{w_b}$-measurable, and~$\|\theta_U\|_{L^m}\leq C\sqrt{m\cgamma}$.
+
+Theorem~\ref{t.root.expansion}(a) at the root~$(w_b,c_b)$, with~$Q=U$, $i=l_k+2$ and~$L=c_k>i$, gives~$\mathcal E_U$ an admissible expansion of rate zero, cubic in~$\mathfrak E^{+,s_0}_{w_b}(\mathfrak r_*)$, with~$\mathfrak n_m\leq C\sqrt{(p\vee m)\cgamma}$; here~$U$ is centred in~$3^{l_k+2}\Z^d\subseteq3^{l_b-2}\Z^d$.
+
+Hence~$\mathfrak E^{(k)}\leq Y_k$, where~$Y_k=3^{1/16}\sum_U(\sqrt5(1+\theta_U)\mathcal E_U+\sqrt5\theta_U+2\vartheta)$ has, by Lemma~\ref{l.root.calculus}(a), an admissible expansion at~$(w_b,c_b)$ of rate zero and degree at most three with~$\mathfrak n_m(Y_k)\leq C\sqrt{(p\vee m)\cgamma}$ for~$2m\leq c_0/(\cgamma h^2)$; the product~$(1+\theta_U)\mathcal E_U$ uses the expansion of~$\mathcal E_U$ at the order~$2m$.
+
+Then~$\Upsilon_b\leq e^{E_{\rm al}h}\indc_{\{Y>1\}}$ with~$Y=(c_\varepsilon\varepsilon_0)^{-1}\sum_kY_k$, and~$\mathfrak n_{2Nq}(Y)\leq C\sqrt{2NC_\circ p\cgamma}$ for~$q\leq C_\circ p$, as then~$4Nq\leq c_0/(\cgamma h^2)$ for~$\cgamma_0$ small depending on~$C_\circ$, by~\eqref{e.root.small}.
+
+Lemma~\ref{l.root.threshold}(i), with~$Z=\Upsilon_b$, $E=E_{\rm al}$, $\Phi=1$, $t=1$ and a constant depending on~$C_\circ$ in place of its~$C_\circ$, gives the expansion~$e^{E_{\rm al}h}Y^N$ of~$\Upsilon_b$, of rate zero and degree at most~$3N$, with~$\mathfrak n_q\leq\cgamma^{10}$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{l.root.count}(d)]
+The scales~$l_k=m_{b-k}$, $k<b$, and~$l_b=l$ lie in~$\mathcal T=\{l,m_1,\dots,m_b\}$, whose distinct elements differ by at least~$h$, since~$m_1-l$ is~$m_1-m_0=h$ or~$m_1-L_0=h+r$; and~$l_0-l_b=m_b-l\leq N_*h$. It remains to show that the centres~$y_1,\dots,y_{b-1}$ exist and are unique.
+
+Each point on the boundary of a triadic cube of scale~$k$ has a coordinate which is an odd multiple of~$\nf12\,3^k$, hence not a multiple of~$3^{l-2}$ if~$k\geq l-2$. So a point of~$3^{l-2}\Z^d$ lies in exactly one triadic cube of each scale~$k\geq l-2$, and these cubes are nested.
+
+Let~$y_k$ be the centre of the triadic cube of scale~$l_k-2$ containing~$y$. As~$y_0+\cu_{m_b-2}$ is the triadic cube of scale~$l_0-2$ containing~$y$, the nesting gives~$y_k\in y_{k-1}+\cu_{l_{k-1}-2}$ for~$1\leq k\leq b$, and~$y_b=y$.
+
+Conversely, let~$w_0,\dots,w_b$ be such a chain. If~$y$ lies in the triadic cube~$y_k+\cu_{l_k-2}$, then the triadic cube of scale~$l_{k-1}-2$ containing~$y$ contains this cube and its centre~$y_k$; as~$y_k\in3^{l-2}\Z^d$ lies in~$y_{k-1}+\cu_{l_{k-1}-2}$, this cube is~$y_{k-1}+\cu_{l_{k-1}-2}$. By induction downward from~$k=b$, each~$y_k$ is the centre of the triadic cube of scale~$l_k-2$ containing~$y$.
+\end{proof}
+

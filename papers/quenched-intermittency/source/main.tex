@@ -1,0 +1,41 @@
+\input{preamble}
+\newcommand{\sectionfile}[1]{\IfFileExists{sections/#1.tex}{\input{sections/#1}}{}}
+\begin{document}
+\maketitle
+\begin{abstract}\sectionfile{00-abstract}\end{abstract}
+\tableofcontents
+\clearpage
+\part{Results and strategy}
+\section{Introduction}\label{s.intro}
+\sectionfile{00-introduction}
+\input{sections/01-statements}
+\section{Outline of the proofs}\label{s.outline}
+\sectionfile{02-outline}
+\part{Proofs}
+\section{The limit of vanishing viscosity}\label{s.inviscid}
+\sectionfile{14-inviscid}
+\section{Exponents of the inviscid field}\label{s.exponents}
+\sectionfile{15-exponents}
+\section{Further statements at zero viscosity}\label{s.zero.genealogy}
+\sectionfile{16-genealogy}
+\section{Second moments of the spatial average}\label{s.moments}
+\sectionfile{03-moments}
+\section{Lower bound in a window}\label{s.window}
+\sectionfile{04-window}
+\section{The lower bound in the interior}\label{s.lower}
+\sectionfile{05-lower}
+\section{Exponents at zero and positive viscosity}\label{s.zero}
+\sectionfile{06-zero}
+\sectionfile{11-large}
+\section{Flat zones}\label{s.flat}
+\sectionfile{07-flat}
+\section{Orders of size \texorpdfstring{$\cgamma^{-1/2}$}{gamma\textasciicircum(-1/2)}}\label{s.sep}
+\sectionfile{08-separation}
+\sectionfile{10-bounded}
+\section{The order of separation}\label{s.order}
+\sectionfile{12-order}
+\sectionfile{13-bshells}
+\section{Open problems}\label{s.open}
+\sectionfile{09-open}
+{\footnotesize\bibliographystyle{alpha}\bibliography{refs}}
+\end{document}

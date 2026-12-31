@@ -1,0 +1,593 @@
+
+\section{The model and the observables}\label{s.model}
+
+\subsection{Cells and heights}\label{ss.model.cells}
+
+We use the model of~\cite{AZ} and the notation of~\Pthree{Section~2}, which we recall.
+
+\begin{definition}[Data and model]\label{d.model}
+The \emph{data} are an integer~$d\geq2$ and numbers~$\cstar\in(0,\nf32]$ and~$\kappa\in(\nf23,1)$. Let~$\cgamma\in(0,\nf14]$. The \emph{shells}~$\mathbf j_k$, $k\in\Z$, are random fields on~$\R^d$ of class~$C^2$ with values in the antisymmetric matrices, whose law~$\P$ satisfies~\cite[Assumptions~1.1 and~1.2]{AZ} with these~$\cgamma$ and~$\cstar$; see~\Pthree{Definition~2.1}. For~$\nu>0$ and~$m\in\Z$, the coefficient field with cutoff~$m$ is
+\begin{equation}\label{e.model.field}
+\mathbf a_m\coloneqq\nu\Id+\mathbf k_m\,,\qquad\mathbf k_m\coloneqq\sum_{k\leq m}\mathbf j_k\,,
+\end{equation}
+and~$\shom_m=\shom_m(\nu)>0$ is its effective diffusivity~\cite[Section~1.2]{AZ}. For real~$l$ and~$p$ we put
+\begin{equation}\label{e.model.profile}
+S_l\coloneqq\bigl(\nu^2+\cstar\cgamma^{-1}3^{2\cgamma l}\bigr)^{1/2}\,,\qquad
+\varrho_l\coloneqq\frac{\nu^2\cgamma}{\cstar3^{2\cgamma l}}\,,\qquad
+h\coloneqq\lceil\kappa|\log_3\cgamma|\rceil\,,
+\end{equation}
+\begin{equation}\label{e.model.exponents}
+\begin{gathered}
+A_d(p)\coloneqq\frac{p(p+d)}{2(d+2)}=ap+\frac b2p^2\,,\qquad a\coloneqq\frac d{2(d+2)}\,,\qquad b\coloneqq\frac1{d+2}\,,\\
+\delta_p\coloneqq A_d(p)-\frac p2=\frac{p(p-2)}{2(d+2)}\,.
+\end{gathered}
+\end{equation}
+By~\cite[(1.2)]{AZ}, there are~$\cgamma_0>0$ and~$C<\infty$, depending only on~$d$ and~$\cstar$, such that~$|\shom_m-S_m|\leq C\sqrt\cgamma\,|\log\cgamma|\,\shom_m$ for~$\cgamma\leq\cgamma_0$, every~$\nu>0$ and every~$m\in\Z$.
+\end{definition}
+
+Unless other dependence is indicated, $C$ and~$c$ denote positive constants which depend only on the data and may change from line to line. Vector norms are Euclidean, matrices carry the operator norm, $B^t$ is the transpose of~$B$, logarithms without subscript are natural, and~$\log0\coloneqq-\infty$. Unless stated otherwise, $\nu>0$. As in~\cite{AZ3}, a \emph{sequence of models} is a sequence of laws as in Definition~\ref{d.model}, with the same data and with~$\cgamma\to0$, together with a viscosity~$\nu>0$ and integers~$m$ and~$n$, which may all depend on the term of the sequence; a ceiling~$R$ is fixed along the sequence, cells and starting points are chosen independently of the shells, and limits are taken along the sequence.
+
+The shell~$\mathbf j_k$ has the law of~$3^{\cgamma k}\mathbf j_0(3^{-k}\cdot)$: it varies on the length scale~$3^k$ and has size~$3^{\cgamma k}$, so that~$\mathbf k_m$ fluctuates on every scale below~$3^m$. Formally, $\nabla\cdot\mathbf a_m\nabla=\nu\Delta+(\nabla\cdot\mathbf k_m)\cdot\nabla$ is molecular diffusion with an incompressible drift. In~$S_l^2$, $\nu^2$ is the molecular contribution and~$\cstar\cgamma^{-1}3^{2\cgamma l}$ the contribution of the shells, and~$\varrho_l$ is the ratio of the first to the second; it decreases in~$l$. The integer~$h$ is the number of scales in a block of~\cite{AZ}. Under a fixed ceiling, defined below, the errors in the exponents of the moments in the height are of relative size~$C/h$, that is, of order~$|\log\cgamma|^{-1}$, with~$C$ depending on the ceiling; the lower rate in~\eqref{e.wings.fixed} has the relative error~$C_R/\sqrt h$.
+
+\begin{definition}[Cells, cell matrices and dissipation]\label{d.cells}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)},beginpenalty=10000]
+\item Let~$\cu_m\coloneqq(-\nf12 3^m,\nf12 3^m)^d$. A \emph{cell} of scale~$n\in\Z$ is a cube~$y+\cu_n$ with~$y\in3^n\Z^d$, and for a cell~$I$ of scale at least~$n$, $\mathcal C_n(I)$ is the set of cells of scale~$n$ contained in~$I$. For a finite set, $\avsum$ is the uniform average over it; $(f)_U\coloneqq\fint_Uf$ and~$\|f\|_{\ULtwo(U)}^2\coloneqq\fint_U|f|^2$; and~$\sigma$ is the uniform probability measure on the unit sphere of~$\R^d$.
+
+\item For~$\nu>0$, $m\in\Z$ and~$\xi\in\R^d$, $u_m[\xi]$ is the solution~$u\in\ell_\xi+H^1_0(\cu_m)$ of~$-\nabla\cdot\mathbf a_m\nabla u=0$ in~$\cu_m$, where~$\ell_\xi(x)\coloneqq\xi\cdot x$ \cite[Definition~3.2]{AZ}. We use its continuous representative on~$\overline{\cu_m}$.
+
+\item When the outer scale~$m$ is fixed, the \emph{cell matrix} of a cube~$Q\subseteq\cu_m$ and the \emph{dissipation} of~$u_m[\xi]$ in~$Q$ are
+\begin{equation}\label{e.cells.B}
+\bB_Q\,\xi\coloneqq\fint_Q\nabla u_m[\xi]\qquad(\xi\in\R^d)\,,\qquad D_Q[\xi]\coloneqq\fint_Q\nu\bigl|\nabla u_m[\xi]\bigr|^2\,.
+\end{equation}
+Thus~$D_Q[\xi]=\shom_m\,\xi\cdot\bY_Q\xi$ for the energy tensor~$\bY_Q$ of~\Pthree{Definition~2.2}. The \emph{diffusive time} of the scale~$n$ is
+\begin{equation}\label{e.cells.time}
+\tau_n\coloneqq\frac{3^{2n}}{\shom_n}\,.
+\end{equation}
+
+\item Fix a unit vector~$e'\in\R^d$. For integers~$m\geq n+2$ and real~$p\geq2$,
+\begin{equation}\label{e.cells.S}
+\cS_p(m;n)\coloneqq\E\Bigl[\avsum_{Q\in\mathcal C_n(\cu_{m-2})}\bigl|\bB_Q^te'\bigr|^p\Bigr]
+\end{equation}
+is the structure function~\cite[(1.3)]{AZ} for the cells of scale~$n$ in~$\cu_m$ \cite[Lemma~3.4]{AZ}. No constant below depends on~$e'$.
+\end{enumerate}
+\end{definition}
+
+\begin{definition}[Heights]\label{d.height}
+For integers~$l\leq m-2$, the \emph{height} of the scale~$l$ in~$\cu_m$ is~$H_m(l)\coloneqq\log(S_m/S_{l+2})$, as in~\Pthree{Definition~2.3}. For~$R\geq0$ and~$H\geq0$ we put
+\begin{equation}\label{e.height.BR}
+B_R(H)\coloneqq\min\Bigl\{(1+R)H\,,\ H+\frac12\log(1+R)\Bigr\}\,.
+\end{equation}
+\end{definition}
+
+By~\Pthree{Lemma~2.4}, with~$t\coloneqq\cgamma(m-l-2)\log3$,
+\begin{equation}\label{e.height.id}
+e^{2H_m(l)}=\frac{\varrho_{l+2}+e^{2t}}{1+\varrho_{l+2}}\,,\qquad\frac t{1+\varrho_{l+2}}\leq H_m(l)\leq t\,,\qquad
+\Bigl|\log\frac{\shom_m}{\shom_n}-H_m(n)\Bigr|\leq C\sqrt\cgamma\,|\log\cgamma|+2\cgamma\log3\,,
+\end{equation}
+the last for~$\cgamma\leq\cgamma_0$ and~$m\geq n+2$. The height of the cells is thus, up to the last error in~\eqref{e.height.id}, the logarithm of the gain of effective diffusivity from the cells to the outer scale. Two conditions on the scale~$n$ of the cells are used. Under the \emph{molecular condition}~$\varrho_{n+2}\leq C_{\rm mol}/h$ of~\cite[Theorem~1.3]{AZ}, molecular diffusion is negligible at the scale of the cells, and~$H_m(n)$ is~$\cgamma(m-n-2)\log3$ up to a factor~$1+O(\nf1h)$. Under a \emph{ceiling}~$\varrho_{n+2}\leq R$ with~$R<\infty$ fixed, the molecular contribution to~$S_{n+2}^2$ is at most~$R$ times that of the shells but need not be small, and the height measures the depth.
+
+The function~$B_R$ of~\eqref{e.height.BR} is the size of the errors in the exponents below. Since~$B_R(H)\leq(1+R)H$ and~$B_R(H)\leq H+\frac12\log(1+R)$, an error~$CA_d(p)B_R(H)/h$ is a relative error~$C(1+R)/h$ in~$A_d(p)H$ at every height, and at large heights a relative error~$C/h$ up to a term which does not grow with the height.
+
+\subsection{The diffusion and the path observables}\label{ss.model.path}
+
+\begin{definition}[The cutoff diffusion]\label{d.process}
+Let~$\cgamma_{\rm SS}>0$ be the threshold of~\cite[Section~3.2]{SS}, which depends only on~$d$ and~$\cstar$, and let~$\cgamma\leq\cgamma_{\rm SS}$, $\nu>0$ and~$m\in\Z$. Let~$\Omega_\natural$ be the event of probability one of~\cite[Proposition~3.2]{SS}. For a sample~$\omega\in\Omega_\natural$ of the shells and~$x\in\R^d$, $\Pp^x_\omega$ is the law on~$C([0,\infty);\R^d)$ of the diffusion with generator~$\nabla\cdot\mathbf a_m\nabla$ started at~$x$, given by~\cite[Proposition~7.8]{SS} for the sample in which the shells of scale above~$m$ are removed; for~$\omega\notin\Omega_\natural$ it is the law of the constant path at~$x$. We write~$\Ep^x_\omega$ for its expectation, $X$ for the coordinate process, $T(U)\coloneqq\inf\{t\geq0:X_t\notin U\}$ for an open set~$U$, and~$T\coloneqq T(\cu_m)$.
+\end{definition}
+
+\begin{definition}[Increments and dissipation along the path]\label{d.path}
+Let~$\cgamma\leq\cgamma_{\rm SS}$, $\nu>0$, $n\in\Z$, an integer~$m\geq n+2$ and a unit vector~$\xi$ be given, and let~$u\coloneqq u_m[\xi]$. With a Borel representative of~$\nabla u$, put
+\begin{equation}\label{e.path.MA}
+\Mp_t\coloneqq u(X_{t\wedge T})-u(X_0)\,,\qquad\Mp^*_t\coloneqq\sup_{0\leq s\leq t}|\Mp_s|\,,\qquad A_t\coloneqq\int_0^{t\wedge T}2\nu\bigl|\nabla u(X_s)\bigr|^2\,ds\,.
+\end{equation}
+For real~$p\geq1$, the \emph{Lagrangian structure function} in the environment~$\omega$, its expectation and its average over the slopes are
+\begin{equation}\label{e.path.SL}
+\begin{gathered}
+\SLag_p(m,n;\xi,\omega)\coloneqq\fint_{\cu_{m-2}}\Ep^x_\omega\bigl[|\Mp_{\tau_n}|^p\bigr]\,dx\,,\\
+\SLag_p(m,n;\xi)\coloneqq\E\bigl[\SLag_p(m,n;\xi,\cdot)\bigr]\,,\qquad
+\SLag_p(m,n)\coloneqq\int\SLag_p(m,n;\xi)\,d\sigma(\xi)\,.
+\end{gathered}
+\end{equation}
+The quantities~$\SLagstar_p$ and~$\DLag_p$ are defined in the same way, with~$(\Mp^*_{\tau_n})^p$ and~$A_{\tau_n}^{p/2}$, respectively, in place of~$|\Mp_{\tau_n}|^p$.
+\end{definition}
+
+A particle starts at a point chosen uniformly in the central cube~$\cu_{m-2}$, equivalently uniformly in a uniformly chosen cell of scale~$n$; it moves with the cutoff diffusion during the diffusive time~$\tau_n$ of the cell, or until it leaves~$\cu_m$; and~$\Mp_{\tau_n}$ is the change of the scalar~$u_m[\xi]$ along its path. By Proposition~\ref{p.process}, for~$\omega\in\Omega_\natural$ and almost every starting point, $\Mp$ is a martingale with quadratic variation~$A$, so that~$A_t$ is the dissipation along the path; as~$\P[\Omega_\natural]=1$, $\SLag_2=\DLag_2$.
+
+If~$\cgamma$ is small, as in Proposition~\ref{p.exit}, then during the time~$\tau_n$ the particle typically stays within a distance~$C3^n$ of its cell. For a cell~$y+\cu_n$ and an integer~$k\geq1$, Proposition~\ref{p.exit} bounds the probability that the particle started in the cell leaves~$y+\cu_{n+k}$ by the time~$\tau_n$ by~$\exp(-c_{\rm ex}9^k)$, provided that~$9^k\geq C_{\rm ex}\Xi_{n+k}(y)$, where the random threshold~$\Xi_{n+k}(y)$ has the very thin tails of~\eqref{e.exit.threshold}. Thus~$\Mp_{\tau_n}$ is typically a change of~$u_m[\xi]$ over a distance at most of order~$3^n$.
+
+\begin{remark}[Rotations]\label{r.rotations}
+In~\cite{AZ} the solution~$u^R\in\ell_e+H^1_0(R\cu_m)$ of~$-\nabla\cdot\mathbf a_m\nabla u^R=0$ is computed in the rotated cube~$R\cu_m$, $R\in O(d)$, with a fixed unit slope~$e$, and~\cite[(1.3)]{AZ} averages over the cells, the environment and~$R$, with the Haar measure, the normalized~$p$th powers of the projections~$|Re'\cdot\fint_{R(y+\cu_n)}\nabla u^R|$ of the mean gradients of the rotated cells. Since the law of the shells is invariant under rotations, the expectations of the~$p$th moments of the increment of~$u^R$ along the cutoff diffusion started uniformly in~$R\cu_{m-2}$ and stopped at~$\tau_n\wedge T(R\cu_m)$, of its maximum, and of the dissipation along the path are~$\SLag_p(m,n;R^te)$, $\SLagstar_p(m,n;R^te)$ and~$\DLag_p(m,n;R^te)$. Their Haar averages are therefore~$\SLag_p(m,n)$, $\SLagstar_p(m,n)$ and~$\DLag_p(m,n)$. For a cell~$Q$, the change of variables~$x=Rx'$ gives~$Re'\cdot\fint_{RQ}\nabla u^R=e'\cdot\bB_QR^te$, and the dissipation of~$u^R$ in~$RQ$ is~$D_Q[R^te]$, both computed with the rotated shells~$(R^t\mathbf j_k(R\,\cdot)R)_k$, which have the law of the shells; see~\Pthree{Remark~3.9} for the pulled-back cell matrices. Thus, with the frame vector~$e'$ fixed, a slope with the law~$\sigma$ in the cube~$\cu_m$ gives the cell statistics of~\cite[(1.3)]{AZ}, and the path observables above are those of the same rotated geometry.
+\end{remark}
+
+\section{Main results}\label{s.results}
+
+\subsection{Moments along the path}\label{ss.results.A}
+
+On the neighbourhood of size of order~$3^n$ which the particle explores, $u_m[\xi]$ varies by about~$3^n|\bB_Q\xi|$, where~$Q$ is its cell. For a slope with the law~$\sigma$ and under a ceiling, this suggests that the moments of order~$p$ of~$3^{-n}\Mp_{\tau_n}$ and of~$3^{-n}A_{\tau_n}^{1/2}$ grow with the height as those of~$|\bB_Q\xi|$, which are comparable, up to factors~$C^p$, with the row moments~$\cS_p(m;n)$ of leading growth~$e^{A_d(p)H_m(n)}$ in~\eqref{e.E.profile}. The next theorem confirms this leading exponent for the increment, its maximum and the square root of the dissipation, at orders up to~$c_\sharp(\cgamma h)^{-1/2}$, with prefactors which depend on the observable.
+
+\begin{theorem}[Moments along the path]\label{t.A}
+There exist~$c_\sharp,c\in(0,1]$, $C\geq1$ and~$\cgamma_1\in(0,\cgamma_{\rm SS}]$, depending only on the data, and for every~$R<\infty$ a number~$\cgamma_R\in(0,\cgamma_1]$, depending only on the data and~$R$, such that the following holds for every law as in Definition~\ref{d.model}, every~$\nu>0$ and all integers~$m\geq n+2$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{Order two.} If~$\cgamma\leq\cgamma_1$, then for every unit vector~$\xi$,
+\begin{equation}\label{e.A.two}
+c\,\tau_n\shom_m\leq\SLag_2(m,n;\xi)=\DLag_2(m,n;\xi)\leq C\,\tau_n\shom_m\,.
+\end{equation}
+
+\item \emph{Higher orders.} If~$\cgamma\leq\cgamma_R$ and~$\varrho_{n+2}\leq R$, then for every real~$p$ with~$2\leq p\leq p_\sharp\coloneqq c_\sharp(\cgamma h)^{-1/2}$, with~$H\coloneqq H_m(n)$ and~$E_p\coloneqq Ch^{-1}A_d(p)B_R(H)$,
+\begin{align}
+c^p\,e^{A_d(p)H-E_p}&\leq3^{-np}\,\SLag_p(m,n)\leq3^{-np}\,\SLagstar_p(m,n)\leq(C\sqrt p)^p\,e^{A_d(p)H+E_p}\,,\label{e.A.law}\\
+c^p\,e^{A_d(p)H-E_p}&\leq3^{-np}\,\DLag_p(m,n)\leq(Cp)^p\,e^{A_d(p)H+E_p}\,.\label{e.A.dissipation}
+\end{align}
+\end{enumerate}
+\end{theorem}
+
+By~\eqref{e.height.id}, $\tau_n\shom_m$ is~$3^{2n}e^{H_m(n)}$ up to a factor close to one, and~$A_d(2)=1$: \eqref{e.A.two} is the case~$p=2$ of~\eqref{e.A.law}, without a ceiling and for every slope. The exponent~$A_d(p)$ is that of the cell gradients in~\cite[Theorem~1.3]{AZ}, and~$A_d(p)>\nf p2$ for~$p>2$: for each fixed~$p>2$ and~$\cgamma$ small enough, depending on~$p$, the flatness of order~$p$ grows with the height and the increments along the path are intermittent (Corollary~\ref{c.E.path}). The factor~$(C\sqrt p)^p$ is present already for a Brownian motion and a linear function. Under the molecular condition the law takes the following form.
+
+\begin{corollary}[The molecular regime and the exponents in time]\label{c.A.mol}
+Let~$C_{\rm mol}\geq0$. There exist~$c_\sharp,c\in(0,1]$, $C\geq1$ and~$\cgamma_1>0$, depending only on the data and~$C_{\rm mol}$, such that for every law as in Definition~\ref{d.model} with~$\cgamma\leq\cgamma_1$, every~$\nu>0$, all integers~$m\geq n+2$ with~$\varrho_{n+2}\leq C_{\rm mol}/h$ and every real~$p$ with~$2\leq p\leq c_\sharp(\cgamma h)^{-1/2}$,
+\begin{equation}\label{e.A.mol}
+c^p\,3^{\cgamma A_d(p)(m-n)(1-C/h)}\leq3^{-np}\,\SLag_p(m,n)\leq3^{-np}\,\SLagstar_p(m,n)\leq(C\sqrt p)^p\,3^{\cgamma A_d(p)(m-n)(1+C/h)}\,,
+\end{equation}
+and~$3^{-np}\DLag_p(m,n)$ satisfies the same bounds with~$(Cp)^p$ in place of~$(C\sqrt p)^p$. Moreover, along every sequence of such~$(\nu,n,m)$ with~$m-n\to\infty$,
+\begin{equation}\label{e.A.time}
+\limsup\,\biggl|\frac{\log\bigl(3^{-mp}\SLag_p(m,n)\bigr)}{\log(\tau_n/\tau_m)}-\vartheta_p\biggr|\leq\frac{C\cgamma A_d(p)}h\,,\qquad\vartheta_p\coloneqq\frac{p-\cgamma A_d(p)}{2-\cgamma}\,.
+\end{equation}
+\end{corollary}
+
+In units of the outer scale, the moment of order~$p$ of the increment over the time~$\tau_n$ thus scales as the power~$\vartheta_p$ of~$\tau_n/\tau_m$: the exponent~$p-\cgamma A_d(p)$ in space is divided by the exponent~$2-\cgamma$ which relates times to lengths, and~$\vartheta_p<\nf p2$ for~$p>2$.
+
+Theorem~\ref{t.A}(b) concerns a slope with the law~$\sigma$, that is, by Remark~\ref{r.rotations}, the present experiment in a cube rotated with the Haar measure, as in the geometry of~\cite{AZ}. For fixed slopes and in one environment we have the following.
+
+\begin{corollary}[Fixed slopes and one environment]\label{c.A.fixed}
+Let~$R<\infty$, and let~$c_\sharp$, $c$, $C$, $\cgamma_1$ and~$\cgamma_R$ be as in Theorem~\ref{t.A}, after decreasing~$c$ and increasing~$C$ by factors which depend only on the data. Let~$\cgamma\leq\cgamma_R$ and~$\nu>0$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every unit vector~$\xi$, all integers~$m\geq n+2$ with~$\varrho_{n+2}\leq R$ and every~$p\in[2,p_\sharp]$, the upper bound in~\eqref{e.A.law} holds for~$\SLagstar_p(m,n;\xi)$, and the upper bound in~\eqref{e.A.dissipation} for~$\DLag_p(m,n;\xi)$.
+
+\item For every unit vector~$\xi$, all integers~$m\geq n+2$ with~$\varrho_{n+2}\leq R$ and every~$p\in[2,p_\sharp]$, the lower bound in~\eqref{e.A.law} holds for~$\SLag_p(m,n;\xi)$, and the lower bound in~\eqref{e.A.dissipation} for~$\DLag_p(m,n;\xi)$.
+
+\item For every unit vector~$\xi$, almost surely, simultaneously for every~$p\in[2,p_\sharp]$ and every integer~$n$ with~$\varrho_{n+2}\leq R$,
+\begin{equation}\label{e.A.quenched}
+\limsup_{m\to\infty}\frac1{m-n}\log_3\Bigl(3^{-np}\fint_{\cu_{m-2}}\Ep^x_\omega\bigl[(\Mp^*_{\tau_n})^p\bigr]\,dx\Bigr)\leq\cgamma A_d(p)\Bigl(1+\frac Ch\Bigr)\,.
+\end{equation}
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}[Other starting points]\label{r.A.weights}
+The integrands in~\eqref{e.path.SL} are nonnegative. If the starting point has a density~$\rho$ on~$\cu_{m-2}$ with~$\rho\leq K|\cu_{m-2}|^{-1}$, the corresponding moments are therefore at most~$K$ times those of Definition~\ref{d.path}, and at least~$k$ times those if~$\rho\geq k|\cu_{m-2}|^{-1}$.
+\end{remark}
+
+\subsection{The mean dissipation along the path}\label{ss.results.C}
+
+At order two the constant is found. A Brownian motion with the diffusivity~$\shom_m$ of the whole cube has variance~$2\tau_n\shom_m$ per coordinate at the time~$\tau_n$.
+
+\begin{theorem}[The mean dissipation along the path]\label{t.C}
+For every~$\varepsilon>0$ there are~$N_0\in\N$ and~$\cgamma_\varepsilon>0$, depending only on~$d$, $\cstar$ and~$\varepsilon$, such that for every law as in Definition~\ref{d.model} with~$\cgamma\leq\cgamma_\varepsilon$, every~$\nu>0$, every~$n\in\Z$, every integer~$m\geq n+N_0$ and every unit vector~$\xi$,
+\begin{equation}\label{e.C}
+\Bigl|\frac{\SLag_2(m,n;\xi)}{\tau_n\shom_m}-2\Bigr|\leq\varepsilon\,.
+\end{equation}
+\end{theorem}
+
+There is no condition on~$\varrho_n$ and none on the height. In the limit~$m-n\to\infty$ and~$\cgamma\to0$ of Theorem~\ref{t.C}, the mean square of the increment over the time~$\tau_n$ is thus~$2\tau_n$ times the effective diffusivity~$\shom_m$ of the cube. By the duality~\eqref{e.process.duality}, for almost every environment the integral over the starting points in~$\cu_{m-2}$ of the mean square of the increment in this environment is that of~$2\nu|\nabla u_m[\xi]|^2$ against the mean time which the particle of the reversed field, stopped when it leaves~$\cu_m$, spends in~$\cu_{m-2}$ before~$\tau_n$. At large depth, outside an event of the environment of small probability, this time is close to~$\tau_n$ well inside~$\cu_{m-2}$ and to zero well outside it, and by Lemma~\ref{l.equi} the expected dissipations of the cubes of a fixed smaller scale are all close to~$\shom_m$. The depth must be large, because a particle which leaves the cube is stopped.
+
+\begin{remark}[The increment at finite height]\label{r.B}
+Consider a sequence of models with~$m-n\to\infty$ and~$H_m(n)\to\lambda\in[0,\infty)$. By~\eqref{e.C} and~\eqref{e.height.id}, $3^{-2n}\SLag_2(m,n;\xi)\to2e^\lambda$ for every unit vector~$\xi$. By~\Pthree{Proposition~2.6(2)}, $2e^\lambda$ is the second moment of~$\sqrt2\,|F_\lambda\xi|\,Z$, where~$(F_t)_{t\geq0}$ is the Brownian motion on~$\SL$ of~\Pthree{Definition~2.5} and~$Z$ is a standard Gaussian variable independent of it. Under a ceiling, $|F_\lambda\xi|$ is the limit in law of the gradient~$|\bB_Q\xi|$ of the cell~\Pthree{Corollary~3.3(a)}. A Gaussian variable whose standard deviation is random and lognormal is the form proposed in~\cite{CGH90} for the increments in turbulence. By Theorem~\ref{t.L} and Corollary~\ref{c.L.mixture}, under a ceiling, $(\bB_Q,3^{-n}\Mp_{\tau_n})$ converges in law to~$(F_\lambda,\sqrt2\,|F_\lambda\xi|\,Z)$, where~$Q$ is the cell in which the particle starts.
+\end{remark}
+
+\subsection{Extended self-similarity}\label{ss.results.E}
+
+By~\Pthree{Proposition~4.1(2)}, there exist~$c\in(0,1]$, $\hat\cgamma\in(0,\nf1{256}]$ and~$C,H_*\geq1$, depending only on the data, such that for every~$R\geq0$, every law as in Definition~\ref{d.model} with~$\cgamma\leq\hat\cgamma$ and~$h\geq H_*(1+R)$, every~$n\in\Z$ and~$\nu>0$ with~$\varrho_{n+2}\leq R$, every integer~$m\geq n+2$ and every real~$p$ with~$2\leq p\leq c(\cgamma h)^{-1/2}$,
+\begin{equation}\label{e.E.recall}
+\bigl|X_p-A_d(p)H\bigr|\leq Cp\sqrt\cgamma+\frac{CA_d(p)}hB_R(H)\,,\qquad X_p\coloneqq\log\frac{\cS_p(m;n)}{\cS_p(n+2;n)}\,,\quad H\coloneqq H_m(n)\,.
+\end{equation}
+The moments of the cell gradients grow as powers of the ratio~$S_m/S_{n+2}$ of the diffusivities, also where this ratio is not a power of the ratio of the scales. Plotted against each other on logarithmic scales, they therefore lie close to straight lines, with the errors quantified below, also where neither does so against the scale. This is the extended self-similarity of turbulence.
+
+\begin{corollary}[Extended self-similarity of the cell gradients]\label{c.E.cells}
+There exist~$C\geq1$ and~$H_\flat\geq H_*$, depending only on the data, such that under the hypotheses of~\eqref{e.E.recall} and~$h\geq H_\flat(1+R)$,
+\begin{align}
+\bigl|X_p-A_d(p)X_2\bigr|&\leq CA_d(p)\sqrt\cgamma+\frac{C(1+R)}hA_d(p)\,|X_2|\,,\label{e.E.ess}\\
+\Bigl|X_p-\frac p2X_2-\delta_pH\Bigr|&\leq Cp\sqrt\cgamma+\frac{C(1+R)}hA_d(p)H\,,\label{e.E.gess}\\
+\bigl|\log\cS_p(m;n)-A_d(p)H\bigr|&\leq Cp\sqrt\cgamma+\frac{CA_d(p)}hB_R(H)\,.\label{e.E.profile}
+\end{align}
+In particular, for fixed~$R$ and fixed~$p,q>2$, along every sequence of models with~$\varrho_{n+2}\leq R$, $m\geq n+2$ and~$H_m(n)/\sqrt\cgamma\to\infty$,
+\begin{equation}\label{e.E.ratio}
+\frac{X_p-\frac p2X_2}{X_q-\frac q2X_2}\longrightarrow\frac{\delta_p}{\delta_q}=\frac{p(p-2)}{q(q-2)}\,.
+\end{equation}
+\end{corollary}
+
+By~\eqref{e.height.id}, \eqref{e.E.profile} gives the moments at every depth through the crossover: $\log\cS_p(m;n)$ is~$\frac12A_d(p)\log\bigl((\varrho_{n+2}+e^{2t})/(1+\varrho_{n+2})\bigr)$ with~$t=\cgamma(m-n-2)\log3$, up to the error on the right. Along the path, the role of~$\cS_p/\cS_2^{p/2}$ is played by the flatness of the increment.
+
+\begin{corollary}[Flatness along the path]\label{c.E.path}
+Let~$R<\infty$ and let~$c_\sharp$, $p_\sharp$ and~$\cgamma_R$ be as in Theorem~\ref{t.A}. There is~$C\geq1$, depending only on the data, such that for every law as in Definition~\ref{d.model} with~$\cgamma\leq\cgamma_R$, every~$\nu>0$, all integers~$m\geq n+2$ with~$\varrho_{n+2}\leq R$ and every~$p\in[2,p_\sharp]$, with~$H\coloneqq H_m(n)$,
+\begin{equation}\label{e.E.flatness}
+\Bigl|\log\FLag_p(m,n)-\delta_pH\Bigr|\leq\frac ChA_d(p)B_R(H)+Cp\log(1+p)\,,\qquad\FLag_p(m,n)\coloneqq\frac{\SLag_p(m,n)}{\SLag_2(m,n)^{p/2}}\,.
+\end{equation}
+Consequently, along every sequence of such~$(\nu,n,m)$ with~$H_m(n)\to\infty$, for all~$p,q\in(2,p_\sharp]$ with~$\delta_q>Ch^{-1}A_d(q)$,
+\begin{equation}\label{e.E.path.ratio}
+\frac{\delta_p-Ch^{-1}A_d(p)}{\delta_q+Ch^{-1}A_d(q)}\leq\liminf\frac{\log\FLag_p(m,n)}{\log\FLag_q(m,n)}\leq\limsup\frac{\log\FLag_p(m,n)}{\log\FLag_q(m,n)}\leq\frac{\delta_p+Ch^{-1}A_d(p)}{\delta_q-Ch^{-1}A_d(q)}\,,
+\end{equation}
+and for every~$p\in(2,p_\sharp]$,
+\begin{equation}\label{e.E.near2}
+\limsup\frac{\log\FLag_p(m,n)}{H_m(n)}\leq\delta_p\bigl(1+Ch^{-1/2}\bigr)\,.
+\end{equation}
+\end{corollary}
+
+The error in~\eqref{e.E.flatness} is additive, and the lower bound which it gives is positive only if~$p-2$ is large compared with~$\nf1h$; \eqref{e.E.near2} is a relative bound also near~$p=2$.
+
+\subsection{Refined similarity at fixed intensity}\label{ss.results.F}
+
+Along a sequence of models under a ceiling, the dissipation of a cell divided by the effective diffusivity of its own scale, $D_Q[\xi]/\shom_n=3^{-2n}\tau_nD_Q[\xi]$, and the square~$|\bB_Q\xi|^2$ of its mean gradient are close in mean, on average over the cells, in the limit~$\cgamma\to0$ at finite height~\Pthree{Corollary~3.5(a)}. At fixed~$\cgamma$ we compare their moments, of orders up to a power of~$\cgamma^{-1}$, and at every height.
+
+\begin{theorem}[Moments of the dissipation of a cell]\label{t.F}
+There is~$c_\flat\in(0,1]$, depending only on the data, and for every~$R<\infty$ there are~$\cgamma_R>0$ and~$C_R<\infty$, depending only on the data and~$R$, such that for every law as in Definition~\ref{d.model} with~$\cgamma\leq\cgamma_R$, every~$\nu>0$, all integers~$m\geq n+2$ with~$\varrho_{n+2}\leq R$, every unit vector~$\xi$ and every real~$q$ with~$1\leq q\leq c_\flat(\cgamma h)^{-1/2}$, with~$H\coloneqq H_m(n)$,
+\begin{equation}\label{e.F.moments}
+\Bigl|\log\E\Bigl[\avsum_{Q\in\mathcal C_n(\cu_{m-2})}\Bigl(\frac{D_Q[\xi]}{\shom_m}\Bigr)^q\Bigr]-2bq(q-1)H\Bigr|\leq C_R\Bigl(q+\frac{q^2H}h\Bigr)\,.
+\end{equation}
+In particular, for~$C_{\rm mol}\geq0$ there are~$\cgamma_1>0$ and~$C<\infty$, depending only on the data and~$C_{\rm mol}$, such that if~$\cgamma\leq\cgamma_1$ and~$\varrho_{n+2}\leq C_{\rm mol}/h$, then the left side of~\eqref{e.F.moments}, with~$\cgamma(m-n)\log3$ in place of~$H$, is at most~$C(q+q^2\cgamma(m-n)/h)$.
+\end{theorem}
+
+Since~$2bq(q-1)=A_d(2q)-q$, the moments of~$D_Q[\xi]/\shom_n$ grow as those of~$|\bB_Q\xi|^2$. In the molecular regime the moment of order~$q$ of~$D_Q[\xi]/\shom_m$ grows as the power~$2\cgamma q(q-1)/(d+2)$ of the ratio~$3^{m-n}$ of the scales; at~$q=2$ this is the intermittency exponent~$\mu=4\cgamma/(d+2)$. The next statement compares, in each cell and at every viscosity, the dissipation with the gradient and with the oscillation.
+
+\begin{proposition}[Refined similarity in a cell]\label{p.ratios}
+There exist~$C\geq1$ and~$c\in(0,1]$, depending only on the data, such that for every law as in Definition~\ref{d.model} with~$\cgamma\leq c$, every~$\nu>0$, all integers~$m\geq n+2$, every cell~$Q=y+\cu_n\in\mathcal C_n(\cu_{m-2})$ and every unit vector~$\xi$, with~$u\coloneqq u_m[\xi]$ and~$\widehat Q\coloneqq y+\cu_{n+2}$, each of the three ratios
+\begin{equation}\label{e.ratios}
+\frac{3^n|\bB_Q\xi|}{(\tau_nD_Q[\xi])^{1/2}}\,,\qquad
+\frac{\|u-(u)_Q\|_{\ULtwo(Q)}}{(\tau_nD_Q[\xi])^{1/2}}\,,\qquad
+\frac{(\tau_nD_Q[\xi])^{1/2}}{\|u-(u)_{\widehat Q}\|_{\ULtwo(\widehat Q)}}\,,
+\end{equation}
+with the convention~$\nf00\coloneqq0$, has norm at most~$C$ in~$L^r(\P)$ for every real~$r$ with~$1\leq r\leq c/\cgamma$.
+\end{proposition}
+
+The moment bounds give the probabilities of large values. We consider five observables~$Z\geq0$, three lengths and two dissipations, each with a quadratic polynomial~$F$ and a smallest order~$t_0$:
+\begin{equation}\label{e.wings.list}
+\begin{aligned}
+&|\bB_Q\xi|\,,\quad3^{-n}|\Mp_{\tau_n}|\,,\quad3^{-n}\Mp^*_{\tau_n}\,,&&\text{with }F(t)=A_d(t)\ \text{ and }\ t_0=2\,;\\
+&D_Q[\xi]/\shom_m\,,\quad A_{\tau_n}/(2\tau_n\shom_m)\,,&&\text{with }F(t)=2bt(t-1)\ \text{ and }\ t_0=1\,.
+\end{aligned}
+\end{equation}
+For the two observables of a cell, $|\bB_Q\xi|$ and~$D_Q[\xi]/\shom_m$, $\xi$ is a fixed unit vector and~$Q$ is uniform in~$\mathcal C_n(\cu_{m-2})$ and independent of the shells. For the three observables of a path, the starting point is uniform in~$\cu_{m-2}$ and independent of the shells, and the slope either has the law~$\sigma$ and is independent of the rest, or is a fixed unit vector. In each case~$\P$ denotes the joint law. The Legendre transforms~$I(x)\coloneqq\sup_t(tx-F(t))$ of the two polynomials are
+\begin{equation}\label{e.wings.rates}
+I(x)=\frac{(x-a)^2}{2b}\quad\text{for }F=A_d\,,\qquad I(x)=\frac{(x+2b)^2}{8b}\quad\text{for }F(t)=2bt(t-1)\,.
+\end{equation}
+
+\begin{theorem}[The upper wings]\label{t.wings}
+Let~$(Z,F,t_0)$ be one of the five cases of~\eqref{e.wings.list}. There is~$c_\flat\in(0,1]$, depending only on the data, and for every~$R<\infty$ there are~$\cgamma_R>0$ and~$C_R<\infty$, depending only on the data and~$R$, such that the following hold.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let the law be as in Definition~\ref{d.model} with~$\cgamma\leq\cgamma_R$, let~$t_0\leq p\leq c_\flat(\cgamma h)^{-1/2}$ and~$x\coloneqq F'(p)$. Along every sequence of~$(\nu,n,m)$ with~$\varrho_{n+2}\leq R$ and~$H\coloneqq H_m(n)\to\infty$,
+\begin{equation}\label{e.wings.fixed}
+-I(x)\Bigl(1+\frac{C_R}{\sqrt h}\Bigr)\leq\liminf\frac1H\log\P\bigl[Z\geq e^{xH}\bigr]\leq\limsup\frac1H\log\P\bigl[Z\geq e^{xH}\bigr]\leq-I(x)\Bigl(1-\frac{C_R}h\Bigr)\,.
+\end{equation}
+
+\item Along every sequence of models, thus with~$\cgamma\to0$, such that~$\varrho_{n+2}\leq R$ and~$H\coloneqq H_m(n)\to\infty$, for every~$x\geq F'(t_0)$,
+\begin{equation}\label{e.wings.joint}
+\frac1H\log\P\bigl[Z\geq e^{xH}\bigr]\longrightarrow-I(x)\,.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+For the two observables of a cell, $\P[Z\geq e^{xH}]$ is the expected fraction of the cells of scale~$n$ in which the gradient, or the dissipation, exceeds the level~$e^{xH}$. The thresholds are~$F'(2)=a+2b$ for the lengths and~$F'(1)=2b$ for the dissipations; the wings below them, which involve moments of orders less than~$t_0$ at large heights, are not treated. At finite height, the share of the dissipation which is carried by the most intense cells is explicit.
+
+\begin{corollary}[The share of the intense cells]\label{c.share}
+Consider a sequence of models with~$m\geq n+2$, $\varrho_{n+2}\leq R<\infty$ and~$H_m(n)\to\lambda\in(0,\infty)$. Let~$\xi$ be a unit vector, let~$Q$ be uniform in~$\mathcal C_n(\cu_{m-2})$ and independent of the shells, and put~$Y\coloneqq D_Q[\xi]/\shom_m$. Let~$\Phi$ be the standard Gaussian distribution function, $f\in(0,1)$ and~$s_f\coloneqq\exp\bigl(-2b\lambda-2\sqrt{b\lambda}\,\Phi^{-1}(f)\bigr)$. Then
+\begin{equation}\label{e.share}
+\P\bigl[Y>s_f\bigr]\longrightarrow f\qquad\text{and}\qquad\frac{\E\bigl[Y\,\indc_{\{Y>s_f\}}\bigr]}{\E[Y]}\longrightarrow\Phi\bigl(\Phi^{-1}(f)+2\sqrt{b\lambda}\bigr)\,.
+\end{equation}
+\end{corollary}
+
+\subsection{Gradients and the P\'eclet number}\label{ss.results.G}
+
+The statements above concern averages over cells. The next theorem concerns the gradient at a point, at every scale, and its parameter is the P\'eclet number~$\Pe_m\coloneqq\shom_m/\nu$ of the cube.
+
+\begin{theorem}[Pointwise gradients]\label{t.G}
+There exist~$c_{\rm G}\in(0,1]$, $C,C_0\geq1$ and~$\cgamma_1>0$, depending only on the data, with the following property. For every~$\cgamma\in(0,\cgamma_1]$ and every real~$p$ with~$2\leq p\leq c_{\rm G}(\cgamma h)^{-1/2}$ there are~$0<c_{\cgamma,p}\leq C_{\cgamma,p}<\infty$, depending only on the data, $\cgamma$ and~$p$, such that for every law as in Definition~\ref{d.model}, every~$m\in\Z$ and every~$\nu>0$ with~$\Pe_m\geq C_0$,
+\begin{equation}\label{e.G}
+\begin{gathered}
+c_{\cgamma,p}\,\Pe_m^{A_d(p)(1-C/h)}\leq G_p(m)\leq C_{\cgamma,p}\,\Pe_m^{A_d(p)(1+C/h)}\,,\\
+G_p(m)\coloneqq\E\Bigl[\int\fint_{\cu_{m-2}}\bigl|\nabla u_m[\xi]\bigr|^p\,dx\,d\sigma(\xi)\Bigr]\,.
+\end{gathered}
+\end{equation}
+\end{theorem}
+
+Since~$(\nu|\nabla u|^2/\shom_m)^q=\Pe_m^{-q}|\nabla u|^{2q}$, the moment of order~$q$ of the pointwise dissipation in units of~$\shom_m$ is~$\Pe_m^{-q}G_{2q}(m)$. If~$\Pe_m\geq C_0$ and~$2\leq2q\leq c_{\rm G}(\cgamma h)^{-1/2}$, Theorem~\ref{t.G} at~$p=2q$ places it between multiples, depending on~$\cgamma$ and~$q$, of the powers of~$\Pe_m$ with the exponents~$A_d(2q)-q\mp CA_d(2q)/h$, and~$A_d(2q)-q=2bq(q-1)$, as for the cells in Theorem~\ref{t.F}. Its mean, the case~$q=1$, is close to one for every~$\nu>0$ by Lemma~\ref{l.equi}. Under the molecular condition, differences of the scalar across a cell have the same leading moment exponent as the gradients of the cells.
+
+\begin{proposition}[Increments across a cell]\label{p.faces}
+Let~$C_{\rm mol}\geq0$. There exist~$c\in(0,1]$, $C\geq1$ and~$\cgamma_1>0$, depending only on the data and~$C_{\rm mol}$, such that the following holds for every law as in Definition~\ref{d.model} with~$\cgamma\leq\cgamma_1$, every~$\nu>0$, all integers~$m\geq n+2$ with~$\varrho_{n+2}\leq C_{\rm mol}/h$ and every real~$p$ with~$2\leq p\leq c(\cgamma h)^{-1/2}$. Let~$\xi$ have the law~$\sigma$ and let~$Q=y+\cu_n$ be uniform in~$\mathcal C_n(\cu_{m-2})$, with~$\xi$, $Q$ and the shells independent, and, given them, let~$x$ be uniform on the face~$\{x\in\overline Q:x_1=y_1-\nf123^n\}$ of~$Q$. Then
+\begin{equation}\label{e.faces}
+\Bigl|\log\E\Bigl[\bigl|3^{-n}\bigl(u_m[\xi](x+3^ne_1)-u_m[\xi](x)\bigr)\bigr|^p\Bigr]-A_d(p)\,\cgamma(m-n)\log3\Bigr|\leq Cp+\frac ChA_d(p)\,\cgamma(m-n)\,.
+\end{equation}
+\end{proposition}
+
+\subsection{Exponents in one environment}\label{ss.results.H}
+
+For a unit vector~$\xi$, $n\in\Z$, integers~$m\geq n+2$ and real~$p>0$, let
+\begin{equation}\label{e.H.def}
+I_{m,n}(p;\xi)\coloneqq\avsum_{Q\in\mathcal C_n(\cu_{m-2})}\bigl(3^{-(m-n)}|\bB_Q\xi|\bigr)^p\,,\qquad
+\zeta_p(n;\xi)\coloneqq\liminf_{m\to\infty}\frac{-\log_3I_{m,n}(p;\xi)}{m-n}\,.
+\end{equation}
+Multiplied by~$3^n$, the gradient of a cell along an edge is the difference of the averages of~$u_m[\xi]$ over two opposite faces. Thus~$I_{m,n}(p;\xi)$ is a structure function of order~$p$ at the separation~$3^{n-m}$ of the function~$x\mapsto3^{-m}u_m[\xi](3^mx)$ on the unit cube, in one environment, and~$\zeta_p(n;\xi)$ is its lower exponent. In expectation, under the molecular condition of~\cite[Theorem~1.3]{AZ} and for~$p$ in its range, the exponent is~$p-\cgamma A_d(p)$ up to a relative error~$O(\nf1h)$ in its second term.
+
+\begin{theorem}[No saturation]\label{t.H}
+Let~$C_{\rm reg}$ be the constant of~\cite[Proposition~2.2]{SS}; it depends only on~$d$ and~$\cstar$, and~$C_{\rm reg}\geq1$ \cite[Proposition~3.11]{SS}. Let the law be as in Definition~\ref{d.model} with~$\cgamma\leq\cgamma_{\rm SS}$, and let~$\nu>0$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Almost surely, simultaneously for every unit vector~$\xi$, every~$n\in\Z$ and every real~$p>0$,
+\begin{equation}\label{e.H.floor}
+\zeta_p(n;\xi)\geq\bigl(1-C_{\rm reg}\sqrt\cgamma\bigr)\,p\,.
+\end{equation}
+In particular, on this event, $\zeta_p(n;\xi)>p-\cgamma A_d(p)$ for every~$p>2(d+2)C_{\rm reg}\cgamma^{-1/2}-d$.
+
+\item Let~$C_{\rm mol}\geq0$, let~$c$, $C$ and~$\cgamma_0$ be the constants of~\cite[Theorem~1.3]{AZ}, and let~$\cgamma\leq\cgamma_0$. For every unit vector~$\xi$, almost surely, simultaneously for every real~$p$ with~$2\leq p\leq c(\cgamma h)^{-1/2}$ and every integer~$n$ with~$\varrho_{n+2}\leq C_{\rm mol}/h$,
+\begin{equation}\label{e.H.range}
+\zeta_p(n;\xi)\geq p-\cgamma A_d(p)\Bigl(1+\frac C{h\log3}\Bigr)\,.
+\end{equation}
+If moreover~$p_*\coloneqq c(\cgamma h)^{-1/2}\geq2$, then on the intersection of this event with the event of~(a), for every real~$p\geq p_*$ and every such~$n$,
+\begin{equation}\label{e.H.beyond}
+\zeta_p(n;\xi)\geq\bigl(1-C_{\rm reg}\sqrt\cgamma\bigr)(p-p_*)+p_*-\cgamma A_d(p_*)\Bigl(1+\frac C{h\log3}\Bigr)\,.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Part~(a) holds at every order, every scale of the cells and every viscosity. The exponents of one environment therefore do not saturate, that is, they do not stay bounded as~$p\to\infty$, and they leave the quadratic law~$p-\cgamma A_d(p)$ at orders of size~$\cgamma^{-1/2}$. The lower bound of Proposition~\ref{p.H.annealed}(a) for the exponents of the expectation stays bounded as~$p\to\infty$. For~$\cgamma\leq\cgamma_2$, part~(b) gives a lower bound which tends to infinity, at positive viscosity.
+
+\begin{proposition}[The exponents of the expectation]\label{p.H.annealed}
+Let the law be as in Definition~\ref{d.model} with~$\cgamma\leq\cgamma_{\rm SS}$, and let~$\xi$ be a unit vector. For~$\nu>0$ and~$n\in\Z$ let~$\zeta^{\rm ann}_p(n;\xi)$ be defined as~$\zeta_p(n;\xi)$ in~\eqref{e.H.def}, with~$\E[I_{m,n}(p;\xi)]$ in place of~$I_{m,n}(p;\xi)$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every~$\nu>0$ and~$n\in\Z$,
+\begin{equation}\label{e.H.annealed}
+\zeta^{\rm ann}_p(n;\xi)\geq p-\max\Bigl\{C_{\rm reg}\sqrt\cgamma\,p\,,\ \frac{C_{\rm reg}\log3}2\,\cgamma p^2\Bigr\}\quad\text{for }0<p<\frac2{C_{\rm reg}\cgamma\log3}\,,
+\end{equation}
+and~$\zeta^{\rm ann}_p(n;\xi)\geq(2C_{\rm reg}\cgamma\log3)^{-1}$ for every~$p\geq(C_{\rm reg}\cgamma\log3)^{-1}$.
+
+\item There are~$\cgamma_2>0$, $c>0$ and~$C\geq1$, depending only on~$d$ and~$\cstar$, such that, if~$\cgamma\leq\cgamma_2$, then, for every~$\nu>0$ and~$n\in\Z$, and with~$M_\cgamma\coloneqq\cgamma^{-1}(1+|\log\cgamma|)^{-6}$,
+\begin{equation*}
+\zeta^{\rm ann}_p(n;\xi)\geq c\,M_\cgamma\Bigl(\log\frac p{M_\cgamma}\Bigr)^{1/(d-1)}\qquad\text{for every }p\geq CM_\cgamma\,.
+\end{equation*}
+
+\end{enumerate}
+\end{proposition}
+
+The diffusions of the stream of~\cite{SS}, which keeps all the shells, converge as~$\nu\to0$, and in almost every environment the lower exponents of the spatial increments of the resolvent of the limit process, applied to bounded functions in~$L^2$, also grow without bound with the order. The hypotheses are~(J0)--(J4) of~\cite[Section~1.2]{SS} with~$d\geq2$, $\cstar>0$ and~$0<\cgamma\leq\cgamma_{\rm SS}$, the threshold of Definition~\ref{d.process}. Every law as in Definition~\ref{d.model} with~$\cgamma\leq\cgamma_{\rm SS}$ satisfies them, with the same~$\cgamma$ and~$\cstar$: they are the assumptions of~\cite[Section~1.5]{ABK26}, to which~\cite[Assumption~1.1]{AZ} adds only that the shells are of class~$C^2$; \cite[Assumption~1.2]{AZ} is not used. Let~$\tilde{\mathbf k}\coloneqq\sum_{k\leq0}\mathbf j_k+\sum_{k\geq1}(\mathbf j_k-\mathbf j_k(0))$ be the anchored stream~\cite[(1.9)]{SS}. For almost every sample, the diffusions with the generators~$\nabla\cdot(\nu\Id+\tilde{\mathbf k})\nabla$ converge in law as~$\nu\to0$ to a Feller process~\cite[Theorem~1.1]{SS}. For~$G=\R^d$ or~$G=\cu_M$ with an integer~$M\geq1$, let~$L_G$ be the generator of this process on real~$L^2(G)$, killed at its first exit from~$G$ if~$G$ is a cube; this is the operator~$L$ of~\cite[Theorem~1.8]{SS}. For a continuous function~$u$ on~$G$, an open ball~$B$ with~$\overline B\subseteq G$, a unit vector~$v$, real~$p>0$ and small~$r>0$, the structure function of~$u$ at the separation~$r$ in the direction~$v$ and its lower exponent are
+\begin{equation}\label{e.H.inc}
+I_{B,v}(r,p;u)\coloneqq\fint_B\bigl|u(x+rv)-u(x)\bigr|^p\,dx\,,\qquad
+\zeta_p(u;B,v)\coloneqq\liminf_{r\to0}\frac{\log I_{B,v}(r,p;u)}{\log r}\,.
+\end{equation}
+
+\begin{proposition}[No saturation for the inviscid resolvent]\label{p.H.resolvent}
+Let the law of the shells satisfy~\textup{(J0)--(J4)} of~\cite[Section~1.2]{SS} with~$d\geq2$, $\cstar>0$ and~$0<\cgamma\leq\cgamma_{\rm SS}$, and let~$C_{\rm reg}$ be as in Theorem~\ref{t.H}. There is an event of probability one on which the following holds for~$G=\R^d$ and for~$G=\cu_M$ with every integer~$M\geq1$, every~$\lambda>0$ and every real~$f\in L^2(G)\cap L^\infty(G)$. The function~$u\coloneqq(\lambda-L_G)^{-1}f$ has a representative which is continuous in~$G$ and, with this representative, for every open ball~$B$ with~$\overline B\subseteq G$, every unit vector~$v$ and every real~$p>0$,
+\begin{equation}\label{e.H.resolvent}
+\zeta_p(u;B,v)\geq
+\begin{cases}
+\bigl(1-\frac\cgamma2\bigr)\,p&\text{if }p\leq2\,,\\[2pt]
+(2-\cgamma)+\bigl(1-C_{\rm reg}\sqrt\cgamma\bigr)(p-2)&\text{if }p\geq2\,.
+\end{cases}
+\end{equation}
+In particular, $\zeta_p(u;B,v)>p-\cgamma A_d(p)$ for every~$p>2(d+2)C_{\rm reg}\cgamma^{-1/2}-d-2$.
+\end{proposition}
+
+Both bounds are at least~$(1-C_{\rm reg}\sqrt\cgamma)p$, as in~\eqref{e.H.floor}, and at~$p=2$ the bound is the value~$2-\cgamma$ of~$p-\cgamma A_d(p)$.
+
+\subsection{The law along the path}\label{ss.results.L}
+
+In the limit~$\cgamma\to0$ at a finite height, the laws of the observables of a path converge, jointly with the cell matrix and the energy tensor of the cell in which the particle starts. Throughout this subsection we consider a sequence of models with~$\varrho_{n+2}\leq R<\infty$, $m-n\to\infty$ and~$H_m(n)\to\lambda\in[0,\infty)$, and a unit vector~$\xi$ which does not depend on the term of the sequence. The starting point~$X_0$ is uniform in~$\cu_{m-2}$ and independent of the shells; given the shells and~$X_0$, the path~$X$ has the law~$\Pp^{X_0}_\omega$; and~$\P$ and~$\E$ denote the joint law of the shells, the starting point and the path, and its expectation. Almost surely~$X_0$ lies in exactly one cell of~$\mathcal C_n(\cu_{m-2})$, which we call~$Q$. Let~$(F_t)_{t\geq0}$ be the Brownian motion on~$\SL$ of~\Pthree{Definition~2.5}. For~$t_0>0$ we rescale the path, the increment and the dissipation along the path,
+\begin{equation}\label{e.L.rescaled}
+\widetilde X_s\coloneqq3^{-n}\bigl(X_{s\tau_n\wedge T}-X_0\bigr)\,,\qquad\widetilde\Mp_s\coloneqq3^{-n}\Mp_{s\tau_n}\,,\qquad\widetilde A_s\coloneqq3^{-2n}A_{s\tau_n}\qquad(0\leq s\leq t_0)\,,
+\end{equation}
+and regard them as random elements of~$C([0,t_0];\R^d)$ and of~$C([0,t_0])$, with the uniform norms.
+
+\begin{theorem}[The law along the path]\label{t.L}
+Let~$t_0>0$. Along the sequence, the following holds.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The triple~$(\bB_Q,\bY_Q,\widetilde X)$ converges in law to~$(F_\lambda,e^{-\lambda}F_\lambda^tF_\lambda,\sqrt2\,W)$, where~$W$ is a standard Brownian motion in~$\R^d$ on~$[0,t_0]$ which is independent of~$F_\lambda$.
+
+\item In probability,
+\begin{equation}\label{e.L.affine}
+\sup_{0\leq s\leq t_0}\bigl|\widetilde\Mp_s-\bB_Q\xi\cdot\widetilde X_s\bigr|\longrightarrow0\qquad\text{and}\qquad\sup_{0\leq s\leq t_0}\bigl|\widetilde A_s-2s\,|\bB_Q\xi|^2\bigr|\longrightarrow0\,.
+\end{equation}
+\end{enumerate}
+Consequently, with~$W$ as in~\textup{(a)},
+\begin{equation}\label{e.L.law}
+\bigl(\bB_Q,\bY_Q,\widetilde X,\widetilde\Mp,\widetilde A\bigr)\longrightarrow\Bigl(F_\lambda\,,\ e^{-\lambda}F_\lambda^tF_\lambda\,,\ \sqrt2\,W\,,\ \sqrt2\,F_\lambda\xi\cdot W\,,\ \bigl(2s\,|F_\lambda\xi|^2\bigr)_{0\leq s\leq t_0}\Bigr)\qquad\text{in law}\,.
+\end{equation}
+\end{theorem}
+
+On the time scale of its cell the particle thus moves as a Brownian motion with the diffusivity~$\shom_n$: the rescaled path tends in law to~$\sqrt2\,W$, independent of the limit of the cell matrix. Up to the time~$t_0\tau_n$, the largest difference along the path between the scalar and the affine function with the gradient~$\bB_Q\xi$ of the cell and the value~$u_m[\xi](X_0)$ at~$X_0$, divided by~$3^n$, tends to zero in probability. Since~\eqref{e.L.affine} holds for each unit vector, \eqref{e.L.law} holds jointly for finitely many slopes. By integration over~$\xi$, the statements of this subsection also hold for a slope with the law~$\sigma$ which is independent of the shells, the starting point and the path, with the convergences in law jointly with~$\xi$ and the same formulas for the limits, where~$\xi$ is independent of~$(F_\lambda,W)$ in~\eqref{e.L.law}, of~$(F_\lambda,Z)$ and~$(F_\lambda,\beta)$ in Corollaries~\ref{c.L.mixture} and~\ref{c.L.similarity}, and of~$(F_j,Z_j)_{j\leq r}$ in Theorem~\ref{t.L.tree}.
+
+\begin{corollary}[Gaussian mixture and moments]\label{c.L.mixture}
+Let~$Z$ be a standard Gaussian variable and~$\beta$ a standard real Brownian motion, both independent of~$F_\lambda$, and put~$\beta^*\coloneqq\sup_{0\leq s\leq1}|\beta_s|$ and, for real~$p>0$, $\mathfrak g_p\coloneqq\E\bigl[|\sqrt2\,Z|^p\bigr]=2^p\pi^{-1/2}\Gamma\bigl(\frac{p+1}2\bigr)$. Along the sequence, the following holds.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item In law,
+\begin{equation}\label{e.L.mixture}
+3^{-n}\Mp_{\tau_n}\longrightarrow\sqrt2\,|F_\lambda\xi|\,Z\,,\qquad3^{-n}\Mp^*_{\tau_n}\longrightarrow\sqrt2\,|F_\lambda\xi|\,\beta^*\,,\qquad\frac{A_{\tau_n}}{2\tau_n\shom_m}\longrightarrow e^{-\lambda}|F_\lambda\xi|^2\,,
+\end{equation}
+and~$e^{-\lambda}|F_\lambda\xi|^2$ has the law of~$\exp(2\sqrt b\,N-2b\lambda)$, where~$N$ is a centred Gaussian variable with variance~$\lambda$.
+
+\item For every real~$p>0$,
+\begin{equation}\label{e.L.moments}
+\begin{gathered}
+\E\bigl[|3^{-n}\Mp_{\tau_n}|^p\bigr]\to\mathfrak g_p\,e^{A_d(p)\lambda}\,,\qquad
+\E\bigl[(3^{-2n}A_{\tau_n})^{p/2}\bigr]\to2^{p/2}e^{A_d(p)\lambda}\,,\\
+\E\bigl[(3^{-n}\Mp^*_{\tau_n})^p\bigr]\to2^{p/2}\,\E\bigl[(\beta^*)^p\bigr]e^{A_d(p)\lambda}\,.
+\end{gathered}
+\end{equation}
+
+\item For every real~$p\geq1$,
+\begin{equation}\label{e.L.structure}
+\frac{\SLag_p(m,n;\xi)}{(\tau_n\shom_m)^{p/2}}\to\mathfrak g_p\,e^{\delta_p\lambda}\,,\quad
+\frac{\SLagstar_p(m,n;\xi)}{(\tau_n\shom_m)^{p/2}}\to2^{p/2}\,\E\bigl[(\beta^*)^p\bigr]e^{\delta_p\lambda}\,,\quad
+\frac{\DLag_p(m,n;\xi)}{(\tau_n\shom_m)^{p/2}}\to2^{p/2}e^{\delta_p\lambda}\,,
+\end{equation}
+and the same limits hold for the averages~$\SLag_p(m,n)$, $\SLagstar_p(m,n)$ and~$\DLag_p(m,n)$ over the slopes. In particular~$\SLag_p(m,n)/\SLag_2(m,n)^{p/2}\to\E[|Z|^p]\,e^{\delta_p\lambda}$, and the flatness~$\SLag_4(m,n)/\SLag_2(m,n)^2$ tends to~$3\,e^{4\lambda/(d+2)}$.
+\end{enumerate}
+\end{corollary}
+
+The limit of~$3^{-n}\Mp_{\tau_n}$ is the Gaussian mixture of Remark~\ref{r.B}, and at~$p=2$ the limit~$2$ of~$\SLag_2(m,n;\xi)/(\tau_n\shom_m)$ in~\eqref{e.L.structure} is that of Theorem~\ref{t.C}. The increment divided by the square root of the dissipation along the same path and the normalized dissipation~$A_{\tau_n}/(2\tau_n\shom_m)$ converge jointly in law to independent limits, of which the first is a standard Gaussian variable.
+
+\begin{corollary}[Refined similarity along the path, in law]\label{c.L.similarity}
+Let~$0<\varepsilon<t_0$. Put~$\Theta_s\coloneqq\Mp_{s\tau_n}A_{s\tau_n}^{-1/2}$ for~$s\in[\varepsilon,t_0]$ on the event~$\{A_{\varepsilon\tau_n}>0\}$, whose probability tends to one, and~$\Theta\coloneqq0$ on its complement. Along the sequence, in~$C([\varepsilon,t_0])^2$,
+\begin{equation}\label{e.L.similarity}
+\Bigl(\Theta\,,\ \Bigl(\frac{A_{s\tau_n}}{2s\tau_n\shom_m}\Bigr)_{\varepsilon\leq s\leq t_0}\Bigr)\longrightarrow\Bigl(\Bigl(\frac{\beta_s}{\sqrt s}\Bigr)_{\varepsilon\leq s\leq t_0}\,,\ \bigl(e^{-\lambda}|F_\lambda\xi|^2\bigr)_{\varepsilon\leq s\leq t_0}\Bigr)\qquad\text{in law}\,,
+\end{equation}
+where~$\beta$ is a standard real Brownian motion independent of~$F_\lambda$ and the second limit is constant in~$s$. In particular, the pair~$\bigl(\Mp_{\tau_n}A_{\tau_n}^{-1/2},\,A_{\tau_n}/(2\tau_n\shom_m)\bigr)$, with the first entry put equal to zero where~$A_{\tau_n}=0$, converges in law to~$(Z,e^{-\lambda}|F_\lambda\xi|^2)$, where~$Z$ is a standard Gaussian variable independent of~$F_\lambda$.
+\end{corollary}
+
+We turn to increments of the same path which begin at different times. For fixed numbers~$0\leq a\leq b-1$, the increments over the time intervals~$[a\tau_n,(a+1)\tau_n]$ and~$[b\tau_n,(b+1)\tau_n]$, each divided by~$3^n$, are, by~\eqref{e.L.law} with~$t_0=b+1$, asymptotically two independent standard Gaussian variables multiplied by the same factor~$\sqrt2\,|F_\lambda\xi|$, which is independent of them. Let instead the first increment be over~$[0,\tau_n]$ and the second begin after a further waiting time~$\alpha_1\tau_{s_1}$, with a scale~$s_1$ which satisfies~\eqref{e.L.lags} and a multiplier~$\alpha_1$ as in Theorem~\ref{t.L.tree}. Then the particle moves by a distance of order~$3^{s_1}$ in between, by Proposition~\ref{p.clt}(b) with~$s_1$ in place of~$n$, and the limits of the matrices of the two cells in which the increments begin have the shared factor described after Theorem~\ref{t.L.tree}.
+
+\begin{theorem}[Increments at several times]\label{t.L.tree}
+Let~$r\geq2$ be an integer and~$0<\alpha_-\leq\alpha_+<\infty$. For each term of the sequence let integers~$s_1,\dots,s_{r-1}$ with~$n<s_l<m-2$ and numbers~$\alpha_1,\dots,\alpha_{r-1}\in[\alpha_-,\alpha_+]$ be given, such that, for every~$l$,
+\begin{equation}\label{e.L.lags}
+s_l-n\to\infty\,,\qquad m-s_l\to\infty\qquad\text{and}\qquad H_m(s_l)\to\theta_l\in[0,\lambda]\,.
+\end{equation}
+Put~$t_1\coloneqq0$ and~$t_{j+1}\coloneqq t_j+\tau_n+\alpha_j\tau_{s_j}$, and, with~$u\coloneqq u_m[\xi]$,
+\begin{equation}\label{e.L.increments}
+\Delta_j\coloneqq3^{-n}\bigl(u(X_{(t_j+\tau_n)\wedge T})-u(X_{t_j\wedge T})\bigr)\qquad(1\leq j\leq r)\,.
+\end{equation}
+Let~$\bB_j$ be the cell matrix of the cell of~$\mathcal C_n(\cu_{m-2})$ which contains~$X_{t_j}$, and~$\bB_j\coloneqq0$ if there is no such cell. Let~$\mathcal T$ be the marked tree with~$r$ marks~$v_1,\dots,v_r$ at the height~$\lambda$ and~$\lambda_{ij}\coloneqq\min_{i\leq l<j}\theta_l$ for~$i<j$, let~$F_j\coloneqq F^{\mathcal T}(v_j)$ be the matrices of~\Pthree{Definition~2.5}, and let~$Z_1,\dots,Z_r$ be independent standard Gaussian variables, independent of~$(F_j)_{j\leq r}$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Along the sequence, $(\bB_j,\Delta_j)_{j\leq r}$ converges in law to~$\bigl(F_j,\sqrt2\,|F_j\xi|\,Z_j\bigr)_{j\leq r}$.
+
+\item Let~$\Delta^\circ_j$ be defined as~$\Delta_j$ in~\eqref{e.L.increments}, with the exit time~$T(\cu_{m-2})$ from the central cube in place of~$T$. Then~\textup{(a)} holds with~$\Delta^\circ_j$ in place of~$\Delta_j$, and for all real~$p_1,\dots,p_r>0$,
+\begin{equation}\label{e.L.mixed}
+\E\Bigl[\prod_{j=1}^r|\Delta^\circ_j|^{p_j}\Bigr]\longrightarrow\Bigl(\prod_{j=1}^r\mathfrak g_{p_j}e^{A_d(p_j)\lambda}\Bigr)\exp\Bigl(b\sum_{1\leq i<j\leq r}p_ip_j\lambda_{ij}\Bigr)\,,
+\end{equation}
+and~$\E[|\Delta^\circ_j|^{p_j}]\to\mathfrak g_{p_j}e^{A_d(p_j)\lambda}$ for each~$j$. In particular, for~$r=2$ and real~$p,q>0$,
+\begin{equation}\label{e.L.two}
+\frac{\E\bigl[|\Delta^\circ_1|^p|\Delta^\circ_2|^q\bigr]}{\E\bigl[|\Delta^\circ_1|^p\bigr]\,\E\bigl[|\Delta^\circ_2|^q\bigr]}\longrightarrow\exp\Bigl(\frac{pq\,\theta_1}{d+2}\Bigr)\,.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+Each~$F_j$ has the law of~$F_\lambda$, and~$F_i$ and~$F_j$ have in common the factor of the edges below the height~$\lambda_{ij}$, the limit of the height of the largest scale~$s_l$ with~$i\leq l<j$: for~$r=2$, $(F_1,F_2)$ is the pair~$(X_2X_1,X_2'X_1)$ with independent~$X_1$, $X_2$, $X_2'$, where~$X_1$ has the law of~$F_{\theta_1}$ and~$X_2$, $X_2'$ that of~$F_{\lambda-\theta_1}$. Given~$F_j$ and~$\xi$, the limit of~$\Delta_j$ is Gaussian with the variance~$2|F_j\xi|^2$. By~\Pthree{Proposition~2.6(3)}, the family~$(e^{-\lambda}|F_j\xi|^2)_{j\leq r}$ has the law of~$(\exp(2\sqrt b\,N_j-2b\lambda))_{j\leq r}$, where~$(N_j)_{j\leq r}$ is a centred Gaussian vector with~$\E[N_iN_j]=\lambda_{ij}$ for~$i\leq j$ and~$\lambda_{jj}\coloneqq\lambda$; their logarithms have the covariances~$4\lambda_{ij}/(d+2)$, and the limit in~\eqref{e.L.two} at~$p=q=2$ is~$e^{4\theta_1/(d+2)}$. If~$\varrho_{n+2}\to0$, then by~\eqref{e.height.id} the number~$\theta_l$ is the limit of~$\frac\cgamma2\log(\tau_m/(\alpha_l\tau_{s_l}))$. In~\textup{(b)} the path is stopped at its exit from the central cube, so that the moments of the increments are bounded, by the Markov property, \eqref{e.process.duality} and Corollary~\ref{c.A.fixed}(a); the probability that the particle leaves the central cube before the last increment tends to zero.
+
+\begin{remark}[Random waiting times]\label{r.L.times}
+In place of the deterministic multipliers~$\alpha_l\in[\alpha_-,\alpha_+]$ in Theorem~\ref{t.L.tree}, take multipliers independent of the shells, the starting point and the path. The conclusions of Theorem~\ref{t.L.tree} hold if the~$\alpha_l$ are independent and uniform in~$[1-\eta,1+\eta]$, where~$\eta\in[0,\nf12]$ may depend on the term of the sequence (for~$\eta=0$, the point mass at one), or independent with Gamma laws whose positive parameters do not depend on the term.
+\end{remark}
+
+\begin{remark}[Fixed starting points]\label{r.L.open}
+In Theorems~\ref{t.L} and~\ref{t.L.tree} the starting point is uniform in~$\cu_{m-2}$, and the limits are those of the joint law of the shells and the path. For a starting point fixed in advance, for instance the centre of~$\cu_m$, and~$\lambda>0$, we do not know whether~$3^{-n}\Mp_{\tau_n}$ converges in law: \Pthree{Theorem~3.2(a)} gives the joint law of the cell matrices of the cells which contain deterministic translates of a point with bounded density in the central cube, chosen independently of the shells, and asserts nothing for a cell at a fixed position.
+\end{remark}
+
+\section{Estimates on cubes and on paths}\label{s.tools}
+
+This section states the estimates on which the proofs of Section~\ref{s.results} rest and which are used in more than one of them.
+
+\subsection{Cubes}\label{ss.tools.cubes}
+
+\begin{lemma}[Dissipation, mean gradient and oscillation on a cube]\label{l.local}
+There exist~$C\geq1$ and~$c\in(0,1]$, depending only on~$d$ and~$\cstar$, with the following property. Let the law be as in Definition~\ref{d.model}, let~$m\in\Z$, and let~$Q=z+\cu_k$ be a cube with~$z\in\R^d$ and~$k\leq m$. Let~$\mathcal E(Q)$ be the homogenization error of index~$\nf18$ of the cube~$Q$ for the field~$\mathbf a_m-(\mathbf k_m-\mathbf k_k)_Q$, relative to~$\shom_k$ \cite[Section~5.1]{AZ}. For every~$u\in H^1(Q)$ with~$-\nabla\cdot\mathbf a_m\nabla u=0$ in~$Q$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\shom_k\,|(\nabla u)_Q|^2\leq\bigl(1+\sqrt2\,\mathcal E(Q)+2\mathcal E(Q)^2\bigr)\,\nu\fint_Q|\nabla u|^2$;
+\item $\nu\fint_{z+\cu_{k-2}}|\nabla u|^2\leq C\,\shom_k\bigl(1+\mathcal E(Q)\bigr)^4\,3^{-2k}\,\|u-(u)_Q\|_{\ULtwo(Q)}^2$;
+\item for every unit vector~$\xi$, $D_{\cu_m}[\xi]\leq\shom_m\bigl(1+\sqrt2\,\mathcal E(\cu_m)\bigr)^2$;
+\item if~$\cgamma\leq c$, then~$\E[\mathcal E(Q)^r]^{1/r}\leq C\sqrt{r\cgamma}$ for every real~$r$ with~$1\leq r\leq c/\cgamma$.
+\end{enumerate}
+\end{lemma}
+
+Here~$\mathcal E(Q)^2$ is a weighted sum, over the scales of the triadic subcubes of~$Q$, of the largest defect of the field on these subcubes relative to the constant diffusivity~$\shom_k$~\cite[Section~5.1]{AZ}; the constant antisymmetric matrix~$(\mathbf k_m-\mathbf k_k)_Q$ which is subtracted does not change the solutions in~$Q$. By~(d), $\mathcal E(Q)$ is of order~$\sqrt\cgamma$ with high probability. Up to constants and powers of~$1+\mathcal E(Q)$, (a)--(c) are inequalities satisfied by the solutions of~$-\shom_k\Delta u=0$: the energy bounds the square of the mean gradient, Caccioppoli's inequality bounds the energy in the middle of~$Q$ by the oscillation, and affine boundary values give at most the energy of their slope.
+
+\begin{lemma}[Equipartition]\label{l.equi}
+For every integer~$K\geq2$ and every~$\varepsilon>0$ there is~$\cgamma_{K,\varepsilon}>0$, depending only on~$d$, $\cstar$, $K$ and~$\varepsilon$, such that for every law as in Definition~\ref{d.model} with~$\cgamma\leq\cgamma_{K,\varepsilon}$, every~$m\in\Z$ and every unit vector~$\xi$,
+\begin{equation}\label{e.equi}
+\E\Bigl[\max_P\Bigl|\frac{D_P[\xi]}{\shom_m}-1\Bigr|\Bigr]\leq\varepsilon\,,
+\end{equation}
+where~$P$ ranges over the~$3^{dK}$ cubes~$z+\cu_{m-K}$ with~$z\in3^{m-K}\Z^d\cap\cu_m$. For~$K=2$ there are~$C<\infty$ and~$c>0$, depending only on~$d$ and~$\cstar$, such that the left side of~\eqref{e.equi} is at most~$C\cgamma^{1/4}|\log\cgamma|^{1/2}$ if~$\cgamma\leq c$.
+\end{lemma}
+
+By Lemma~\ref{l.local}(a), (c) and~(d), the mean~$D_{\cu_m}[\xi]$ of the~$D_P[\xi]$ is close to~$\shom_m$. Lemma~\ref{l.equi} controls each cube: for fixed~$K$ and small~$\cgamma$, the expected maximum of the relative errors is small, and with high probability each of the~$3^{dK}$ cubes receives nearly the same share of the dissipation.
+
+The next estimate bounds the moments, of orders up to a power of~$\cgamma^{-1}$, of the oscillation of~$u_m[\xi]$ on a cube centred at a cell. It is deduced from the backward chain of~\Pthree{Lemma~4.5} and from the moments of the cell matrices in~\Pthree{Proposition~4.1(2)}.
+
+\begin{proposition}[Oscillation moments of growing order]\label{p.osc}
+Let~$k_{\rm b}\geq4$ be the integer of~\Pthree{Lemma~4.5}, which depends only on~$d$. There exist~$c_\times\in(0,1]$, $\cgamma_\times>0$ and~$C,H_\times\geq1$, depending only on the data, such that the following holds for every~$R\geq0$, every law as in Definition~\ref{d.model} with~$\cgamma\leq\cgamma_\times$ and~$h\geq H_\times(1+R)$, every unit vector~$\xi$, all integers~$m\geq n+k_{\rm b}+6$ with~$\varrho_{n+2}\leq R$, every integer~$j$ with~$n+3\leq j\leq m-k_{\rm b}-3$ and every real~$r$ with~$2\leq r\leq c_\times(\cgamma h)^{-1/2}$. For~$Q=y+\cu_n$ put~$M_j(Q)\coloneqq3^{-j}\|u_m[\xi]-(u_m[\xi])_{y+\cu_j}\|_{\ULtwo(y+\cu_j)}$. Then, with~$H\coloneqq H_m(j-2)$,
+\begin{equation}\label{e.osc}
+\E\Bigl[\avsum_{Q\in\mathcal C_n(\cu_{m-2})}M_j(Q)^r\Bigr]^{1/r}\leq C\exp\Bigl(\frac{A_d(r)}r\Bigl(H+\frac ChB_R(H)\Bigr)\Bigr)\,.
+\end{equation}
+Moreover, $M_{n+3}(Q)\leq\sqrt d\,3^{m-n-3}$ for all integers~$m\geq n+6$ and every~$Q\in\mathcal C_n(\cu_{m-2})$.
+\end{proposition}
+
+When~\eqref{e.E.profile} applies at the scale~$j-2$, the factor~$C\exp(\frac ChA_d(r)B_R(H)/r)$ times~$\cS_r(m;{j-2})^{1/r}$ bounds the right side of~\eqref{e.osc}: in units of~$3^j$, the oscillation on a cube of scale~$j$ around a cell is bounded in~$L^r$ by a row~$\bB_P^te'$ of a uniform cell~$P$ of scale~$j-2$, up to this factor.
+
+\subsection{Paths}\label{ss.tools.paths}
+
+\begin{proposition}[The cutoff diffusion]\label{p.process}
+Let~$\cgamma\leq\cgamma_{\rm SS}$, $m\in\Z$ and~$\omega\in\Omega_\natural$, and let~$U$ be a bounded open cube.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The sample~$-\omega$ belongs to~$\Omega_\natural$. The family~$(\Pp^x_\omega)_{x\in\R^d}$ is strong Markov, and~$(\Pp^x_{-\omega})_{x\in\R^d}$ is the family of~\cite[Proposition~7.8]{SS} with generator~$\nabla\cdot\mathbf a_m^t\nabla$.
+
+\item Let~$f\in C_b(U)$ and~$g\in C^\infty(\R^d)$, and let~$w\in g+H^1_0(U)$ solve~$-\nabla\cdot\mathbf a_m\nabla w=f$ in~$U$. Then~$w$ is continuous on~$\overline U$, with boundary values~$g$; for every~$x\in U$, $\Ep^x_\omega[T(U)]<\infty$ and~$w(X_{t\wedge T(U)})+\int_0^{t\wedge T(U)}f(X_s)\,ds$ is a martingale under~$\Pp^x_\omega$. The same holds for~$-\omega$ and~$\mathbf a_m^t$.
+
+\item For all nonnegative Borel functions~$\phi$ and~$\psi$ on~$U$ and every~$t\geq0$,
+\begin{equation}\label{e.process.duality}
+\int_U\psi(x)\,\Ep^x_\omega\bigl[\phi(X_t)\indc_{\{t<T(U)\}}\bigr]\,dx=\int_U\phi(x)\,\Ep^x_{-\omega}\bigl[\psi(X_t)\indc_{\{t<T(U)\}}\bigr]\,dx\,.
+\end{equation}
+
+\item Let~$\xi$ be a unit vector and let~$\Mp$, $\Mp^*$ and~$A$ be as in~\eqref{e.path.MA}. For every~$x\in\cu_m$, $\Mp$ is a martingale under~$\Pp^x_\omega$ with~$|\Mp|\leq\sqrt d\,3^m$. For almost every~$x\in\cu_m$: $\Ep^x_\omega[A_t]<\infty$ for every~$t\geq0$; $\Mp^2-A$ is a martingale under~$\Pp^x_\omega$; $A$ does not depend on the representative of~$\nabla u$, up to a~$\Pp^x_\omega$-null set; and, for every~$t\geq0$ and every real~$q\geq1$,
+\begin{equation}\label{e.process.gn}
+\Ep^x_\omega\bigl[\Mp_t^2\bigr]=\Ep^x_\omega[A_t]\qquad\text{and}\qquad\Ep^x_\omega\bigl[A_t^q\bigr]\leq(4q)^q\,\Ep^x_\omega\bigl[(\Mp^*_t)^{2q}\bigr]\,.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+By~\eqref{e.process.duality}, integrated over time, the mean dissipation along the paths started in a set~$G$ is the integral of~$2\nu|\nabla u|^2$ against the mean time which the particle of the reversed field~$\mathbf a_m^t$ spends in~$G$. Proposition~\ref{p.exit} below bounds the probability that a particle leaves a cube early. For~$z\in\R^d$ let~$\tau_z\omega\coloneqq(\mathbf j_k(\cdot+z))_{k\in\Z}$.
+
+\begin{proposition}[Exit estimate]\label{p.exit}
+There exist~$C_{\rm ex}\geq1$ and~$c_{\rm ex}\in(0,1]$, depending only on~$d$, and~$C\geq1$, $\varepsilon_0\in(0,\nf14]$ and~$\cgamma_1\in(0,\cgamma_{\rm SS}]$, depending only on~$d$ and~$\cstar$, such that the following holds for every law as in Definition~\ref{d.model} with~$\cgamma\leq\cgamma_1$ and all integers~$m\geq n+2$. For~$i\in\Z$ and~$z\in\R^d$ put~$\Xi_i(z)\coloneqq3^{\max\{Y_i(\tau_z\omega),\,Y_i(-\tau_z\omega)\}}$, where~$Y_i$ is the random variable~$Y_i(\varepsilon_0)$ of~\cite[Proposition~5.2]{ABK26}.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\Xi_i(z)\geq1$ does not depend on~$m$, and its law does not depend on~$z$. For every~$s\geq3$ and every real~$q$ with~$1\leq q\leq(C\cgamma|\log\cgamma|^6)^{-1}$,
+\begin{equation}\label{e.exit.threshold}
+\P\bigl[\Xi_i(z)>s\bigr]\leq2\exp\Bigl(-\frac s{C\cgamma|\log\cgamma|^6}\Bigr)\,,\qquad\E\bigl[\Xi_i(z)^q\bigr]^{1/q}\leq5\,.
+\end{equation}
+
+\item Let~$i\geq n$ be an integer and~$z\in\R^d$. Almost surely, the following holds for both signs: for every~$t\in(0,\tau_n]$ with~$3^{2(i-n)}\tau_n\geq C_{\rm ex}\,\Xi_i(z)\,t$ and every~$x\in z+\overline{\cu_{i-1}}$,
+\begin{equation}\label{e.exit}
+\Pp^x_{\pm\omega}\bigl[T(z+\cu_i)\leq t\bigr]\leq\exp\Bigl(-c_{\rm ex}\,\frac{3^{2(i-n)}\tau_n}t\Bigr)\,.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+Since~$3^{2(i-n)}\tau_n/t=3^{2i}/(\shom_nt)$, the right side of~\eqref{e.exit} is, up to constants, the bound for a Brownian motion with the diffusivity~$\shom_n$. It holds once this ratio exceeds~$C_{\rm ex}\Xi_i(z)$. The threshold~$\Xi_i(z)$ does not depend on the cutoff~$m$, and by~\eqref{e.exit.threshold} it is at most~$3$ except on an event of probability at most~$2\exp(-3/(C\cgamma|\log\cgamma|^6))$.
+
+\subsection{The diffusion at the scale of the cells}\label{ss.tools.law}
+
+The results of Section~\ref{ss.results.L} rest on three further estimates. The first is an invariance principle on the time scale~$\tau_n$ for the starting points in a cube around a point~$y$, in every environment outside an event of small probability which depends on~$y$; it needs no ceiling.
+
+\begin{proposition}[Invariance principle at the scale of the cells]\label{p.clt}
+Let~$0<s_-\leq s_+<\infty$. There exist~$\cgamma_2\in(0,\cgamma_{\rm SS}]$, $N_2\in\N$ and~$c>0$, depending only on~$d$, $\cstar$ and~$s_+$, and a function~$\eta\colon(0,\cgamma_2]\times\N\to[0,\infty)$, depending only on~$d$, $\cstar$, $s_-$ and~$s_+$, with~$\eta(\cgamma,k)\to0$ as~$\cgamma\to0$ and~$k\to\infty$, such that the following holds for every law as in Definition~\ref{d.model} with~$\cgamma\leq\cgamma_2$, every~$\nu>0$, all integers~$m\geq n+N_2$ and every~$y\in\R^d$. Put
+\begin{equation}\label{e.clt.K}
+K\coloneqq\min\Bigl\{\Bigl\lceil\frac{|\log_3\cgamma|}{24}\Bigr\rceil\,,\ \Bigl\lfloor\frac{m-n}2\Bigr\rfloor-4\Bigr\}\,,\qquad U\coloneqq y+\cu_{n+K}\,,\qquad\eta\coloneqq\eta(\cgamma,m-n)\,.
+\end{equation}
+There is an event~$\mathcal G(y)$ with~$\P[\mathcal G(y)]\geq1-\exp\bigl(-c\,\cgamma^{-1/3}|\log\cgamma|^{-6}\bigr)$ on which, for both signs and every~$x\in y+\overline{\cu_{n+K-1}}$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item for every~$s\in[s_-,s_+]$ and every~$\psi\colon\R^d\to[-1,1]$ with Lipschitz constant at most one, with~$Z$ a standard Gaussian vector in~$\R^d$,
+\begin{equation}\label{e.clt.fixed}
+\begin{gathered}
+\Bigl|\Ep^x_{\pm\omega}\bigl[\psi\bigl(3^{-n}(X_{s\tau_n}-x)\bigr)\indc_{\{s\tau_n<T(U)\}}\bigr]-\E\bigl[\psi\bigl(\sqrt{2s}\,Z\bigr)\bigr]\Bigr|\leq\eta\,,\\
+\Pp^x_{\pm\omega}\bigl[T(U)\leq2s_+\tau_n\bigr]\leq\eta\,;
+\end{gathered}
+\end{equation}
+
+\item for every~$\Psi\colon C([0,s_+];\R^d)\to[-1,1]$ with Lipschitz constant at most one for the uniform norm, with~$W$ a standard Brownian motion in~$\R^d$,
+\begin{equation}\label{e.clt.path}
+\Bigl|\Ep^x_{\pm\omega}\Bigl[\Psi\Bigl(\bigl(3^{-n}(X_{s\tau_n}-x)\bigr)_{0\leq s\leq s_+}\Bigr)\Bigr]-\E\bigl[\Psi\bigl(\sqrt2\,W\bigr)\bigr]\Bigr|\leq\eta\,.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+The cube~$U$ is contained in~$\cu_m$ if~$y\in\cu_{m-2}$. The second estimate bounds the errors, divided by~$3^n$, in the differences of the scalar relative to the affine function whose gradient is that of the cell, on a concentric cube which is larger by a factor~$3^{K'}$, where~$K'\to\infty$ as~$\cgamma\to0$ and~$m-n\to\infty$.
+
+\begin{proposition}[Affine approximation around a cell]\label{p.affine}
+Let~$R<\infty$, $\Lambda<\infty$ and~$q\geq1$. There exist~$\cgamma_3>0$, depending only on the data, $R$ and~$q$, and~$C<\infty$, depending only on the data, $q$ and~$\Lambda$, such that the following holds for every law as in Definition~\ref{d.model} with~$\cgamma\leq\cgamma_3$, every~$\nu>0$, every unit vector~$\xi$ and all integers~$m\geq n+32$ with~$\varrho_{n+2}\leq R$ and~$H_m(n)\leq\Lambda$. With~$u\coloneqq u_m[\xi]$ and
+\begin{equation}\label{e.affine.K}
+K'\coloneqq\min\Bigl\{\Bigl\lfloor\frac{|\log_3\cgamma|}{16(d+1)}\Bigr\rfloor\,,\ \Bigl\lfloor\frac{m-n}4\Bigr\rfloor-4\Bigr\}\,,
+\end{equation}
+we have
+\begin{equation}\label{e.affine}
+\E\biggl[\avsum_{Q=y+\cu_n\in\mathcal C_n(\cu_{m-2})}\Bigl(3^{-n}\sup_{x,x'\in y+\cu_{n+K'}}\bigl|u(x)-u(x')-\bB_Q\xi\cdot(x-x')\bigr|\Bigr)^q\biggr]^{1/q}\leq C\Bigl(\cgamma^{\frac1{4(d+1)}}+3^{-K'}\Bigr)\,.
+\end{equation}
+\end{proposition}
+
+The third estimate is used for increments at several times. Consider the functions~$g$ of the cells of scale~$n$ with values in~$[-2,2]$, which may depend on the environment, whose means over the cells of scale~$n'-K$ vanish. At fixed~$K$, the semigroup of the diffusion killed at the boundary of a cube, at the times~$s\tau_{n'}$, maps them to functions whose mean squares over the cube and the environment have a limit superior along the sequence at most of order~$3^{-K}$, uniformly in~$g$ and in~$s$ in a fixed compact interval of~$(0,\infty)$.
+
+\begin{proposition}[Decay on functions of the cells]\label{p.decay}
+Consider a sequence of models with~$\varrho_{n+2}\leq R<\infty$ and~$H_m(n)\to\lambda\in[0,\infty)$, and for each term an integer~$n'$ with~$n<n'<m-2$, such that~$n'-n\to\infty$ and~$m-n'\to\infty$. Let~$U$ be~$\cu_{m-2}$ for every term, or~$\cu_m$ for every term, and let~$0<s_-\leq s_+<\infty$. For an integer~$K\geq4$, let~$\mathcal A_K$ be the set of measurable functions~$g\colon\Omega_\natural\times U\to[-2,2]$ such that, for every~$\omega$, the function~$g(\omega,\cdot)$ is constant on each cell of~$\mathcal C_n(U)$ and has mean zero on each cell of~$\mathcal C_{n'-K}(U)$. Then there is~$C_*<\infty$, depending only on the data, $R$, $\lambda$, $s_-$ and~$s_+$, such that for every integer~$K\geq4$ and both signs, along the sequence,
+\begin{equation}\label{e.decay}
+\limsup\ \sup_{s_-\leq s\leq s_+}\ \sup_{g\in\mathcal A_K}\ \E\biggl[\fint_U\Bigl|\Ep^x_{\pm\omega}\bigl[g(\omega,X_{s\tau_{n'}})\indc_{\{s\tau_{n'}<T(U)\}}\bigr]\Bigr|^2dx\biggr]\leq C_*\,3^{-K}\,.
+\end{equation}
+\end{proposition}

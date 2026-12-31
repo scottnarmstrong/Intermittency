@@ -1,0 +1,29 @@
+{
+  "challenge_module": "MatrixChaosChallenges.«MC-DIV».Challenge",
+  "solution_module": "MatrixChaosChallenges.«MC-DIV».Solution",
+  "theorem_names": [
+    "MatrixChaosChallenge.MatrixChaos.existsUnique_tendstoInL2_sepChaos",
+    "MatrixChaosChallenge.MatrixChaos.variance_sepChaos_lower_bound",
+    "MatrixChaosChallenge.MatrixChaos.exists_not_identDistrib_sepChaos_compChaos",
+    "MatrixChaosChallenge.MatrixChaos.variance_triadic_lower_bound",
+    "MatrixChaosChallenge.MatrixChaos.exists_not_identDistrib_triadic_compChaos",
+    "MatrixChaosChallenge.MatrixChaos.exists_satisfiesK2Radius",
+    "MatrixChaosChallenge.MatrixChaos.variance_sepChaos_lower_bound_of_radius",
+    "MatrixChaosChallenge.MatrixChaos.variance_triadic_lower_bound_of_radius",
+    "MatrixChaosChallenge.MatrixChaos.exists_not_identDistrib_sepChaos_compChaos_of_radius",
+    "MatrixChaosChallenge.MatrixChaos.exists_not_identDistrib_triadic_compChaos_of_radius",
+    "MatrixChaosChallenge.MatrixChaos.exists_isSepNoise",
+    "MatrixChaosChallenge.MatrixChaos.exists_isTriadicNoise",
+    "MatrixChaosChallenge.MatrixChaos.exists_isIsotropicDivFreeCov",
+    "MatrixChaosChallenge.MatrixChaos.exists_isCompNoise",
+    "MatrixChaosChallenge.MatrixChaos.exists_isCompFlow",
+    "MatrixChaosChallenge.MatrixChaos.exists_isCompLimit"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

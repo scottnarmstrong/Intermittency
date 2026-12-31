@@ -1,0 +1,115 @@
+This section proves Proposition~\ref{p.clt}. The transition probabilities of the cutoff diffusion are compared with those of a Brownian motion through the resolvents killed at the boundary of a cube: for~$\lambda>0$, the~$k$th power of~$\lambda$ times the resolvent is the average of the killed semigroup over a Gamma-distributed time.
+
+Let~$U=y+\cu_M$ be a cube, $\omega\in\Omega_\natural$ and~$\lambda\geq0$. For~$f\in L^2(U)$, let~$R^+_\lambda f\in H^1_0(U)$ be the solution~$w$ of~$\lambda w-\nabla\cdot\mathbf a_m\nabla w=f$ in~$U$, and~$R^-_\lambda f$ the solution of the same equation with~$\mathbf a_m^t$ in place of~$\mathbf a_m$; and let~$\bar R_\lambda\coloneqq(\lambda-\shom_M\Delta)^{-1}$ be the resolvent of~$\shom_M\Delta$ in~$U$ with zero boundary values. The event~$\mathcal Q(U,\varepsilon)$ of~\cite[(5.17)]{ABK26} is recalled before Lemma~\ref{l.diff.cube}.
+
+\begin{lemma}[Powers of the killed resolvents]\label{l.clt.resolvent}
+There exist~$\cgamma_{\rm r}\in(0,\cgamma_{\rm SS}]$ and~$C_{\rm r}<\infty$, depending only on~$d$ and~$\cstar$, such that the following holds for every law as in Definition~\ref{d.model} with~$\cgamma\leq\cgamma_{\rm r}$, every~$\nu>0$, all integers~$m\geq M$, every~$y\in\R^d$ and~$U\coloneqq y+\cu_M$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every~$\omega\in\Omega_\natural$, both signs, every~$\lambda\geq0$, every integer~$k\geq1$ and every bounded Borel function~$f$ on~$U$, the function~$(R^\pm_\lambda)^kf$ has a continuous representative on~$\overline U$, and for every~$x\in U$,
+\begin{equation}\label{e.clt.erlang}
+(R^\pm_\lambda)^kf(x)=\frac1{(k-1)!}\int_0^\infty t^{k-1}e^{-\lambda t}\,\Ep^x_{\pm\omega}\bigl[f(X_t)\indc_{\{t<T(U)\}}\bigr]\,dt\,.
+\end{equation}
+
+\item Let~$\varepsilon\in(0,\nf14]$, and let~$\omega\in\Omega_\natural$ and a sign be such that~$\pm\omega\in\mathcal Q(U,\varepsilon)$. Then for this sign, every~$\lambda>0$, every integer~$k\geq1$ and every bounded Borel function~$f$ on~$U$,
+\begin{equation}\label{e.clt.compare}
+\bigl\|(\lambda R^\pm_\lambda)^kf-(\lambda\bar R_\lambda)^kf\bigr\|_{L^\infty(U)}\leq C_{\rm r}\,k\,\lambda\tau_M\,\varepsilon\,\|f\|_{L^\infty(U)}\,.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let~$\cgamma_{\rm r}$ be the number~$\cgamma_1$ of Proposition~\ref{p.exit}, which is at most the threshold of the standing assumption of~\cite[Section~5]{ABK26} (Section~\ref{ss.diff.exit}). It suffices to treat the sign~$+$: by Proposition~\ref{p.process}(a), the sign~$-$ is the sign~$+$ for the sample~$-\omega\in\Omega_\natural$, whose field with cutoff~$m$ is~$\mathbf a_m^t$. We write~$R_\lambda\coloneqq R^+_\lambda$ and~$P_tf(x)\coloneqq\Ep^x_\omega[f(X_t)\indc_{\{t<T(U)\}}]$.
+
+(a) As in the proof of Proposition~\ref{p.process}(c), $R_\lambda$ is the killed resolvent of~\cite[(3.9)]{SS} on~$U$ for the sample~$\omega^{(m)}$, whose stream is H\"older continuous on~$\overline U$ \cite[Proposition~3.2]{SS}. Let~$f$ be a Borel function on~$U$ with~$|f|\leq c_0$. Then~$w\coloneqq R_\lambda f$ solves~$-\nabla\cdot\mathbf a_m\nabla w=f-\lambda w$ in~$U$, and~$|f-\lambda w|\leq2c_0$, by~\cite[Lemma~3.4(iii)]{SS} if~$\lambda>0$. By~\cite[Lemma~3.6]{SS}, $w$ has a continuous representative on~$\overline U$ which vanishes on~$\partial U$, and~\cite[(3.11)]{SS} bounds its seminorm in~$C^{0,\varsigma}(\overline U)$ by a multiple of~$c_0$, where the multiple and the exponent~$\varsigma\in(0,1)$ do not depend on~$f$. If~$f\in C_b(U)$ and~$x\in U$, then~\cite[(7.18)]{SS} for~$\omega^{(m)}$ and Fubini's theorem, which applies because~$\Ep^x_\omega[T(U)]<\infty$ (Proposition~\ref{p.process}(b)), give~\eqref{e.clt.erlang} with~$k=1$. Now let~$f_i$ be Borel functions with~$|f_i|\leq c_0$ which converge pointwise to~$f$ and satisfy~\eqref{e.clt.erlang} with~$k=1$ for every~$x\in U$. The right sides converge to that of~$f$, by dominated convergence. By~\cite[Lemma~3.5(ii)]{SS}, $R_\lambda f_i\to R_\lambda f$ in~$H^1_0(U)$; these functions are bounded in~$C^{0,\varsigma}(\overline U)$, so they converge uniformly on~$\overline U$, so that~$f$ satisfies~\eqref{e.clt.erlang} with~$k=1$. The bounded Borel functions with this property thus form a vector space which contains~$C_b(U)$ and is closed under bounded pointwise convergence; by the monotone class theorem~\cite[Chapter~0, Theorem~2.2]{RY99}, it contains all bounded Borel functions.
+
+Let~$k\geq2$ and assume~(a) for~$k-1$. Then~$g\coloneqq R_\lambda^{k-1}f$ is bounded and continuous. For~$f\geq0$, the case~$k=1$ for~$g$, the induction hypothesis at the points~$X_r$, and the Markov property at the times~$r$ in the form~$\Ep^x_\omega[\indc_{\{r<T(U)\}}P_sf(X_r)]=P_{r+s}f(x)$ give
+\begin{equation*}
+R_\lambda^kf(x)=\int_0^\infty e^{-\lambda r}P_rg(x)\,dr=\frac1{(k-2)!}\int_0^\infty\!\!\int_0^\infty s^{k-2}e^{-\lambda(r+s)}P_{r+s}f(x)\,ds\,dr\,.
+\end{equation*}
+By the substitution~$t=r+s$ and~$\int_0^ts^{k-2}\,ds=t^{k-1}/(k-1)$, this is the right side of~\eqref{e.clt.erlang}. Both sides are finite, as~$R_\lambda^k1$ is bounded, and the general case follows by linearity.
+
+(b) Let~$\omega\in\mathcal Q(U,\varepsilon)$, let~$f$ be a bounded Borel function on~$U$ and~$\mathbf F$ its Newtonian field on~$U$. By~\cite[Lemma~3.7]{SS}, $\nabla\cdot\mathbf F=f$ weakly in~$U$, so that~$R_0f$ and~$\bar R_0f$ are the solutions~$u_m(\cdot,U,\mathbf F)$ and~$v(\cdot,U,\mathbf F)$ of~\cite[(5.4), (5.5)]{ABK26}, and~$3^{M/2}[\mathbf F]_{C^{0,1/2}(\overline U)}\leq C3^M\|f\|_{L^\infty(U)}$ by~\cite[(3.12)]{SS}. Hence~\cite[(5.13)]{ABK26} at the sample~$\omega$, with the cutoff~$m\geq M$, gives
+\begin{equation}\label{e.clt.zero}
+\|R_0f-\bar R_0f\|_{L^\infty(U)}\leq C_0\,\varepsilon\,\shom_M^{-1}3^{2M}\,\|f\|_{L^\infty(U)}=C_0\,\varepsilon\,\tau_M\,\|f\|_{L^\infty(U)}\,,
+\end{equation}
+with~$C_0$ depending only on~$d$ and~$\cstar$. Let~$\lambda>0$. The operators~$\lambda R_\lambda$ and~$\lambda\bar R_\lambda$ are contractions of~$L^\infty(U)$ \cite[Lemma~3.4(iii)]{SS}. Let~$v\coloneqq\bar R_\lambda f$ and~$g\coloneqq R_0(f-\lambda v)-v$. Since~$v=\bar R_0(f-\lambda v)$ and~$\|f-\lambda v\|_{L^\infty(U)}\leq2\|f\|_{L^\infty(U)}$, \eqref{e.clt.zero} gives~$\|g\|_{L^\infty(U)}\leq2C_0\varepsilon\tau_M\|f\|_{L^\infty(U)}$. The function~$w\coloneqq R_\lambda f-R_0(f-\lambda v)\in H^1_0(U)$ satisfies~$\lambda w-\nabla\cdot\mathbf a_m\nabla w=f-\lambda R_0(f-\lambda v)-(f-\lambda v)=-\lambda g$, that is, $w=-\lambda R_\lambda g$. Hence~$R_\lambda f-\bar R_\lambda f=w+g=g-\lambda R_\lambda g$, and~$\|\lambda R_\lambda f-\lambda\bar R_\lambda f\|_{L^\infty(U)}\leq2\lambda\|g\|_{L^\infty(U)}\leq4C_0\lambda\tau_M\varepsilon\|f\|_{L^\infty(U)}$. Since~$(\lambda R_\lambda)^k-(\lambda\bar R_\lambda)^k=\sum_{i=0}^{k-1}(\lambda R_\lambda)^i(\lambda R_\lambda-\lambda\bar R_\lambda)(\lambda\bar R_\lambda)^{k-1-i}$ and the outer factors are contractions, \eqref{e.clt.compare} follows with~$C_{\rm r}\coloneqq4C_0$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\textup{\ref{p.clt}}]
+In this proof~$C$ and~$c$ depend only on~$d$ and~$\cstar$; $C_{\rm ex}$, $c_{\rm ex}$ and~$\cgamma_1$ are the numbers of Proposition~\ref{p.exit}, and~$C_{\rm r}$ is that of Lemma~\ref{l.clt.resolvent}, where~$\cgamma_{\rm r}=\cgamma_1$. Part~(b) is deduced from the estimate of part~(a) on the larger cube~$y+\cu_{n+K+1}$ and at times~$s$ which tend to zero. We therefore put~$U_j\coloneqq y+\cu_{n+K+j}$ for~$j\in\{0,1\}$, so that~$U_0=U$, let~$k_0\geq0$ be the least integer with~$3^{7k_0/4}\geq4s_+$, and prove the following, with thresholds and an event which do not depend on~$s_-$. With~$\vartheta\coloneqq\exp(-\frac1{36}c_{\rm ex}9^{K-k_0})$ and~$\eta_0(s)\coloneqq C(\cgamma^{1/8}/s+(1+\sqrt{s_+})\cgamma^{1/240}+\vartheta)$, on~$\mathcal G(y)$, for both signs, both~$j$, every~$x\in y+\overline{\cu_{n+K+j-1}}$, every~$s\in(0,s_+]$ and every~$\psi$ as in~(a),
+\begin{equation}\label{e.clt.explicit}
+\begin{aligned}
+\Bigl|\Ep^x_{\pm\omega}\bigl[\psi\bigl(3^{-n}(X_{s\tau_n}-x)\bigr)\indc_{\{s\tau_n<T(U_j)\}}\bigr]-\E\bigl[\psi\bigl(\sqrt{2s}\,Z\bigr)\bigr]\Bigr|&\leq\eta_0(s)\,,\\
+\Pp^x_{\pm\omega}\bigl[T(U_j)\leq2s_+\tau_n\bigr]&\leq\vartheta\,.
+\end{aligned}
+\end{equation}
+
+\emph{Step 1: Parameters and the event.} Put
+\begin{equation*}
+k\coloneqq\bigl\lfloor\cgamma^{-1/16}\bigr\rfloor\,,\quad n_1\coloneqq n-\Bigl\lfloor\frac{\log_3k}{15}\Bigr\rfloor\,,\quad N\coloneqq\min\bigl\{\bigl\lfloor\cgamma^{-1/500}\bigr\rfloor\,,\,\bigl\lfloor3^{K/2}\bigr\rfloor\bigr\}\,,\quad n_2\coloneqq n-\Bigl\lfloor\frac{\log_3N}4\Bigr\rfloor\,.
+\end{equation*}
+There are~$\cgamma_2\in(0,\cgamma_1]$ and an integer~$K_0$, depending only on~$d$, $\cstar$ and~$s_+$, such that, for~$\cgamma\leq\cgamma_2$ and~$K\geq K_0$,
+\begin{equation}\label{e.clt.thresholds}
+\begin{gathered}
+C\cgamma^{1/2}|\log\cgamma|^{7/2}\leq\cgamma^{1/3}\leq\tfrac14\,,\qquad C_{\rm t}\cgamma|\log\cgamma|^6\leq1\,,\\
+k^{2/15}\geq\max\{2s_+,3C_{\rm ex}\}\,,\qquad9^{K-k_0}\geq3C_{\rm ex}\,,\qquad N\geq(6C_{\rm ex}s_+)^2\,,
+\end{gathered}
+\end{equation}
+where~$C$ is the constant of~\cite[Proposition~5.2]{ABK26} and~$C_{\rm t}$ the constant~$C$ of~\eqref{e.exit.threshold}, and such that the constants are absorbed as stated in~\eqref{e.clt.ratio} and in the bound for~$\P[\mathcal G(y)^c]$ below. We take~$\cgamma_2$ so small that~$\lceil|\log_3\cgamma_2|/24\rceil\geq K_0$, and~$N_2\coloneqq2K_0+8$; then~$K\geq K_0$ whenever~$\cgamma\leq\cgamma_2$ and~$m\geq n+N_2$, which we assume from now on. By~\eqref{e.clt.K}, $n+K+1\leq m-3$ and~$9^{K+1}\leq81\cgamma^{-1/12}$. Let~$M\in\{n+K,n+K+1\}$. Since~$S_n\leq S_M\leq3^{\cgamma(K+1)}S_n$ and~$\cgamma(K+1)\leq C\cgamma|\log\cgamma|$, \cite[(1.2)]{AZ}, which holds for~$\cgamma\leq\cgamma_1$ \cite[Lemma~5.2(a)]{AZ}, gives
+\begin{equation}\label{e.clt.ratio}
+\Bigl|\frac{\shom_M}{\shom_n}-1\Bigr|\leq C\sqrt\cgamma\,|\log\cgamma|\leq\frac12\qquad\text{and}\qquad\frac{\tau_M}{\tau_n}=9^{M-n}\,\frac{\shom_n}{\shom_M}\leq162\,\cgamma^{-1/12}\,.
+\end{equation}
+By~\cite[Lemma~5.2(a), (5.2)]{AZ}, $\shom_{n_1}\leq2\shom_n$, $\shom_{n_2}\leq2\shom_n$ and~$\shom_{n+k_0}\leq2\cdot3^{\cgamma k_0}\shom_n$; with~$9^{n-n_1}\leq k^{2/15}$, $9^{n-n_2}\leq N^{1/2}$ and~$\cgamma\leq\nf14$, this gives
+\begin{equation}\label{e.clt.times}
+\tau_{n_1}\geq\tfrac12k^{-2/15}\tau_n\,,\qquad\tau_{n_2}\geq\tfrac12N^{-1/2}\tau_n\,,\qquad\tau_{n+k_0}\geq\tfrac12\,3^{7k_0/4}\tau_n\geq2s_+\tau_n\,.
+\end{equation}
+Let~$\mathcal Z_1\coloneqq3^{n_1-1}\Z^d\cap(U_1+\cu_{n_1})$ and~$\mathcal Z_2\coloneqq3^{n_2-1}\Z^d\cap(U_0+\cu_{n_2})$. Every~$w\in U_1$ lies in~$z+\overline{\cu_{n_1-1}}$ for some~$z\in\mathcal Z_1$, which need not belong to~$U_1$, and every~$w\in U_0$ lies in~$z+\overline{\cu_{n_2-1}}$ for some~$z\in\mathcal Z_2$. Since~$3^K\leq3\cgamma^{-1/24}$, $3^{n-n_1}\leq\cgamma^{-1/240}$ and~$3^{n-n_2}\leq\cgamma^{-1/2000}$, each of the two sets has at most~$C\cgamma^{-d/12}$ points.
+
+Let~$\Omega_1\subseteq\Omega_\natural$ be an event of probability one on which the assertion of Proposition~\ref{p.exit}(b) holds in the finitely many cases used below: with~$(n+k_0,n+K+j,y)$ in place of~$(n,i,z)$ for~$j\in\{0,1\}$, and with~$(n_l,n_l,z)$ for~$z\in\mathcal Z_l$ and~$l\in\{1,2\}$; in each case the first scale is at most the second and at most~$m-2$. Let~$\mathcal G(y)$ be the event that~$\omega\in\Omega_1$, that~$\omega$ and~$-\omega$ belong to~$\mathcal Q(U_j,\cgamma^{1/3})$ for~$j\in\{0,1\}$, and that~$\Xi_{n+K+j}(y)\leq3$ for~$j\in\{0,1\}$ and~$\Xi_{n_l}(z)\leq3$ for~$z\in\mathcal Z_l$ and~$l\in\{1,2\}$. The proof of~\cite[Proposition~5.2]{ABK26} bounds the probabilities of events~$\mathrm B_L$, $L\geq0$, whose union contains the complement of~$\mathcal Q(\cu_l,\varepsilon)$, for every~$l\in\Z$ and every~$\varepsilon$ in the range of that proposition; for~$\varepsilon=\cgamma^{1/3}$, which is in this range by~\eqref{e.clt.thresholds}, these bounds add up to at most~$2\exp(-c\cgamma^{-1/3}|\log\cgamma|^{-6})$. The same holds for~$\pm\omega$ and the cubes~$U_j$, since the samples~$\pm\tau_z\omega$ have the law of~$\omega$ and~$\tau_z\omega\in\mathcal Q(\cu_l,\varepsilon)$ if and only if~$\omega\in\mathcal Q(z+\cu_l,\varepsilon)$ (Section~\ref{ss.diff.exit}). With~\eqref{e.exit.threshold} at~$s=3$ and a union bound,
+\begin{equation*}
+\P\bigl[\mathcal G(y)^c\bigr]\leq8\exp\bigl(-c\,\cgamma^{-1/3}|\log\cgamma|^{-6}\bigr)+C\cgamma^{-d/12}\exp\Bigl(-\frac3{C_{\rm t}\cgamma|\log\cgamma|^6}\Bigr)\leq\exp\bigl(-c\,\cgamma^{-1/3}|\log\cgamma|^{-6}\bigr)\,.
+\end{equation*}
+
+For Steps~2--5 we fix~$\omega\in\mathcal G(y)$, a sign, $j\in\{0,1\}$, $x\in y+\overline{\cu_{n+K+j-1}}$, $s\in(0,s_+]$ and~$\psi$. We put~$M\coloneqq n+K+j$ and~$f(z)\coloneqq\psi(3^{-n}(z-x))$, so that~$|f(z)-f(z')|\leq\min\{2,3^{-n}|z-z'|\}$, write~$P_tf(w)\coloneqq\Ep^w_{\pm\omega}[f(X_t)\indc_{\{t<T(U_j)\}}]$, and let~$R^\pm_\lambda$ and~$\bar R_\lambda$ be the resolvents on~$U_j$.
+
+\emph{Step 2: Exit from~$U_j$.} By~\eqref{e.clt.times} the time~$t=2s_+\tau_n$ is at most~$\tau_{n+k_0}$, and~$9^{K+j-k_0}\tau_{n+k_0}\geq3C_{\rm ex}t\geq C_{\rm ex}\Xi_{n+K+j}(y)\,t$ by~\eqref{e.clt.thresholds}. Hence~\eqref{e.exit}, at the scales~$n+k_0\leq n+K+j$, gives~$\Pp^x_{\pm\omega}[T(U_j)\leq2s_+\tau_n]\leq\exp(-c_{\rm ex}9^{K-k_0})\leq\vartheta$, the second bound in~\eqref{e.clt.explicit}.
+
+\emph{Step 3: Gamma times.} Let~$\lambda\coloneqq k/(s\tau_n)$, and let~$\Gamma$ be a random variable with the density~$k^ku^{k-1}e^{-ku}/(k-1)!$ on~$(0,\infty)$; it has mean one and variance~$\nf1k$. By Lemma~\ref{l.clt.resolvent}(a) and the substitution~$t=s\tau_nu$,
+\begin{equation}\label{e.clt.gamma}
+(\lambda R^\pm_\lambda)^kf(x)=\E\bigl[P_{s\tau_n\Gamma}f(x)\bigr]\,.
+\end{equation}
+By Chebyshev's inequality, $\P[|\Gamma-1|>k^{-2/5}]\leq k^{-1/5}$. Let~$u>0$ with~$0<|u-1|\leq k^{-2/5}$, let~$t_1\leq t_2$ be the numbers~$s\tau_n$ and~$s\tau_nu$ in increasing order, and~$r\coloneqq t_2-t_1$; then~$r\leq s_+k^{-2/5}\tau_n$ and~$t_2\leq2s_+\tau_n$. By the Markov property at the time~$t_1$,
+\begin{equation*}
+\bigl|P_{t_2}f(x)-P_{t_1}f(x)\bigr|\leq\sup_{w\in U_j}\Ep^w_{\pm\omega}\bigl[\min\{2,3^{-n}|X_r-w|\}\bigr]+\Pp^x_{\pm\omega}\bigl[T(U_j)\leq2s_+\tau_n\bigr]\,.
+\end{equation*}
+Let~$w\in U_j$ and~$z\in\mathcal Z_1$ with~$w\in z+\overline{\cu_{n_1-1}}$. By~\eqref{e.clt.times} and~\eqref{e.clt.thresholds}, $\tau_{n_1}/r\geq k^{4/15}/(2s_+)\geq k^{2/15}\geq C_{\rm ex}\Xi_{n_1}(z)\geq1$, so~\eqref{e.exit}, with both scales equal to~$n_1$ and the time~$r\in(0,\tau_{n_1}]$, gives~$\Pp^w_{\pm\omega}[T(z+\cu_{n_1})\leq r]\leq\exp(-c_{\rm ex}k^{2/15})$; off this event, $|X_r-w|\leq\sqrt d\,3^{n_1}\leq3\sqrt d\,k^{-1/15}3^n$. The supremum is therefore at most~$Ck^{-1/15}$, and with Step~2 and~\eqref{e.clt.gamma} we obtain~$|(\lambda R^\pm_\lambda)^kf(x)-P_{s\tau_n}f(x)|\leq2k^{-1/5}+Ck^{-1/15}+\vartheta$.
+
+\emph{Step 4: The resolvents.} The functions~$(\lambda R^\pm_\lambda)^kf$ and~$(\lambda\bar R_\lambda)^kf$ are continuous. Since~$\pm\omega\in\mathcal Q(U_j,\cgamma^{1/3})$ and~$m\geq M$, Lemma~\ref{l.clt.resolvent}(b), \eqref{e.clt.ratio} and~$k^2\leq\cgamma^{-1/8}$ give
+\begin{equation*}
+\bigl|(\lambda R^\pm_\lambda)^kf(x)-(\lambda\bar R_\lambda)^kf(x)\bigr|\leq C_{\rm r}\,k\,\lambda\tau_M\,\cgamma^{1/3}=C_{\rm r}\,\frac{k^2}s\,\frac{\tau_M}{\tau_n}\,\cgamma^{1/3}\leq\frac{162\,C_{\rm r}\,\cgamma^{1/8}}s\,.
+\end{equation*}
+
+\emph{Step 5: Brownian motion.} Let~$W$ be a standard Brownian motion in~$\R^d$, independent of~$\Gamma$, let~$\bar X\coloneqq x+\sqrt{2\shom_M}\,W$, and let~$\bar T$ be its exit time from~$U_j$. The identity~\eqref{e.clt.erlang} holds for~$\bar R_\lambda$, $\bar X$ and~$f\in C_b(U_j)$, by the induction in the proof of Lemma~\ref{l.clt.resolvent}(a), the case~$k=1$ being classical; hence~$(\lambda\bar R_\lambda)^kf(x)=\E[f(\bar X_{s\tau_n\Gamma})\indc_{\{s\tau_n\Gamma<\bar T\}}]$. The sup-norm distance from~$x$ to the complement of~$U_j$ is at least~$3^{M-1}$, and~$\shom_M\leq2\shom_n$ by~\eqref{e.clt.ratio}. By the reflection principle for the coordinates of~$W$ and by Chebyshev's inequality,
+\begin{equation*}
+\P\bigl[\bar T\leq s\tau_n\Gamma\bigr]\leq\P[\Gamma>2]+\P\bigl[\bar T\leq2s_+\tau_n\bigr]\leq\frac1k+2d\exp\Bigl(-\frac{9^{M-1}}{8\shom_Ms_+\tau_n}\Bigr)\leq\frac1k+2d\exp\Bigl(-\frac{9^K}{144\,s_+}\Bigr)\,.
+\end{equation*}
+The vector~$3^{-n}(\bar X_{s\tau_n\Gamma}-x)$ has the law of~$(2s\Gamma\shom_M/\shom_n)^{1/2}Z$, with~$Z$ independent of~$\Gamma$. As~$\psi$ has Lipschitz constant at most one, $\E|Z|\leq\sqrt d$, and~$|\sqrt a-1|\leq|a-1|$ for~$a\geq0$, \eqref{e.clt.ratio} gives
+\begin{equation*}
+\Bigl|\E\bigl[\psi\bigl(3^{-n}(\bar X_{s\tau_n\Gamma}-x)\bigr)\bigr]-\E\bigl[\psi\bigl(\sqrt{2s}\,Z\bigr)\bigr]\Bigr|\leq\sqrt{2ds}\ \E\Bigl|\frac{\shom_M}{\shom_n}\,\Gamma-1\Bigr|\leq C\sqrt{s_+}\,\bigl(\sqrt\cgamma\,|\log\cgamma|+k^{-1/2}\bigr)\,.
+\end{equation*}
+Since~$k\geq\nf12\cgamma^{-1/16}$ and~$9^{k_0}\geq4s_+$, the last exponential is at most~$\vartheta$, and the errors of Steps~3--5 add up to at most~$\eta_0(s)$, for a suitable~$C\geq1$ in its definition. This proves~\eqref{e.clt.explicit}. For~$j=0$ and~$s\in[s_-,s_+]$ it gives~\eqref{e.clt.fixed} with any~$\eta\geq\eta_0(s_-)$; and~$\eta_0(s_-)$, a function of~$d$, $\cstar$, $s_-$, $s_+$, $\cgamma$ and~$m-n$, tends to zero as~$\cgamma\to0$ and~$m-n\to\infty$, since then~$K\to\infty$.
+
+\emph{Step 6: Part~\textup{(b)}.} Let~$\omega\in\mathcal G(y)$, a sign, $x\in y+\overline{\cu_{n+K-1}}$ and~$\Psi$ be given, and put~$\tilde X_s\coloneqq3^{-n}(X_{s\tau_n}-x)$, $\delta\coloneqq s_+/N$ and~$t_i\coloneqq i\delta$. For~$\phi\in C([0,s_+];\R^d)$ let~$\Pi\phi$ be the path which agrees with~$\phi$ at the times~$t_i$, $0\leq i\leq N$, and is affine in between, and let~$\varpi(\phi)\coloneqq\max_{i<N}\sup_{t_i\leq r\leq t_{i+1}}|\phi(r)-\phi(t_i)|$. Then~$\|\phi-\Pi\phi\|_\infty\leq2\varpi(\phi)$, so that the left side of~\eqref{e.clt.path} is at most
+\begin{equation}\label{e.clt.three}
+\Bigl|\Ep^x_{\pm\omega}\bigl[\Psi(\Pi\tilde X)\bigr]-\E\bigl[\Psi\bigl(\Pi\sqrt2\,W\bigr)\bigr]\Bigr|+\Ep^x_{\pm\omega}\bigl[\min\{2,2\varpi(\tilde X)\}\bigr]+2\sqrt2\,\E\bigl[\varpi(W)\bigr]\,.
+\end{equation}
+By Doob's inequality, $\E[\varpi(W)]\leq(N\,\E[\sup_{r\leq\delta}|W_r|^4])^{1/4}\leq C(N\delta^2)^{1/4}=C\sqrt{s_+}\,N^{-1/4}$.
+
+For the second term, let~$w\in U_0$ and~$z\in\mathcal Z_2$ with~$w\in z+\overline{\cu_{n_2-1}}$. By~\eqref{e.clt.times} and~\eqref{e.clt.thresholds}, $\tau_{n_2}/(\delta\tau_n)\geq N^{1/2}/(2s_+)\geq C_{\rm ex}\Xi_{n_2}(z)\geq1$, so~\eqref{e.exit}, with both scales equal to~$n_2$, gives~$\Pp^w_{\pm\omega}[T(z+\cu_{n_2})\leq\delta\tau_n]\leq\exp(-c_{\rm ex}N^{1/2}/(2s_+))$; up to this exit time the path stays within the distance~$\sqrt d\,3^{n_2}\leq3\sqrt d\,N^{-1/4}3^n$ of~$w$. By the Markov property at the times~$t_i\tau_n$, on the events~$\{t_i\tau_n<T(U_0)\}$, and by~\eqref{e.clt.explicit} with~$j=0$, the probability under~$\Pp^x_{\pm\omega}$ that~$\varpi(\tilde X)>3\sqrt d\,N^{-1/4}$ is at most~$\vartheta+N\exp(-c_{\rm ex}N^{1/2}/(2s_+))$.
+
+For the first term of~\eqref{e.clt.three}, let~$Z_1,\ldots,Z_N$ be independent standard Gaussian vectors, independent of the path, let~$\Delta_i\coloneqq\tilde X_{t_i}-\tilde X_{t_{i-1}}$, and for~$v\in(\R^d)^N$ let~$G(v)$ be the value of~$\Psi$ at the path which takes the values~$\sum_{l\leq i}v_l$ at the times~$t_i$ and is affine in between. Then~$\Psi(\Pi\tilde X)=G(\Delta_1,\ldots,\Delta_N)$, the variable~$\Psi(\Pi\sqrt2\,W)$ has the law of~$G(\sqrt{2\delta}\,Z_1,\ldots,\sqrt{2\delta}\,Z_N)$, and~$G$ takes its values in~$[-1,1]$ and has Lipschitz constant at most one in each~$v_i$, the others being fixed. Let~$a_i$ be the expectation of~$G(\Delta_1,\ldots,\Delta_i,\sqrt{2\delta}\,Z_{i+1},\ldots,\sqrt{2\delta}\,Z_N)$, so that the first term of~\eqref{e.clt.three} is~$|a_N-a_0|$. Fix~$i\geq1$. For fixed~$v_1,\ldots,v_{i-1}$, the function~$\psi(v)\coloneqq\E[G(v_1,\ldots,v_{i-1},v,\sqrt{2\delta}\,Z_{i+1},\ldots,\sqrt{2\delta}\,Z_N)]$ is as in~(a), and by the Markov property at the time~$t_{i-1}\tau_n$, $a_i-a_{i-1}$ is the expectation under~$\Pp^x_{\pm\omega}$ of the difference~$\Ep^w_{\pm\omega}[\psi(3^{-n}(X_{\delta\tau_n}-w))]-\E[\psi(\sqrt{2\delta}\,Z)]$, evaluated at~$w=X_{t_{i-1}\tau_n}$ and~$v_l=\Delta_l$. On~$\{t_{i-1}\tau_n<T(U_0)\}$ we have~$w\in U_0\subseteq y+\overline{\cu_{n+K}}$, and~\eqref{e.clt.explicit} with~$j=1$ and~$s=\delta$ bounds this difference by~$\eta_0(\delta)+\vartheta$; on the complement, which has probability at most~$\vartheta$, it is at most~$2$. Hence~$|a_N-a_0|\leq N(\eta_0(\delta)+3\vartheta)$. Altogether, \eqref{e.clt.path} holds with any
+\begin{equation*}
+\eta\geq\eta_1\coloneqq C\bigl(1+\sqrt{s_+}\bigr)N^{-1/4}+2N\exp\Bigl(-\frac{c_{\rm ex}N^{1/2}}{2s_+}\Bigr)+N\bigl(\eta_0(\delta)+5\vartheta\bigr)\,.
+\end{equation*}
+As~$N\leq\cgamma^{-1/500}$ and~$N\leq3^{K/2}$, we have~$N\eta_0(\delta)\leq C(\cgamma^{1/8-1/250}/s_++(1+\sqrt{s_+})\cgamma^{1/240-1/500}+3^{K/2}\vartheta)$. Since~$K\to\infty$ and~$N\to\infty$ as~$\cgamma\to0$ and~$m-n\to\infty$, $\eta_1$ tends to zero in this limit, and the proposition holds with~$\eta\coloneqq\max\{\eta_0(s_-),\eta_1\}$.
+\end{proof}

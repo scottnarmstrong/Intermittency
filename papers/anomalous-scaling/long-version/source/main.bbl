@@ -1,0 +1,95 @@
+\begin{thebibliography}{ABRK26b}
+
+\bibitem[ABRK24]{ABK24}
+Scott Armstrong, Ahmed Bou-Rabee, and Tuomo Kuusi.
+\newblock Superdiffusive central limit theorem for a {B}rownian particle in a
+  critically-correlated incompressible random drift, 2024.
+\newblock arXiv:2404.01115.
+
+\bibitem[ABRK26a]{SS}
+Scott Armstrong, Ahmed Bou-Rabee, and Tuomo Kuusi.
+\newblock Spontaneous stochasticity and anomalous dissipation in self-similar
+  random incompressible flows, 2026.
+\newblock In preparation.
+
+\bibitem[ABRK26b]{ABK26}
+Scott Armstrong, Ahmed Bou-Rabee, and Tuomo Kuusi.
+\newblock Superdiffusion and anomalous regularization in self-similar random
+  incompressible flows, 2026.
+\newblock arXiv:2601.22142v2.
+
+\bibitem[BGK96]{BGK96}
+Denis Bernard, Krzysztof Gaw\c{e}dzki, and Antti Kupiainen.
+\newblock Anomalous scaling in the {$N$}-point functions of a passive scalar.
+\newblock {\em Phys. Rev. E}, 54(3):2564--2572, 1996.
+
+\bibitem[CMOW25]{CMOW25}
+Georgiana Chatzigeorgiou, Peter Morfe, Felix Otto, and Lihan Wang.
+\newblock The {G}aussian free-field as a stream function: asymptotics of
+  effective diffusivity in infra-red cut-off.
+\newblock {\em Ann. Probab.}, 53(4):1510--1536, 2025.
+
+\bibitem[FGV01]{FGV01}
+Gregory Falkovich, Krzysztof Gaw\c{e}dzki, and Massimo Vergassola.
+\newblock Particles and fields in fluid turbulence.
+\newblock {\em Rev. Modern Phys.}, 73(4):913--975, 2001.
+
+\bibitem[Fri95]{Fri95}
+Uriel Frisch.
+\newblock {\em Turbulence: The Legacy of {A}. {N}. {K}olmogorov}.
+\newblock Cambridge University Press, 1995.
+
+\bibitem[GT01]{GT01}
+David Gilbarg and Neil~S. Trudinger.
+\newblock {\em Elliptic Partial Differential Equations of Second Order}.
+\newblock Classics in Mathematics. Springer-Verlag, Berlin, 2001.
+
+\bibitem[HCR25]{HCR25}
+Elias Hess-Childs and Keefer Rowan.
+\newblock Turbulent and intermittent phenomena in a universal total anomalous
+  dissipator, 2025.
+\newblock arXiv:2508.00115.
+
+\bibitem[Kol62]{K62}
+A.~N. Kolmogorov.
+\newblock A refinement of previous hypotheses concerning the local structure of
+  turbulence in a viscous incompressible fluid at high {R}eynolds number.
+\newblock {\em J. Fluid Mech.}, 13(1):82--85, 1962.
+
+\bibitem[Kol91]{K41}
+A.~N. Kolmogorov.
+\newblock The local structure of turbulence in incompressible viscous fluid for
+  very large {R}eynolds numbers.
+\newblock {\em Proc. Roy. Soc. London Ser. A}, 434(1890):9--13, 1991.
+\newblock English reprint of the 1941 paper.
+
+\bibitem[KOW26]{KOW26}
+{\c{S}}efika Kuzgun, Felix Otto, and Christian Wagner.
+\newblock Intermittency of geometric {B}rownian motion on {$\mathbf{SL}(n)$},
+  2026.
+\newblock arXiv:2602.07167v2.
+
+\bibitem[Man74]{Man74}
+Benoit~B. Mandelbrot.
+\newblock Intermittent turbulence in self-similar cascades: divergence of high
+  moments and dimension of the carrier.
+\newblock {\em J. Fluid Mech.}, 62(2):331--358, 1974.
+
+\bibitem[MOW25]{MOW25}
+Peter~S. Morfe, Felix Otto, and Christian Wagner.
+\newblock A critical drift-diffusion equation: intermittent behavior via
+  geometric {B}rownian motion on {$\mathbf{SL}(n)$}, 2025.
+\newblock arXiv:2511.15473v1.
+
+\bibitem[OW24]{OW24}
+Felix Otto and Christian Wagner.
+\newblock A critical drift-diffusion equation: intermittent behavior, 2024.
+\newblock arXiv:2404.13641v3.
+
+\bibitem[Ver18]{Ver18}
+Roman Vershynin.
+\newblock {\em High-Dimensional Probability: An Introduction with Applications
+  in Data Science}.
+\newblock Cambridge University Press, 2018.
+
+\end{thebibliography}

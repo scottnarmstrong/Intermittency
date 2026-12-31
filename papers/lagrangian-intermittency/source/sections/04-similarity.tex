@@ -1,0 +1,124 @@
+We prove Corollary~\ref{c.E.cells} and the results of Section~\ref{ss.results.F}. The moments of the dissipation of a cell are compared with those of the squared cell gradient~\Pthree{Proposition~4.1(3)}: from below by Lemma~\ref{l.local}(a), from above by Lemma~\ref{l.local}(b) and Proposition~\ref{p.osc}. H\"older's inequality with the exponents~$h$ and~$h/(h-1)$ separates the random factors of Lemma~\ref{l.local}: it changes the order of the gradient moments by the factor~$(1-\nf1h)^{\pm1}$, hence~$A_d$ by a relative error~$O(\nf1h)$, and takes the random factors at orders of size~$qh\leq(h/\cgamma)^{1/2}$, where Lemma~\ref{l.local}(d) bounds their moments. The wings follow from the moments by an exponential change of measure.
+
+\subsection{Extended self-similarity}\label{ss.sim.ess}
+
+\begin{proof}[Proof of Corollary~\ref{c.E.cells}]
+Let~$C_0\geq1$ be the constant~$C$ of~\eqref{e.E.recall}, and let~$\cgamma_2$ and~$C_1$ be the threshold and the constant of~\cite[Proposition~3.8]{AZ}. Choose~$H_\flat\geq\max\{H_*,2C_0\}$ so large that~$h\geq H_\flat$ implies~$\cgamma\leq\cgamma_2$; this is possible since~$h\leq\kappa|\log_3\cgamma|+1$. We prove the corollary with~$C\coloneqq8C_0+C_1$. Assume the hypotheses of~\eqref{e.E.recall} and~$h\geq H_\flat(1+R)$, and put~$\varepsilon\coloneqq C_0(1+R)/h\leq\nf12$. By~\eqref{e.E.recall} at~$p=2$, since~$A_d(2)=1$ and~$B_R(H)\leq(1+R)H$,
+\begin{equation}\label{e.sim.two}
+|X_2-H|\leq2C_0\sqrt\cgamma+\varepsilon H\,,
+\end{equation}
+and hence~$H\leq2|X_2|+4C_0\sqrt\cgamma$. By~\eqref{e.E.recall} at~$p$ and~\eqref{e.sim.two}, with~$p\leq2A_d(p)$, $|X_p-A_d(p)X_2|\leq|X_p-A_d(p)H|+A_d(p)|H-X_2|\leq4C_0A_d(p)\sqrt\cgamma+2\varepsilon A_d(p)H$, and the bound on~$H$, with~$8\varepsilon C_0\leq4C_0$, gives~\eqref{e.E.ess}. Since~$\delta_p=A_d(p)-\nf p2$, we have~$X_p-\frac p2X_2-\delta_pH=(X_p-A_d(p)H)-\frac p2(X_2-H)$, and~\eqref{e.E.recall} at~$p$ and~\eqref{e.sim.two} bound the right side by~$2C_0p\sqrt\cgamma+2\varepsilon A_d(p)H$; this is~\eqref{e.E.gess}. By Definition~\ref{d.cells}(d), $\cS_p(n+2;n)$ is the structure function~\cite[(1.3)]{AZ} at the scale~$L_0=n+2$ of~\cite{AZ}. As~$p\leq c(\cgamma h)^{-1/2}\leq\cgamma^{-1/2}$ and~$\cgamma\leq\cgamma_2$, \cite[Proposition~3.8(c)]{AZ} gives~$|\log\cS_p(n+2;n)|\leq C_1p\sqrt\cgamma$, for every~$\nu>0$. Since~$X_p=\log\cS_p(m;n)-\log\cS_p(n+2;n)$, \eqref{e.E.profile} follows from~\eqref{e.E.recall}.
+
+For~\eqref{e.E.ratio}, fix~$R$ and~$p,q>2$. Along the sequence~$h\to\infty$ and~$\cgamma h\to0$, so that eventually~$\cgamma\leq\hat\cgamma$, $h\geq H_\flat(1+R)$, $p,q\leq c(\cgamma h)^{-1/2}$ and~$H>0$. Dividing~\eqref{e.E.gess} by~$\delta_pH>0$ gives~$|(X_p-\frac p2X_2)/(\delta_pH)-1|\leq C\delta_p^{-1}(p\sqrt\cgamma/H+(1+R)A_d(p)/h)\to0$, and likewise at~$q$, which gives~\eqref{e.E.ratio}.
+\end{proof}
+
+\subsection{Moments of the dissipation of a cell}\label{ss.sim.moments}
+
+\begin{proof}[Proof of Theorem~\ref{t.F}]
+Let~$Q$ be uniform in~$\mathcal C_n(\cu_{m-2})$ and independent of the shells, let~$\E$ be the expectation over~$Q$ and the shells, so that~$\E[\avsum_{Q'\in\mathcal C_n(\cu_{m-2})}f(Q')]=\E[f(Q)]$, and let~$y$ be the centre of~$Q$. Let~$u\coloneqq u_m[\xi]$, $Y\coloneqq D_Q[\xi]/\shom_n$, $p\coloneqq2q$ and~$\theta\coloneqq1-\nf1h$. Let~$c$, $\hat\cgamma$, $H_*$ be as in~\Pthree{Proposition~4.1}, $c_\times$, $\cgamma_\times$, $H_\times$, $k_{\rm b}$ as in Proposition~\ref{p.osc}, and~$c_4$, $C_4$ the constants of Lemma~\ref{l.local}. Let~$c_\flat\coloneqq\min\{\nf c2,\nf{c_\times}4\}$, and let~$\cgamma_R$ be at most~$\hat\cgamma$, $\cgamma_\times$, $c_4$, the threshold of~\eqref{e.height.id} and that of Lemma~\ref{l.equi} with~$K=2$ and~$\varepsilon=\nf12$, and so small that for~$\cgamma\leq\cgamma_R$ the right side of the last inequality in~\eqref{e.height.id} plus~$\cgamma\log3$ is at most one, $h\geq\max\{2,(H_*+H_\times)(1+R)\}$, and~$4c_\flat(\cgamma h)^{1/2}\leq\min\{c_4,C_4^{-2}\}$. Then, for~$1\leq q\leq c_\flat(\cgamma h)^{-1/2}$ and~$1\leq r\leq4qh$, we have~$r\cgamma\leq\min\{c_4,C_4^{-2}\}$, and Lemma~\ref{l.local}(d) gives, for every cube~$P$ of scale at most~$m$, and so for random cubes independent of the shells,
+\begin{equation}\label{e.sim.err}
+\E\bigl[(1+\mathcal E(P))^r\bigr]\leq2^r\qquad(1\leq r\leq4qh)\,.
+\end{equation}
+By~\eqref{e.height.id}, $\shom_{n+3}\leq e\,\shom_n$, since~$0\leq H_{n+3}(n)\leq\cgamma\log3$, and~$|\log(\shom_m/\shom_n)-H|\leq1$. As~$A_d(2q)-q=2bq(q-1)$ and~$\log\E[(D_Q[\xi]/\shom_m)^q]=\log\E[Y^q]-q\log(\shom_m/\shom_n)$, it suffices to prove
+\begin{equation}\label{e.sim.target}
+\bigl|\log\E[Y^q]-A_d(2q)H\bigr|\leq C_R\Bigl(q+\frac{q^2H}h\Bigr)\,,
+\end{equation}
+except for the upper bound when~$m<n+k_{\rm b}+6$, which we prove directly in Step~3.
+
+\emph{Step 1: the lower bound.} Let~$W\coloneqq1+\sqrt2\,\mathcal E(Q)+2\mathcal E(Q)^2\leq2(1+\mathcal E(Q))^2$. Lemma~\ref{l.local}(a) on~$Q$, with~$(\nabla u)_Q=\bB_Q\xi$, gives~$|\bB_Q\xi|^2\leq WY$. Suppose first that~$p\theta\geq2$. H\"older's inequality with the exponents~$\nf1\theta$ and~$h$, and~\eqref{e.sim.err} at the order~$2q(h-1)$, give
+\begin{equation*}
+\E\bigl[|\bB_Q\xi|^{p\theta}\bigr]\leq\E\bigl[Y^{q\theta}W^{q\theta}\bigr]\leq\E[Y^q]^\theta\,\E\bigl[W^{q(h-1)}\bigr]^{1/h}\leq8^q\,\E[Y^q]^\theta\,.
+\end{equation*}
+Since~$2\leq p\theta\leq2q\leq c(\cgamma h)^{-1/2}$, \Pthree{Proposition~4.1(3)} at the order~$p\theta$ gives~$\log\E[|\bB_Q\xi|^{p\theta}]\geq A_d(p\theta)H-2Cq-4C_Rq^2H/h$, with the constants~$C$ and~$C_R$ of that proposition. As~$A_d(p\theta)/\theta=A_d(p)-\frac b2p^2(1-\theta)=A_d(2q)-2bq^2/h$ and~$\theta\geq\nf12$, we get~$\log\E[Y^q]\geq A_d(2q)H-2bq^2H/h-2(2Cq+4C_Rq^2H/h+q\log8)$. If instead~$p\theta<2$, then~$1\leq q<h/(h-1)$, so that~$q-1\leq\nf2h$ and~$A_d(2q)-q=2bq(q-1)\leq4bq^2/h$. By Jensen's inequality~$\E[Y^q]\geq\E[Y]^q$. The cells of~$\mathcal C_n(\cu_{m-2})$ tile~$\cu_{m-2}$, which is one of the cubes of Lemma~\ref{l.equi} with~$K=2$, so that lemma with~$\varepsilon=\nf12$ gives~$\E[D_Q[\xi]]=\E[D_{\cu_{m-2}}[\xi]]\geq\frac12\shom_m$. Hence~$\log\E[Y^q]\geq q\log(\shom_m/(2\shom_n))\geq qH-2q\geq A_d(2q)H-4bq^2H/h-2q$. This proves the lower bound in~\eqref{e.sim.target}.
+
+\emph{Step 2: the upper bound for~$m\geq n+k_{\rm b}+6$.} Let~$B\coloneqq y+\cu_{n+3}$. Since~$|y|_\infty\leq\frac12(3^{m-2}-3^n)$ and~$n+3\leq m-3$, $B\subseteq\cu_m$. Lemma~\ref{l.local}(b) on~$B$, with~$k=n+3$, bounds~$\nu\fint_{y+\cu_{n+1}}|\nabla u|^2$ by~$C\shom_{n+3}(1+\mathcal E(B))^4M_{n+3}(Q)^2$, with~$M_j(Q)$ as in Proposition~\ref{p.osc}. As~$Q\subseteq y+\cu_{n+1}$ and~$\shom_{n+3}\leq e\,\shom_n$, we get~$Y\leq C(1+\mathcal E(B))^4M_{n+3}(Q)^2$. Let~$r\coloneqq p/\theta=2qh/(h-1)$. H\"older's inequality with the exponents~$h$ and~$h/(h-1)$, and~\eqref{e.sim.err} at the order~$4qh$, give
+\begin{equation*}
+\E[Y^q]\leq C^q\,\E\bigl[(1+\mathcal E(B))^{4qh}\bigr]^{1/h}\,\E\bigl[M_{n+3}(Q)^r\bigr]^{2q/r}\leq(16C)^q\,\E\bigl[M_{n+3}(Q)^r\bigr]^{2q/r}\,.
+\end{equation*}
+Here~$2\leq r\leq4q\leq c_\times(\cgamma h)^{-1/2}$ and~$n+3\leq m-k_{\rm b}-3$. Proposition~\ref{p.osc} at~$j=n+3$, with~$H_m(n+1)\leq H_m(n)=H$ and~$B_R(H)\leq(1+R)H$, gives~$\E[M_{n+3}(Q)^r]^{1/r}\leq C\exp\bigl((1+C(1+R)/h)HA_d(r)/r\bigr)$. Since~$(2q/r)A_d(r)=2qa+bqr=A_d(2q)+2bq^2/(h-1)\leq A_d(2q)+4bq^2/h$ and~$A_d(2q)\leq q^2$,
+\begin{equation*}
+\log\E[Y^q]\leq Cq+\Bigl(A_d(2q)+\frac{4bq^2}h\Bigr)\Bigl(1+\frac{C(1+R)}h\Bigr)H\leq A_d(2q)H+C_R\Bigl(q+\frac{q^2H}h\Bigr)\,.
+\end{equation*}
+
+\emph{Step 3: the upper bound for~$n+2\leq m<n+k_{\rm b}+6$.} The integrand of~$D_Q[\xi]$ is nonnegative and~$|\cu_m|=3^{d(m-n)}|Q|$, so~$D_Q[\xi]\leq3^{d(k_{\rm b}+6)}D_{\cu_m}[\xi]$. Lemma~\ref{l.local}(c) and~\eqref{e.sim.err} at the order~$2q$ give~$\E[(D_Q[\xi]/\shom_m)^q]\leq3^{dq(k_{\rm b}+6)}2^q\E[(1+\mathcal E(\cu_m))^{2q}]\leq(8\cdot3^{d(k_{\rm b}+6)})^q$. As~$k_{\rm b}$ depends only on~$d$ and~$2bq(q-1)H\geq0$, this is the upper half of~\eqref{e.F.moments}. Steps~1--3 prove~\eqref{e.F.moments}.
+
+For the molecular form, apply~\eqref{e.F.moments} with~$R\coloneqq C_{\rm mol}\geq C_{\rm mol}/h$. With~$t\coloneqq\cgamma(m-n-2)\log3$, \eqref{e.height.id} gives~$t/(1+\varrho_{n+2})\leq H\leq t$, so that~$0\leq\cgamma(m-n)\log3-H\leq2\cgamma\log3+t\varrho_{n+2}\leq2\cgamma\log3+C_{\rm mol}\cgamma(m-n)\log3/h$. Replacing~$H$ by~$\cgamma(m-n)\log3$ in~\eqref{e.F.moments} thus costs at most~$2bq^2$ times this bound, and~$q^2\cgamma\leq c_\flat^2/h\leq q$; with~$H\leq\cgamma(m-n)\log3$ in the error term this gives the bound~$C(q+q^2\cgamma(m-n)/h)$.
+\end{proof}
+
+\subsection{Refined similarity in a cell}\label{ss.sim.ratios}
+
+\begin{proof}[Proof of Proposition~\ref{p.ratios}]
+Let~$c_4$ and~$C_4$ be the constants of Lemma~\ref{l.local}, and let~$c\leq\min\{\nf{c_4}2,\cgamma_0\}$, with~$\cgamma_0$ the threshold of~\eqref{e.height.id}, be so small that~\eqref{e.height.id} gives~$\shom_{n+2}\leq e\,\shom_n$. Write~$\mathcal E\coloneqq\mathcal E(Q)$. The field~$\tilde{\mathbf a}\coloneqq\mathbf a_m-(\mathbf k_m-\mathbf k_n)_Q$ has the symmetric part~$\nu\Id$, and its skew part is bounded on~$Q$, since the series defining~$\mathbf k_m$ converges locally uniformly~\cite[Section~1.2]{AZ}. It differs from~$\mathbf a_m$ by a constant antisymmetric matrix~$K$; since~$\int_Q\nabla\phi\cdot K\nabla w=0$ for~$\phi\in H^1_0(Q)$ and~$w\in H^1(Q)$, $u$ solves~$-\nabla\cdot\tilde{\mathbf a}\nabla u=0$ in~$Q$, and~$\mathcal E=\mathcal E_{1/8}(Q;\tilde{\mathbf a},\shom_n)$ in the notation of~\cite[Section~5.1]{AZ}.
+
+\emph{First ratio.} Since~$\tau_nD_Q[\xi]=3^{2n}D_Q[\xi]/\shom_n$, Lemma~\ref{l.local}(a) bounds its square by~$2(1+\mathcal E)^2$, and~$\bB_Q\xi=0$ if~$D_Q[\xi]=0$.
+
+\emph{Second ratio.} By the fractional Sobolev inequality~\cite[(C.14)]{ABK26} with~$s=1$ and~$p=q=2$, rescaled to~$Q$, $3^{-n}\|u-(u)_Q\|_{\ULtwo(Q)}\leq C3^{-n}[\nabla u]_{\underline B^{-1}_{2,1}(Q)}$. The Cauchy--Schwarz inequality over the scales bounds this by~$C3^{-n/8}[\nabla u]_{\underline B^{-1/8}_{2,2}(Q)}$, which is at most~$C\lambda_{1/8,2}(Q;\tilde{\mathbf a})^{-1/2}D_Q[\xi]^{1/2}$ by the coarse-grained Poincar\'e inequality~\cite[Proposition~2.7]{ABK26} for~$\tilde{\mathbf a}$, with~$s=\nf18$ and~$q=2$; see~\cite[(9.7)]{AZ}. By~\cite[(2.63)]{ABK26} with the comparator~$\shom_n$, which holds for every bounded uniformly elliptic field~\cite[Lemma~5.2(j)]{AZ}, $\shom_n\lambda_{1/8,2}(Q;\tilde{\mathbf a})^{-1}\leq1+\sqrt2\,\mathcal E+2\mathcal E^2$. So the square of the second ratio is at most~$C(1+\mathcal E)^2$, and~$u$ is constant on~$Q$ if~$D_Q[\xi]=0$.
+
+\emph{Third ratio.} If~$m=n+2$, then~$y=0$ and~$\widehat Q=\cu_m$; if~$m\geq n+3$, then~$|y|_\infty+\nf12\,3^{n+2}\leq\nf12(3^{m-2}+3^{m-1})<\nf12\,3^m$. Thus~$\widehat Q\subseteq\cu_m$, and Lemma~\ref{l.local}(b) on~$\widehat Q$, with~$k=n+2$, gives~$\tau_nD_Q[\xi]\leq C(\shom_{n+2}/\shom_n)(1+\mathcal E(\widehat Q))^4\|u-(u)_{\widehat Q}\|_{\ULtwo(\widehat Q)}^2$, which bounds the third ratio by~$C(1+\mathcal E(\widehat Q))^2$ and gives~$D_Q[\xi]=0$ if its denominator vanishes.
+
+Each ratio is thus at most~$C(1+\mathcal E(P))^2$ for a cube~$P$ of scale at most~$m$. For~$1\leq r\leq c/\cgamma$ we have~$2r\leq c_4/\cgamma$, and Lemma~\ref{l.local}(d) gives~$\|(1+\mathcal E(P))^2\|_{L^r(\P)}=\|1+\mathcal E(P)\|_{L^{2r}(\P)}^2\leq(1+C_4\sqrt{c_4})^2$.
+\end{proof}
+
+\subsection{The upper wings}\label{ss.sim.wings}
+
+The upper bound is Markov's inequality. For the lower bound we weight the law by~$Z^t$ with~$t$ slightly above~$p$; under the weighted law~$H^{-1}\log Z$ is close to~$F'(t)>x$, and removing the weight costs a factor close to~$e^{-I(x)H}$.
+
+\begin{lemma}[Exponential change of measure]\label{l.sim.tilt}
+Let~$F(t)=\beta t+\frac v2t^2$ with~$\beta\in\R$ and~$v>0$, let~$0<t_0\leq t_1$, $\delta\geq0$, $K_0\geq0$ and~$H>0$, and let~$Z\geq0$ be a random variable such that
+\begin{equation}\label{e.sim.tilt.hyp}
+\bigl|\log\E[Z^t]-F(t)H\bigr|\leq\delta t^2H+K_0\qquad(t_0\leq t\leq t_1)\,.
+\end{equation}
+Let~$p\in[t_0,t_1]$ and~$x\coloneqq F'(p)$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\log\P[Z\geq e^{xH}]\leq-(\frac v2-\delta)p^2H+K_0$.
+\item If~$s>0$, $p+3s\leq t_1$ and~$\frac v2s^2H\geq2\delta(p+3s)^2H+2K_0+\log4$, then
+\begin{equation*}
+\log\P[Z\geq e^{xH}]\geq-\Bigl(\frac v2p^2+3vps+4vs^2+\delta(p+2s)^2\Bigr)H-K_0-\log2\,.
+\end{equation*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By~\eqref{e.sim.tilt.hyp}, $\Lambda(t)\coloneqq\log\E[Z^t]$ is finite for~$t\in[t_0,t_1]$. We use~$F(p)-px=-\frac v2p^2$ and the identity~$F(t+r)-F(t)-rF'(t)=\frac v2r^2$ for real~$t,r$.
+
+(i) By Markov's inequality, $\P[Z\geq e^{xH}]\leq e^{-pxH}\E[Z^p]\leq\exp((F(p)-px)H+\delta p^2H+K_0)$.
+
+(ii) Let~$t\coloneqq p+2s$, so that~$t_0\leq t-s<t+s=p+3s\leq t_1$, and let~$\mathbb Q$ be the probability measure with density~$Z^te^{-\Lambda(t)}$ with respect to~$\P$; then~$\mathbb Q[Z=0]=0$. Since~$F'(t)=x+2vs$, the event~$G\coloneqq\{e^{(x+vs)H}\leq Z\leq e^{(x+3vs)H}\}$ is contained in~$\{Z\geq e^{xH}\}$. By Markov's inequality under~$\mathbb Q$ for~$Z^s$ and for~$Z^{-s}$ on~$\{Z>0\}$,
+\begin{align*}
+\mathbb Q\bigl[Z>e^{(x+3vs)H}\bigr]&\leq e^{-s(F'(t)+vs)H}\,\E_{\mathbb Q}[Z^s]=\exp\bigl(\Lambda(t+s)-\Lambda(t)-s(F'(t)+vs)H\bigr)\,,\\
+\mathbb Q\bigl[Z<e^{(x+vs)H}\bigr]&\leq e^{s(F'(t)-vs)H}\,\E_{\mathbb Q}\bigl[Z^{-s}\indc_{\{Z>0\}}\bigr]\leq\exp\bigl(\Lambda(t-s)-\Lambda(t)+s(F'(t)-vs)H\bigr)\,.
+\end{align*}
+By~\eqref{e.sim.tilt.hyp} at~$t\pm s$ and at~$t$, and the identity above with~$r=\pm s$, each exponent is at most~$-\frac v2s^2H+\delta((t\pm s)^2+t^2)H+2K_0\leq-\frac v2s^2H+2\delta(p+3s)^2H+2K_0\leq-\log4$. Hence~$\mathbb Q[G]\geq\frac12$, and, as~$Z^{-t}\geq e^{-t(x+3vs)H}$ on~$G$,
+\begin{equation*}
+\P[Z\geq e^{xH}]\geq\P[G]=e^{\Lambda(t)}\,\E_{\mathbb Q}\bigl[Z^{-t}\indc_G\bigr]\geq\tfrac12\exp\bigl(\Lambda(t)-t(x+3vs)H\bigr)\,.
+\end{equation*}
+Finally~$\Lambda(t)\geq F(t)H-\delta t^2H-K_0$, and~$F(t)-t(x+3vs)=F(t)-tF'(t)-vst=-\frac v2t^2-vst=-(\frac v2p^2+3vps+4vs^2)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.wings}]
+Let~$H\coloneqq H_m(n)$. Each~$F$ has the form of Lemma~\ref{l.sim.tilt}, with~$(\beta,v)=(a,b)$ for~$F=A_d$ and~$(\beta,v)=(-2b,4b)$ for~$F(t)=2bt(t-1)$, and~$I(F'(p))=\frac v2p^2$, which is~\eqref{e.wings.rates}.
+
+\emph{Step 1: the moments.} We show that there are~$c_1\in(0,1]$, depending only on the data, and for every~$R<\infty$ numbers~$\cgamma'_R>0$ and~$C'_R\geq1$, depending only on the data and~$R$, such that in each of the five cases, for every law as in Definition~\ref{d.model} with~$\cgamma\leq\cgamma'_R$, every~$\nu>0$ and all integers~$m\geq n+2$ with~$\varrho_{n+2}\leq R$,
+\begin{equation}\label{e.sim.input}
+\bigl|\log\E[Z^t]-F(t)H\bigr|\leq C'_Rt^2\Bigl(1+\frac Hh\Bigr)\qquad\bigl(t_0\leq t\leq c_1(\cgamma h)^{-1/2}\bigr)\,.
+\end{equation}
+For~$Z=|\bB_Q\xi|$ this is~\Pthree{Proposition~4.1(3)}, with~$c_1\leq c$ and with~$\cgamma'_R\leq\hat\cgamma$ so small that~$h\geq H_*(1+R)$, since~$t\geq1$. For~$Z=D_Q[\xi]/\shom_m$ it is Theorem~\ref{t.F}, with~$c_1$ at most its~$c_\flat$ and~$\cgamma'_R$ at most its~$\cgamma_R$. For the increment and its maximum, $\E[Z^t]$ is~$3^{-nt}\SLag_t$, respectively~$3^{-nt}\SLagstar_t$, taken at~$(m,n)$ when the slope has the law~$\sigma$ and at~$(m,n;\xi)$ for a fixed unit slope~$\xi$; and~$\SLag_t\leq\SLagstar_t$. Theorem~\ref{t.A}(b) and Corollary~\ref{c.A.fixed}(a),~(b), with~$c_1\leq c_\sharp$ and~$\cgamma'_R$ at most the~$\cgamma_R$ there, give~$t\log c-E_t\leq\log\E[Z^t]-A_d(t)H\leq t\log(C\sqrt t)+E_t$. Here~$E_t=Ch^{-1}A_d(t)B_R(H)\leq Ct^2(H+\log(1+R))/h$, since~$A_d(t)\leq\nf{t^2}4$ and~$B_R(H)\leq H+\frac12\log(1+R)$, and~$|t\log c|+t\log(C\sqrt t)\leq Ct^2$; this is~\eqref{e.sim.input}. For~$Z=A_{\tau_n}/(2\tau_n\shom_m)$, $\E[Z^t]=3^{-2nt}\DLag_{2t}(m,n)\,2^{-t}(\shom_n/\shom_m)^t$, or the same with~$\DLag_{2t}(m,n;\xi)$, and~$|\log(\shom_m/\shom_n)-H|\leq1$ by~\eqref{e.height.id} if~$\cgamma'_R$ is small. By~\eqref{e.A.dissipation} at the order~$2t\in[2,p_\sharp]$, which holds if~$c_1\leq\nf{c_\sharp}2$, and Corollary~\ref{c.A.fixed}, $|\log\E[Z^t]-(A_d(2t)-t)H|\leq E_{2t}+2t\log(2Ct/c)+t(1+\log2)$. As~$A_d(2t)-t=F(t)$ and~$E_{2t}\leq Ct^2(H+\log(1+R))/h$ by~$A_d(2t)\leq t^2$, \eqref{e.sim.input} follows.
+
+\emph{Step 2: part~(a).} Let~$c_\flat\coloneqq\nf{c_1}2$, $L\coloneqq(32C'_R/v)^{1/2}$, and let~$\cgamma_R\leq\cgamma'_R$ be such that~$h\geq9L^2$ for~$\cgamma\leq\cgamma_R$. Fix~$p\in[t_0,c_\flat(\cgamma h)^{-1/2}]$. By~\eqref{e.sim.input}, for every term of the sequence with~$H>0$, the hypothesis~\eqref{e.sim.tilt.hyp} holds with~$t_1\coloneqq2p\leq c_1(\cgamma h)^{-1/2}$, $\delta\coloneqq C'_R/h$ and~$K_0\coloneqq4C'_Rp^2$, which does not depend on the term. Lemma~\ref{l.sim.tilt}(i) gives~$H^{-1}\log\P[Z\geq e^{xH}]\leq-I(x)(1-2C'_R/(vh))+K_0/H$, hence the upper bound in~\eqref{e.wings.fixed} with~$C_R\geq2C'_R/v$. Let~$s\coloneqq Lp/\sqrt h$. Then~$p+3s\leq2p$, because~$h\geq9L^2$, and~$2\delta(p+3s)^2\leq8C'_Rp^2/h=\frac v4s^2$. The condition of Lemma~\ref{l.sim.tilt}(ii) therefore holds as soon as~$\frac v4s^2H\geq2K_0+\log4$, that is, for all large~$H$, and then
+\begin{equation*}
+\frac1H\log\P\bigl[Z\geq e^{xH}\bigr]\geq-I(x)\Bigl(1+\frac{6L}{\sqrt h}+\frac{8L^2}h+\frac{8C'_R}{vh}\Bigr)-\frac{K_0+\log2}H\,,
+\end{equation*}
+since~$\frac v2p^2+3vps+4vs^2=I(x)(1+6L/\sqrt h+8L^2/h)$ and~$\delta(p+2s)^2\leq4C'_Rp^2/h$. As~$H\to\infty$, this gives the lower bound in~\eqref{e.wings.fixed} with~$C_R\coloneqq\max\{2C'_R/v,\,6L+8L^2+8C'_R/v\}$.
+
+\emph{Step 3: part~(b).} Fix~$x\geq F'(t_0)$, and let~$p\coloneqq(x-\beta)/v\geq t_0$, so that~$x=F'(p)$. Along the sequence~$\cgamma h\to0$, so that eventually~$\cgamma\leq\cgamma'_R$, $2p\leq c_1(\cgamma h)^{-1/2}$ and~$H>0$. Then~\eqref{e.sim.tilt.hyp} holds with~$t_1=2p$, $\delta=C'_R/h\to0$ and the fixed number~$K_0=4C'_Rp^2$. Lemma~\ref{l.sim.tilt}(i) gives~$\limsup H^{-1}\log\P[Z\geq e^{xH}]\leq-I(x)$. Fix~$s\in(0,\nf p3]$. Then~$p+3s\leq2p$, and the condition of Lemma~\ref{l.sim.tilt}(ii) holds eventually, since~$\delta\to0$ and~$H\to\infty$; so~$\liminf H^{-1}\log\P[Z\geq e^{xH}]\geq-(\frac v2p^2+3vps+4vs^2)$. Letting~$s\downarrow0$ gives~\eqref{e.wings.joint}.
+\end{proof}
+
+\subsection{The share of the intense cells}\label{ss.sim.share}
+
+\begin{proof}[Proof of Corollary~\ref{c.share}]
+By Definition~\ref{d.cells}(c), $Y=\xi\cdot\bY_Q\xi$. By~\Pthree{Corollary~3.3(a)}, $(\bB_Q,\bY_Q)$ converges in law to~$(F_\lambda,e^{-\lambda}F_\lambda^tF_\lambda)$, and the expectations of continuous functions of polynomial growth converge. Hence~$Y$ converges in law to~$L\coloneqq e^{-\lambda}|F_\lambda\xi|^2$, and~$\E[Y]\to\E[L]$. By~\Pthree{Proposition~2.6(2)} with~$k=1$, $\log|F_\lambda\xi|$ is Gaussian with mean~$a\lambda$ and variance~$b\lambda$. As~$2a-1=-2b$, $\log L=-\frac12\sigma_\lambda^2+\sigma_\lambda N$ with~$\sigma_\lambda\coloneqq2\sqrt{b\lambda}>0$ and~$N$ standard Gaussian. In particular~$L$ has no atoms and~$\E[L]=1$. Since~$\log s_f=-\frac12\sigma_\lambda^2-\sigma_\lambda\Phi^{-1}(f)$, we have~$\P[L>s_f]=\P[N>-\Phi^{-1}(f)]=f$ and, completing the square,
+\begin{equation*}
+\E\bigl[L\indc_{\{L>s_f\}}\bigr]=\E\bigl[e^{\sigma_\lambda N-\sigma_\lambda^2/2}\indc_{\{N>-\Phi^{-1}(f)\}}\bigr]=\P\bigl[N+\sigma_\lambda>-\Phi^{-1}(f)\bigr]=\Phi\bigl(\Phi^{-1}(f)+2\sqrt{b\lambda}\bigr)\,.
+\end{equation*}
+The functions~$\indc_{(s_f,\infty)}$ and~$y\mapsto y\indc_{[0,s_f]}(y)$ are bounded on~$[0,\infty)$ and continuous off the point~$s_f$, which~$L$ does not charge; hence~$\P[Y>s_f]\to\P[L>s_f]$ and~$\E[Y\indc_{\{Y\leq s_f\}}]\to\E[L\indc_{\{L\leq s_f\}}]$. With~$\E[Y]\to\E[L]=1$ this gives~$\E[Y\indc_{\{Y>s_f\}}]\to\E[L\indc_{\{L>s_f\}}]$, and~\eqref{e.share} follows.
+\end{proof}

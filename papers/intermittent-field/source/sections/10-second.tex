@@ -1,0 +1,153 @@
+This section proves Theorem~\ref{t.F}. In part~(a) the four fields which differ by the signs of the two prescribed shells are compared with the Laplacian on the unit cube by~\cite[Lemma~5.7]{AZ}, and each comparison gains a factor of the homogenization error, which is of order~$\sqrt\cgamma$.
+
+We use the notation introduced before Theorem~\ref{t.F}. For a field~$A$ on~$D$ with symmetric part~$\bar\nu\Id$, $\bar\nu>0$, and bounded skew part, and~$g\in L^2(D;\R^d)$, let~$w=\mathcal R_Ag\in H^1_0(D)$ solve~$-\nabla\cdot A\nabla w=\nabla\cdot g$ in~$D$, and put~$\mathcal R\coloneqq\mathcal R_{\Id}$. Then~$\mathcal Rg=G_D(\nabla\cdot g)$ and~$\nabla\mathcal Rg=-P_Dg$, so, by~\eqref{e.F.psi} and~\eqref{e.F.coefficients},
+\begin{equation}\label{e.second.V}
+v_{i,e}=\mathcal R(J_ie)\,,\qquad V_ie=-P_D(J_ie)\,,\qquad A_{01}e=\nabla\mathcal R\bigl(J_0V_1e+J_1V_0e\bigr)\,.
+\end{equation}
+We write~$(\nabla\cdot T)_a\coloneqq\sum_l\partial_lT_{la}$; thus~$b_i=\nabla\cdot J_i$. For antisymmetric~$T\in C^2(\overline D)$ and~$z\in H^1(D)$,
+\begin{equation}\label{e.second.skew}
+\nabla\cdot(T\nabla z)=(\nabla\cdot T)\cdot\nabla z=\nabla\cdot\bigl((\nabla\cdot T)\,z\bigr)\qquad\text{in }H^{-1}(D)\,:
+\end{equation}
+the sums~$\sum_{l,a}T_{la}\partial_l\partial_az$ and~$\sum_{l,a}(\partial_a\partial_lT_{la})z$ vanish for smooth~$z$, and the general case follows by density. The norm of~$H^s(D)$, $0<s<1$, is the sum of the norm of~$L^2(D)$ and of the Gagliardo seminorm, taken componentwise for vector fields, and~$L^2(D;\R^d)$ is embedded in~$(H^{1/4}(D;\R^d))^*$ by its own pairing.
+
+\emph{The four signs.} Let~$\mathbf a_m^{s_0s_1}$ be~$\mathbf a_m$ with~$s_0\mathbf j_{m-k_0}$ and~$s_1\mathbf j_{m-k_1}$ in place of~$\mathbf j_{m-k_0}$ and~$\mathbf j_{m-k_1}$, and put
+\begin{equation}\label{e.second.fields}
+A_{s_0s_1}(x)\coloneqq\shom_m^{-1}\,\mathbf a_m^{s_0s_1}(3^mx)\,,\qquad u_{s_0s_1}(x)\coloneqq3^{-m}F\bigl(\cu_m,e,0;\mathbf a_m^{s_0s_1}\bigr)(3^mx)\,,\qquad\bar\nu\coloneqq\frac\nu{\shom_m}\,.
+\end{equation}
+Then~$A_{s_0s_1}$ has symmetric part~$\bar\nu\Id$ and, since~$\shom_m^{-1}\mathbf j_{m-k_i}(3^mx)=t_iJ_i(x)$, equals~$A_{--}+{(1+s_0)}t_0J_0+{(1+s_1)}t_1J_1$; also~$B_{s_0s_1}e=\nabla u_{s_0s_1}$, and~$u_{s_0s_1}\in\ell_e+H^1_0(D)$ solves~${-\nabla\cdot A_{s_0s_1}\nabla u_{s_0s_1}=0}$.
+
+We use the homogenization error~$\mathcal E_s(Q;\mathbf a,\sigma)$ of~\cite[Section~5.1]{AZ}, which is nonincreasing in~$s$. By~\cite[(7.1)]{AZ}, its square is a weighted sum, over the scales of the triadic subcubes~$Q'$ of~$Q$, of the maxima of~$\mathfrak J(Q';\mathbf a,\sigma)$, with weights which depend only on the ratio of the sides. Each~$\mathfrak J(Q';\mathbf a,\sigma)$ is a maximum of values~$J(Q',\sigma^{-1/2}e,\sigma^{1/2}e;\cdot)$ of the supremum~\cite[(2.3)]{ABK26} over the solutions~$v$ in~$Q'$. Replacing~$v$ by~$\lambda v(\cdot/\lambda)$ and by~$c^{-1/2}v$ shows that it is unchanged when the cube and the field are dilated by~$\lambda>0$ and when~$\mathbf a$ and~$\sigma$ are multiplied by~$c>0$. Hence
+\begin{equation}\label{e.second.error}
+\mathcal E\coloneqq\max_{s_0,s_1}\mathcal E_{1/64}\bigl(D;A_{s_0s_1},1\bigr)=\max_{s_0,s_1}\mathcal E_{1/64}\bigl(\cu_m;\mathbf a_m^{s_0s_1},\shom_m\bigr)\,.
+\end{equation}
+
+\begin{lemma}[Comparison in the unit cube]\label{l.second.compare}
+There is~$C<\infty$, depending only on~$d$, such that for every realization of the shells, all~$\nu>0$ and~$s_0,s_1$, all~$g\in H^{1/4}(D;\R^d)$ and unit vectors~$e$,
+\begin{align}
+\bigl\|(\mathcal R_{A_{s_0s_1}}-\mathcal R)g\bigr\|_{H^{3/4}(D)}+\bigl\|\nabla(\mathcal R_{A_{s_0s_1}}-\mathcal R)g\bigr\|_{(H^{1/4}(D;\R^d))^*}&\leq C\mathcal E(1+\mathcal E)\,\|g\|_{H^{1/4}(D)}\,,\label{e.second.compare}\\
+\bigl\|u_{s_0s_1}-\ell_e\bigr\|_{H^{3/4}(D)}&\leq C\mathcal E(1+\mathcal E)\,.\label{e.second.affine}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Write~$A=A_{s_0s_1}$, $w=\mathcal R_Ag$ and~$w_0=\mathcal Rg$, and let~$\|\cdot\|_\star$ be the norm of~\cite[Section~1.9]{ABK26} which is dual to the functions of mean zero in~$H^{1/4}(D;\R^d)$. We apply~\cite[Lemma~5.7(a)]{AZ} on the cube~$D$ to the field~$A$, with the comparator~$\sigma=1$ and the index~$s_{\rm f}=\nf18$. Its errors~$\mathcal E_{1/16}$ and~$\mathcal E_{s_{\rm f}/8}$ are at most~$\mathcal E$, and its seminorm of the forcing is at most~$C\|g\|_{H^{1/4}(D)}$, because~$|x-y|\leq\sqrt d$ in~$D$. Since~$w_0\in w+H^1_0(D)$ solves~$-\Delta w_0=\nabla\cdot g$, the comparison of that lemma gives
+\begin{equation}\label{e.second.dual}
+\|\nabla(w-w_0)\|_\star\leq C\mathcal E\,\bar\nu^{1/2}\|\nabla w\|_{L^2(D)}+C\mathcal E(1+\mathcal E)\,\|g\|_{H^{1/4}(D)}\,.
+\end{equation}
+We test the equation of~$w$ with~$w$. Since~$\|\nabla w_0\|_{L^2(D)}\leq\|g\|_{L^2(D)}$ and~$\nabla(w-w_0)$ has mean zero, we get $\bar\nu\|\nabla w\|^2_{L^2(D)}=-\int_Dg\cdot\nabla w\leq\|g\|^2_{L^2(D)}+C\|g\|_{H^{1/4}(D)}\|\nabla(w-w_0)\|_\star$. With~\eqref{e.second.dual} this yields~$\bar\nu^{1/2}\|\nabla w\|_{L^2(D)}\leq C(1+\mathcal E)\|g\|_{H^{1/4}(D)}$, and then~$\|\nabla(w-w_0)\|_\star\leq C\mathcal E(1+\mathcal E)\|g\|_{H^{1/4}(D)}$. As~$\nabla(w-w_0)$ has mean zero, its norm in~$(H^{1/4}(D;\R^d))^*$ is at most~$C\|\nabla(w-w_0)\|_\star$. As~$w-w_0\in H^1_0(D)$, the fractional Ne\v{c}as inequality~\cite[(C.7)]{ABK26} with~$s=\nf14$ and~$p=2$ gives~$\|w-w_0\|_{H^{3/4}(D)}\leq C\|\nabla(w-w_0)\|_\star$. This proves~\eqref{e.second.compare}. For~\eqref{e.second.affine} we apply the same comparison to~$u_{s_0s_1}$, without forcing and with~$\ell_e$ in place of~$w_0$, then the energy bound~$\bar\nu^{1/2}\|\nabla u_{s_0s_1}\|_{L^2(D)}\leq1+2\mathcal E$ of~\cite[Lemma~5.7(a)]{AZ}, and~\cite[(C.7)]{ABK26} for~$u_{s_0s_1}-\ell_e\in H^1_0(D)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.F}\textup{(a)}]
+Let~$\Theta\coloneqq\max_{i\in\{0,1\}}t_i\|J_i\|_{C^2(\overline D)}$. In Steps~1 and~2 we prove that, for every realization of the shells and with~$C$ depending only on~$d$,
+\begin{equation}\label{e.second.pathwise}
+\bigl\|\delta Be-t_0t_1A_{01}e\bigr\|_{(H^{1/4}(D;\R^d))^*}\leq C\,\Theta^2\,\mathcal E(1+\mathcal E)^5\,.
+\end{equation}
+We use that the multiplication by~$f\in C^1(\overline D)$ is bounded on~$H^{1/4}(D)$ with norm at most~$C\|f\|_{C^1(\overline D)}$, that~$\|\cdot\|_{H^{1/4}(D)}\leq C\|\cdot\|_{H^{3/4}(D)}\leq C\|\cdot\|_{H^1(D)}$, and that~$\|\mathcal Rg\|_{H^1(D)}\leq C\|g\|_{L^2(D)}$.
+
+\emph{Step 1: The first differences.} The functions~$z_0\coloneqq u_{+-}-u_{--}$ and~$z_1\coloneqq u_{-+}-u_{--}$ belong to~$H^1_0(D)$. Since~$A_{+-}=A_{--}+2t_0J_0$, the equations of~$u_{+-}$ and~$u_{--}$ give~$-\nabla\cdot A_{+-}\nabla z_0=\nabla\cdot(2t_0J_0\nabla u_{--})$, and by~\eqref{e.second.skew} for~$z=u_{--}-\ell_e$ the right side is the divergence of~$2t_0J_0e+2t_0b_0(u_{--}-\ell_e)$. The same holds for~$z_1$, so~$z_i=\mathcal R_{A_i'}g_i$ with~$g_i\coloneqq2t_iJ_ie+2t_ib_i(u_{--}-\ell_e)$, $A_0'\coloneqq A_{+-}$ and~$A_1'\coloneqq A_{-+}$. By~\eqref{e.second.affine}, $\|t_ib_i(u_{--}-\ell_e)\|_{H^{1/4}(D)}\leq C\Theta\mathcal E(1+\mathcal E)$, hence~$\|g_i\|_{H^{1/4}(D)}\leq C\Theta(1+\mathcal E)^2$. By~\eqref{e.second.V}, $\mathcal R(2t_iJ_ie)=2t_iv_{i,e}$, so that~$z_i-2t_iv_{i,e}=(\mathcal R_{A_i'}-\mathcal R)g_i+\mathcal R(2t_ib_i(u_{--}-\ell_e))$, and~\eqref{e.second.compare} gives
+\begin{equation}\label{e.second.firstbound}
+\|z_i-2t_iv_{i,e}\|_{H^{3/4}(D)}\leq C\,\Theta\,\mathcal E(1+\mathcal E)^3\,.
+\end{equation}
+
+\emph{Step 2: The mixed difference.} Let~$z\coloneqq\frac14(u_{++}-u_{+-}-u_{-+}+u_{--})\in H^1_0(D)$, so that~$\delta Be=\nabla z$. The differences~$A_{++}-A_{+-}$, $A_{++}-A_{-+}$ and~$A_{++}-A_{--}$ are~$2t_1J_1$, $2t_0J_0$ and~$2t_0J_0+2t_1J_1$, so the four equations give~$-\nabla\cdot A_{++}\nabla(4z)=\nabla\cdot(2t_1J_1\nabla z_0+2t_0J_0\nabla z_1)$. By~\eqref{e.second.skew}, $z=\mathcal R_{A_{++}}g$ with~$g\coloneqq\frac12(t_1b_1z_0+t_0b_0z_1)$. Let~$g_*\coloneqq t_0t_1(b_1v_{0,e}+b_0v_{1,e})$. Then~$\|g-g_*\|_{H^{1/4}(D)}\leq C\Theta^2\mathcal E(1+\mathcal E)^3$ by~\eqref{e.second.firstbound}, and~$\|g_*\|_{H^{1/4}(D)}\leq C\Theta^2$ because~$\|v_{i,e}\|_{H^1(D)}\leq C\|J_i\|_{L^\infty(D)}$; hence~$\|g\|_{H^{1/4}(D)}\leq C\Theta^2(1+\mathcal E)^4$. By~\eqref{e.second.skew} and~\eqref{e.second.V}, $\nabla\cdot(b_1v_{0,e})=\nabla\cdot(J_1V_0e)$ and~$\nabla\cdot(b_0v_{1,e})=\nabla\cdot(J_0V_1e)$, so that~$\nabla\mathcal Rg_*=t_0t_1A_{01}e$ and~$\delta Be-t_0t_1A_{01}e=\nabla(\mathcal R_{A_{++}}-\mathcal R)g+\nabla\mathcal R(g-g_*)$. The bound~\eqref{e.second.pathwise} follows from~\eqref{e.second.compare} for the first term and from~$\|\nabla\mathcal R(g-g_*)\|_{L^2(D)}\leq\|g-g_*\|_{L^2(D)}$ for the second.
+
+\emph{Step 3: Moments.} The shells are independent and each has the law of its negative (Definition~\ref{d.model}), so each~$\mathbf a_m^{s_0s_1}$ has the law of~$\mathbf a_m$. Let~$\cgamma\leq\nf1{512}$ be so small that~\cite[Lemma~5.2]{AZ} applies. By~\eqref{e.second.error} and~\cite[Lemma~5.2(b)]{AZ} at the index~$\nf1{64}\geq8\cgamma$, there is~$C$, depending only on~$d$ and~$\cstar$, with~$\|\mathcal E\|_{L^v(\P)}\leq C\sqrt{v\cgamma}$ for~$1\leq v\leq(C\cgamma)^{-1}$. By~\cite[(5.2)]{AZ}, $t_i\leq3^{\cgamma m}/\shom_m\leq\frac32\cstar^{-1/2}\sqrt\cgamma$. Since~$J_i(x)=3^{-\cgamma(m-k_i)}\mathbf j_{m-k_i}(3^mx)$ and~$\cu_m$ is covered by~$3^{dk_i}$ cubes of scale~$m-k_i$, the bound~\cite[(7.4)]{AZ} on a shell and its first two derivatives gives~$\|\,\|J_i\|_{C^2(\overline D)}\|_{L^v(\P)}\leq C3^{2K}(\sqrt v+\sqrt K)$, so that~$\|\Theta\|_{L^v(\P)}\leq C_{K,v}\sqrt\cgamma$ for every~$v<\infty$. H\"older's inequality in~\eqref{e.second.pathwise}, with the exponent~$3q$ for each of~$\Theta^2$, $\mathcal E$ and~$(1+\mathcal E)^5$, gives~\eqref{e.F.second} if~$15q\leq(C\cgamma)^{-1}$.
+
+\emph{Step 4: The limit.} By~\eqref{e.model.profile}, $t_i/\sqrt\cgamma=(S_m/\shom_m)\,3^{-\cgamma k_i}(\cstar(1+\varrho_m))^{-1/2}$, so that~$t_0t_1/\cgamma\to c_0^2$ when~$\varrho_m\to\rho_0$, by~\eqref{e.model.sigma}. By~\eqref{e.second.V}, $\|A_{01}e\|_{L^2(D)}\leq2\|J_0\|_{L^\infty(D)}\|J_1\|_{L^\infty(D)}$, and for a fixed law of~$\mathbf j_0$ the law of~$(J_0,J_1)$ does not depend on~$\cgamma$; so~$N_q\coloneqq\|A_{01}e\|_{L^q(\P;L^2(D))}$ is finite and independent of~$\cgamma$. By~\eqref{e.F.second}, the norm of~$\cgamma^{-1}\delta Be-c_0^2A_{01}e$ in~$L^q(\P;(H^{1/4}(D;\R^d))^*)$ is at most~$C\sqrt\cgamma+|t_0t_1/\cgamma-c_0^2|N_q$, which tends to zero. This is the convergence in~\textup{(a)}: the two fields are functions of the same shells, and their difference tends to zero. The limits in~\textup{(b)} and~\textup{(c)} are meant in the same way.
+\end{proof}
+
+\begin{lemma}[The Dirichlet problem in the cube]\label{l.second.cube}
+Let~$f\in L^\infty(D)$ and~$u\coloneqq G_Df$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item We have~$u\in C^1(\overline D)\cap H^2(D)$ and~$\|\nabla u\|_{L^\infty(D)}+\|\nabla^2u\|_{L^2(D)}\leq C\|f\|_{L^\infty(D)}$, with~$C$ depending only on~$d$.
+
+\item Let~$x_*\in D$, let~$\Gamma$ be the fundamental solution of~$-\Delta$ in~$\R^d$, and let~$\mathsf N(w)\coloneqq(\partial_2\Gamma)(x_*-w)$. There is a harmonic function~$\mathsf H\in W^{1,\infty}(D)$, which depends only on~$d$ and~$x_*$, such that~$\mathsf H=-\mathsf N$ on~$\partial D$ and~$\partial_2u(x_*)=\int_D(\mathsf N+\mathsf H)f$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let~$\tilde u$ and~$\tilde f$ be the extensions of~$u$ and~$f$ to~$\R^d$ which are odd under the reflection in each hyperplane~$\{x_j=n+\nf12\}$, $n\in\Z$, $1\leq j\leq d$. Then~$\tilde u\in H^1_{\rm loc}(\R^d)$, because~$u\in H^1_0(D)$. For~$\phi\in C^\infty_c(\R^d)$ let~$\phi^\sharp$ be the sum of~$(\det\tau)\,\phi\circ\tau$ over the compositions~$\tau$ of these reflections. It is smooth on~$\overline D$ and zero on~$\partial D$, and~$\int\nabla\tilde u\cdot\nabla\phi=\int_D\nabla u\cdot\nabla\phi^\sharp=\int_Df\phi^\sharp=\int\tilde f\phi$; so~$-\Delta\tilde u=\tilde f$ in~$\R^d$. Let~$v\coloneqq\Gamma*(\tilde f\mathbf 1_{3D})$, with~$\Gamma$ as in~(ii). Then~$v\in C^1(\R^d)$ and~$\|\nabla v\|_{L^\infty(3D)}+\|\nabla^2v\|_{L^2(3D)}\leq C\|f\|_{L^\infty(D)}$ by~\cite[Lemma~4.1 and Theorem~9.9]{GT01}. As~$\tilde u-v$ is harmonic in~$3D$, the mean value property and~\cite[Theorem~2.10]{GT01} bound its derivatives in~$D$ by~$C\|\tilde u-v\|_{L^1(2D)}\leq C\|f\|_{L^\infty(D)}$.
+
+(ii) Let~$\chi$ be smooth, equal to one near~$\partial D$ and to zero near~$x_*$, and put~$\mathsf H\coloneqq-\chi\mathsf N-G_D(\Delta(\chi\mathsf N))$. It is harmonic in~$D$, equals~$-\mathsf N$ on~$\partial D$, and belongs to~$W^{1,\infty}(D)$ by~(i), since~$\Delta(\chi\mathsf N)$ is bounded. Let~$\zeta_\epsilon$ be a mollifier at~$x_*$, $k_\epsilon\coloneqq G_D(-\partial_2\zeta_\epsilon)$ and~$\mathsf N_\epsilon(w)\coloneqq\int(\partial_2\Gamma)(x-w)\zeta_\epsilon(x)\,dx$. By the symmetry of~$G_D$, $\int_Dk_\epsilon f=\int_D\zeta_\epsilon\,\partial_2u$, which tends to~$\partial_2u(x_*)$ as~$\epsilon\to0$. Since~$-\Delta\mathsf N_\epsilon=-\partial_2\zeta_\epsilon$, the function~$k_\epsilon-\mathsf N_\epsilon$ is harmonic in~$D$, and it equals~$-\mathsf N_\epsilon$ on~$\partial D$. By the maximum principle it converges uniformly to~$\mathsf H$, and~$\mathsf N_\epsilon\to\mathsf N$ in~$L^1(D)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.F}\textup{(b)}]
+Let~$U$ be a composition of finitely many single-shell maps of distinct indices and amplitude~$c_0$, in which the map of index~$k_1$ is applied before that of index~$k_0$; then~$\psi^{[k_i]}=\psi_i$. We show that, for every compact~$K'\subseteq D$ and~$p<\infty$,
+\begin{equation}\label{e.second.comp}
+\cgamma^{-1}\delta U-c_0^2\,(\psi_1\cdot\nabla)\psi_0\longrightarrow0\qquad\text{in }L^p(\P;C(K'))\,.
+\end{equation}
+Single-shell maps may all depend on all the shells, and the argument uses only~\eqref{e.F.maps}: the displacements of the single maps cancel exactly in~$\delta U$, and at order~$\cgamma$ only the interaction of two maps remains, for which the convergence in~$C^1$ suffices. Fix the signs, let~$\Phi^1,\dots,\Phi^N$ be the maps of~$U_{s_0s_1}$ in the order in which they are applied, $X_j\coloneqq\Phi^j-\mathrm{id}$, and~$\tilde\psi_j$ the limit of~$\cgamma^{-1/2}X_j$ in~\eqref{e.F.maps}. For~$x\in D$ put~$x_0\coloneqq x$ and~$x_j\coloneqq\Phi^j(x_{j-1})$, so that~$U_{s_0s_1}(x)-x=\sum_jX_j(x_{j-1})$. Fix~$\eta>0$ such that~$K''\coloneqq\{y:\operatorname{dist}(y,K')\leq\eta\}\subseteq D$, write~$\|\cdot\|$ for the norm of~$C(K'')$, and let~$\mathcal G$ be the event that~$\|X_j\|\leq\eta/N$ for every~$j$ and all signs. By~\eqref{e.F.maps}, $\|X_j\|$ and~$\|DX_j\|$ are at most~$C_r\sqrt\cgamma$ in~$L^r(\P)$ for every~$r<\infty$, so~$\P[\mathcal G^c]\leq C_r\cgamma^{r/2}$. Below, a term is~$O(\cgamma^a)$ or~$o(\cgamma^a)$ if the supremum over~$x\in K'$ of its absolute value on~$\mathcal G$ is so in every~$L^r(\P)$. On~$\mathcal G$, for~$x\in K'$, induction on~$j$ gives~$|x_j-x|\leq j\eta/N$; so the segments from~$x$ to the points~$x_j$ lie in~$K''$, and~$|x_{j-1}-x|\leq S\coloneqq\sum_i\|X_i\|$. The fundamental theorem of calculus on the segment from~$x$ to~$x_{j-1}$ gives
+\begin{equation*}
+\bigl|X_j(x_{j-1})-X_j(x)-\sqrt\cgamma\,D\tilde\psi_j(x)(x_{j-1}-x)\bigr|\leq\bigl(\|DX_j-\sqrt\cgamma\,D\tilde\psi_j\|+\sqrt\cgamma\,\omega_j(S)\bigr)S\,,
+\end{equation*}
+with~$\omega_j$ the modulus of continuity of~$D\tilde\psi_j$ on~$K''$. By~\eqref{e.F.maps}, $\|DX_j-\sqrt\cgamma\,D\tilde\psi_j\|$ is~$o(\sqrt\cgamma)$ in every~$L^r(\P)$, and so is~$\sqrt\cgamma\,\omega_j(S)$, since~$\omega_j(\cgamma^{1/4})\to0$ almost surely, $\omega_j\leq2\|D\tilde\psi_j\|$ and~$\P[S>\cgamma^{1/4}]\leq C_r\cgamma^{r/4}$; by H\"older's inequality the right side is~$o(\cgamma)$. Likewise~$|X_i(x_{i-1})-X_i(x)|\leq\|DX_i\|S$, so~$x_{j-1}-x=\sum_{i<j}X_i(x)+O(\cgamma)=\sqrt\cgamma\sum_{i<j}\tilde\psi_i(x)+o(\sqrt\cgamma)$. Summing over~$j$, we get on~$\mathcal G$
+\begin{equation*}
+U_{s_0s_1}-\mathrm{id}=\sum_jX_j+\cgamma\sum_{i<j}(\tilde\psi_i\cdot\nabla)\tilde\psi_j+o(\cgamma)\qquad\text{on }K'\,.
+\end{equation*}
+In~$\delta U$ the displacements~$X_j$ cancel, since each depends on at most one of~$s_0$ and~$s_1$, and so do the terms of the pairs, except that of the two marked maps, which is~$s_0s_1\cgamma c_0^2(\psi_1\cdot\nabla)\psi_0$. On~$\mathcal G^c$ we use~$|\delta U|\leq\operatorname{diam}D$ and~$\P[\mathcal G^c]^{1/p}=o(\cgamma)$. So~\eqref{e.second.comp} holds for~$U$. For~$U=\Phi_{k_0}\circ\Phi_{k_1}$, since~$(D\,\delta U)^te=\nabla(e\cdot\delta U)$ and~$C_{01}e=\nabla(\psi_1\cdot\nabla v_{0,e})$, the pairing of~$\cgamma^{-1}(D\,\delta U)^te-c_0^2C_{01}e$ with a test function in~$C^\infty_c(D;\R^d)$ tends to zero in~$L^p(\P)$; the other order exchanges the two indices.
+
+By~\eqref{e.second.V} and~\eqref{e.second.skew}, $A_{01}e=\nabla z_{01}$ with~$z_{01}\coloneqq\mathcal R(J_0V_1e+J_1V_0e)=G_D(b_0\cdot\nabla v_{1,e}+b_1\cdot\nabla v_{0,e})$, and~$C_{01}e=\nabla z_{\rm c}$ with~$z_{\rm c}\coloneqq\psi_1\cdot\nabla v_{0,e}$, by~\eqref{e.F.coefficients}. So the columns of~$A_{01}$ and~$C_{01}$ are gradients. By Lemma~\ref{l.second.cube}(i), $\psi_i$ and~$\nabla\psi_i$ are bounded, $\psi_i$ vanishes on~$\partial D$ and~$\nabla^2\psi_i\in L^2(D)$; and~$\psi_i\in H^3_{\rm loc}(D)$ by~\cite[Theorem~8.10]{GT01}, as~$b_i\in C^1(\overline D)$. Hence~$z_{\rm c}\in H^1(D)$ and~$|z_{\rm c}(x)|\leq C\operatorname{dist}(x,\partial D)$ with a random~$C$, so that~$z_{\rm c}\in H^1_0(D)$. Since~$-\Delta\psi_1=b_1$ and~$-\Delta v_{0,e}=b_0\cdot e$, we have~$-\Delta z_{\rm c}=b_1\cdot\nabla v_{0,e}-2\sum_{a,l}\partial_l\psi_1^a\,\partial_l\partial_av_{0,e}+\psi_1\cdot\nabla(b_0\cdot e)$ in~$D$, with right side in~$L^2(D)$. Subtracting this from the equation of~$z_{01}$ gives~\eqref{e.F.difference}, since~$z_{01}-z_{\rm c}\in H^1_0(D)$.
+\end{proof}
+
+\emph{The marks.} The marks~$L_0$ and~$L_1$ are linear in the two shells, which are independent; so the moments~$\mathfrak M$ of the three coefficients are integrals of products of two deterministic profiles, the covariances of one shell and of its potential~$\psi_i$ with its own mark. These differ by~$O(r^d)$ from the profiles of the whole space, which are explicit in Fourier variables. In the proof of part~(c) the law of~$\mathbf j_0$ and the point~$x_*\in A_*$ are fixed, $J$ is a field with the law of~$\mathbf j_0$, and~$C$ may depend on~$d$, this law, $x_*$ and~$\mathfrak h$, but not on~$r$. We fix~$\vartheta>0$ such that~$B_{2\vartheta}(x_*)\subseteq A_*$ and~$\varphi=e_1$ in~$B_{2\vartheta}(x_*)$.
+
+\emph{The covariance of one shell.} Let~$\mathsf K_{ab,lc}(z)\coloneqq\E[J_{ab}(z)J_{lc}(0)]$. By Definition~\ref{d.model}, the law of~$J$ is invariant under~$O(d)$, and~$\mathsf K$ is of class~$C^2$, vanishes for~$|z|\geq\sqrt d$ and is even. Its Fourier transform~$\widehat{\mathsf K}(p)\coloneqq\int e^{-ip\cdot z}\mathsf K(z)\,dz$ is therefore real and real analytic, and by Bochner's theorem it is a nonnegative quadratic form on the antisymmetric matrices with~$\int\tr\widehat{\mathsf K}\,dp=(2\pi)^d\tr\mathsf K(0)$. Write~$p=|p|n$. The form~$\widehat{\mathsf K}(p)$ is invariant under the orthogonal maps fixing~$n$, which act on the matrices~$n\otimes\zeta-\zeta\otimes n$, $\zeta\perp n$, as on~$\zeta$, and the map~$2n\otimes n-\Id$ changes their sign and fixes the antisymmetric matrices with range in~$n^\perp$. Hence there is a function~$f_*\geq0$ on~$[0,\infty)$ with
+\begin{equation}\label{e.second.spectrum}
+\sum_ln_l\,\widehat{\mathsf K}_{ab,lc}(p)=f_*(|p|)\,\bigl(n_a\delta_{bc}-n_b\delta_{ac}\bigr)\,.
+\end{equation}
+The function~$f_*$ is real analytic and bounded, and~$p\mapsto f_*(|p|)$ is integrable, as~$f_*\leq\tr\widehat{\mathsf K}$. It does not vanish identically: by~\eqref{e.second.spectrum} the spectral density of~$\nabla\cdot J$ is~$|p|^2f_*(|p|)(\Id-n\otimes n)$, so otherwise~$\nabla\cdot(J\xi)=0$ for every~$\xi$. By stationarity, $\E[J(0)\xi\cdot\nabla F]=-\E[F\,\nabla\cdot(J\xi)(0)]=0$ for the gradients~$\nabla F$ of~\cite[Assumption~1.1(v)]{AZ}, and the potential part of~$J(0)\xi$ would vanish, against Definition~\ref{d.model}. Its zeros are therefore isolated, and~$I_{01}\coloneqq(2\pi)^{-d}\int_{\R^d}f_*(|u|)f_*(|u|/3)\,du\in(0,\infty)$.
+
+\emph{The profiles of one shell.} For~$s\in(0,1]$ let~$\psi_{(s)}\in H^1_0(D;\R^d)$ solve~\eqref{e.F.psi} with~$J(\cdot/s)$ in place of~$J_i$, let~$L_{(s)}\coloneqq\partial_2\psi_{(s)}^1(x_*)$, and for~$y\in D$ let
+\begin{equation}\label{e.second.profiles}
+\mathsf J_s(y)\coloneqq\E\bigl[J(y/s)\,L_{(s)}\bigr]\,,\qquad\mathsf U_s(y)\coloneqq\E\bigl[\psi_{(s)}(y)\,L_{(s)}\bigr]\,,\qquad(\mathsf W_s)_{ab}\coloneqq\partial_a\mathsf U_s^b\,.
+\end{equation}
+By Lemma~\ref{l.second.cube}(i) and the Gaussian tails, $\sup_D|\nabla\psi_{(s)}|$ and~$L_{(s)}$ have moments of every order, $\mathsf U_s\in C^1(\overline D)$ vanishes on~$\partial D$, and~$-\Delta\mathsf U_s=\nabla\cdot\mathsf J_s$. The triples~$(J_i,\psi_i,L_i)$, $i\in\{0,1\}$, are independent, with the laws of~$(J(\cdot/s),\psi_{(s)},L_{(s)})$ for~$s=r$ and~$s=\nf r3$. As~$P_D\varphi=\varphi$ and~$\nabla\cdot\varphi=\Delta\mathfrak h$, \eqref{e.F.coefficients} gives
+\begin{equation}\label{e.second.M}
+\mathfrak M(A_{01})=-\int_D\varphi\cdot\bigl(\mathsf J_r\mathsf W_{r/3}+\mathsf J_{r/3}\mathsf W_r\bigr)e_1\,,\qquad
+\mathfrak M(C_{01})=-\int_D\Delta\mathfrak h\;\mathsf U_{r/3}\cdot\nabla\mathsf U_r^1\,,
+\end{equation}
+and~$\mathfrak M(C_{10})$ is the second integral with~$r$ and~$\nf r3$ exchanged. The profiles~$\mathsf J^\infty_s$, $\mathsf U^\infty_s$ and~$\mathsf W^\infty_s$ of the whole space, in which~$\Gamma$ replaces the Green function of~$D$, have the Fourier transforms
+\begin{equation}\label{e.second.fourier}
+\widehat{\mathsf J}{}^\infty_s=-n_2\,(n\otimes e_1-e_1\otimes n)\,f_s\,,\qquad
+\widehat{\mathsf U}{}^\infty_s=-\frac{ip_2}{|p|^2}\,e_1^\perp f_s\,,\qquad
+\widehat{\mathsf W}{}^\infty_s=n_2\,(n\otimes e_1^\perp)\,f_s\,,
+\end{equation}
+where~$e_1^\perp\coloneqq e_1-n_1n$ and~$f_s(p)\coloneqq s^df_*(s|p|)$. These transforms are integrable; so the three functions are bounded and continuous, $(\mathsf W^\infty_s)_{ab}=\partial_a\mathsf U^{\infty,b}_s$ and~$-\Delta\mathsf U^\infty_s=\nabla\cdot\mathsf J^\infty_s$.
+
+\begin{lemma}[Localization]\label{l.second.local}
+For every~$s\in(0,1]$ and~$z\in\R^d$,
+\begin{gather}
+|\mathsf J^\infty_s(z)|+|\mathsf W^\infty_s(z)|\leq C\bigl(1+|z|/s\bigr)^{-d}\,,\qquad|\mathsf U^\infty_s(z)|\leq Cs\,\bigl(1+|z|/s\bigr)^{1-d}\,,\label{e.second.decay}\\
+\bigl\|\mathsf J_s-\mathsf J^\infty_s(\cdot-x_*)\bigr\|_{L^\infty(D)}+\bigl\|\mathsf U_s-\mathsf U^\infty_s(\cdot-x_*)\bigr\|_{H^1(D)}\leq Cs^d\,.\label{e.second.dirichlet}
+\end{gather}
+\end{lemma}
+
+\begin{proof}
+Let~$\mathsf K_s\coloneqq\mathsf K(\cdot/s)$; then~$\widehat{\mathsf K}_s(p)=s^d\widehat{\mathsf K}(sp)$. By~\eqref{e.second.spectrum}, the entries of the functions in~\eqref{e.second.fourier} are~$-n_2\sum_ln_l\widehat{\mathsf K}_{s;ab,l1}$, $-ip_2|p|^{-2}\sum_{l,l'}n_ln_{l'}\widehat{\mathsf K}_{s;l'c,l1}$ and~$n_an_2\sum_{l,l'}n_ln_{l'}\widehat{\mathsf K}_{s;l'c,l1}$. The multipliers are the Fourier transforms of~$\partial_2\partial_l\Gamma$, $\partial_2\partial_l\partial_{l'}\Phi$ and~$\partial_a\partial_2\partial_l\partial_{l'}\Phi$, with~$\Phi$ the radial fundamental solution of~$\Delta^2$; away from the origin these are smooth and homogeneous of degrees~$-d$, $1-d$ and~$-d$. As~$\mathsf K_s$ is bounded and vanishes outside~$B_{\sqrt d\,s}$, the convolutions give~\eqref{e.second.decay} for~$|z|\geq2\sqrt d\,s$. For~$|z|\leq2\sqrt d\,s$, it follows from~$\int f_s\,dp=\int f_*(|u|)\,du$ and~$\int|p|^{-1}f_s\,dp=s\int|u|^{-1}f_*(|u|)\,du<\infty$.
+
+By Lemma~\ref{l.second.cube}(ii) for~$\psi^1_{(s)}=G_D(\sum_l\partial_l[J_{l1}(\cdot/s)])$ and the stationarity of~$J$, we have~$\mathsf J_{s,ab}(y)=\int_D(\mathsf N+\mathsf H)(w)\sum_l\partial_{w_l}[\mathsf K_{s;ab,l1}(y-w)]\,dw$, and~$\mathsf J^\infty_{s,ab}(y-x_*)$ is the same integral over~$\R^d$ with~$\mathsf N$ in place of~$\mathsf N+\mathsf H$: as~$\partial_2\Gamma$ is odd, it is~$\sum_l\partial_2\Gamma*\partial_l\mathsf K_{s;ab,l1}$ at~$y-x_*$, with Fourier transform~$-n_2\sum_ln_l\widehat{\mathsf K}_{s;ab,l1}$. We subtract and integrate by parts in~$D$ and in~$\R^d\setminus D$; the boundary terms cancel because~$\mathsf N+\mathsf H=0$ on~$\partial D$, and~$|\mathsf J_s(y)-\mathsf J^\infty_s(y-x_*)|\leq(\|\nabla\mathsf H\|_{L^\infty(D)}+\|\nabla\mathsf N\|_{L^\infty(\R^d\setminus D)})\int_{\R^d}|\mathsf K_s|\leq Cs^d$.
+
+Let~$\chi$ be smooth, equal to one outside~$B_{2\vartheta}(x_*)$ and to zero in~$B_\vartheta(x_*)$, and~$\theta\coloneqq\mathsf U_s-(1-\chi)\,\mathsf U^\infty_s(\cdot-x_*)$. Then~$\theta\in H^1_0(D)$ and~$-\Delta\theta=\nabla\cdot(\mathsf J_s-\mathsf J^\infty_s(\cdot-x_*))-\Delta(\chi\,\mathsf U^\infty_s(\cdot-x_*))$. By~\eqref{e.second.decay}, $\chi\,\mathsf U^\infty_s(\cdot-x_*)$ is at most~$Cs^d$ in~$H^1(D)$. Testing the equation with~$\theta$ gives~$\|\theta\|_{H^1(D)}\leq Cs^d$, hence~\eqref{e.second.dirichlet}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.F}\textup{(c)}]
+\emph{Step 1: The bounds~\eqref{e.F.witness}.} By~\eqref{e.second.fourier} and Plancherel's identity, $\|\mathsf J^\infty_s\|_{L^2(\R^d)}+\|\mathsf W^\infty_s\|_{L^2(\R^d)}\leq C\|f_s\|_{L^2(\R^d)}=Cs^{d/2}$. In the first integral of~\eqref{e.second.M} we replace~$\mathsf J_s$ and~$\mathsf W_s$ by~$\mathsf J^\infty_s(\cdot-x_*)$ and~$\mathsf W^\infty_s(\cdot-x_*)$, which by~\eqref{e.second.dirichlet} changes it by at most~$Cr^{3d/2}$, and then~$\varphi$ by~$e_1$ and~$D$ by~$\R^d$, which by~\eqref{e.second.decay} changes it by at most~$Cr^{2d}$, since~$\varphi=e_1$ in~$B_{2\vartheta}(x_*)$. By Plancherel's identity and~\eqref{e.second.fourier}, for~$\{s,s'\}=\{r,\nf r3\}$,
+\begin{equation*}
+\int_{\R^d}e_1\cdot\mathsf J^\infty_s\mathsf W^\infty_{s'}e_1=\int_{\R^d}n_2^2\,(1-n_1^2)^2\,f_sf_{s'}\,\frac{dp}{(2\pi)^d}=\frac{(d+1)(d+3)}{d(d+2)(d+4)}\cdot3^{-d}r^d\,I_{01}\,.
+\end{equation*}
+Here we used~$(n_1e_1-n)\cdot n=n_1^2-1$ and~$e_1^\perp\cdot e_1=1-n_1^2$; the substitution~$u=rp$ in the definition of~$I_{01}$; and that the mean of~$n_2^2(1-n_1^2)^2$ over the unit sphere is that of~$(1-n_1^2)^3/(d-1)$, which is computed from the means~$\frac1d$, $\frac3{d(d+2)}$ and~$\frac{15}{d(d+2)(d+4)}$ of~$n_1^2$, $n_1^4$ and~$n_1^6$. The two terms of~\eqref{e.second.M} contribute equally, so~$\mathfrak M(A_{01})=-d_{01}I_{01}r^d+O(r^{3d/2})$, and~$\nf{3d}2\geq d+1$.
+
+In the second integral of~\eqref{e.second.M}, $\Delta\mathfrak h$ vanishes in~$B_{2\vartheta}(x_*)$. Outside this ball~$|\mathsf U^\infty_s(\cdot-x_*)|+|\mathsf W^\infty_s(\cdot-x_*)|\leq Cs^d$ by~\eqref{e.second.decay}, so~\eqref{e.second.dirichlet} gives~$\|\mathsf U_s\|_{L^2}+\|\nabla\mathsf U_s\|_{L^2}\leq Cs^d$ on~$D\setminus B_{2\vartheta}(x_*)$. By the Cauchy--Schwarz inequality, $|\mathfrak M(C_{01})|+|\mathfrak M(C_{10})|\leq Cr^{2d}\leq Cr^{d+2}$.
+
+\emph{Step 2: The field~$B$.} The bounds~\eqref{e.F.witness} hold for every~$k_0\geq0$, with constants which do not depend on~$k_0$ and~$K$. So there is~$k_*$, depending on~$d$, the law of~$\mathbf j_0$, $x_*$ and~$\mathfrak h$, such that~$|\mathfrak M(A_{01})|>|\mathfrak M(C_{01})|+|\mathfrak M(C_{10})|$ for~$k_0\geq k_*$. We fix such a~$k_0$, and then any~$K\geq k_0+2$. The marks~$L_0$ and~$L_1$ are linear in~$\mathbf j_{m-k_0}$ and~$\mathbf j_{m-k_1}$, and~$\langle Be_1,\varphi\rangle=-\int_Du_{++}\Delta\mathfrak h$ is bounded in~$L^2(\P)$ by~\eqref{e.second.affine}. The law of the shells is invariant under the changes of sign of these two, which turn~$\langle Be_1,\varphi\rangle L_0L_1$ into~$s_0s_1\langle B_{s_0s_1}e_1,\varphi\rangle L_0L_1$; the average over the four choices is the equality in~\eqref{e.F.marked}. The limit follows from part~(a) with~$q=2$, since~$\varphi\in H^{1/4}(D;\R^d)$ and~$L_0L_1\in L^2(\P)$.
+
+\emph{Step 3: Compositions.} Let~$U$ be as in the statement, with the map of index~$k_1$ applied before that of index~$k_0$, and let
+\begin{equation*}
+f_\cgamma(x)\coloneqq\cgamma^{-1}\E\bigl[L_0L_1\,e_1\cdot\delta U(x)\bigr]\,,\qquad f(x)\coloneqq c_0^2\,\E\bigl[L_0L_1\,\psi_1(x)\cdot\nabla v_{0,e_1}(x)\bigr]=c_0^2\,\mathsf U_{r/3}(x)\cdot\nabla\mathsf U^1_r(x)\,.
+\end{equation*}
+Since~$L_0L_1$ has moments of every order, \eqref{e.second.comp} and H\"older's inequality give~$f_\cgamma\to f$ uniformly on the compact subsets of~$D$. As~$\langle(D\,\delta U)^te_1,\varphi\rangle=-\int_D(e_1\cdot\delta U)\Delta\mathfrak h$, we get~$\cgamma^{-1}\E[\langle(D\,\delta U)^te_1,\varphi\rangle L_0L_1]=-\int_Df_\cgamma\Delta\mathfrak h\to-\int_Df\Delta\mathfrak h=c_0^2\mathfrak M(C_{01})$. In the other order the limit is~$c_0^2\mathfrak M(C_{10})$.
+
+\emph{Step 4: The inner map.} We have~$\delta(U\circ\Psi_\cgamma)=(\delta U)\circ\Psi_\cgamma$, and~$\Psi_\cgamma$ is independent of~$(U,L_0,L_1)$, so the expectation of Step~3 for~$U\circ\Psi_\cgamma$ is~$-\int_D\Delta\mathfrak h(x)\,\E[f_\cgamma(\Psi_\cgamma(x))]\,dx$. Let~$K_{\mathfrak h}$ be the support of~$\mathfrak h$, $K'\subseteq D$ a compact neighbourhood of~$K_{\mathfrak h}$, and~$\omega$ the modulus of continuity on~$K'$ of~$f$, which is continuous because~$\mathsf U_s\in C^1(\overline D)$. For~$x\in K_{\mathfrak h}$ and~$\eta>0$ smaller than the distance from~$K_{\mathfrak h}$ to~$\partial K'$, on the event~$|\Psi_\cgamma(x)-x|<\eta$ we have~$|f_\cgamma(\Psi_\cgamma(x))-f(x)|\leq\sup_{K'}|f_\cgamma-f|+\omega(\eta)$. On the complement we use~$|f_\cgamma|\leq\cgamma^{-1}\E|L_0L_1|$, as the maps~$U_{s_0s_1}$ take values in~$D$, and Chebyshev's inequality with the hypothesis on~$\Psi_\cgamma$. Hence~$\int_{K_{\mathfrak h}}\E|f_\cgamma(\Psi_\cgamma(x))-f(x)|\,dx\leq C\sup_{K'}|f_\cgamma-f|+C\omega(\eta)+C\eta^{-p}\cgamma^{p/2-1}$, which tends to zero as~$\cgamma\to0$ and then~$\eta\to0$, because~$p>2$. So the limit of Step~3 is unchanged.
+\end{proof}
+
+\emph{The chaoses in Remark~\ref{r.chaoses}.} The composition chaos of the remark is that of~\cite[Theorem~3.6]{AZ4}, with the velocity field of~\cite[Assumption~3.1]{AZ4}, normalized so that its gradient has the covariance~$\Chat$ at a point; the separable chaos is the continuous one of~\cite[Theorem~4.7]{AZ4}, with covariance~$\Chat$, intensity~$\cgamma$ and a kernel which satisfies~(K1) of~\cite[Definition~4.1]{AZ4} and equals one at the origin. The tree of~\cite[Definition~2.7]{AZ4} is~$\FT$ with the same order of the factors. So the first assertion of the remark is that of the two theorems, at the points~$x_i$ and with the cutoffs~$u_i$ of the remark.

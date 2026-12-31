@@ -1,0 +1,26 @@
+{
+  "challenge_module": "QuenchedIntermittencyChallenges.QI.Challenge",
+  "solution_module": "QuenchedIntermittencyChallenges.QI.Solution",
+  "theorem_names": [
+    "IntermittencyChallenge.exists_isShellModel",
+    "IntermittencyChallenge.ae_summable_shells",
+    "IntermittencyChallenge.solution_wellPosed",
+    "IntermittencyChallenge.QI.existsUnique_effectiveDiffusivity",
+    "IntermittencyChallenge.QI.inviscid_wellPosed",
+    "IntermittencyChallenge.QI.lower_bounds_and_quenched_exponents",
+    "IntermittencyChallenge.QI.flat_zone_prob_le",
+    "IntermittencyChallenge.QI.no_flat_zones",
+    "IntermittencyChallenge.QI.centralNinthLimit_not_mem",
+    "IntermittencyChallenge.QI.separation",
+    "IntermittencyChallenge.QI.laws_with_propertyAN",
+    "IntermittencyChallenge.QI.gaussianComponent_of_gaussian",
+    "IntermittencyChallenge.QI.exists_model_AN_gaussian"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

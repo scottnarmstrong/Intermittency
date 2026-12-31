@@ -1,0 +1,273 @@
+
+This section proves Theorem~\ref{t.fresh} and Proposition~\ref{p.inner}. Theorem~\ref{t.fresh} makes the computation of Section~\ref{ss.in.exponent} exact: the fresh matrix is a sum of independent one-shell terms, isotropy and the structure of a shell determine their covariance up to the normalization of Assumption~\ref{a.shells}(v), and an expansion to second order gives the $p$th moments. The errors are uniform in the number~$g\leq J_0h$ of fresh scales and in~$\nu$. Proposition~\ref{p.inner} follows from the maximum principle and the homogenization estimates of Lemma~\ref{l.pre.homog}.
+
+\subsection{One-shell fields}\label{ss.fr.shell}
+
+The fresh matrix is the average of a sum of independent one-shell gradients. For~$k\in\Z$, a nonempty bounded open set~$U\subseteq\R^d$ and~$x\in U$, the \emph{one-shell matrix}~$\boldsymbol\Psi_{k,U}(x)$ is the matrix with
+\begin{equation*}
+\boldsymbol\Psi_{k,U}(x)\xi\coloneqq\nabla F(U,0,\mathbf j_k\xi;I)(x)\,,\qquad\xi\in\R^d.
+\end{equation*}
+Since~$\mathbf j_k$ is of class~$C^2$, the function~$F(U,0,\mathbf j_k\xi;I)$ is of class~$C^2$ in~$U$~\cite[Theorems~8.8 and~9.19]{GT01}, so~$\boldsymbol\Psi_{k,U}(x)$ is defined at every point. It is linear in~$\mathbf j_k$, and its columns are gradients.
+
+Let~$V$ be a cube of scale~$l$ and~$g\geq1$. Since~$\ell_\xi$ is harmonic, $F(V,\xi,(\mathbf k_l-\mathbf k_{l-g})\xi;\shom_{l-g}I)-\ell_\xi$ is~$\shom_{l-g}^{-1}F(V,0,(\mathbf k_l-\mathbf k_{l-g})\xi;I)$, and~$\mathbf k_l-\mathbf k_{l-g}$ is almost surely the sum of the shells~$\mathbf j_k$ with~$l-g<k\leq l$ (Section~\ref{s.p1-intro}). By linearity, Definition~\ref{d.fresh}(b) therefore gives, almost surely,
+\begin{equation}\label{e.fr.split}
+\mathbf T_{V,g}(D)=\shom_{l-g}^{-1}\sum_{l-g<k\leq l}\bigl(\boldsymbol\Psi_{k,V}\bigr)_D\,.
+\end{equation}
+The summands are independent, and each is centred and has the law of its negative, because~$(-\mathbf j_k)_k$ has the law of~$(\mathbf j_k)_k$ (Assumption~\ref{a.shells}(i),(iv)).
+
+We take two estimates for one shell from Lemma~\ref{l.pre.shell}(a). There is~$C(d)<\infty$ such that, for every~$k\in\Z$, every cube~$W$ of scale at least~$k$ and every~$x\in W$,
+\begin{equation}\label{e.fr.point}
+\bigl\|\,|\boldsymbol\Psi_{k,W}(x)|\,\bigr\|_{\psi_2}\leq C3^{\cgamma k}\,,
+\end{equation}
+and, if~$x$ and~$y\neq x$ lie in the inner cube~$I_W$,
+\begin{equation}\label{e.fr.incr}
+\bigl\|\,|\boldsymbol\Psi_{k,W}(x)-\boldsymbol\Psi_{k,W}(y)|\,\bigr\|_{\psi_2}\leq C3^{\cgamma k}\,\frac{|x-y|}{3^k}\Bigl(1+\log^+\frac{3^k}{|x-y|}\Bigr)\,.
+\end{equation}
+We also use a concentration bound: for every~$k\in\Z$ and every~$\chi\in L^2(\R^d;\R^{d\times d})$ which vanishes outside a bounded set,
+\begin{equation}\label{e.fr.conc}
+\Bigl\|\int_{\R^d}\langle\chi,\mathbf j_k\rangle\Bigr\|_{\psi_2}\leq C3^{\cgamma k}\,3^{kd/2}\,\|\chi\|_{L^2(\R^d)}\,.
+\end{equation}
+Indeed, the integral is the sum over~$z\in3^k\Z^d$ of the integrals over~$z+\cu_k$. These are centred, and~$\sup_{z+\cu_k}|\mathbf j_k|$ has the law of~$3^{\cgamma k}\sup_{\cu_0}|\mathbf j_0|$. Hence, by Assumption~\ref{a.shells}(i)--(iii) and the Cauchy--Schwarz inequality, the integral over~$z+\cu_k$ has $\psi_2$ norm at most~$C3^{\cgamma k}3^{kd/2}\|\chi\|_{L^2(z+\cu_k)}$, and Lemma~\ref{l.pre.shell}(b) gives~\eqref{e.fr.conc}.
+
+The next lemma bounds averages of a one-shell matrix over large sets, compares the one-shell matrices of two domains at points far from the boundary of the smaller one, and constructs their stationary limit.
+
+\begin{lemma}[One-shell fields]\label{l.fr.shell}
+There exists~$C(d)<\infty$ such that the following holds for every~$k\in\Z$ and every nonempty bounded open set~$U\subseteq\R^d$.
+\begin{enumerate}[label=(\alph*)]
+\item For every measurable~$D\subseteq U$ with~$|D|>0$, $\bigl\|\,|(\boldsymbol\Psi_{k,U})_D|\,\bigr\|_{\psi_2}\leq C3^{\cgamma k}(3^{kd}/|D|)^{1/2}$.
+
+\item For every bounded open set~$U'\supseteq U$, every~$x\in U$ and every~$\rho>0$ with~$B_\rho(x)\subseteq U$,
+\begin{equation*}
+\bigl\|\,|\boldsymbol\Psi_{k,U}(x)-\boldsymbol\Psi_{k,U'}(x)|\,\bigr\|_{\psi_2}+\bigl\|\operatorname{tr}\boldsymbol\Psi_{k,U}(x)\bigr\|_{\psi_2}\leq C3^{\cgamma k}\Bigl(\frac{3^k}{\rho}\Bigr)^{d/2}.
+\end{equation*}
+
+\item For every~$x\in\R^d$, $\boldsymbol\Psi_{k,B_\rho(x)}(x)$ converges in~$L^2(\P)$ as~$\rho\to\infty$ to a random matrix~$\boldsymbol\Psi_k(x)$ with~$\E[|\boldsymbol\Psi_k(x)|^2]\leq C3^{2\cgamma k}$, and, if~$B_\rho(x)\subseteq U$,
+\begin{equation*}
+\E\bigl[|\boldsymbol\Psi_{k,U}(x)-\boldsymbol\Psi_k(x)|^2\bigr]\leq C3^{2\cgamma k}\Bigl(\frac{3^k}{\rho}\Bigr)^{d}.
+\end{equation*}
+The law of~$\boldsymbol\Psi_k(x)$ does not depend on~$x$; the matrix~$\boldsymbol\Psi_k(0)$ has the law of~$3^{\cgamma k}\boldsymbol\Psi_0(0)$ and the law of~$R\boldsymbol\Psi_k(0)R^t$ for every~$R\in O(d)$; and~$\operatorname{tr}\boldsymbol\Psi_k(0)=0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+An average of a one-shell matrix is a pairing of the shell with a deterministic field, which~\eqref{e.fr.conc} bounds; the rest follows from the mean value property.
+
+(a) Let~$\xi$ and~$\zeta$ be unit vectors and~$u\coloneqq F(U,0,|D|^{-1}\indc_D\zeta;I)$. Testing the equation of~$u$ with~$F(U,0,\mathbf j_k\xi;I)$, and the equation of the latter with~$u$, gives
+\begin{equation*}
+\zeta\cdot\bigl(\boldsymbol\Psi_{k,U}\bigr)_D\xi=\int_U\langle\nabla u\otimes\xi,\mathbf j_k\rangle\,.
+\end{equation*}
+Testing the equation of~$u$ with~$u$ gives~$\|\nabla u\|_{L^2(U)}\leq|D|^{-1/2}$. Hence~\eqref{e.fr.conc}, applied to~$\chi=\indc_U\nabla u\otimes\xi$, bounds the $\psi_2$ norm of the right-hand side by~$C3^{\cgamma k}(3^{kd}/|D|)^{1/2}$, and~(a) follows.
+
+(b) Let~$\xi\in\R^d$. The difference~$F(U,0,\mathbf j_k\xi;I)-F(U',0,\mathbf j_k\xi;I)$ is weakly harmonic in~$U$, hence harmonic, and so are the components of~$(\boldsymbol\Psi_{k,U}-\boldsymbol\Psi_{k,U'})\xi$. For~$\varphi\in C^\infty_c(U)$, testing the equation of~$F(U,0,\mathbf j_ke_{i'};I)$ with~$\partial_{i'}\varphi$, integrating by parts and summing over~$i'$ gives
+\begin{equation*}
+\int_U\operatorname{tr}\boldsymbol\Psi_{k,U}\,\Delta\varphi=-\sum_{i,i'=1}^d\int_U(\mathbf j_k)_{ii'}\,\partial_i\partial_{i'}\varphi=0\,,
+\end{equation*}
+since~$\mathbf j_k$ is skew-symmetric. So~$\operatorname{tr}\boldsymbol\Psi_{k,U}$ is harmonic in~$U$ as well. By the mean value property on~$B_\rho(x)$, the matrix~$\boldsymbol\Psi_{k,U}(x)-\boldsymbol\Psi_{k,U'}(x)$ and the number~$\operatorname{tr}\boldsymbol\Psi_{k,U}(x)$ are averages over this ball, and~(a), applied in~$U$ and in~$U'$, gives~(b).
+
+(c) For~$\rho<\rho'$, part~(b) for the balls~$B_\rho(x)\subseteq B_{\rho'}(x)$ gives~$\E[|\boldsymbol\Psi_{k,B_\rho(x)}(x)-\boldsymbol\Psi_{k,B_{\rho'}(x)}(x)|^2]\leq C3^{2\cgamma k}(3^k/\rho)^d$, since a second moment is at most the square of the $\psi_2$ norm. So the limit exists. If~$B_\rho(x)\subseteq U$ and~$\rho'\geq\rho$, part~(b) compares~$\boldsymbol\Psi_{k,U}(x)$ and~$\boldsymbol\Psi_{k,B_{\rho'}(x)}(x)$ with~$\boldsymbol\Psi_{k,U\cup B_{\rho'}(x)}(x)$, and letting~$\rho'\to\infty$ gives the estimate of~(c). For the cubes~$U=x+\cu_l$, $l\to\infty$, this estimate and~\eqref{e.fr.point} give the bound on~$\E[|\boldsymbol\Psi_k(x)|^2]$.
+
+The solution map commutes with translations, orthogonal changes of variables and dilations. Thus~$\boldsymbol\Psi_{k,B_\rho(x)}(x)$ is~$\boldsymbol\Psi_{k,B_\rho(0)}(0)$ computed with~$\mathbf j_k(x+\cdot)$ in place of~$\mathbf j_k$, and~$R\boldsymbol\Psi_{k,B_\rho(0)}(0)R^t$ is~$\boldsymbol\Psi_{k,B_\rho(0)}(0)$ computed with~$R\mathbf j_k(R^t\cdot)R^t$ in place of~$\mathbf j_k$. Both fields have the law of~$\mathbf j_k$, by Assumptions~\ref{a.shells}(i),(ii) and~\ref{a.rotation}.
+
+Similarly, $\boldsymbol\Psi_{k,B_{3^k\rho}(0)}(0)$ is~$3^{\cgamma k}\boldsymbol\Psi_{0,B_\rho(0)}(0)$ computed with~$3^{-\cgamma k}\mathbf j_k(3^k\cdot)$ in place of~$\mathbf j_0$, and this field has the law of~$\mathbf j_0$ by Assumption~\ref{a.shells}(i). Letting~$\rho\to\infty$ gives the claims on laws, and~$\operatorname{tr}\boldsymbol\Psi_k(0)=0$ by~(b).
+\end{proof}
+
+\subsection{The covariance of one shell}\label{ss.fr.cov}
+
+The stationary one-shell matrix has an isotropic covariance, and three facts determine it: its trace vanishes, its columns are gradients, and Assumption~\ref{a.shells}(v) gives its size.
+
+\begin{lemma}[Covariance of one shell]\label{l.fr.cov}
+For every~$k\in\Z$ and~$1\leq i_1,i_2,i_3,i_4\leq d$,
+\begin{equation*}
+\E\bigl[\boldsymbol\Psi_k(0)_{i_1i_2}\,\boldsymbol\Psi_k(0)_{i_3i_4}\bigr]=\cstar(\log3)\,3^{2\cgamma k}\,\mathsf C_{i_1i_2i_3i_4}\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{l.fr.shell}(c), $\boldsymbol\Psi_k(0)$ has the law of~$3^{\cgamma k}\boldsymbol\Psi_0(0)$, so we may take~$k=0$. For a random matrix, $\E[\cdot\otimes\cdot]$ denotes the tensor of its second moments, and we let~$\mathsf M\coloneqq\E[\boldsymbol\Psi_0(0)\otimes\boldsymbol\Psi_0(0)]$, the tensor with entries~$\E[\boldsymbol\Psi_0(0)_{i_1i_2}\boldsymbol\Psi_0(0)_{i_3i_4}]$. We show that~$\mathsf M$ is a combination of the three products of Kronecker deltas, and then compute the three coefficients.
+
+By Lemma~\ref{l.fr.shell}(c), the law of~$\boldsymbol\Psi_0(0)$ is invariant under conjugation by~$R\in O(d)$. For the reflection~$R=I-2e_i\otimes e_i$, this shows that an entry of~$\mathsf M$ vanishes if the value~$i$ occurs an odd number of times among its indices. For the permutation matrices, it shows that there are numbers~$\alpha_0,\ldots,\alpha_3$ such that, for all~$i\neq i'$,
+\begin{equation*}
+\mathsf M_{iiii}=\alpha_0\,,\qquad\mathsf M_{iii'i'}=\alpha_1\,,\qquad\mathsf M_{ii'ii'}=\alpha_2\,,\qquad\mathsf M_{ii'i'i}=\alpha_3\,.
+\end{equation*}
+For~$\zeta\in\R^d$, the number~$\E[(\zeta\cdot\boldsymbol\Psi_0(0)\zeta)^2]=\alpha_0\sum_i\zeta_i^4+(\alpha_1+\alpha_2+\alpha_3)\sum_{i\neq i'}\zeta_i^2\zeta_{i'}^2$ depends only on~$|\zeta|$, by the invariance under rotations. Its values at~$e_1$ and at~$(e_1+e_2)/\sqrt2$ give~$\alpha_0=\alpha_1+\alpha_2+\alpha_3$. Therefore, for all indices,
+\begin{equation}\label{e.fr.iso}
+\mathsf M_{i_1i_2i_3i_4}=\alpha_1\delta_{i_1i_2}\delta_{i_3i_4}+\alpha_2\delta_{i_1i_3}\delta_{i_2i_4}+\alpha_3\delta_{i_1i_4}\delta_{i_2i_3}\,.
+\end{equation}
+
+The relations between the coefficients come from large cubes. Let~$l\geq0$, $x\in\cu_l$ and~$\rho=\operatorname{dist}(x,\partial\cu_l)$. By~\eqref{e.fr.point} and Lemma~\ref{l.fr.shell}(c), the matrices~$\boldsymbol\Psi_{0,\cu_l}(x)$ and~$\boldsymbol\Psi_0(x)$ have bounded second moments, and the second moment of their difference is at most~$C\rho^{-d}$. As~$\boldsymbol\Psi_0(x)$ has the law of~$\boldsymbol\Psi_0(0)$, the Cauchy--Schwarz inequality shows that the entries of~$\E[\boldsymbol\Psi_{0,\cu_l}(x)\otimes\boldsymbol\Psi_{0,\cu_l}(x)]-\mathsf M$ are at most~$C\min\{1,\rho^{-d/2}\}$. The points of~$\cu_l$ with~$\rho<3^{l/2}$ form a fraction at most~$C3^{-l/2}$ of the cube, so, for all indices,
+\begin{equation}\label{e.fr.avg}
+\lim_{l\to\infty}\E\Bigl[\fint_{\cu_l}\boldsymbol\Psi_{0,\cu_l}(x)_{i_1i_2}\,\boldsymbol\Psi_{0,\cu_l}(x)_{i_3i_4}\,dx\Bigr]=\mathsf M_{i_1i_2i_3i_4}\,.
+\end{equation}
+
+The trace gives the first relation: since~$\operatorname{tr}\boldsymbol\Psi_0(0)=0$, contracting~\eqref{e.fr.iso} over~$i_1=i_2$ gives~$d\alpha_1+\alpha_2+\alpha_3=0$.
+
+The gradient columns give the second. For~$\varphi,\varphi'\in H^1_0(\cu_l)$ and~$1\leq i,i'\leq d$, integration by parts and density give~$\int_{\cu_l}\partial_i\varphi\,\partial_{i'}\varphi'=\int_{\cu_l}\partial_{i'}\varphi\,\partial_i\varphi'$. The columns~$i_2$ and~$i_4$ of~$\boldsymbol\Psi_{0,\cu_l}$ are the gradients of~$F(\cu_l,0,\mathbf j_0e_{i_2};I)$ and~$F(\cu_l,0,\mathbf j_0e_{i_4};I)$. Dividing by~$|\cu_l|$, taking expectations and letting~$l\to\infty$ by~\eqref{e.fr.avg} gives~$\mathsf M_{i_1i_2i_3i_4}=\mathsf M_{i_3i_2i_1i_4}$, and~\eqref{e.fr.iso} gives~$\alpha_1=\alpha_3$.
+
+Assumption~\ref{a.shells}(v) gives the third. Let~$\xi$ be a unit vector. The field~$\mathbf j_0\xi$ is stationary, centred and square integrable, and the translations act ergodically on~$\sigma(\mathbf j_0)$, by the finite range of dependence in Assumption~\ref{a.shells}(ii). The function~$F(\cu_l,0,\mathbf j_0\xi;I)$ is the Dirichlet solution of~\cite[Lemma~3.19]{ABK26} for the field~$\mathbf j_0\xi$. The stationary potential field with mean zero whose sum with~$\mathbf j_0\xi$ is solenoidal is~$-\Pi_{\rm pot}(\mathbf j_0\xi)$, so that lemma gives
+\begin{equation*}
+\lim_{l\to\infty}\E\Bigl[\fint_{\cu_l}|\boldsymbol\Psi_{0,\cu_l}\xi|^2\Bigr]=\E\bigl[|\Pi_{\rm pot}(\mathbf j_0(0)\xi)|^2\bigr]=\cstar\log3\,,
+\end{equation*}
+by Assumption~\ref{a.shells}(v). By~\eqref{e.fr.avg} and~\eqref{e.fr.iso}, the left-hand side is~$\sum_{i_1,i_2,i_4}\mathsf M_{i_1i_2i_1i_4}\xi_{i_2}\xi_{i_4}=\alpha_1+d\alpha_2+\alpha_3$.
+
+The three relations give
+\begin{equation*}
+\alpha_1=\alpha_3=-\frac{\cstar\log3}{(d-1)(d+2)}\,,\qquad\alpha_2=\frac{(d+1)\cstar\log3}{(d-1)(d+2)}\,,
+\end{equation*}
+and by~\eqref{e.fr.iso} and Definition~\ref{d.fresh}(c) this is the claim.
+\end{proof}
+
+\subsection{Moments of a perturbed vector}\label{ss.fr.vector}
+
+The next lemma computes the $p$th moment of a unit vector perturbed by a sum of small independent symmetric vectors: up to errors of higher order, it is the exponential of the term of second order in the Taylor expansion.
+
+\begin{lemma}[Moments of a perturbed vector]\label{l.fr.vector}
+There exists~$C(d)<\infty$ such that the following holds. Let~$p\geq2$, let~$\zeta\in\R^d$ be a unit vector, and let~$Z_1,\ldots,Z_g$ be independent random vectors in~$\R^d$ such that~$Z_k$ has the law of~$-Z_k$ and~$\|\,|Z_k|\,\|_{\psi_2}\leq\varepsilon_k$, where~$\varepsilon^2\coloneqq\varepsilon_1^2+\cdots+\varepsilon_g^2$ satisfies~$p^2\varepsilon^2\leq1$. Let
+\begin{equation*}
+\vartheta\coloneqq\sum_{k=1}^g\Bigl(\frac p2\,\E\bigl[|Z_k|^2\bigr]+\frac{p(p-2)}2\,\E\bigl[(\zeta\cdot Z_k)^2\bigr]\Bigr)\,.
+\end{equation*}
+Then
+\begin{equation*}
+\Bigl|\E\bigl[|\zeta+Z_1+\cdots+Z_g|^p\bigr]-e^\vartheta\Bigr|\leq C\Bigl(p^2\varepsilon^3+p^4\sum_{k=1}^g\varepsilon_k^4\Bigr)\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+For~$p\geq4$ we expand along the partial sums~$Z_{\leq k}\coloneqq Z_1+\cdots+Z_k$, $0\leq k\leq g$, one vector at a time; for~$2\leq p<4$ an expansion at the origin suffices. Let~$f(y)\coloneqq|\zeta+y|^p$, and let~$\vartheta_k$ be the summand of index~$k$ in the definition of~$\vartheta$, so that~$0\leq\vartheta_k\leq p^2\varepsilon_k^2$.
+
+By Hoeffding's inequality (Lemma~\ref{l.pre.subgauss}(b)) for the coordinates, $\|\,|Z_{\leq k}|\,\|_{\psi_2}\leq C\varepsilon$, and so~$|Z_{\leq k-1}|+|Z_k|$ has $\psi_2$ norm at most~$C\varepsilon$. For~$1\leq k\leq g$, Lemma~\ref{l.pre.subgauss}(c) with~$t=4p$ and the bound~$p^2\varepsilon^2\leq1$ therefore give
+\begin{equation}\label{e.fr.expmom}
+\E\bigl[e^{4p(|Z_{\leq k-1}|+|Z_k|)}\bigr]\leq C\,.
+\end{equation}
+
+Let~$p\geq4$. Then~$f$ is of class~$C^4$, and~$|\nabla^if(y)|\leq Cp^i(1+|y|)^{p-i}$ for~$i\leq4$. We expand~$f(Z_{\leq k})=f(Z_{\leq k-1}+Z_k)$ by Taylor's formula at~$Z_{\leq k-1}$ to fourth order. As~$Z_k$ is independent of~$Z_{\leq k-1}$ and has the law of~$-Z_k$, the terms of first and third order have zero expectation, and the term of second order has expectation~$\nf12\E[\langle\nabla^2f(Z_{\leq k-1}),\E[Z_k\otimes Z_k]\rangle]$. The remainder is at most~$Cp^4(1+|Z_{\leq k-1}|+|Z_k|)^{p-4}|Z_k|^4$, and its expectation is at most~$Cp^4\varepsilon_k^4$, by the Cauchy--Schwarz inequality, \eqref{e.fr.expmom} and Lemma~\ref{l.pre.subgauss}(a).
+
+The term of second order is compared with~$\vartheta_kf(Z_{\leq k-1})$ by hand; a bound on~$\nabla^3f$ alone would lose a factor~$p$. With~$w=\zeta+y$, we have~$\nabla^2f(y)=p|w|^{p-2}I+p(p-2)|w|^{p-4}w\otimes w$ and~$|1-|w|^2|\leq|y|(2+|y|)$. For a symmetric matrix~$G$, we write~$|w|^{p-4}w\cdot Gw-|w|^p\zeta\cdot G\zeta$ as~$|w|^{p-4}$ times~$(w\cdot Gw-\zeta\cdot G\zeta)+(1-|w|^4)\,\zeta\cdot G\zeta$. With~$|w|\leq1+|y|$ and~$p\geq4$, this gives
+\begin{equation}\label{e.fr.gen}
+\Bigl|\frac12\bigl\langle\nabla^2f(y),G\bigr\rangle-\Bigl(\frac p2\operatorname{tr}G+\frac{p(p-2)}2\,\zeta\cdot G\zeta\Bigr)f(y)\Bigr|\leq Cp^2|G|\,|y|\,(1+|y|)^{p-1}\,.
+\end{equation}
+For~$G=\E[Z_k\otimes Z_k]$ we have~$|G|\leq\varepsilon_k^2$, and the factor of~$f(y)$ in~\eqref{e.fr.gen} is~$\vartheta_k$. Since~$\E[|Z_{\leq k-1}|^2]\leq\varepsilon^2$, the Cauchy--Schwarz inequality and~\eqref{e.fr.expmom} give~$\E[|Z_{\leq k-1}|(1+|Z_{\leq k-1}|)^{p-1}]\leq C\varepsilon$. Therefore
+\begin{equation*}
+\bigl|\E[f(Z_{\leq k})]-(1+\vartheta_k)\,\E[f(Z_{\leq k-1})]\bigr|\leq C\bigl(p^2\varepsilon_k^2\varepsilon+p^4\varepsilon_k^4\bigr)\,.
+\end{equation*}
+As~$0\leq\vartheta_k\leq p^2\varepsilon_k^2\leq1$, we have~$|e^{\vartheta_k}-1-\vartheta_k|\leq2p^4\varepsilon_k^4$, and~$\E[f(Z_{\leq k-1})]\leq C$ by~\eqref{e.fr.expmom}; so the same bound holds with~$e^{\vartheta_k}$ in place of~$1+\vartheta_k$. We multiply by~$e^{\vartheta_{k+1}+\cdots+\vartheta_g}\leq e$ and sum over~$k$. The sum telescopes, and since~$f(Z_{\leq0})=1$, it gives the claim.
+
+Let~$2\leq p<4$. On the ball~$\{|y|\leq\nf12\}$ the function~$f$ is smooth with~$|\nabla^4f|\leq C$, and on its complement~$f(y)\leq(1+|y|)^4\leq C|y|^4$. Hence the remainder of the Taylor expansion of~$f$ at~$0$ to third order is at most~$C|y|^4$ for every~$y\in\R^d$.
+
+We evaluate this expansion at~$y=Z_{\leq g}$. As~$Z_{\leq g}$ has the law of~$-Z_{\leq g}$, the terms of first and third order have zero expectation. Since~$\nabla^2f(0)=pI+p(p-2)\zeta\otimes\zeta$ and~$\E[Z_{\leq g}\otimes Z_{\leq g}]=\sum_k\E[Z_k\otimes Z_k]$, the term of second order has expectation~$\vartheta$. With~$\E[|Z_{\leq g}|^4]\leq C\varepsilon^4$ and~$|e^\vartheta-1-\vartheta|\leq2\vartheta^2\leq C\varepsilon^4$, we obtain~$|\E[f(Z_{\leq g})]-e^\vartheta|\leq C\varepsilon^4\leq Cp^2\varepsilon^3$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{t.fresh}}\label{ss.fr.fresh}
+
+\begin{proof}[Proof of Theorem~\ref{t.fresh}]
+Part~(a) follows from~\eqref{e.fr.split} and the one-shell bounds. Part~(b) compares each shell with the stationary covariance of Lemma~\ref{l.fr.cov}, and the sum over the shells with~$\tau$; part~(c) is Lemma~\ref{l.fr.vector} with the covariance of part~(b).
+
+Let~$\cgamma$ be at most~$\nf1{256}$ and at most the threshold of Lemma~\ref{l.pre.homog}. Since~$h\leq|\log_3\cgamma|+1$, we have~$\cgamma h^3\leq1$. Let~$V$ be a cube of scale~$l$, $1\leq g\leq J_0h$ and~$l-g<k\leq l$. Then~$3^{\cgamma(k-l+g)}\leq3^{J_0}$, and~\eqref{e.pre.ratio} at the scale~$l-g$ gives~$3^{\cgamma k}\leq C3^{J_0}\sqrt\cgamma\,\shom_{l-g}$ with~$C$ depending only on~$\cstar$.
+
+With~\eqref{e.fr.point} and Jensen's inequality, it follows that there is~$C_0\geq1$, depending only on the data, such that, for every measurable~$D\subseteq V$ with~$|D|>0$,
+\begin{equation}\label{e.fr.ratio}
+3^{\cgamma k}+\bigl\|\,|(\boldsymbol\Psi_{k,V})_D|\,\bigr\|_{\psi_2}\leq C_0\sqrt\cgamma\,\shom_{l-g}\,.
+\end{equation}
+We prove the theorem with~$c_0\coloneqq C_0^{-1}J_0^{-1/2}$ and, for~$c\in(0,c_0]$, with~$\cgamma_0(c)$ the minimum of~$\nf1{256}$ and the threshold of Lemma~\ref{l.pre.homog}. Let~$(\cgamma,p)\in\mathcal R(c,\cgamma_0(c))$, and let~$l$, $V$, $g$, $D$ and~$Q$ be as in the theorem. Then~$p^2\cgamma g\leq J_0p^2\cgamma h\leq J_0c^2$, so that~$p^2C_0^2\cgamma g\leq1$. The constants~$C$ below depend only on the data.
+
+\emph{(a)} By~\eqref{e.fr.split}, $\mathbf T_{V,g}(D)$ agrees almost surely with an odd function of the shells~$\mathbf j_k$ with~$l-g<k\leq l$. So it is~$\mathcal F_{(l-g,l]}$-measurable, as this $\sigma$-algebra is complete (Definition~\ref{d.residues}(a), Section~\ref{ss.pre.conventions}), and it has the law of its negative. By~\eqref{e.fr.ratio}, the entries of~$\shom_{l-g}^{-1}(\boldsymbol\Psi_{k,V})_D$ have $\psi_2$ norms at most~$C_0\sqrt\cgamma$; they are centred, and independent for different~$k$. By Hoeffding's inequality (Lemma~\ref{l.pre.subgauss}(b)), every entry of~$\mathbf T_{V,g}(D)$ has $\psi_2$ norm at most~$CC_0\sqrt{\cgamma g}$. The operator norm is at most the sum of the absolute values of the entries, and~(a) follows.
+
+\emph{(b)} Let~$x$ be the centre of~$Q$ and~$l-g<k\leq l$. We compare~$(\boldsymbol\Psi_{k,V})_Q$ with~$\boldsymbol\Psi_{k,V}(x)$, and then with~$\boldsymbol\Psi_k(x)$. The side length of~$Q$ is at most~$3^{l-g}\leq3^{k-1}$, so~\eqref{e.fr.incr} and Jensen's inequality give
+\begin{equation*}
+\E\bigl[|(\boldsymbol\Psi_{k,V})_Q-\boldsymbol\Psi_{k,V}(x)|^2\bigr]\leq C3^{2\cgamma k}(1+k-l+g)^2\,3^{-2(k-l+g)}\,.
+\end{equation*}
+The point~$x\in I_V$ is at distance at least~$3^{l-1}$ from~$\partial V$, so Lemma~\ref{l.fr.shell}(c) gives~$\E[|\boldsymbol\Psi_{k,V}(x)-\boldsymbol\Psi_k(x)|^2]\leq C3^{2\cgamma k}3^{-d(l-k)}$. By Lemmas~\ref{l.fr.shell}(c) and~\ref{l.fr.cov}, $\E[\boldsymbol\Psi_k(x)\otimes\boldsymbol\Psi_k(x)]=\cstar(\log3)\,3^{2\cgamma k}\mathsf C$. These matrices have second moments at most~$C3^{2\cgamma k}$, by~\eqref{e.fr.point} and Lemma~\ref{l.fr.shell}(c). By the Cauchy--Schwarz inequality, the entries of~$\E[(\boldsymbol\Psi_{k,V})_Q\otimes(\boldsymbol\Psi_{k,V})_Q]-\cstar(\log3)\,3^{2\cgamma k}\mathsf C$ are therefore at most
+\begin{equation}\label{e.fr.shellcov}
+C3^{2\cgamma k}\Bigl((1+k-l+g)\,3^{-(k-l+g)}+3^{-d(l-k)/2}\Bigr)\,.
+\end{equation}
+
+The summands of~\eqref{e.fr.split} are independent and centred, so~$\E[\mathbf T_{i_1i_2}\mathbf T_{i_3i_4}]$ is~$\shom_{l-g}^{-2}$ times the sum over~$k$ of the corresponding entries of~$\E[(\boldsymbol\Psi_{k,V})_Q\otimes(\boldsymbol\Psi_{k,V})_Q]$. By~\eqref{e.fr.ratio}, $3^{2\cgamma k}\shom_{l-g}^{-2}\leq C_0^2\cgamma$, and the sum over~$k$ of the bracket in~\eqref{e.fr.shellcov} is at most a constant~$C(d)$. Hence
+\begin{equation*}
+\biggl|\E[\mathbf T_{i_1i_2}\mathbf T_{i_3i_4}]-\frac{\cstar\log3}{\shom_{l-g}^2}\sum_{l-g<k\leq l}3^{2\cgamma k}\;\mathsf C_{i_1i_2i_3i_4}\biggr|\leq C\cgamma\,.
+\end{equation*}
+The entries of~$\mathsf C$ are at most one, so it remains to compare the factor of~$\mathsf C_{i_1i_2i_3i_4}$ in this display with~$\tau_{l-g}(g)$. Summing the geometric series and using~\eqref{e.st.tau} at the scale~$l-g$, we find that this factor is
+\begin{equation*}
+\frac{e^{2\tau_{l-g}(g)}-1}2\cdot\frac{2\cgamma(\log3)\,3^{2\cgamma}}{3^{2\cgamma}-1}\cdot\frac{\nu^2+\cstar\cgamma^{-1}3^{2\cgamma(l-g)}}{\shom_{l-g}^2}\,.
+\end{equation*}
+The second factor is~$t/(1-e^{-t})\in[1,1+t]$ with~$t=2\cgamma\log3$, and the third differs from one by at most~$C\sqrt\cgamma|\log\cgamma|$, by~\eqref{e.intro.sigma}. By Lemma~\ref{l.tau}, $0\leq\tau_{l-g}(g)\leq(\log3)\cgamma g\leq C$, so the first factor differs from~$\tau_{l-g}(g)$ by at most~$C(\cgamma g)^2$. As~$g\leq J_0h\leq C|\log\cgamma|$, the factor of~$\mathsf C_{i_1i_2i_3i_4}$ differs from~$\tau_{l-g}(g)$ by at most
+\begin{equation*}
+C\cgamma g\bigl(\sqrt\cgamma|\log\cgamma|+\cgamma g\bigr)\leq C\cgamma\,.
+\end{equation*}
+
+\emph{(c)} By homogeneity we may assume~$|\zeta|=1$. By~\eqref{e.fr.split}, $(I+\mathbf T)^t\zeta=\zeta+\sum_{l-g<k\leq l}Z_k$ with~$Z_k\coloneqq\shom_{l-g}^{-1}(\boldsymbol\Psi_{k,V})_Q^t\zeta$. These vectors are independent, $Z_k$ has the law of~$-Z_k$, and~$\|\,|Z_k|\,\|_{\psi_2}\leq C_0\sqrt\cgamma$ by~\eqref{e.fr.ratio}. Lemma~\ref{l.fr.vector} applies with~$\varepsilon_k=C_0\sqrt\cgamma$, since~$p^2C_0^2\cgamma g\leq1$, and gives
+\begin{equation*}
+\Bigl|\E\bigl[|(I+\mathbf T)^t\zeta|^p\bigr]-e^\vartheta\Bigr|\leq C\bigl(p^2(\cgamma g)^{3/2}+p^4\cgamma^2g\bigr)\leq Cp^2\cgamma\,,
+\end{equation*}
+because~$\cgamma^{1/2}g^{3/2}\leq J_0^{3/2}(\cgamma h^3)^{1/2}\leq C$ and~$p^2\cgamma g\leq J_0c^2\leq1$. The matrix~$\sum_k\E[Z_k\otimes Z_k]=\E[\mathbf T^t\zeta\otimes\mathbf T^t\zeta]$ has the entries~$\sum_{i_1,i_3}\zeta_{i_1}\zeta_{i_3}\E[\mathbf T_{i_1i_2}\mathbf T_{i_3i_4}]$, which by~(b) and Definition~\ref{d.fresh}(c) differ from the entries of~$\tau_{l-g}(g)\mathsf V(\zeta)$ by at most~$C\cgamma$. As~$\operatorname{tr}\mathsf V(\zeta)=1$, $\zeta\cdot\mathsf V(\zeta)\zeta=1/(d+2)$ and~$p/2+p(p-2)/(2(d+2))=A_d(p)$,
+\begin{equation*}
+\bigl|\vartheta-A_d(p)\,\tau_{l-g}(g)\bigr|\leq Cp^2\cgamma\,.
+\end{equation*}
+By the definition of~$\vartheta$, $0\leq\vartheta\leq p^2C_0^2\cgamma g\leq1$, and~$A_d(p)\tau_{l-g}(g)\leq p^2\cgamma g\leq1$ by Lemma~\ref{l.tau} and~$A_d(p)\leq p^2/4$. Part~(c) follows, as~$|e^a-e^b|\leq e|a-b|$ for~$a,b\leq1$.
+\end{proof}
+
+\subsection{The inner matrix}\label{ss.fr.inner}
+
+The inner matrix differs from the identity by at most a dimensional constant, and by at most a constant multiple of the homogenization error of its cube.
+
+\begin{lemma}[Bounds on the inner matrix]\label{l.fr.inner}
+There exists~$C(d)<\infty$ such that, for every cube~$V$ of scale~$l\in\Z$, every~$\nu>0$ and every realization of the shells,
+\begin{equation*}
+|\mathbf Q_V-I|\leq C\min\bigl\{1,\mathcal E_{1/16}(V;\mathbf a_l,\shom_l)\bigr\}\,,
+\end{equation*}
+where~$\mathcal E_{1/16}$ is the homogenization error of Section~\ref{ss.pre.conventions}.
+\end{lemma}
+
+\begin{proof}
+The maximum principle gives the first bound. For the second, the mean gradient over the inner cube is a pairing with a function of positive fractional regularity, which the Dirichlet comparison of~\cite{ABK26} controls.
+
+Let~$V=x_V+\cu_l$, $\xi\in\R^d$ and~$u\coloneqq F(V,\xi,0;\mathbf a_l)$, so that~$\mathbf Q_V\xi-\xi=(\nabla u-\xi)_{I_V}$. The symmetric part of~$\mathbf a_l$ is~$\nu I$, and~$\mathbf a_l$ is bounded on~$V$. The weak maximum principle~\cite[Theorem~8.1]{GT01}, which does not need symmetric coefficients, therefore gives~$|u-\xi\cdot x_V|\leq\max_{\partial V}|\ell_\xi-\xi\cdot x_V|\leq\sqrt d|\xi|3^l$ in~$V$, and hence~$|u-\ell_\xi|\leq2\sqrt d|\xi|3^l$ in~$V$.
+
+By the divergence theorem, the $i$th component of~$(\nabla u-\xi)_{I_V}$ is~$|I_V|^{-1}$ times the difference of the integrals of~$u-\ell_\xi$ over the two faces of~$I_V$ orthogonal to~$e_i$. Each face has measure~$3^{(l-2)(d-1)}$, so~$|\mathbf Q_V\xi-\xi|\leq C|\xi|$.
+
+Let~$\mathcal E\coloneqq\mathcal E_{1/16}(V;\mathbf a_l,\shom_l)$; by the first bound we may assume~$\mathcal E\leq1$. Since~$u-\ell_\xi\in H^1_0(V)$, the average of~$\nabla u-\xi$ over~$V$ vanishes, and so
+\begin{equation*}
+\mathbf Q_V\xi-\xi=\fint_V(\nabla u-\xi)\bigl(3^{2d}\indc_{I_V}-1\bigr)\,.
+\end{equation*}
+The function~$3^{2d}\indc_{I_V}-1$ has mean zero in~$V$. Its seminorm~$\mathfrak h_{1/4}(\cdot\,;V)$ and~$3^{-l/4}$ times its normalized $L^2$ norm are at most~$C3^{-l/4}$, by scaling, since the indicator function of a cube belongs to~$H^{1/4}(\R^d)$. By the definition of the hatted dual norm~\cite[Section~1.9]{ABK26} and density, $|\mathbf Q_V\xi-\xi|\leq C3^{-l/4}\|\nabla u-\xi\|_{\Hminusuls{-1/4}(V)}$.
+
+We bound the right-hand side by three deterministic estimates of~\cite{ABK26}, recorded in Lemma~\ref{l.pre.homog}(d), (e) and~(j), for the constant coefficient~$\shom_lI$, whose solution with the boundary values of~$u$ is~$\ell_\xi$. The comparison of Lemma~\ref{l.pre.homog}(d), that is~\cite[(2.121)]{ABK26} with~$s=\nf14$, gives
+\begin{equation*}
+3^{-l/4}\shom_l\|\nabla u-\xi\|_{\Hminusuls{-1/4}(V)}\leq C\shom_l^{1/2}\,\mathcal E_{1/8,\infty,1}(V;\mathbf a_l,\shom_l)\,\nu^{1/2}\|\nabla u\|_{\underline L^2(V)}\,.
+\end{equation*}
+Here~$\mathcal E_{1/8,\infty,1}(V;\mathbf a_l,\shom_l)\leq\mathcal E$ by Jensen's inequality: by~\cite[Definition~2.4]{ABK26}, the two quantities are a mean and a quadratic mean of the same numbers, with the same weights, proportional to~$3^{-(l-k)/8}$ at the scale~$k$. The estimate~\cite[(2.82)]{ABK26} of Lemma~\ref{l.pre.homog}(e) with~$s=\nf18$, and~\cite[(2.63)]{ABK26} of Lemma~\ref{l.pre.homog}(j) with~$s=\nf1{16}$ and~$q=2$, give
+\begin{equation*}
+\nu^{1/2}\|\nabla u\|_{\underline L^2(V)}\leq C\Lambda_{1/16,2}(V;\mathbf a_l)^{1/2}|\xi|\leq C\shom_l^{1/2}(1+\mathcal E)|\xi|\,.
+\end{equation*}
+Together, $|\mathbf Q_V\xi-\xi|\leq C\mathcal E(1+\mathcal E)|\xi|\leq2C\mathcal E|\xi|$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p.inner}]
+The function~$\beta$ exists for every~$\cgamma$, because the inner matrix is bounded and the law of the field is invariant under signed permutations and under the scaling of the shells. The bounds for small~$\cgamma$ follow from Lemma~\ref{l.fr.inner} and the moments of the homogenization error.
+
+By Lemma~\ref{l.fr.inner}, $\mathbf Q_{\cu_l}$ is bounded, so its expectation exists. For~$\nu'>0$ let~$1+\beta(\nu')$ be the average of the diagonal entries of~$\E[\mathbf Q_{\cu_0}]$ computed with~$\nu'$ in place of~$\nu$; this function depends only on~$\cgamma$ and the law. We show that~$\E[\mathbf Q_{\cu_l}]=(1+\beta(\nu3^{-\cgamma l}))I$.
+
+Let~$S$ be a signed permutation matrix and~$u=F(\cu_l,\xi,0;\mathbf a_l)$. As~$S$ preserves the cubes centred at~$0$, the function~$u(S\,\cdot)$ is the solution in~$\cu_l$ with boundary slope~$S^t\xi$ for the field~$S^t\mathbf a_l(S\,\cdot)S$, and the inner matrix of~$\cu_l$ for this field is~$S^t\mathbf Q_{\cu_l}S$. This field has the law of~$\mathbf a_l$, by Assumption~\ref{a.shells}(iv). So~$\E[\mathbf Q_{\cu_l}]$ commutes with every signed permutation matrix: the changes of sign make it diagonal, and the permutations make its diagonal constant.
+
+By Assumption~\ref{a.shells}(i), the sequence~$(3^{-\cgamma l}\mathbf j_{k+l}(3^l\cdot))_{k\in\Z}$ has the law of~$(\mathbf j_k)_{k\in\Z}$, so~$3^{-\cgamma l}\mathbf a_l(3^l\cdot)$ has the law of~$\nu3^{-\cgamma l}I+\mathbf k_0$. The function~$3^{-l}u(3^l\cdot)$ is the solution in~$\cu_0$ with boundary slope~$\xi$ for the field~$\mathbf a_l(3^l\cdot)$, and a constant factor of the field does not change the solution. Hence~$\mathbf Q_{\cu_l}$ has the law of~$\mathbf Q_{\cu_0}$ computed with~$\nu3^{-\cgamma l}$ in place of~$\nu$, and the claim follows.
+
+\emph{(a)} Let~$\cgamma$ be at most~$\nf1{256}$ and at most the threshold of Lemma~\ref{l.pre.homog}. As~$8\cgamma\leq\nf1{16}$, Lemma~\ref{l.pre.homog}(b) with~$s=\nf1{16}$ gives
+\begin{equation*}
+\E\bigl[\mathcal E_{1/16}(\cu_l;\mathbf a_l,\shom_l)^q\bigr]^{1/q}\leq C\sqrt{q\cgamma}\qquad\text{for }1\leq q\leq(C\cgamma)^{-1}.
+\end{equation*}
+By Lemma~\ref{l.fr.inner}, $|\mathbf Q_{\cu_l}-I|$ is at most~$C$, and at most~$C$ times this error. For~$q\leq(C\cgamma)^{-1}$ the previous display, and for larger~$q$ the first bound and~$\sqrt{q\cgamma}\geq C^{-1/2}$, therefore give a constant~$C$, depending only on~$d$ and~$\cstar$, such that~$|\mathbf Q_{\cu_l}-I|\leq C$ and
+\begin{equation}\label{e.fr.qmom}
+\bigl\|\,|\mathbf Q_{\cu_l}-I|\,\bigr\|_{L^q}\leq C\sqrt{q\cgamma}\qquad\text{for every }q\geq1.
+\end{equation}
+In particular~$|\beta(\nu3^{-\cgamma l})|\leq\E[|\mathbf Q_{\cu_l}-I|]\leq C\sqrt\cgamma$ for all~$l$ and~$\nu$. We choose~$\cgamma_0\in(0,\nf1{256}]$ at most the threshold of Lemma~\ref{l.pre.homog} and with~$C\sqrt{\cgamma_0}\leq\nf14$; this gives~(a), and~$|\beta|\leq\nf14$.
+
+\emph{(b)} Let~$l\geq L_0$ and~$p\geq2$. By Lemma~\ref{l.haar}, Jensen's inequality over the cells with~$\mathbf Q_{\cu_l}=\avsum_y\mathbf Q_{\cu_l,y}$ (Definition~\ref{d.cells}(b)), and Jensen's inequality for~$\E$,
+\begin{equation*}
+\mathscr S_p(l)=\E\Bigl[\avsum_{y\in3^n\Z^d\cap\cu_{l-2}}|\mathbf Q_{\cu_l,y}^te'|^p\Bigr]\geq\E\bigl[|\mathbf Q_{\cu_l}^te'|^p\bigr]\geq\bigl|\E[\mathbf Q_{\cu_l}]^te'\bigr|^p=\bigl(1+\beta(\nu3^{-\cgamma l})\bigr)^p\,,
+\end{equation*}
+and~$1+\beta\geq\nf34$ by~(a).
+
+\emph{(c)} At~$l=L_0=n+2$ the inner cube~$\cu_n$ is a single cell, so~$\mathscr S_p(L_0)=\E[|\mathbf Q_{\cu_{L_0}}^te'|^p]\leq\E[e^{p|\mathbf Q_{\cu_{L_0}}-I|}]$ by Lemma~\ref{l.haar}. We expand the exponential. Let~$C$ be the constant of~\eqref{e.fr.qmom}. By~\eqref{e.fr.qmom} and the inequality~$q^{q/2}\leq e^{q/2}(q!)^{1/2}$, the term of order~$q\geq1$ has expectation at most~$(e^{1/2}Cp\sqrt\cgamma)^q(q!)^{-1/2}$. As~$p\sqrt\cgamma\leq1$, it follows that
+\begin{equation*}
+\mathscr S_p(L_0)\leq1+\sum_{q\geq1}\frac{(e^{1/2}Cp\sqrt\cgamma)^q}{(q!)^{1/2}}\leq1+p\sqrt\cgamma\,\sum_{q\geq1}\frac{(e^{1/2}C)^q}{(q!)^{1/2}}\,,
+\end{equation*}
+and the last sum is finite and depends only on~$d$ and~$\cstar$. By~(b), $\mathscr S_p(L_0)\geq(1-|\beta|)^p\geq e^{-2p|\beta|}$, as~$|\beta|\leq\nf14$, and~$|\beta|\leq C\sqrt\cgamma$. With~$1+x\leq e^x$, this proves~(c) with a constant depending only on~$d$ and~$\cstar$; in particular~$0<\mathscr S_p(L_0)<\infty$. The bounds of~(a) persist if their constant is increased, and~$\cgamma_0$ is unchanged, so one constant serves for~(a)--(c).
+\end{proof}

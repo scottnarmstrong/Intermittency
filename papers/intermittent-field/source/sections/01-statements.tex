@@ -1,0 +1,457 @@
+
+\section{The model and the limit objects}\label{s.model}
+
+\subsection{Shells, cells and cell matrices}\label{ss.model.cells}
+
+We use the model and the notation of~\cite{AZ}.
+
+\begin{definition}[Data and model]\label{d.model}
+The \emph{data} are an integer~$d\geq2$ and numbers~$\cstar\in(0,\nf32]$ and~$\kappa\in(\nf23,1)$. Let~$\cgamma\in(0,\nf14]$. The \emph{shells}~$\mathbf j_k$, $k\in\Z$, are random fields on~$\R^d$ of class~$C^2$ with values in the antisymmetric matrices, whose law~$\P$ satisfies~\cite[Assumptions~1.1 and~1.2]{AZ} with these~$\cgamma$ and~$\cstar$: the shells are independent; $\mathbf j_k$ has the law of~$3^{\cgamma k}\mathbf j_0(3^{-k}\cdot)$; $\mathbf j_0$ is centred and stationary, its restrictions to two sets at distance at least~$\sqrt d$ are independent, and~$\mathbf j_0$ and its first two derivatives have Gaussian tails on the unit cube~$\cu_0$ of Definition~\ref{d.cells}; the law of the sequence is invariant under a change of sign and under signed permutations of the coordinates, and the law of~$\mathbf j_0$ under rotations; and the potential part of~$\mathbf j_0(0)\xi$, its orthogonal projection in~$L^2(\P)$ onto the stationary gradients of~\cite[Assumption~1.1(v)]{AZ}, has mean square~$\cstar\log3$ for every unit vector~$\xi$.
+
+For~$\nu>0$ and~$m\in\Z$, the coefficient field with cutoff~$m$ is
+\begin{equation}\label{e.model.field}
+\mathbf a_m\coloneqq\nu\Id+\mathbf k_m\,,\qquad\mathbf k_m\coloneqq\sum_{k\leq m}\mathbf j_k\,,
+\end{equation}
+where the series converges locally uniformly almost surely~\cite[Section~1.2]{AZ}, and~$\shom_m=\shom_m(\nu)>0$ is its effective diffusivity~\cite[Section~1.2]{AZ}. The same realization of the shells is used for all~$\nu$. For~$\nu\geq0$ and real~$l$ we put
+\begin{equation}\label{e.model.profile}
+S_l\coloneqq\bigl(\nu^2+\cstar\cgamma^{-1}3^{2\cgamma l}\bigr)^{1/2}\,,\qquad
+\varrho_l\coloneqq\frac{\nu^2\cgamma}{\cstar3^{2\cgamma l}}\,,\qquad
+h\coloneqq\lceil\kappa|\log_3\cgamma|\rceil\,,\qquad
+A_d(p)\coloneqq\frac{p(p+d)}{2(d+2)}\,.
+\end{equation}
+By~\cite[(1.2)]{AZ}, there are~$\cgamma_0>0$ and~$C<\infty$, depending only on~$d$ and~$\cstar$, such that for~$\cgamma\leq\cgamma_0$, every~$\nu>0$ and every~$m\in\Z$,
+\begin{equation}\label{e.model.sigma}
+\bigl|\shom_m-S_m\bigr|\leq C\sqrt\cgamma\,|\log\cgamma|\,\shom_m\,.
+\end{equation}
+\end{definition}
+
+Unless other dependence is indicated, $C$ and~$c$ denote positive constants which depend only on the data and may change from line to line. Vector norms are Euclidean; matrices carry the operator norm~$|\cdot|$ and the Frobenius norm~$|\cdot|_{\rm F}$; $B^t$ is the transpose of~$B$; logarithms without subscript are natural.
+
+\begin{definition}[Cells, cell matrices and energy tensors]\label{d.cells}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let~$\cu_m\coloneqq(-\nf12 3^m,\nf12 3^m)^d$, $D\coloneqq\cu_0$ and~$A_*\coloneqq\cu_{-2}$. A \emph{cell} of scale~$n\in\Z$ is a cube~$y+\cu_n$ with~$y\in3^n\Z^d$. For a cell~$I$ of scale at least~$n$, $\mathcal C_n(I)$ is the set of cells of scale~$n$ contained in~$I$; they tile~$I$ up to their boundaries. For a finite set, $\avsum$ is the uniform average over it, and~$(f)_U\coloneqq\fint_Uf$.
+
+\item For a bounded open set~$U\subseteq\R^d$, a bounded field~$\mathbf a$ on~$U$ with~$\zeta\cdot\mathbf a\zeta\geq\lambda|\zeta|^2$ for some~$\lambda>0$, and~$\xi\in\R^d$, $F(U,\xi,0;\mathbf a)$ is the solution~$u\in\ell_\xi+H^1_0(U)$ of~$-\nabla\cdot\mathbf a\nabla u=0$ in~$U$, where~$\ell_\xi(x)\coloneqq\xi\cdot x$ \cite[Definition~3.2]{AZ}. For~$\nu>0$ and~$m\in\Z$ we write~$u_m[\xi]\coloneqq F(\cu_m,\xi,0;\mathbf a_m)$, and~$J_m$ for the matrix field on~$\cu_m$ with~$J_m\xi=\nabla u_m[\xi]$.
+
+\item Let~$\nu>0$. For a cube~$V=z+\cu_s$, $z\in\R^d$, and a cube~$Q\subseteq V$, the matrix~$\bB_{V,Q}$ is defined by
+\begin{equation}\label{e.cells.B}
+\bB_{V,Q}\,\xi\coloneqq\fint_Q\nabla F(V,\xi,0;\mathbf a_s)\qquad(\xi\in\R^d)\,.
+\end{equation}
+When the outer scale~$m$ is fixed, the \emph{cell matrix} and the \emph{energy tensor} of a cube~$Q\subseteq\cu_m$ are
+\begin{equation}\label{e.cells.Y}
+\bB_Q\coloneqq\bB_{\cu_m,Q}=\fint_QJ_m\,,\qquad\bY_Q\coloneqq\frac{\nu}{\shom_m}\fint_QJ_m^tJ_m\,.
+\end{equation}
+Thus~$e\cdot\bY_Qe=\shom_m^{-1}\fint_Q\nu|\nabla u_m[e]|^2$ is the dissipation of~$u_m[e]$ in~$Q$ in units of~$\shom_m$. We write~$\bB^{(m)}_Q$ and~$\bY^{(m)}_Q$ when the outer scale must be shown. For~$Q=y+\cu_n\subseteq\cu_{m-2}$, $\bB_Q$ is the cell matrix~$\mathbf Q_{\cu_m,y}$ of~\cite[Definition~3.2]{AZ}.
+
+\item Fix a unit vector~$e'\in\R^d$. For integers~$m\geq n+2$ and real~$p\geq2$,
+\begin{equation}\label{e.cells.S}
+\cS_p(m;n)\coloneqq\E\Bigl[\avsum_{Q\in\mathcal C_n(\cu_{m-2})}\bigl|\bB_Q^te'\bigr|^p\Bigr]\,.
+\end{equation}
+By~\cite[Lemma~3.4]{AZ}, this is the structure function~\cite[(1.3)]{AZ} for the cells of scale~$n$ in~$\cu_m$. No constant below depends on~$e'$.
+\end{enumerate}
+\end{definition}
+
+The cells are compared through the logarithm of a ratio of the profiles~$S_l$ in~\eqref{e.model.profile}, which by~\eqref{e.height.sigma} below is the logarithmic gain of effective diffusivity between two scales up to an error of order~$\sqrt\cgamma\,|\log\cgamma|$. This logarithm, the height of Definition~\ref{d.height}, plays the role of time: by Theorem~\ref{t.block}, to leading order the shells~$\mathbf j_k$, $L<k\leq m$, where~$L\coloneqq m-h$, multiply the cell matrices on the right by a factor whose deviation from the identity has the covariance~$\log(S_m/S_L)\,\Chat$, with the tensor~$\Chat$ of~\eqref{e.tree.C}, up to an error of order~$\cgamma$, and~$t\,\Chat$ is the covariance at the time~$t$ of the Brownian motion~$G$ in~\eqref{e.tree.F}. Since~$\partial_l\log S_l=\cgamma\log3/(1+\varrho_l)$, each scale adds about~$\cgamma\log3$ to the height while~$\varrho_l$ is small, and the increments decrease to zero below the scale at which~$\varrho_l$ is of order one.
+
+\begin{definition}[Heights and pair scales]\label{d.height}
+For integers~$l\leq m-2$, the \emph{height} of the scale~$l$ in~$\cu_m$ is
+\begin{equation}\label{e.height.def}
+H_m(l)\coloneqq\log\frac{S_m}{S_{l+2}}\,.
+\end{equation}
+For points~$x_i,x_j\in\cu_{m-2}$ and integers~$n_i,n_j\leq m-2$, the \emph{pair scale} is
+\begin{equation}\label{e.height.pair}
+l_{ij}\coloneqq\min\bigl\{m-2\,,\ \bigl\lceil\log_3\max\{3^{n_i},3^{n_j},|x_i-x_j|_\infty\}\bigr\rceil\bigr\}\,;
+\end{equation}
+in particular~$l_{ii}=n_i$.
+\end{definition}
+
+\begin{lemma}[Heights]\label{l.height}
+Let~$\cgamma\in(0,\nf14]$, $\nu\geq0$ and~$l\leq m-2$, and put~$t\coloneqq\cgamma(m-l-2)\log3$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item We have
+\begin{equation}\label{e.height.id}
+e^{2H_m(l)}=\frac{\varrho_{l+2}+e^{2t}}{1+\varrho_{l+2}}\,,\qquad
+\max\Bigl\{\frac t{1+\varrho_{l+2}}\,,\ t-\frac12\log(1+\varrho_{l+2})\Bigr\}\leq H_m(l)\leq t\,.
+\end{equation}
+\item For points~$x_1,x_2,x_3\in\cu_{m-2}$ and integers~$n_1,n_2,n_3\leq m-2$, the pair scales~\eqref{e.height.pair} satisfy
+\begin{equation}\label{e.height.ultra}
+H_m(l_{13})\geq\min\bigl\{H_m(l_{12}),H_m(l_{23})\bigr\}-\cgamma\log3\,.
+\end{equation}
+\item There are~$\cgamma_0>0$ and~$C<\infty$, depending only on~$d$ and~$\cstar$, such that for~$\cgamma\leq\cgamma_0$, every~$\nu>0$ and all integers~$m\geq n+2$,
+\begin{equation}\label{e.height.sigma}
+\Bigl|\log\frac{\shom_m}{\shom_n}-H_m(n)\Bigr|\leq C\sqrt\cgamma\,|\log\cgamma|+2\cgamma\log3\,.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+Lemma~\ref{l.height} is proved in Section~\ref{s.block}. By~\eqref{e.height.ultra}, the heights of the pair scales of a family of cells satisfy the second inequality of~\eqref{e.tree.ultra} below up to the error~$\cgamma\log3$, so that their limits as~$\cgamma\to0$ form a marked tree.
+
+\subsection{Brownian motion on \texorpdfstring{$\SL$}{SL(d)} and the tree}\label{ss.model.tree}
+
+We recall the limit objects and those of their properties which we use.
+
+\begin{definition}[Brownian motion on~$\SL$ and the tree]\label{d.tree}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let~$(G_t)_{t\geq0}$ be a centred Brownian motion in~$\R^{d\times d}$ with~$\E[(G_t)_{ab}(G_t)_{ce}]=t\,\Chat_{abce}$, where
+\begin{equation}\label{e.tree.C}
+\Chat_{abce}\coloneqq\frac{(d+1)\delta_{ac}\delta_{be}-\delta_{ae}\delta_{bc}-\delta_{ab}\delta_{ce}}{(d-1)(d+2)}\,.
+\end{equation}
+\emph{Brownian motion on~$\SL$} is the solution~$(F_t)_{t\geq0}$ of the It\^o equation
+\begin{equation}\label{e.tree.F}
+dF_t=F_t\,dG_t\,,\qquad F_0=\Id
+\end{equation}
+\cite[Definitions~2.1 and~2.4]{AZ4}. We put
+\begin{equation}\label{e.tree.exponents}
+a_k\coloneqq\frac{dk(d-k)}{2(d-1)(d+2)}\,,\qquad b_k\coloneqq\frac{k(d-k)}{(d-1)(d+2)}\,,\qquad
+\beta\coloneqq\frac{d+1}{(d-1)(d+2)}\,,
+\end{equation}
+and~$a\coloneqq a_1=\frac{d}{2(d+2)}$ and~$b\coloneqq b_1=\frac1{d+2}$, so that~$A_d(p)=ap+\frac12bp^2$.
+
+\item A \emph{marked tree}~$\Tree$ with~$k$ marks consists of numbers~$\lambda_{ij}=\lambda_{ji}\in[0,\infty)$, $1\leq i,j\leq k$, with
+\begin{equation}\label{e.tree.ultra}
+\lambda_{ij}\leq\lambda_i\coloneqq\lambda_{ii}\qquad\text{and}\qquad\lambda_{ij}\geq\min\{\lambda_{il},\lambda_{lj}\}\qquad(1\leq i,j,l\leq k)\,.
+\end{equation}
+It is identified with the rooted metric tree which has its root at height zero and a mark~$v_i$ at height~$\lambda_i$ for each~$i$, and in which the paths from the root to~$v_i$ and to~$v_j$ coincide up to the height~$\lambda_{ij}$ and are disjoint above it. A mark may lie on the path to another mark, and marks may coincide. The \emph{edges} of~$\Tree$ are the segments between consecutive vertices, a vertex being the root, a mark or a branch point; $|E|$ is the length of the edge~$E$.
+
+\item Let~$H_E$, for the edges~$E$ of~$\Tree$, be independent random matrices, $H_E$ with the law of~$F_{|E|}$. If~$E_1,\dots,E_r$ are the edges of the path from the root to~$v_i$, in this order, then
+\begin{equation}\label{e.tree.FT}
+\FT(v_i)\coloneqq H_{E_r}\cdots H_{E_1}\,,
+\end{equation}
+with the factor of the edge nearest to the mark on the left~\cite[Definition~2.7]{AZ4}.
+\end{enumerate}
+\end{definition}
+
+For two marks at the height~$\lambda_2$ with~$\lambda_{12}=\lambda_1$, \eqref{e.tree.FT} is the pair~$(X_2X_1,X_2'X_1)$ with~$X_1,X_2,X_2'$ independent, $X_1$ with the law of~$F_{\lambda_1}$, and~$X_2$ and~$X_2'$ with the law of~$F_{\lambda_2-\lambda_1}$. In general, two marks have in common the factors of the edges below the height~$\lambda_{ij}$, which stand on the right, and have independent factors above it; by the independence of the increments and the invariance under transposition in Proposition~\ref{p.inputs}\textup{(1)} below, each~$\FT(v_i)$ has the law of~$F_{\lambda_i}$. The tree describes the limit~$\cgamma\to0$ of the following picture. The marks are cells, the height of a mark is the height of its scale, and~$\lambda_{ij}$ is the limit of the height of the pair scale of two cells. To leading order, the shells of the scales above the pair scale enter both cell matrices through the same factors. If both cells are smaller than a scale~$l$ a few multiples of~$h$ below the pair scale, then, except for positions of small probability, they lie in two cubes of scale~$l$ whose distance exceeds the range of the shells~$\mathbf j_k$, $k\leq l$, which are therefore independent on the two cubes; the scales in between change the heights by at most~$C\cgamma h$. The order of the factors is that of the chain rule: the slope imposed on~$\partial\cu_m$ is distorted by the largest scales first.
+
+\begin{proposition}[Properties of the limit objects {\cite{AZ4}}]\label{p.inputs}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item The equation~\eqref{e.tree.F} has a unique strong solution. Almost surely~$F_t\in\SL$ for all~$t\geq0$, and~$\E[\sup_{s\leq t}|F_s|^q]<\infty$ for all~$t,q<\infty$. For~$s,t\geq0$, the matrix~$F_t^{-1}F_{t+s}$ is independent of~$(F_u)_{u\leq t}$ and has the law of~$F_s$. For each~$t\geq0$ and~$R\in O(d)$, the matrices~$RF_tR^t$ and~$F_t^t$ have the law of~$F_t$~\cite[Proposition~2.5(i),(ii)]{AZ4}.
+
+\item Let~$1\leq k\leq d$ and let~$e_1,\dots,e_k$ be orthonormal. For every~$t\geq0$, $\log|F_te_1\wedge\dots\wedge F_te_k|$ is Gaussian with mean~$a_kt$ and variance~$b_kt$. In particular~$\E[|F_te|^p]=e^{A_d(p)t}$ for every unit vector~$e$ and every real~$p$. Almost surely, the $i$th singular value of~$F_t$ grows at the exponential rate~$\frac{d(d-2i+1)}{2(d-1)(d+2)}$ as~$t\to\infty$, for~$1\leq i\leq d$~\cite[Proposition~2.6(ii),(iii)]{AZ4}.
+
+\item Let~$\Tree$ be a marked tree, $e$ a unit vector and~$p_i,q_i$ real numbers. For an edge~$E$ let~$p(E)$ be the sum of the~$p_i$ over the marks~$v_i$ whose path from the root contains~$E$, and define~$q(E)$ likewise. Then
+\begin{equation}\label{e.tree.moments}
+\begin{aligned}
+\E\prod_{i}\bigl|\FT(v_i)e\bigr|^{p_i}&=\exp\Bigl(\sum_E|E|\,A_d(p(E))\Bigr)\,,\\
+\E\prod_{i}\bigl(e^{-\lambda_i}\bigl|\FT(v_i)e\bigr|^2\bigr)^{q_i}&=\exp\Bigl(2b\sum_E|E|\,q(E)(q(E)-1)\Bigr)\,.
+\end{aligned}
+\end{equation}
+The family~$(e^{-\lambda_i}|\FT(v_i)e|^2)_i$ has the law of~$(\exp(2\sqrt b\,W_i-2b\lambda_i))_i$, where~$(W_i)_i$ is a centred Gaussian vector with~$\E[W_iW_j]=\lambda_{ij}$~\cite[Proposition~2.8(iii)]{AZ4}.
+
+\item Let~$\xi\in\R^d\setminus\{0\}$, $p\in\R$, let~$j\geq0$ be an integer, and let~$Y_j$ be a spherical harmonic of degree~$j$. For~$g(y)\coloneqq|y|^pY_j(y/|y|)$ and every~$t\geq0$,
+\begin{equation}\label{e.tree.angular}
+\E\bigl[g(F_t\xi)\bigr]=\E\bigl[g(F_t^t\xi)\bigr]=e^{A_d(p,j)t}g(\xi)\,,\qquad A_d(p,j)\coloneqq A_d(p)-\frac\beta2\,j(j+d-2)
+\end{equation}
+\cite[Proposition~2.10]{AZ4}.
+\end{enumerate}
+\end{proposition}
+
+\section{Main results}\label{s.results}
+
+\subsection{The genealogy}\label{ss.results.C}
+
+The next theorem gives the joint law of the cell matrices and the energy tensors of finitely many cells in the limit~$\cgamma\to0$, when the heights of the cells and of their pair scales converge. In~\cite[Section~1.4]{AZ} the Brownian motion on~$\SL$ is a continuum picture which is not proved there, and the estimates of~\cite{AZ} are for the moments~\eqref{e.cells.S} of one cell under the molecular condition~$\varrho_{n+2}\leq C_{\rm mol}/h$. The limit objects, and two random fields which are defined from the same tensor~$\Chat$ and not from the Dirichlet problem of Definition~\ref{d.cells}, are studied in~\cite[Proposition~2.5, Definition~2.7 and Theorems~3.6,~4.7]{AZ4}. Theorem~\ref{t.C} proves the convergence in law for the solutions of this problem, for cells sampled as in~\textup{(a)} or~\textup{(b)}, down to scales at which~$\varrho_l$ is of order one. The dependence between the cells is that of the tree of Definition~\ref{d.tree}.
+
+From here on, a \emph{sequence of models} is a sequence of laws as in Definition~\ref{d.model}, with the same data and with~$\cgamma\to0$, together with a viscosity~$\nu>0$ and integers~$m$, $n$, $n_i$, \dots, which may all depend on the term of the sequence. The numbers~$k$, $r$, $K$ and~$R$ are fixed along the sequence. Cells are chosen independently of the shells, and all limits are along the sequence.
+
+\begin{definition}[Hierarchical sampling]\label{d.sampling}
+A \emph{sampling tree} with outer scale~$m$ consists of a finite rooted tree with vertex set~$\mathfrak V$; integers~$s(v)\leq m-2$, $v\in\mathfrak V$, with~$s(w)<s(v)$ whenever~$w$ is a child of~$v$; and for each vertex~$w$ other than the root a rule, which is either \emph{uniform}, or \emph{prescribed} with an address~$a_w\in3^{s(w)}\Z^d$ such that~$a_w+\cu_{s(w)}\subseteq\cu_{s(v)}$, where~$v$ is the parent of~$w$. All children of a vertex have the same rule, with the same address if it is prescribed, and the parent of a vertex with a prescribed rule is the root or has the uniform rule. Its \emph{sampled cells} are random cells~$Q_v\in\mathcal C_{s(v)}(\cu_{m-2})$, $v\in\mathfrak V$, with the following law. The cell of the root is uniform in~$\mathcal C_{s(v)}(\cu_{m-2})$. Given the cell~$Q_v$ of a vertex~$v$ and the cells of all vertices which do not descend from~$v$, the cells~$Q_w$ of the children~$w$ of~$v$ are independent; $Q_w$ is uniform in~$\mathcal C_{s(w)}(Q_v)$ if the rule of~$w$ is uniform, and~$Q_w=y+a_w+\cu_{s(w)}$, with~$y$ the centre of~$Q_v$, if it is prescribed. The \emph{buffer}~$K_1$ is the largest value of~$s(v)-s(w)$ over the vertices~$w$ with a prescribed rule and their parents~$v$, and~$K_1\coloneqq0$ if no rule is prescribed. Given the cell of the root, the law of~$Q_v$ gives to each cell a probability at most~$3^{d\,a\,K_1}$ times the uniform one, where~$a$ is the number of prescribed rules on the path from the root to~$v$.
+\end{definition}
+
+\begin{theorem}[The genealogy]\label{t.C}
+Consider a sequence of models.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{Translated cells.} Let~$k\geq1$, $K<\infty$ and~$R<\infty$. Let~$n_1,\dots,n_k\leq m-2$ be integers with~$\varrho_{n_i+2}\leq R$ for every~$i$. Let~$U$ be a random point of~$\cu_{m-2}$, independent of the shells, with a density bounded by~$K|\cu_{m-2}|^{-1}$, and let~$r_1=0$ and~$r_2,\dots,r_k\in\R^d$ be deterministic and such that~$x_i\coloneqq U+r_i\in\cu_{m-2}$ almost surely. Let~$Q_i$ be the cell of scale~$n_i$ which contains~$x_i$. Assume that the heights of the pair scales~\eqref{e.height.pair} of these points converge:
+\begin{equation}\label{e.C.heights}
+H_m(l_{ij})\longrightarrow\lambda_{ij}\in[0,\infty)\qquad(1\leq i,j\leq k)\,.
+\end{equation}
+Then~$(\lambda_{ij})$ is a marked tree~$\Tree$, and
+\begin{equation}\label{e.C.limit}
+\bigl(\bB_{Q_i},\bY_{Q_i}\bigr)_{i\leq k}\longrightarrow\bigl(M_i,\,e^{-\lambda_i}M_i^tM_i\bigr)_{i\leq k}\quad\text{in law}\,,\qquad M_i\coloneqq\FT(v_i)\,.
+\end{equation}
+The expectations of continuous functions of polynomial growth of the left side converge to those of the right side. For every bounded continuous~$g$, the conditional expectation of~$g((\bB_{Q_i},\bY_{Q_i})_{i\leq k})$ given~$U$ converges in~$L^2(\P)$ to the constant~$\E[g((M_i,e^{-\lambda_i}M_i^tM_i)_{i\leq k})]$.
+
+\item \emph{Hierarchical sampling.} Let a sampling tree be given for each term of the sequence, with the same rooted tree and the same rules, with buffers bounded along the sequence, and with~$\varrho_{s(v)+2}\leq R<\infty$ for every~$v$. Assume that~$H_m(s(v))\to\lambda(v)\in[0,\infty)$ for every~$v\in\mathfrak V$. Let~$\Tree$ be the marked tree with the marks~$v\in\mathfrak V$ and~$\lambda_{vw}\coloneqq\lambda(v\wedge w)$, where~$v\wedge w$ is the last common ancestor of~$v$ and~$w$. Then the conclusions of~\textup{(a)} hold for~$(\bB_{Q_v},\bY_{Q_v})_{v\in\mathfrak V}$ and~$M_v\coloneqq\FT(v)$, with the conditional expectation given~$(Q_v)_{v\in\mathfrak V}$.
+\end{enumerate}
+\end{theorem}
+
+By Proposition~\ref{p.inputs}(3), for a unit vector~$e$ the limit of the dissipations~$(e\cdot\bY_{Q_i}e)_i$ in~\eqref{e.C.limit} is the lognormal cascade~$(\exp(2\sqrt b\,W_i-2b\lambda_i))_i$ on~$\Tree$. In the limit the energy tensor of a cell is a function of its cell matrix, so that the cascade of the dissipation and the growth of the gradient are given by the same matrices. By the last assertion of~\textup{(a)}, the conditional law given the positions of the cells converges in probability to the same limit; nothing is asserted for a deterministic sequence of positions. Corollaries~\ref{c.cells}--\ref{c.lln} are deduced from Theorem~\ref{t.C}, except Corollaries~\ref{c.dissipation}\textup{(a)} and~\ref{c.lln}\textup{(b)}. The first is proved in Section~\ref{s.dissipation}: with the bound on the density of the cells, polarization and the moments of Proposition~\ref{p.dissipation}, it reduces the limit of the energy tensors to that of the cell matrices. The second is a bound at fixed~$\cgamma$, which Section~\ref{ss.gen.lln} proves from Theorem~\ref{t.block} and the finite range of dependence. Theorem~\ref{t.C} and Corollaries~\ref{c.cells}--\ref{c.lln} also hold at~$\nu=0$, for the cell matrices and the energy tensors of the inviscid field~\cite[Corollary~3.6]{AZq}.
+
+\begin{corollary}[One cell, nested cells, separated cells]\label{c.cells}
+Consider a sequence of models, and let~$R<\infty$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let~$n\leq m-2$, $\varrho_{n+2}\leq R$ and~$H_m(n)\to\lambda\in[0,\infty)$, and let~$Q$ be uniform in~$\mathcal C_n(\cu_{m-2})$. Then~$(\bB_Q,\bY_Q)\to(F_\lambda,e^{-\lambda}F_\lambda^tF_\lambda)$ in law.
+
+\item Let~$r\geq1$, $n_r\leq\dots\leq n_1\leq m-2$, $\varrho_{n_r+2}\leq R$ and~$H_m(n_j)\to\lambda_j\in[0,\infty)$ for every~$j$. Let~$Q_r$ be uniform in~$\mathcal C_{n_r}(\cu_{m-2})$ and let~$Q_j\supseteq Q_r$ be the cell of scale~$n_j$. Then
+\begin{equation}\label{e.cells.nested}
+\bigl(\bB_{Q_1},\dots,\bB_{Q_r}\bigr)\longrightarrow\bigl(X_1,\,X_2X_1,\,\dots,\,X_r\cdots X_1\bigr)\quad\text{in law}\,,
+\end{equation}
+where~$X_1,\dots,X_r$ are independent and~$X_j$ has the law of~$F_{\lambda_j-\lambda_{j-1}}$, with~$\lambda_0\coloneqq0$. If~$\lambda_i=\lambda_j$, then~$\E[|\bB_{Q_i}-\bB_{Q_j}|^p]\to0$ for every~$p<\infty$.
+
+\item Let~$n_2<n_1\leq m-2$, $\varrho_{n_2+2}\leq R$, $H_m(n_i)\to\lambda_i$ for~$i=1,2$ with~$0\leq\lambda_1<\lambda_2<\infty$, and~$\alpha\in(0,\nf12)$. Let~$P$ be uniform in~$\mathcal C_{n_1}(\cu_{m-2})$ and, given~$P$, let~$(Q,Q')$ be uniform among the ordered pairs of cells in~$\mathcal C_{n_2}(P)$ whose centres~$y,y'$ satisfy~$|y-y'|_\infty\geq\alpha3^{n_1}$. Then~$(\bB_Q,\bB_{Q'})\to(X_2X_1,X_2'X_1)$ in law, where~$X_1,X_2,X_2'$ are independent, $X_1$ has the law of~$F_{\lambda_1}$, and~$X_2$ and~$X_2'$ have the law of~$F_{\lambda_2-\lambda_1}$.
+\end{enumerate}
+In each part, the energy tensors converge jointly with the cell matrices, to~$e^{-\lambda}M^tM$ for a cell of limiting height~$\lambda$ and limiting matrix~$M$, and the expectations of continuous functions of polynomial growth converge to those of the limits.
+\end{corollary}
+
+\begin{corollary}[Moments, wedges and angles]\label{c.moments}
+Let~$e$ be a unit vector and put~$0^0\coloneqq1$ and~$\log0\coloneqq-\infty$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Under the hypotheses of Theorem~\ref{t.C}\textup{(a)} or~\textup{(b)}, for all real~$p_i,q_i\geq0$, with~$p(E)$ and~$q(E)$ as in Proposition~\ref{p.inputs}\textup{(3)},
+\begin{equation}\label{e.moments.tree}
+\begin{aligned}
+\E\prod_i\bigl|\bB_{Q_i}e\bigr|^{p_i}&\longrightarrow\exp\Bigl(\sum_E|E|\,A_d(p(E))\Bigr)\,,\\
+\E\prod_i\bigl(e\cdot\bY_{Q_i}e\bigr)^{q_i}&\longrightarrow\exp\Bigl(2b\sum_E|E|\,q(E)(q(E)-1)\Bigr)\,.
+\end{aligned}
+\end{equation}
+In particular, under the hypotheses of Corollary~\ref{c.cells}\textup{(c)}, for~$p,q\geq0$,
+\begin{equation}\label{e.moments.fusion}
+\frac{\E\bigl[|\bB_Qe|^p\,|\bB_{Q'}e|^q\bigr]}{\E\bigl[|\bB_Qe|^p\bigr]\,\E\bigl[|\bB_{Q'}e|^q\bigr]}\longrightarrow e^{bpq\lambda_1}\,.
+\end{equation}
+
+\item Under the hypotheses of Corollary~\ref{c.cells}\textup{(a)}, let~$1\leq k\leq d$, let~$e_1,\dots,e_k$ be orthonormal and~$w_Q\coloneqq|\bB_Qe_1\wedge\dots\wedge\bB_Qe_k|$. Then~$\log w_Q$ converges in law on~$[-\infty,\infty)$ to the Gaussian with mean~$a_k\lambda$ and variance~$b_k\lambda$, and~$\E[w_Q^p]\to\exp\bigl(\frac{k(d-k)}{d-1}A_d(p)\lambda\bigr)$ for every real~$p\geq0$.
+
+\item Under the hypotheses of Corollary~\ref{c.cells}\textup{(a)}, let~$e_1,e_2$ be orthonormal and let~$\theta_Q$ be the angle between~$\bB_Qe_1$ and~$\bB_Qe_2$ (any fixed value in~$[0,\pi]$ if one of them vanishes). Then~$\log\sin\theta_Q$ converges in law on~$[-\infty,0]$ to~$\log\sin\theta$, where~$\theta$ is the angle between~$F_\lambda e_1$ and~$F_\lambda e_2$, and~$\E[\log\sin\theta]=-\frac{d\lambda}{(d-1)(d+2)}$.
+\end{enumerate}
+\end{corollary}
+
+\begin{corollary}[Dissipation: equipartition and pairs]\label{c.dissipation}
+Consider a sequence of models under the hypotheses of Corollary~\ref{c.cells}\textup{(a)}, and let~$e$ be a unit vector.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item We have
+\begin{equation}\label{e.dissipation.equi}
+\E\bigl[e\cdot\bY_{\cu_{m-2}}e\bigr]\longrightarrow1\qquad\text{and}\qquad
+\E\Bigl[\avsum_{Q\in\mathcal C_n(\cu_{m-2})}\bigl|e\cdot\bY_Qe-e^{-\lambda}|\bB_Qe|^2\bigr|\Bigr]\longrightarrow0\,.
+\end{equation}
+For~$\nu>0$, with~$D_Q\coloneqq\fint_Q\nu|\nabla u_m[e]|^2$ and~$\tau_n\coloneqq3^{2n}/\shom_n$, the second limit is equivalent to
+\begin{equation}\label{e.dissipation.rs}
+\E\Bigl[\avsum_{Q\in\mathcal C_n(\cu_{m-2})}\bigl|\,|\bB_Qe|^2-3^{-2n}\tau_nD_Q\bigr|\Bigr]\longrightarrow0\,.
+\end{equation}
+
+\item Let~$\mu_e$ be the measure~$\shom_m^{-1}\nu|\nabla u_m[e]|^2\,dx$, and for~$P\in\mathcal C_n(\cu_{m-2})$ let~$A(P)\coloneqq\{(x,x')\in P\times P:\frac14 3^n\leq|x-x'|_\infty\leq\frac34 3^n\}$. Then
+\begin{equation}\label{e.dissipation.pair}
+\E\Bigl[\avsum_{P\in\mathcal C_n(\cu_{m-2})}\frac{(\mu_e\otimes\mu_e)(A(P))}{|A(P)|}\Bigr]\longrightarrow e^{4b\lambda}\,.
+\end{equation}
+\end{enumerate}
+\end{corollary}
+
+\begin{corollary}[Return to isotropy]\label{c.isotropy}
+Consider a sequence of models under the hypotheses of Corollary~\ref{c.cells}\textup{(a)}. Let~$\eta$ be a unit vector and let~$Z_Q$ denote either~$\bB_Q\eta$ or~$\bB_Q^t\eta$. For every real~$p>0$, every integer~$j\geq0$ and every spherical harmonic~$Y_j$ of degree~$j$, with~$g(y)\coloneqq|y|^pY_j(y/|y|)$ for~$y\neq0$ and~$g(0)\coloneqq0$,
+\begin{equation}\label{e.isotropy.general}
+\E\Bigl[\avsum_{Q\in\mathcal C_n(\cu_{m-2})}g(Z_Q)\Bigr]\longrightarrow e^{A_d(p,j)\lambda}\,g(\eta)\,.
+\end{equation}
+In particular, for every symmetric matrix~$H$ with~$\tr H=0$ and every unit vector~$w$, with~$\langle\cdot\rangle\coloneqq\E[\avsum_Q\,\cdot\,]$,
+\begin{equation}\label{e.isotropy.sectors}
+\frac{\langle Z_Q\cdot HZ_Q\rangle}{\langle|Z_Q|^2\rangle}\longrightarrow e^{-d\beta\lambda}\,\eta\cdot H\eta\,,\qquad
+\frac{\langle|Z_Q|^2\,(w\cdot Z_Q)\rangle}{\langle|Z_Q|^2\rangle^{3/2}}\longrightarrow e^{-\frac{(d-2)\lambda}{2(d+2)}}\,(w\cdot\eta)\,.
+\end{equation}
+\end{corollary}
+
+\begin{corollary}[Several separations]\label{c.st}
+Consider a sequence of models. Let~$r\geq2$ and~$R<\infty$, and let~$m-2>s_1,\dots,s_{r-1}>n$ be integers such that~$\varrho_{n+2}\leq R$, $H_m(n)\to\lambda_\flat$ and~$H_m(s_l)\to\theta_l$ with~$0<\theta_l<\lambda_\flat<\infty$ for every~$l$, and~$s_l=s_{l'}$ whenever~$\theta_l=\theta_{l'}$. Let~$\Tree$ be the marked tree with~$r$ marks at the height~$\lambda_\flat$ and~$\lambda_{ij}\coloneqq\min_{i\leq l<j}\theta_l$ for~$i<j$. Let~$x_1$ be uniform in~$\cu_{m-2}$, let~$N_1,\dots,N_{r-1}$ be independent standard Gaussian vectors in~$\R^d$, independent of~$x_1$ and of the shells, and put
+\begin{equation}\label{e.st.points}
+x_j\coloneqq x_1+\sqrt2\sum_{l<j}3^{s_l}N_l\qquad(2\leq j\leq r)\,.
+\end{equation}
+On the event~$\mathcal G$ that~$x_j\in\cu_{m-2}$ for every~$j$, let~$Q_j$ be the cell of scale~$n$ which contains~$x_j$. Then, for every unit vector~$\xi$ and all bounded Lipschitz functions~$\Phi_1,\dots,\Phi_r$ on~$\R$, with~$Z_1,\dots,Z_r$ independent standard Gaussian variables which are independent of everything else,
+\begin{equation}\label{e.st.limit}
+\E\Bigl[\mathbf 1_{\mathcal G}\prod_{i=1}^r\Phi_i\bigl(\sqrt2\,|\bB_{Q_i}\xi|\,Z_i\bigr)\Bigr]\longrightarrow\E\Bigl[\prod_{i=1}^r\Phi_i\bigl(\sqrt2\,|\FT(v_i)\xi|\,Z_i\bigr)\Bigr]\,.
+\end{equation}
+\end{corollary}
+
+\begin{corollary}[One environment]\label{c.lln}
+Consider a sequence of models under the hypotheses of Corollary~\ref{c.cells}\textup{(a)}.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every continuous function~$g$ of polynomial growth,
+\begin{equation}\label{e.lln.limit}
+\avsum_{Q\in\mathcal C_n(\cu_{m-2})}g\bigl(\bB_Q,\bY_Q\bigr)\longrightarrow\E\bigl[g\bigl(F_\lambda,e^{-\lambda}F_\lambda^tF_\lambda\bigr)\bigr]\qquad\text{in }L^2(\P)\,.
+\end{equation}
+
+\item For all~$R,T<\infty$ there are~$C<\infty$ and~$\cgamma_0>0$, depending only on the data, $R$ and~$T$, such that for every law as in Definition~\ref{d.model} with~$\cgamma\leq\cgamma_0$, every~$\nu>0$, all integers~$m\geq n+2$ with~$\varrho_{n+2}\leq R$ and~$H_m(n)\leq T$, all deterministic weights~$w_Q$ with~$|w_Q|\leq1$ and every bounded Lipschitz function~$\psi$ on~$\R^{d\times d}$ with Lipschitz constant~$L_\psi$,
+\begin{equation}\label{e.lln.variance}
+\Var\Bigl[\avsum_{Q\in\mathcal C_n(\cu_{m-2})}w_Q\,\psi(\bB_Q)\Bigr]\leq C\bigl(\sup|\psi|^2+L_\psi^2\bigr)\,\cgamma\,.
+\end{equation}
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}[Rotations]\label{r.rotations}
+For~$R\in O(d)$ and~$\nu>0$, let~$\bB^R_{RQ}\xi\coloneqq\fint_{RQ}\nabla F(R\cu_m,\xi,0;\mathbf a_m)$ be the matrices of the rotated cells in the rotated cube. The family~$(R^t\bB^R_{RQ}R)_Q$ has the law of~$(\bB_Q)_Q$. Hence Theorem~\ref{t.C} and its corollaries hold for the rotated cells, with slopes and frames pulled back by~$R$ and the same limits, also when~$R$ is chosen independently with the Haar law.
+\end{remark}
+
+\begin{remark}[The range of scales]\label{r.ceiling}
+By Lemma~\ref{l.height}, for~$\nu>0$ the condition~$H_m(n)\to\lambda$ is equivalent to~$\log(\shom_m/\shom_n)\to\lambda$; if~$\varrho_n\to0$, it is equivalent to~$\cgamma(m-n)\log3\to\lambda$, and this is the case under the molecular condition~$\varrho_{n+2}\leq C_{\rm mol}/h$ of~\cite[Theorem~1.3]{AZ}. If~$\lambda>0$, then~$m-n\to\infty$. For~$\nu>0$, the following also hold when~$\varrho_{n+2}\leq R$ is replaced by~$\varrho_{n+2}\leq R_0(\cgamma)$ with~$R_0(\cgamma)/|\log\cgamma|\to0$: the limits of the cell matrices in Corollary~\ref{c.cells}, the limits~\eqref{e.moments.tree} and~\eqref{e.moments.fusion} for the cells of Corollary~\ref{c.cells}, Corollary~\ref{c.moments}\textup{(b)} and~\textup{(c)}, and Corollary~\ref{c.dissipation}. We do not know the limits when~$\varrho_n$ grows faster.
+\end{remark}
+
+\subsection{Second order}\label{ss.results.F}
+
+The limit in Theorem~\ref{t.C} is shared by several random matrix fields (Remark~\ref{r.chaoses}). The next theorem identifies the term of order~$\cgamma$ of the gradient in two prescribed shells and compares it with the mixed signed derivative of compositions of single-shell maps, jointly with two marked shells.
+
+Fix~$K\geq2$ and~$m\in\Z$, and let~$\nu>0$. The unit shells~$J^{[k]}(x)\coloneqq3^{-\cgamma(m-k)}\mathbf j_{m-k}(3^{m-k}x)$, $0\leq k<K$, are independent and have the law of~$\mathbf j_0$. In the coordinates of~$D$ the gradient is~$B(x)\coloneqq J_m(3^mx)$. For two relative indices~$0\leq k_0<k_1<K$ and~$i\in\{0,1\}$, put~$r_i\coloneqq3^{-k_i}$, $J_i(x)\coloneqq J^{[k_i]}(x/r_i)$ and~$t_i\coloneqq3^{\cgamma(m-k_i)}/\shom_m$, and let~$\psi_i\in H^1_0(D;\R^d)$ solve
+\begin{equation}\label{e.F.psi}
+-\Delta\psi_i=b_i\quad\text{in }D\,,\qquad(b_i)_a\coloneqq\sum_l\partial_l(J_i)_{la}\,;\qquad v_{i,e}\coloneqq\psi_i\cdot e\,,\quad V_ie\coloneqq\nabla v_{i,e}\,.
+\end{equation}
+Let~$P_D$ be the orthogonal projection of~$L^2(D;\R^d)$ onto~$\nabla H^1_0(D)$ and~$G_D$ the inverse of~$-\Delta$ on~$D$ with zero boundary values. For signs~$s_0,s_1\in\{1,-1\}$, let~$B_{s_0s_1}$ be the field~$B$ computed with~$s_0\mathbf j_{m-k_0}$ and~$s_1\mathbf j_{m-k_1}$ in place of~$\mathbf j_{m-k_0}$ and~$\mathbf j_{m-k_1}$, and with all the other shells unchanged, and put~$\delta B\coloneqq\frac14\sum_{s_0,s_1}s_0s_1B_{s_0s_1}$. We define, for~$e\in\R^d$,
+\begin{equation}\label{e.F.coefficients}
+A_{01}e\coloneqq-P_D\bigl(J_0V_1e+J_1V_0e\bigr)\,,\qquad
+C_{01}e\coloneqq\nabla\bigl(\psi_1\cdot\nabla v_{0,e}\bigr)\,,\qquad
+C_{10}e\coloneqq\nabla\bigl(\psi_0\cdot\nabla v_{1,e}\bigr)\,.
+\end{equation}
+A \emph{single-shell map} of index~$k$ and amplitude~$c_0>0$ is a family, indexed by~$\cgamma$, of pairs of random maps~$\Phi_k^{\cgamma,+}$ and~$\Phi_k^{\cgamma,-}$ of~$D$ into itself, defined on the probability space of the shells and of an independent random element, such that for every compact~$K'\subseteq D$ and every~$p<\infty$,
+\begin{equation}\label{e.F.maps}
+\cgamma^{-1/2}\bigl(\Phi_k^{\cgamma,\pm}-\mathrm{id}\bigr)\longrightarrow\pm c_0\,\psi^{[k]}\quad\text{in }L^p(\P;C^1(K'))\qquad\text{as }\cgamma\to0\,,
+\end{equation}
+where~$\psi^{[k]}\in H^1_0(D;\R^d)$ solves~\eqref{e.F.psi} with~$J^{[k]}(3^k\cdot)$ in place of~$J_i$. Single-shell maps of distinct indices are \emph{independent} if their independent random elements are independent of each other and of the shells. For a composition~$U$ of such maps, among them those of indices~$k_0$ and~$k_1$, we write~$\delta U\coloneqq\frac14\sum_{s_0,s_1}s_0s_1U_{s_0s_1}$, where~$U_{s_0s_1}$ is the composition with~$\Phi^{\cgamma,s_0}_{k_0}$ and~$\Phi^{\cgamma,s_1}_{k_1}$ and with the maps~$\Phi^{\cgamma,+}_k$ of the other indices.
+
+\begin{theorem}[Second order]\label{t.F}
+Let~$d\geq2$, $\cstar\in(0,\nf32]$, $K\geq2$ and~$0\leq k_0<k_1<K$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{The mixed second variation.} For every~$q\in[2,\infty)$ there are~$C<\infty$ and~$\cgamma_{K,q}>0$, depending only on~$d$, $\cstar$, $K$ and~$q$, such that for every law as in Definition~\ref{d.model} with~$\cgamma\leq\cgamma_{K,q}$, every~$\nu>0$, $m\in\Z$ and unit vector~$e$,
+\begin{equation}\label{e.F.second}
+\bigl\|\delta Be-t_0t_1\,A_{01}e\bigr\|_{L^q(\P;(H^{1/4}(D;\R^d))^*)}\leq C\cgamma^{3/2}\,.
+\end{equation}
+If the law of~$\mathbf j_0$ is fixed and~$\varrho_m\to\rho_0\in[0,\infty)$ as~$\cgamma\to0$, then~$\cgamma^{-1}\delta Be\to c_0^2A_{01}e$ in this norm, where~$c_0\coloneqq(\cstar(1+\rho_0))^{-1/2}$.
+
+\item \emph{Compositions.} Fix the law of~$\mathbf j_0$. For independent single-shell maps of indices~$k_0$ and~$k_1$ and amplitude~$c_0$ and~$U=\Phi_{k_0}\circ\Phi_{k_1}$, the field~$\cgamma^{-1}(D\,\delta U)^te$ converges in distributions on~$D$, as~$\cgamma\to0$, to~$c_0^2C_{01}e$; for~$U=\Phi_{k_1}\circ\Phi_{k_0}$ the limit is~$c_0^2C_{10}e$. The columns of~$A_{01}$ and~$C_{01}$ are gradients, and
+\begin{equation}\label{e.F.difference}
+A_{01}e-C_{01}e=\nabla G_D\Bigl(2\sum_{a,l}\partial_l\psi_1^a\,\partial_l\partial_av_{0,e}-\psi_1\cdot\nabla(b_0\cdot e)\Bigr)+\nabla G_D\bigl(b_0\cdot\nabla v_{1,e}\bigr)\,.
+\end{equation}
+
+\item \emph{Separation.} Fix the law of~$\mathbf j_0$ and~$x_*\in A_*$, let~$k_1=k_0+1$ and~$r\coloneqq3^{-k_0}$, and let~$\varphi=\nabla\mathfrak h$ for a function~$\mathfrak h\in C^\infty_c(A_*)$ which is affine with slope~$e_1$ near~$x_*$. Put~$L_i\coloneqq(V_i(x_*))_{21}$ and~$\mathfrak M(H)\coloneqq\E[\langle He_1,\varphi\rangle L_0L_1]$. There are~$I_{01}>0$, depending on the law of~$\mathbf j_0$, and~$C<\infty$, depending also on~$d$, $\mathfrak h$ and~$x_*$, such that
+\begin{equation}\label{e.F.witness}
+\bigl|\mathfrak M(A_{01})+d_{01}I_{01}\,r^d\bigr|\leq Cr^{d+1}\,,\qquad
+|\mathfrak M(C_{01})|+|\mathfrak M(C_{10})|\leq Cr^{d+2}\,,
+\end{equation}
+where~$d_{01}\coloneqq\frac{2(d+1)(d+3)}{3^dd(d+2)(d+4)}$.
+Consequently, if~$K$ is large enough, there is~$k_0\leq K-2$ such that~$\mathfrak M(A_{01})$ differs from~$\mathfrak M(C_{01})$ and from~$\mathfrak M(C_{10})$, and the following holds for this~$k_0$. If~$\varrho_m\to\rho_0\in[0,\infty)$ as~$\cgamma\to0$, then
+\begin{equation}\label{e.F.marked}
+\cgamma^{-1}\,\E\bigl[\langle Be_1,\varphi\rangle L_0L_1\bigr]=\cgamma^{-1}\,\E\bigl[\langle\delta Be_1,\varphi\rangle L_0L_1\bigr]\longrightarrow c_0^2\,\mathfrak M(A_{01})\,,
+\end{equation}
+whereas for every composition~$U$ of finitely many independent single-shell maps of distinct indices and of amplitude~$c_0$, among them those of indices~$k_0$ and~$k_1$, the limit of~$\cgamma^{-1}\E[\langle(D\,\delta U)^te_1,\varphi\rangle L_0L_1]$ is~$c_0^2\mathfrak M(C_{01})$ if the map of index~$k_1$ is applied before that of index~$k_0$, and~$c_0^2\mathfrak M(C_{10})$ otherwise. The same holds for~$U\circ\Psi_\cgamma$, where~$\Psi_\cgamma$ is a random map of~$D$ into itself, independent of~$U$ and of the shells~$J^{[k_0]}$ and~$J^{[k_1]}$, with~$\E[D\Psi_\cgamma]=\Id$ in distributions and, for some~$p>2$ and every compact~$K'\subseteq D$, $\int_{K'}\E|\Psi_\cgamma(x)-x|^p\,dx\leq C_{K'}\cgamma^{p/2}$.
+\end{enumerate}
+\end{theorem}
+
+The two terms of~\eqref{e.F.difference} have the following origin. In the equation each shell forces the response to the other through its drift: $A_{01}e=\nabla z_{01}$, where~$z_{01}\in H^1_0(D)$ solves~$-\Delta z_{01}=b_1\cdot\nabla v_{0,e}+b_0\cdot\nabla v_{1,e}$. In the composition~$\Phi_{k_0}\circ\Phi_{k_1}$ the displacement~$\psi_1$ of the finer shell ($r_1<r_0$) is applied to the response of the coarser one: $C_{01}e=\nabla z_{\rm c}$ with~$z_{\rm c}\coloneqq\psi_1\cdot\nabla v_{0,e}$. Applying~$-\Delta$ to~$z_{\rm c}$ gives the forcing~$b_1\cdot\nabla v_{0,e}$ and the commutator of the Laplacian with the multiplication by the coarse gradient~$\nabla v_{0,e}$. The commutator gives the first term of~\eqref{e.F.difference}; the second is the forcing of the fine response by the coarse drift, which the composition does not contain at this order.
+
+\begin{remark}[The same limit for the chaoses]\label{r.chaoses}
+The limit~$\FT$ in Theorem~\ref{t.C} is also the limit, as the intensity tends to zero at finite limiting heights, of the composition chaos of~\cite{AZ4}, for a spatial covariance as in~\cite[Assumption~3.1]{AZ4}, by which the gradient of the noise has the covariance~$\Chat$ at a point, and of the separable ordered chaos of~\cite{AZ4} with covariance~$\Chat$ and a kernel in~\textup{(K1)} equal to one at the origin, at observation points~$x_i$ and cutoffs~$u_i$ with~$\cgamma u_i\to\lambda_i$ and~$\cgamma\log_+\bigl(1/\max\{|x_i-x_j|,e^{-u_i},e^{-u_j}\}\bigr)\to\lambda_{ij}$~\cite[Theorems~3.6 and~4.7]{AZ4}. At matching heights, the three fields are therefore not distinguished by this limit. By Theorem~\ref{t.F}(c), for a fixed law of~$\mathbf j_0$, $\nu>0$ such that~$\varrho_m$ has a finite limit as~$\cgamma\to0$, and suitable neighbouring indices~$k_0$ and~$k_1=k_0+1$, the limits of the expectations divided by~$\cgamma$, tested against~$\varphi$ and weighted by the two marks~$L_0L_1$, of the mixed second variation~$\delta B$ and of the mixed signed derivative~$(D\,\delta U)^t$ of a composition of independent single-shell maps of~$D$ as in~\eqref{e.F.maps} are different; by~\cite[Proposition~3.7]{AZq}, the normalized gradient of the inviscid field at~$\nu=0$ vanishes on divergence-free test functions and differs in law at fixed~$\cgamma$ from the separable ordered chaos with a kernel which satisfies~\textup{(K2)} of~\cite[Definition~4.1]{AZ4} and equals one at the origin, in the ranges of intensity stated there. The composition chaos of~\cite{AZ4} is the transposed derivative of the inverse of a stochastic flow of the whole space, driven by a Gaussian noise which is smooth in space and white in the scale variable, and is not of the form~\eqref{e.F.maps}; its signed derivative also vanishes on divergence-free test functions~\cite[Proposition~3.4]{AZ4}.
+\end{remark}
+
+\section{The renormalization step}\label{s.step}
+
+This section states the estimates on which the proofs of Section~\ref{s.results} rest, all at fixed intensity except Theorem~\ref{t.oneblock}\textup{(2)}; they are also used in~\cite{AZ2,AZq}, and they are proved in Sections~\ref{s.block}--\ref{s.dissipation}. In this section~$\nu>0$.
+
+Proposition~\ref{p.cross} extends the bounds of~\cite[Theorem~1.3]{AZ} from the molecular condition to~$\varrho_{n+2}\leq R$, with the height in place of~$\cgamma(m-n)\log3$, and gives the bounds on moments which the other statements assume. Theorem~\ref{t.block} writes the cell matrices of a cube of scale~$m$ in terms of those of its subcubes of scale~$m-h$, with estimates for the terms, for several cells at once. Theorem~\ref{t.oneblock} deduces that one block acts on the joint law of the normalized cell matrices as the generator~$\mathcal L$ of the right multiplication by~$F_t$, for the time~$\log(S_m/S_L)$, and carries the law through any number of blocks at bounded height. Lemma~\ref{l.chain} bounds the oscillation of the solution in a cell by the cell matrices of the larger cells which contain it and a term from the outer scale, and Proposition~\ref{p.dissipation} bounds the moments of the oscillation and of the dissipation.
+
+\subsection{The crossover}\label{ss.step.cross}
+
+\begin{proposition}[Moments through the crossover]\label{p.cross}
+There exist~$c\in(0,1]$, $\hat\cgamma\in(0,\nf1{256}]$ and~$C,H_*\geq1$, depending only on the data, such that the following holds for every~$R\geq0$, every law as in Definition~\ref{d.model} with~$\cgamma\leq\hat\cgamma$ and~$h\geq H_*(1+R)$, every~$n\in\Z$ and~$\nu>0$ with~$\varrho_{n+2}\leq R$, and every real~$p$ with~$2\leq p\leq c(\cgamma h)^{-1/2}$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $0<\cS_p(s;n)<\infty$ for every~$s\geq n+2$, and~$\cS_p(s';n)\leq e^{Cp\sqrt\cgamma}\,\cS_p(s;n)$ whenever~$s\geq s'\geq n+2$ and either~$s-s'\in h\Z$ or~$s'=n+2$; moreover~$e^{Cp\sqrt\cgamma}<2$.
+
+\item For every integer~$m\geq n+2$, with~$\Lambda\coloneqq H_m(n)$,
+\begin{equation}\label{e.cross.law}
+\Bigl|\log\frac{\cS_p(m;n)}{\cS_p(n+2;n)}-A_d(p)\Lambda\Bigr|\leq Cp\sqrt\cgamma+\frac{CA_d(p)}h\min\Bigl\{(1+R)\Lambda\,,\ \Lambda+\frac12\log(1+R)\Bigr\}\,,
+\end{equation}
+and~$\cS_p(m;n)\leq\exp\bigl(Cp\sqrt\cgamma+\frac32A_d(p)\Lambda\bigr)$.
+
+\item For every unit vector~$\xi$ and every integer~$m\geq n+2$, with a constant~$C_R$ depending only on the data and~$R$,
+\begin{equation}\label{e.cross.columns}
+\Bigl|\log\E\Bigl[\avsum_{Q\in\mathcal C_n(\cu_{m-2})}\bigl|\bB_Q\xi\bigr|^p\Bigr]-A_d(p)\Lambda\Bigr|\leq Cp+\frac{C_R\,p^2\Lambda}h\,.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\subsection{The block}\label{ss.step.block}
+
+\begin{definition}[Designs and blocks]\label{d.blocks}
+Let~$j_0\coloneqq j$ and~$j_1\coloneqq J_0\geq j_0+2$ be the integers~$j$ and~$J_0$ of~\cite[Definition~3.1]{AZ}, which depend only on the data.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item For integers~$s\geq n+2$, let~$M_s(n)\coloneqq\cS_2(s;n)$, and let~$b_s$ be the number with~$\E[\bB_{\cu_s,\cu_{s-2}}]=b_s\Id$ \cite[Proposition~3.8]{AZ}. For tuples~$\mathbf U=(U_1,\dots,U_r)\in(\R^{d\times d})^r$ and~$A\in\R^{d\times d}$ we write~$\mathbf U\cdot A\coloneqq(U_1A,\dots,U_rA)$, $|\mathbf U|_{\rm F}^2\coloneqq\sum_j|U_j|_{\rm F}^2$ and~$\mathbf U:\mathbf V\coloneqq\sum_j\tr(U_j^tV_j)$, and for~$f\in C^2((\R^{d\times d})^r)$, with~$G_1$ as in Definition~\ref{d.tree},
+\begin{equation}\label{e.blocks.generator}
+\mathcal Lf(\mathbf U)\coloneqq\frac12\,\E\bigl[D^2f(\mathbf U)[\mathbf U\cdot G_1,\mathbf U\cdot G_1]\bigr]\,.
+\end{equation}
+
+\item A \emph{design} with~$r$ slots and marginal constant~$K\geq1$ consists of an ambient scale~$n_*$, slot scales~$n_j\leq n_*$, $1\leq j\leq r$, and a probability measure~$\pi$ on the tuples~$\vec Q=(Q_1,\dots,Q_r)$ with~$Q_j\in\mathcal C_{n_j}(\cu_{n_*})$, such that
+\begin{equation}\label{e.blocks.marginal}
+\pi\bigl\{\vec Q:Q_j=Q\bigr\}\leq K\,3^{-d(n_*-n_j)}\qquad\bigl(1\leq j\leq r,\ Q\in\mathcal C_{n_j}(\cu_{n_*})\bigr)\,.
+\end{equation}
+For a cell~$I$ of scale at least~$n_*$, a tuple is \emph{chosen by the design in}~$I$ if it is~$x+\vec Q$, where~$x+\cu_{n_*}$ is uniform in~$\mathcal C_{n_*}(I)$ and~$\vec Q$ has the law~$\pi$ and is independent of~$x$; the tuple is independent of the shells, and~$\pi_I$ denotes its law. The design is \emph{uniform} if~$\pi$ is the uniform measure on a set~$\mathfrak D$ of tuples; then~$\pi_I$ is the uniform measure on~$\mathfrak D(I)\coloneqq\{x+\vec Q:\vec Q\in\mathfrak D,\ x+\cu_{n_*}\in\mathcal C_{n_*}(I)\}$. For~$s\geq n_*+2$ and~$f:(\R^{d\times d})^r\to\R$,
+\begin{equation}\label{e.blocks.average}
+\langle f\rangle_s\coloneqq\E\Bigl[\int f\bigl(b_s^{-1}\bB_{\cu_s,Q_1},\dots,b_s^{-1}\bB_{\cu_s,Q_r}\bigr)\,d\pi_{\cu_{s-2}}(\vec Q)\Bigr]\,.
+\end{equation}
+
+\item For an integer~$m$ put~$L\coloneqq m-h$ and~$L'\coloneqq L-j_0h$. The \emph{children} of~$m$ are the cubes~$V_z\coloneqq z+\cu_L$ with~$I_z\coloneqq z+\cu_{L-2}\in\mathcal C_{L-2}(\cu_{m-2})$. The \emph{pairs} of~$m$ are the~$i=(z,z')$ such that~$V_z$ is a child and~$I'_i\coloneqq z'+\cu_{L'-2}\in\mathcal C_{L'-2}(I_z)$; the cube of the pair~$i$ is~$V'_i\coloneqq z'+\cu_{L'}$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Block decomposition]\label{t.block}
+Let~$H_*$ be as in Proposition~\ref{p.cross}. There exist~$C<\infty$ and~$\cgamma_0>0$, depending only on the data, such that the following holds for every~$R\geq0$, every law as in Definition~\ref{d.model} with~$\cgamma\leq\cgamma_0$ and~$h\geq H_*(1+R)$, every~$\nu>0$, every integer~$n_\flat$ with~$\varrho_{n_\flat+2}\leq R$ and every integer~$m\geq n_\flat+2+j_1h$. There exist random matrices~$\mathbf T_z$, one for each child, and~$P_i$, $\Sigma_i$, one for each pair, which do not depend on any cell, such that the following hold with
+\begin{equation}\label{e.block.remainders}
+R^v_{i,Q}\coloneqq\bB_{V_z,Q}(\Id+\mathbf T_z)-\bB_{V'_i,Q}P_i\,,\qquad R^d_{i,Q}\coloneqq\bB_{\cu_m,Q}-\bB_{V_z,Q}(\Id+\mathbf T_z)-\bB_{V'_i,Q}\Sigma_i
+\end{equation}
+for every pair~$i=(z,z')$ and every~$Q\in\mathcal C_n(I'_i)$, $n_\flat\leq n\leq m-2-j_1h$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Independence.} $\mathbf T_z$ is independent of the family~$(\bB_{V_z,Q})_Q$, and~$P_i$ of the family~$(\bB_{V'_i,Q})_Q$, where~$Q$ ranges over the cells of all scales~$n\geq n_\flat$ in~$I_z$ and in~$I'_i$, respectively.
+
+\item \emph{Fresh factor.} $-\mathbf T_z$ has the law of~$\mathbf T_z$, $\E[|\mathbf T_z|^4]\leq C(\cgamma h)^2$, and~$\bigl|\E[\mathbf T_z\otimes\mathbf T_z]-\log(S_m/S_L)\,\Chat\bigr|\leq C\cgamma$.
+
+\item \emph{Lagged factor.} $\E[P_i]=\Id$ and~$\E[|P_i-\Id|^2]\leq C\cgamma h$.
+
+\item \emph{Remainders.} For each such~$n$,
+\begin{gather}
+\E\Bigl[\avsum_i\avsum_{Q\in\mathcal C_n(I'_i)}\bigl(|R^v_{i,Q}|_{\rm F}^2+|\bB_{V'_i,Q}\Sigma_i|_{\rm F}^2\bigr)\Bigr]\leq C\cgamma M_{L'}(n)\,,\label{e.block.first}\\
+\E\Bigl[\avsum_i\avsum_{Q\in\mathcal C_n(I'_i)}|R^d_{i,Q}|_{\rm F}^2\Bigr]\leq C\cgamma^2M_{L'}(n)\,.\label{e.block.second}
+\end{gather}
+
+\item \emph{Mean of the correction.} $\avsum_i\E[\Sigma_i]=\mu\Id$ for a number~$\mu$ with~$|b_{L'}\mu-(b_m-b_L)|\leq C\cgamma$, and~$\sup_i|\E[\Sigma_i]|\leq C\cgamma h^4$.
+
+\item \emph{Decoupling.} For every uniform design with~$n_\flat\leq n_j$, $n_*\leq m-2-j_1h$ and marginal constant~$K$, and every Borel map~$\Theta:(\R^{d\times d})^r\times\R^{d\times d}\to(\R^{d\times d})^r$ with~$A_\Theta\coloneqq\sup|\Theta|_{\rm F}<\infty$ and~$|\Theta(\mathbf U,A)-\Theta(\mathbf U,A')|_{\rm F}\leq L_\Theta|\mathbf U|_{\rm F}|A-A'|$,
+\begin{equation}\label{e.block.decoupling}
+\Bigl|\E\Bigl[\avsum_i\avsum_{\vec Q\in\mathfrak D(I'_i)}\Theta(\mathbf U_{i,\vec Q},P_i):\bigl(\mathbf U_{i,\vec Q}\cdot(\Sigma_i-\E[\Sigma_i])\bigr)\Bigr]\Bigr|\leq CK\cgamma(A_\Theta+L_\Theta)\sum_{j=1}^rM_{L'}(n_j)\,,
+\end{equation}
+where~$\mathbf U_{i,\vec Q}\coloneqq b_L^{-1}(\bB_{V'_i,Q_1},\dots,\bB_{V'_i,Q_r})$.
+
+\item \emph{Mean and start-up.} For every cube~$V=z+\cu_s$ with~$z\in3^{s-2}\Z^d$ and every~$n\leq s-2$, $\E[\avsum_{Q\in\mathcal C_n(z+\cu_{s-2})}\bB_{V,Q}]=b_s\Id$ and~$|b_s-1|\leq C\sqrt\cgamma\leq\nf14$; if moreover~$s-n-2\leq j_1h$, then
+\begin{equation}\label{e.block.start}
+\E\Bigl[\avsum_{Q\in\mathcal C_n(z+\cu_{s-2})}\bigl|\bB_{V,Q}-\Id\bigr|_{\rm F}^2\Bigr]\leq C\cgamma h\,.
+\end{equation}
+\end{enumerate}
+The constant~$C$ does not depend on~$\P$, $\nu$, $m$, $n_\flat$, $R$, the design or~$\Theta$.
+\end{theorem}
+
+\needspace{5\baselineskip}
+\begin{theorem}[One block and propagation]\label{t.oneblock}
+\leavevmode
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item There exists~$C<\infty$, depending only on the data, such that under the hypotheses of Theorem~\ref{t.block}, for every uniform design with~$n_\flat\leq n_j$, $n_*\leq m-2-j_1h$ and marginal constant~$K$, and every~$f\in C^4_c((\R^{d\times d})^r)$ which vanishes outside~$\{|\mathbf U|_{\rm F}\leq M_0\}$, $M_0\geq1$,
+\begin{equation}\label{e.oneblock}
+\Bigl|\langle f\rangle_m-\langle f\rangle_L-\log\frac{S_m}{S_L}\,\langle\mathcal Lf\rangle_L\Bigr|\leq CKM_0^4\max_{0\leq l\leq4}\sup|D^lf|\;\cgamma\sum_{j=1}^r\bigl(M_L(n_j)+M_{L'}(n_j)\bigr)\,.
+\end{equation}
+
+\item Consider a sequence of models with~$\varrho_{n_\flat+2}\leq R<\infty$, and for each term a design, uniform or not, with~$r$ slots, slot scales~$n_j\geq n_\flat$ and marginal constant~$K$, and an integer~$m\geq n_*+2$. Let~$m_0$ be the smallest integer with~$m_0\geq n_*+2+(j_1-1)h$ and~$m-m_0\in h\Z$ if this integer is at most~$m$, and~$m_0\coloneqq m$ otherwise. Assume that~$H_m(n_j)$ is bounded along the sequence for every~$j$, that~$\log(S_m/S_{m_0})\to t\in[0,\infty)$, and that the law of~$(b_{m_0}^{-1}\bB_{\cu_{m_0},Q_j})_{j\leq r}$, with~$\vec Q$ chosen by the design in~$\cu_{m_0-2}$, converges weakly to a probability measure~$\pi_0$. Then the law of~$(b_m^{-1}\bB_{\cu_m,Q_j})_{j\leq r}$, with~$\vec Q$ chosen by the design in~$\cu_{m-2}$, converges weakly to the law of~$\mathbf A\cdot F_t$, where~$\mathbf A$ has the law~$\pi_0$ and is independent of~$(F_s)_{s\geq0}$, and the expectations of continuous functions of polynomial growth converge. The same holds for the pair of tuples computed at the same~$\vec Q$ from two independent copies of the shells, if its law at~$m_0$ converges weakly, with limit~$(\mathbf A^1\cdot F_t,\mathbf A^2\cdot F'_t)$, where~$(\mathbf A^1,\mathbf A^2)$ has the limiting law at~$m_0$ and~$F'$ is a copy of~$F$, with~$(\mathbf A^1,\mathbf A^2)$, $F$ and~$F'$ independent.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Oscillation and dissipation}\label{ss.step.dissipation}
+
+\begin{lemma}[Backward chain]\label{l.chain}
+There exist an integer~$k_{\rm b}\geq4$ and numbers~$K_{\rm b}\geq1$ and~$\epsilon\in(0,1]$, depending only on~$d$, and~$\cgamma_\sigma>0$, depending only on the data, such that the following holds for every law as in Definition~\ref{d.model} with~$\cgamma\leq\cgamma_\sigma$, every~$\nu>0$, every unit vector~$e$, all integers~$m\geq n+k_{\rm b}+6$ and every cell~$Q=y+\cu_n\subseteq\cu_{m-2}$. Put~$u\coloneqq u_m[e]$, $P_i\coloneqq y+\cu_i$, $H_{\rm b}\coloneqq k_{\rm b}+2$, $J_{\rm b}\coloneqq m-k_{\rm b}-3$, and
+\begin{equation}\label{e.chain.def}
+M_i\coloneqq3^{-i}\bigl\|u-(u)_{P_i}\bigr\|_{\ULtwo(P_i)}\,,\qquad g_i\coloneqq\bB_{Q^{(i-3)}}e\,,\qquad
+N_i\coloneqq\#\bigl\{l\in[j,i+H_{\rm b}]\cap\Z:\mathcal E_l>\epsilon\bigr\}\,,
+\end{equation}
+where~$Q^{(i-3)}$ is the cell of scale~$i-3$ which contains~$Q$, $\|f\|_{\ULtwo(P)}^2\coloneqq\fint_P|f|^2$, and~$\mathcal E_l$ is the homogenization error of index~$\nf1{32}$ of the cube~$P_l$ for the field~$\mathbf a_m-(\mathbf k_m-\mathbf k_l)_{P_l}$, relative to~$\shom_l$ \cite[Section~5.1]{AZ}. Then, for every integer~$j$ with~$n+3\leq j\leq J_{\rm b}$, and with this~$j$ in the definition of~$N_i$,
+\begin{equation}\label{e.chain}
+M_j\leq\sum_{i=j}^{J_{\rm b}}4^{-(i-j)/H_{\rm b}}(4K_{\rm b})^{4N_i}|g_i|+\sqrt d\,3^{H_{\rm b}}K_{\rm b}\,4^{-(J_{\rm b}+1-j)/H_{\rm b}}(4K_{\rm b})^{4N_{J_{\rm b}}}\,.
+\end{equation}
+\end{lemma}
+
+\begin{proposition}[Dissipation and oscillation at fixed order]\label{p.dissipation}
+Let~$H_*$ be as in Proposition~\ref{p.cross}, and let~$M_{n+3}$ be defined by~\eqref{e.chain.def}, with~$u$ and~$P_i$ as in Lemma~\ref{l.chain}, for all integers~$m\geq n+6$ and every cell~$Q=y+\cu_n\subseteq\cu_{m-2}$. For every~$q\geq1$ and~$T<\infty$ there are~$\cgamma_q>0$, depending only on the data and~$q$, and~$C_{q,T}<\infty$, depending only on these and on~$T$, such that the following holds for every~$R\geq0$, every law as in Definition~\ref{d.model} with~$\cgamma\leq\cgamma_q$ and~$h\geq H_*(1+R)$, every~$\nu>0$, every unit vector~$e$, and all integers~$m\geq n+2$ with~$\varrho_{n+2}\leq R$ and~$H_m(n)\leq T$:
+\begin{equation}\label{e.dissipation.fixed}
+\E\Bigl[\avsum_{Q\in\mathcal C_n(\cu_{m-2})}\bigl(e\cdot\bY_Qe\bigr)^q\Bigr]\leq C_{q,T}\,,\qquad\text{and}\qquad
+\E\Bigl[\avsum_{Q\in\mathcal C_n(\cu_{m-2})}M_{n+3}^q\Bigr]\leq C_{q,T}\quad\text{if }m\geq n+6\,.
+\end{equation}
+\end{proposition}

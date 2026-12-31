@@ -1,0 +1,223 @@
+This section proves Propositions~\ref{p.block} and~\ref{p.start}. The first concerns the fresh matrices alone, which are linear in their shells. For the second, the cell matrices of a cube of scale~$L_0+g$, $1\leq g\leq J_0h$, are compared with those of its children of scale~$L_0$, which contain one cell each. Lemma~\ref{l.blk.defect} bounds the defect of this comparison uniformly in~$g$; Section~\ref{s.p2-second} uses it as well. In this section~$C\geq1$ and~$c_0\in(0,1]$ depend only on the data and may change from line to line.
+
+\subsection{Independence and the lagged factor}\label{ss.blk.block}
+
+This subsection proves Proposition~\ref{p.block}. Let~$V$ be a cube of scale~$l$, $g\geq1$ an integer and~$D\subseteq V$ a measurable set with~$|D|>0$. Since~$\ell_\xi$ is harmonic, $F(V,\xi,\mathbf G;\sigma I)-\ell_\xi=\sigma^{-1}F(V,0,\mathbf G;I)$ for~$\sigma>0$, and~$\mathbf k_l-\mathbf k_{l-g}$ is almost surely the sum of the shells~$\mathbf j_k$, $l-g<k\leq l$. By linearity, Definition~\ref{d.fresh} gives, almost surely,
+\begin{equation}\label{e.blk.linear}
+\mathbf T_{V,g}(D)\xi=\shom_{l-g}^{-1}\sum_{l-g<k\leq l}\bigl(\nabla F(V,0,\mathbf j_k\xi;I)\bigr)_D\,,\qquad\xi\in\R^d.
+\end{equation}
+We also use two facts on a random variable~$X\geq0$ with~$\|X\|_{\psi_2}\leq s$, that is, with~$\E e^{X^2/s^2}\leq2$. Since~$e^t\geq\nf{t^2}2$ for~$t\geq0$, and~$\theta_1X\leq\nf{\theta_1^2s^2}2+\nf{X^2}{(2s^2)}$,
+\begin{equation}\label{e.blk.psi}
+\E[X^4]\leq4s^4\,,\qquad\E\bigl[e^{\theta_1X+\theta_2X^2}\bigr]\leq2e^{\theta_1^2s^2/2}\quad\text{for }\theta_1\geq0\text{ and }0\leq\theta_2\leq\tfrac1{2s^2}\,.
+\end{equation}
+
+\begin{proof}[Proof of Proposition~\ref{p.block}]
+Write~$\mathbf T'\coloneqq\mathbf T_{W_z,jh}(I'_i)$, so that~$\mathbf P_i=(I+\mathbf T')(I+\mathbf T_z)$; here~$m-h=L$ and~$L-jh=L'$.
+
+(a) The map~$\mathbf G\mapsto F(V,0,\mathbf G;I)$ is continuous from~$L^2(V;\R^d)$ to~$H^1_0(V)$. Hence, by~\eqref{e.blk.linear} with~$g=h$, off a null event~$\mathbf T_z$ is a continuous function of the restrictions to~$\overline{\cu}_m$ of the shells of scales in~$(L,m]$. As~$\mathcal F_{(L,m]}$ is complete, $\mathbf T_z$ is $\mathcal F_{(L,m]}$-measurable.
+
+In the same way~$\mathbf T'$ is $\mathcal F_{(L',L]}$-measurable, so~$\mathbf P_i$ is $\mathcal F_{(L',m]}$-measurable. By Lemma~\ref{l.pre.pullback}(c), the cell matrices of~$W_z$ are $\mathcal F_{\leq L}(\overline W_z)$-measurable, and~$\mathcal F_{\leq L}(\overline W_z)=\mathcal F_{\leq L}(W_z)$ because the shells are continuous; the same holds for the grandchild~$W'_i$. Finally, $\mathcal F_{(L,m]}$ is independent of~$\mathcal F_{\leq L}$, and~$\mathcal F_{(L',m]}$ of~$\mathcal F_{\leq L'}$, by Assumption~\ref{a.shells}(i).
+
+(b) Theorem~\ref{t.fresh}(a) does not involve~$p$, and it holds for~$\cgamma\leq\cgamma_0$: with~$c$ the constant~$c_0$ of that theorem, $(\cgamma,2)\in\mathcal R(c,\cgamma_0(c))$ as soon as~$\cgamma\leq\cgamma_0(c)$ and~$4\cgamma h\leq c^2$, and~$\cgamma h$ tends to zero with~$\cgamma$. We also take~$\cgamma_0$ at most the threshold of Lemma~\ref{l.pre.homog}, so that~\eqref{e.pre.ratio} holds, and so small that~$3^{\cgamma J_0h}\leq2$ for~$\cgamma\leq\cgamma_0$.
+
+With~$g=h$ and~$g=jh$, both at most~$J_0h$, Theorem~\ref{t.fresh}(a) shows that~$\mathbf T_z$ and~$\mathbf T'$ are centred and that~$X_1=|\mathbf T'|$ and~$X_2=|\mathbf T_z|$ satisfy~$\|X_1\|_{\psi_2}^2+\|X_2\|_{\psi_2}^2\leq C\cgamma(j+1)h$. The two factors of~$\mathbf P_i$ are independent by~(a), so~$\E\mathbf P_i=(I+\E\mathbf T')(I+\E\mathbf T_z)=I$.
+
+Let~$L'<k\leq m$. By~\eqref{e.blk.linear}, replacing~$\mathbf j_k$ by~$0$ removes from one factor of~$\mathbf P_i$ its term~$\Gamma_k$ with the shell~$k$:
+\[
+\Gamma_k\xi=\shom_L^{-1}\bigl(\nabla F(\cu_m,0,\mathbf j_k\xi;I)\bigr)_{I_z}\ \text{ if }k>L\,,\qquad\Gamma_k\xi=\shom_{L'}^{-1}\bigl(\nabla F(W_z,0,\mathbf j_k\xi;I)\bigr)_{I'_i}\ \text{ if }k\leq L\,.
+\]
+Thus~$\Delta_k\mathbf P_i=(I+\mathbf T')\Gamma_k$ if~$k>L$ and~$\Delta_k\mathbf P_i=\Gamma_k(I+\mathbf T_z)$ if~$k\leq L$, and in both cases~$\Gamma_k$ is a function of~$\mathbf j_k$, independent of the other factor.
+
+Lemma~\ref{l.pre.shell}(a) gives~$\|\nabla F(W,0,\mathbf j_k\xi;I)(x)\|_{\psi_2}\leq C3^{\cgamma k}$ for every cube~$W$, unit vector~$\xi$ and~$x\in W$. The~$\psi_2$ norm is a norm, so averaging over~$I_z$ or~$I'_i$ and using~\eqref{e.pre.ratio} and~$3^{\cgamma J_0h}\leq2$ give~$\|Y\|_{\psi_2}\leq C\sqrt\cgamma$ for~$Y=|\Gamma_k|$.
+
+Let~$s^2=C\cgamma(j+1)h$ be a common bound for the squared~$\psi_2$ norms of~$X_1$, $X_2$ and~$Y$; as~$p'\geq1$, we have~$s\leq1$ if~$c_0\leq C^{-1}$. Since~$|\mathbf P_i-I|\leq X_1+X_2+X_1X_2$, and~$|\Delta_k\mathbf P_i|\leq(1+X_a)Y$ with~$a=1$ if~$k>L$ and~$a=2$ otherwise, \eqref{e.blk.psi} and independence give
+\[
+\|\,|\mathbf P_i-I|\,\|_{L^4}\leq2\sqrt2\,s+2s^2\leq5s\,,\qquad\|\,|\Delta_k\mathbf P_i|\,\|_{L^4}\leq\sqrt2\,(1+\sqrt2\,s)\|Y\|_{\psi_2}\leq C\sqrt\cgamma\,.
+\]
+In particular~$\|\,|\mathbf P_i-I|\,\|_{L^4}^2\leq25s^2=C\cgamma(j+1)h$. Moreover~$2ab\leq a^2+b^2$ gives~$|\mathbf P_i-I|+|\mathbf T_z|+|\Delta_k\mathbf P_i|\leq\sum_{X\in\{X_1,X_2,Y\}}(2X+X^2)$. By H\"older's inequality with three equal exponents and~\eqref{e.blk.psi} with~$\theta_1=96p'$ and~$\theta_2=48p'$,
+\[
+\E\exp\bigl(16p'(|\mathbf P_i-I|+|\mathbf T_z|+|\Delta_k\mathbf P_i|)\bigr)\leq\prod_{X\in\{X_1,X_2,Y\}}\bigl(\E e^{96p'X+48p'X^2}\bigr)^{1/3}\leq2e^{(96p's)^2/2}\,,
+\]
+provided~$96p's^2\leq1$. Both this condition and~$(96p's)^2\leq1$ hold if~$(p')^2\cgamma(j+1)h\leq c_0$ with~$c_0$ small, as~$p'\geq1$; then the exponential moment is at most~$A_1=4$.
+\end{proof}
+
+\subsection{The cell defect}\label{ss.blk.defect}
+
+This subsection proves the following lemma. It compares the cell matrices of a cube of scale~$L_0+g$ with those of its children of scale~$L_0$.
+
+\begin{lemma}[Cell defect]\label{l.blk.defect}
+In the range, the following holds for every integer~$1\leq g\leq J_0h$, every cube~$V=x+\cu_m$ of scale~$m=L_0+g$ with~$x\in3^n\Z^d$, and every~$y\in3^n\Z^d\cap I_V$. Let~$\mathbf T_y\coloneqq\mathbf T_{V,g}(y+\cu_n)$ and~$\mathbf D_y\coloneqq\mathbf Q_{V,y}-\mathbf Q_{y+\cu_{L_0}}(I+\mathbf T_y)$. Then~$\|\,|\mathbf D_y|\,\|_{L^q}\leq C\sqrt{q\cgamma}$ for every real~$q\in[1,16p]$.
+\end{lemma}
+
+Since~$L_0=n+2$, the inner cube of the child~$y+\cu_{L_0}$ is the cell~$y+\cu_n$, so~$\mathbf Q_{y+\cu_{L_0}}$ is its only cell matrix. The fresh matrix~$\mathbf T_y$ has size~$\sqrt{\cgamma g}$; the point of the lemma is that the defect has the size~$\sqrt\cgamma$ of a single shell, for every~$g\leq J_0h$. The lemma is stated for every cube~$V$ of scale~$m$ centred in~$3^n\Z^d$, so that it applies directly to the windows of Section~\ref{s.p2-second}.
+
+\begin{proof}
+The crux is Step~2. On each cube~$y+\cu_i$, $L_0\leq i<m$, Lemma~\ref{l.two.chain}(c) compares the solution with an affine function plus the potential which defines~$\mathbf T_y$, and the excess decay of Lemma~\ref{l.two.chain}(a) carries this comparison from scale~$m$ down to the cell; Steps~3 and~4 bound the moments of the errors which arise.
+
+Throughout, $\xi$ is a unit vector, and we exclude the null event on which the series defining~$\mathbf k_m$ does not converge locally uniformly; thus~$\mathbf k_m-\mathbf k_t=\sum_{t<k\leq m}\mathbf j_k$ for every integer~$t\leq m$. In the range, $p\cgamma(2+g)^2\leq c(\cgamma/h)^{1/2}(2+J_0h)^2$; so after decreasing~$\cgamma_0$ we may assume that~$p\cgamma(2+g)^2$ is smaller than any given constant depending only on the data, and that~$3^{\cgamma(g+2)}\leq2$. The moments below have orders at most~$2^{10}(p+dJ_0h)$, which is at most~$(C\cgamma)^{-1}$ for~$\cgamma\leq\cgamma_0$ (Appendix~\ref{s.a-constants}); so Lemma~\ref{l.pre.homog}(b) applies at these orders. We use H\"older's inequality without further mention.
+
+\emph{Step 1.} Let
+\[
+u\coloneqq F(V,\xi,0;\mathbf a_m)\,,\qquad f\coloneqq u-\ell_\xi\,,\qquad\psi\coloneqq\shom_{L_0}^{-1}F\bigl(V,0,(\mathbf k_m-\mathbf k_{L_0})\xi;I\bigr)\,,\qquad w\coloneqq f-\psi\,.
+\]
+Then~$f,\psi,w\in H^1_0(V)$ and~$(\nabla u)_{y+\cu_n}=\mathbf Q_{V,y}\xi$ (Definition~\ref{d.cells}). As in the derivation of~\eqref{e.blk.linear}, $\ell_\xi+\psi=F(V,\xi,(\mathbf k_m-\mathbf k_{L_0})\xi;\shom_{L_0}I)$, so~$(\nabla\psi)_{y+\cu_n}=\mathbf T_y\xi$ by Definition~\ref{d.fresh}. Hence
+\begin{equation}\label{e.blk.identity}
+\mathbf D_y\xi=(\nabla w)_{y+\cu_n}-(\mathbf Q_{y+\cu_{L_0}}-I)(I+\mathbf T_y)\xi\,.
+\end{equation}
+By Lemma~\ref{l.haar}, $\mathbf Q_{y+\cu_{L_0}}$ has the law of~$\mathbf Q_{\cu_{L_0}}$, so~$\|\,|\mathbf Q_{y+\cu_{L_0}}-I|\,\|_{L^{2q}}\leq C\sqrt{q\cgamma}$ by Proposition~\ref{p.inner}(a). By Theorem~\ref{t.fresh}(a) and Lemma~\ref{l.pre.subgauss}(a), $\|\,|\mathbf T_y|\,\|_{L^{2q}}\leq C\sqrt{q\cgamma g}\leq C$ for~$q\leq16p$, as~$p\cgamma h\leq c^2$. So the last term of~\eqref{e.blk.identity} has $L^q$ norm at most~$C\sqrt{q\cgamma}$. Since~$|\mathbf D_y|\leq\sum_j|\mathbf D_ye_j|$ for the coordinate vectors~$e_j$, it suffices to find, for each unit vector~$\xi$, a random variable~$\mathcal S\geq0$ with
+\begin{equation}\label{e.blk.goal}
+\bigl|(\nabla w)_{y+\cu_n}\bigr|\leq C\mathcal S\qquad\text{and}\qquad\|\mathcal S\|_{L^q}\leq C\sqrt{q\cgamma}\quad\text{for }2\leq q\leq16p\,,
+\end{equation}
+since for~$1\leq q<2$ the~$L^q$ norm is at most the~$L^2$ norm.
+
+\emph{Step 2.} For~$L_0-2\leq i\leq m-1$ let~$V_i=y+\cu_i$; thus~$V_{L_0-2}$ is the cell. As~$|y-x|_\infty<\nf12 3^{m-2}$, every cube~$x'+\cu_{m-1}$ with~$x'\in V_{m-1}$ lies in~$V$.
+
+We use the excess~$E$, the oscillation~$M$ and the affine fit~$\ell$ of Section~\ref{s.p2-two}. By orthogonality, $M(U;F)\leq E(F,U)+|\nabla\ell(F,U)|\leq15M(U;F)$ for a box~$U$. If~$U'\subseteq U$ are boxes of scales~$i'\leq i$, then~$M(U';F)\leq3^{i-i'}(|U|/|U'|)^{1/2}M(U;F)$, since the mean on~$U$ is admissible on~$U'$; we call this volume comparison.
+
+Let~$\mathfrak G=\mathfrak G_{(L_0,m]}$ be the partition forcing of Lemma~\ref{l.two.chain}(b) with~$\Xi=V$; it is linear, and~$\nabla\cdot((\mathbf k_m-\mathbf k_{L_0})\nabla\varphi)=\nabla\cdot\mathfrak G(\varphi)$ in~$V$ for~$\varphi\in H^1(V)$. As~$\mathbf a_m=\mathbf a_{L_0}+\mathbf k_m-\mathbf k_{L_0}$,
+\[
+-\nabla\cdot\mathbf a_{L_0}\nabla u=\nabla\cdot\mathfrak G(u)\,,\qquad-\shom_{L_0}\Delta\psi=\nabla\cdot\mathfrak G(\ell_\xi)=\nabla\cdot\bigl(\mathfrak G(u)-\mathfrak G(f)\bigr)\qquad\text{in }V.
+\]
+So Lemma~\ref{l.two.chain}(c) applies on each~$V_i$ with~$\mathbf a=\mathbf a_{L_0}$, $\sigma_0=\shom_{L_0}$, $\ell_0=\ell_\xi$, $u_0=u$, $\psi_0=\psi$, $\mathbf G_1=\mathfrak G(u)$, which lies in~$H^1(V)$, and~$\mathbf G_2=\mathfrak G(f)$. Its bound is~$Cr_i$, where, with~$\mathcal E_{s,i}=\mathcal E_s(V_i;\mathbf a_{L_0},\shom_{L_0})$,
+\begin{equation}\label{e.blk.r}
+\begin{gathered}
+r_i\coloneqq\mathcal E_{\nf1{16},i}\,\mathfrak e_i+\mathcal E_{\nf{s_{\rm f}}8,i}\bigl(1+\mathcal E_{\nf{s_{\rm f}}8,i}\bigr)\mathfrak f_i+\mathfrak q_i\,,\\
+\mathfrak e_i=\frac{\sqrt\nu\,\|\nabla u\|_{\underline L^2(V_i)}}{\shom_{L_0}^{1/2}}\,,\qquad\mathfrak f_i=\frac{3^{s_{\rm f}i}\,\mathfrak h_{s_{\rm f}}(\mathfrak G(u);V_i)}{\shom_{L_0}}\,,\qquad\mathfrak q_i=\frac{\|\mathfrak G(f)\|_{\underline L^2(V_i)}}{\shom_{L_0}}\,.
+\end{gathered}
+\end{equation}
+For~$L_0\leq i\leq m-1$, Lemma~\ref{l.two.chain}(c) gives harmonic functions~$H_i$ in~$V_i$ with~$3^{-i}\|w-H_i\|_{\underline L^2(V_i)}\leq Cr_i$, and Lemma~\ref{l.two.chain}(a) with~$F=w$, $l_0=L_0-1$, $l_1=m-1$ and~$v_i=H_i$ gives
+\begin{equation}\label{e.blk.chain}
+\sum_{i=L_0-1}^{m-1}E(w,V_i)+\bigl|\nabla\ell(w,V_{L_0-1})-\nabla\ell(w,V_{m-1})\bigr|\leq C\Bigl(E(w,V_{m-1})+\sum_{i=L_0}^{m-1}r_i\Bigr)\,.
+\end{equation}
+
+An oscillation does not control the average of a gradient over a subcube, so the bottom cube needs a finer comparison. Let~$i=L_0-1$, and let~$u^\flat\in u+H^1_0(V_i)$ and~$Z\in H^1_0(V_i)$ solve~$-\shom_{L_0}\Delta u^\flat=\nabla\cdot\mathfrak G(u)$ and~$-\shom_{L_0}\Delta Z=\nabla\cdot\mathfrak G(f)$. By the equation of~$\psi$, the function~$H=u^\flat-\ell_\xi-\psi-Z$ is harmonic in~$V_i$, and~$w=(u-u^\flat)+Z+H$ there. Lemma~\ref{l.pre.compare}(a), the comparison of~$u$ with~$u^\flat$, gives
+\[
+3^{-i}\|u-u^\flat\|_{\underline L^2(V_i)}+3^{-i/4}\bigl\|\nabla(u-u^\flat)\bigr\|_{\Hminusuls{-1/4}(V_i)}\leq Cr_i\,,
+\]
+with the negative norm of that lemma.
+
+Testing the equation of~$Z$ with~$Z$ gives~$\|\nabla Z\|_{\underline L^2(V_i)}\leq\mathfrak q_i$; with the Poincar\'e inequality for~$Z$, we get~$3^{-i}\|w-H\|_{\underline L^2(V_i)}\leq Cr_i$. Let~$e$ be a unit vector and~$\eta=3^d\indc_{V_{L_0-2}}-1$, which has mean zero on~$V_i$. As~$(\nabla(u-u^\flat))_{V_i}=0$,
+\[
+e\cdot\bigl(\nabla(u-u^\flat)\bigr)_{V_{L_0-2}}=\fint_{V_i}\nabla(u-u^\flat)\cdot\eta e\,.
+\]
+Here~$\|\eta e\|_{\underline W^{1/4,2}(V_i)}\leq C3^{-i/4}$ by scaling, as indicators of cubes lie in~$W^{1/4,2}$; so the right side is at most~$Cr_i$, by duality and density. With the bound on~$\nabla Z$, this gives~$|(\nabla(w-H))_{V_{L_0-2}}|\leq Cr_i$.
+
+The ball of radius~$3^{L_0-2}$ about each point of the cell lies in~$V_i$, so interior estimates for the harmonic function~$H-(H)_{V_i}$ give~$|(\nabla H)_{V_{L_0-2}}|\leq CM(V_i;H)\leq C(M(V_i;w)+r_i)$. By~\eqref{e.blk.chain} and the inequalities between~$E$, $M$ and~$\ell$, $M(V_i;w)\leq C(M(V_{m-1};w)+\sum_{i'\geq L_0}r_{i'})$, and by volume comparison~$M(V_{m-1};w)\leq CM(V;w)\leq C3^{-m}\|w\|_{\underline L^2(V)}$. Since~$w=f-\psi$, this proves the first half of~\eqref{e.blk.goal}, with
+\begin{equation}\label{e.blk.S}
+\mathcal S\coloneqq\chi_V+\phi_V+\sum_{i=L_0-1}^{m-1}r_i\,,\qquad\chi_V=3^{-m}\|f\|_{\underline L^2(V)}\,,\qquad\phi_V=3^{-m}\|\psi\|_{\underline L^2(V)}\,.
+\end{equation}
+
+\emph{Step 3.} We show that, for~$L_0-1\leq i\leq m-1$ and~$2\leq q\leq16p$, the quantities of~\eqref{e.blk.r} and~\eqref{e.blk.S} satisfy
+\begin{equation}\label{e.blk.moments}
+\|r_i\|_{L^q}\leq C\sqrt{q\cgamma}\,\upsilon_{i-L_0}+Cq\cgamma(1+g)^{5/2}3^{s_{\rm f}g}\,,\qquad\|\chi_V\|_{L^q}+\|\phi_V\|_{L^q}\leq C\sqrt{q\cgamma}\,,
+\end{equation}
+where~$\upsilon_{-1}=1$ and~$\upsilon_t=(1+t)e^{-t/C}+\sqrt\cgamma$ for~$t\geq0$. We bound in turn the errors, the energies, the oscillations of~$f$, the forcing terms and the fresh potential. Let~$2\leq r\leq64p$.
+
+\emph{Errors.} Let~$Q$ be a cube of scale~$k$ with~$L_0\leq k\leq m-1$, and~$s\in\{\nf1{16},\nf{s_{\rm f}}8\}$; in this paragraph~$\mathfrak J$ and~$\mathcal E$ are computed with~$(\mathbf a_{L_0},\shom_{L_0})$. Let
+\[
+\mathfrak J_{k'}=\max_{Q''\in\mathcal Q_{k'}(Q)}\mathfrak J(Q'')\quad(k'\leq k)\,,\qquad\mathfrak J_*=\max_{Q'\in\mathcal Q_{L_0}(Q)}\mathcal E_{s/2}(Q')^2\,.
+\]
+For~$k'\leq L_0$, the definition of~$\mathcal E_{s/2}(Q')$ gives~$\mathfrak J_{k'}\leq(1-3^{-s})^{-1}3^{s(L_0-k')}\mathfrak J_*$. For~$k'>L_0$, the subadditivity~\cite[(2.15)]{ABK26} and~\cite[(2.54)]{ABK26} give~$\mathfrak J_{k'}\leq\mathfrak J_*$. Summing with the weights of~$\mathcal E_s(Q)$,
+\[
+\mathcal E_s(Q)^2\leq Cs^{-1}3^{-2s(k-L_0)}\mathfrak J_*+\sum_{L_0<k'\leq k}3^{-2s(k-k')}\min\{\mathfrak J_*,\mathfrak J_{k'}\}\,.
+\]
+The cubes of~$\mathcal Q_{L_0}(Q)$ are~$3^{d(k-L_0)}$ translates of~$\cu_{L_0}$. By Lemma~\ref{l.pre.homog}(b), which holds on translates, at the order~$r'=r+d(k-L_0)$, $\|\mathfrak J_*\|_{L^r}\leq3^{d(k-L_0)/r'}\|\mathcal E_{s/2}(\cu_{L_0})^2\|_{L^{r'}}\leq C(r+k-L_0)\cgamma$. If~$k'-L_0\geq C_{\rm hom}$, Lemma~\ref{l.pre.homog}(c) for the translates of~$\cu_{k'}$ in~$\mathcal Q_{k'}(Q)$, with~$\varepsilon=\max\{e^{-(k'-L_0)/C_{\rm hom}},C\cgamma\}$, and~\cite[Lemma~A.4]{ABK26} give in the same way~$\|\mathfrak J_{k'}\|_{L^r}\leq C(r+k-k')\varepsilon\cgamma$.
+
+Inserting these bounds, we obtain~$\|\mathcal E_s(Q)\|_{L^{2r}}\leq C\sqrt{(r+k-L_0)\cgamma}$, and~$\|\mathcal E_{\nf1{16}}(Q)\|_{L^{2r}}\leq C\sqrt{r\cgamma}\,\upsilon_{k-L_0}$. This applies to~$V_i$ for~$i\geq L_0$. The cube~$V_{L_0-1}$ is the central cube of~$\mathcal Q_{L_0-1}(V_{L_0})$, and~\cite[Lemma~2.5, (2.62)]{ABK26} gives~$\mathcal E_s(V_{L_0-1})\leq C\mathcal E_{s/2}(V_{L_0})$, to which Lemma~\ref{l.pre.homog}(b) applies.
+
+\emph{Energies.} Let~$\mathfrak e_V=\shom_m^{-1/2}\sqrt\nu\|\nabla u\|_{\underline L^2(V)}$. The energy bound of Lemma~\ref{l.pre.compare}(a) gives~$\mathfrak e_V\leq1+2\mathcal E_{\nf1{16}}(V;\mathbf a_m,\shom_m)$, so~$\|\mathfrak e_V\|_{L^{1024p}}\leq C$ by Lemma~\ref{l.pre.homog}(b).
+
+By Lemma~\ref{l.pre.homog}(h) and the pullback of Lemma~\ref{l.pre.pullback}(b), \cite[(1.16)--(1.17)]{ABK26} hold for~$\mathbf a_m$ on~$V$, with the boundary values~$\ell_\xi$, no forcing, and a random scale~$X$ which has the law of~$X_m(\alpha)$. We take~$\alpha=1-(C'p\cgamma)^{1/2}$ with~$C'$ large; then~(1.16) gives~$\|3^{dX/2}\|_{L^{1024p}}\leq C$.
+
+Let~$x'\in V$ and~$l\leq m$. If~$X\leq m-l$, then~(1.17) bounds~$\shom_m^{-1/2}\sqrt\nu\|\nabla u\|_{\underline L^2((x'+\cu_l)\cap V)}$ by~$C3^{(1-\alpha)(m-l)}(\mathfrak e_V+1)$. Otherwise the box~$(x'+\cu_l)\cap V$ has volume at least~$2^{-d}3^{dl}$, and the same quantity is at most~$2^{d/2}3^{dX/2}\mathfrak e_V$. Hence
+\begin{equation}\label{e.blk.energy}
+\shom_m^{-1/2}\sqrt\nu\,\|\nabla u\|_{\underline L^2((x'+\cu_l)\cap V)}\leq3^{(1-\alpha)(m-l)}\,\Theta_V\qquad(x'\in V,\ l\leq m)\,,
+\end{equation}
+where~$\Theta_V=C(1+3^{dX/2})(1+\mathfrak e_V)$ satisfies~$\|\Theta_V\|_{L^{512p}}\leq C$. As~$\shom_m\leq4\shom_{L_0}$ by~\eqref{e.pre.ratio}, and~$(1-\alpha)(g+2)\leq1$, we get~$\|\mathfrak e_i\|_{L^{512p}}\leq C$.
+
+\emph{Oscillations.} The comparison of Lemma~\ref{l.pre.compare}(a) on~$V$, with~$u_0=\ell_\xi$ and~$\mathbf g=0$, gives~$\chi_V\leq C\mathcal E_{\nf1{16}}(V;\mathbf a_m,\shom_m)\,\mathfrak e_V$, so~$\|\chi_V\|_{L^{2r}}\leq C\sqrt{r\cgamma}$. We claim that, for~$x'\in V_{m-1}$ and~$L_0\leq l\leq m+2$,
+\begin{equation}\label{e.blk.osc}
+\bigl\|M\bigl((x'+\cu_l)\cap V;f\bigr)\bigr\|_{L^{2r}}\leq C(1+g)\sqrt{r\cgamma}\,.
+\end{equation}
+For~$l\geq m$ the box~$(x'+\cu_l)\cap V$ has scale~$m$ and volume at least~$(\nf79)^d|V|$, and volume comparison bounds its oscillation by~$C\chi_V$.
+
+Let~$l\leq m-1$, and~$U_t=x'+\cu_t$ for~$l\leq t\leq m-1$; these cubes lie in~$V$. Let~$\mathbf K_t=\mathbf k_m-\mathbf k_t$. In~$U_t$ the function~$u$ solves~$-\nabla\cdot(\mathbf a_m-(\mathbf K_t)_{U_t})\nabla u=0$, since~$(\mathbf K_t)_{U_t}$ is a constant antisymmetric matrix. Let~$\mathcal E'_t=\mathcal E_{\nf1{16}}(U_t;\mathbf a_m-(\mathbf K_t)_{U_t},\shom_t)$.
+
+Lemma~\ref{l.two.chain}(c) on~$U_t$, with~$\mathbf a=\mathbf a_m-(\mathbf K_t)_{U_t}$, $\sigma_0=\shom_t$, $\ell_0=\ell_\xi$ and~$\mathbf G_1=\mathbf G_2=\psi_0=0$, and~\eqref{e.blk.energy} give harmonic functions~$H'_t$ in~$U_t$ with~$3^{-t}\|f-H'_t\|_{\underline L^2(U_t)}\leq C\mathcal E'_t\Theta_V$. Lemma~\ref{l.two.chain}(a) on these cubes, the inequalities between~$E$, $M$ and~$\ell$, and volume comparison of~$U_{m-1}$ with~$V$ give~$M(U_l;f)\leq C(\chi_V+\Theta_V\sum_{l<t<m}\mathcal E'_t)$.
+
+By stationarity, $\mathcal E'_t$ has the law of~$\mathcal E_{\nf1{16}}(\cu_t;\mathbf a_t+\mathbf K_t-(\mathbf K_t)_{\cu_t},\shom_t)$, which is at most the error~$\mathcal E_{\nf1{32}}$ of the same field. Lemma~\ref{l.pre.perturb}(b.1), with~$U=G=\cu_t$ and the triadic subcubes of~$\cu_t$ with the weights of~$\mathcal E_{\nf1{32}}$, bounds the latter by~$C(1+\mathcal E^\circ_t+B_t)^2(\mathcal E^\circ_t+B_t)$, where~$\mathcal E^\circ_t=\mathcal E_{\nf1{32}}(\cu_t;\mathbf a_t,\shom_t)$ and~$B_t=\|\mathbf K_t\|_{(t)}$ on~$\cu_t$.
+
+By~\eqref{e.pre.ratio}, $B_t\leq C\sqrt\cgamma\sum_{k>t}3^{-(1-\cgamma)(k-t)}\zeta_k$, where~$\zeta_k=3^{-\cgamma k}\sup_{\cu_t}(3^k|\nabla\mathbf j_k|+3^{2k}|\nabla^2\mathbf j_k|)$ has Gaussian tails by Assumption~\ref{a.shells}(i)--(iii). With Lemma~\ref{l.pre.homog}(b) we obtain~$\|\mathcal E'_t\|_{L^{4r}}\leq C\sqrt{r\cgamma}$, and~\eqref{e.blk.osc} follows, as~$\|\Theta_V\|_{L^{4r}}\leq C$.
+
+\emph{Forcing.} For~$L_0<k\leq m$ let~$\zeta'_k=3^{-\cgamma k}\mathfrak s_k(V_i+(-3^{k+1},3^{k+1})^d)$, in the notation of Lemma~\ref{l.two.chain}(b). The set~$V_i+(-3^{k+1},3^{k+1})^d$ is covered by~$C3^{d(i-k)_+}$ cubes of scale~$k$, and~$(i-k)_+\leq g$. With~$r'=4r+d(i-k)_+$, Assumption~\ref{a.shells}(i)--(iii) and Lemma~\ref{l.pre.subgauss}(a) give, as for~$\mathfrak J_*$, $\|\zeta'_k\|_{L^{4r}}\leq(C3^{d(i-k)_+})^{1/r'}C\sqrt{r'}\leq C\sqrt{r+g}$. By~\eqref{e.pre.ratio}, $\shom_{L_0}^{-1}3^{\cgamma k}\leq C\sqrt\cgamma$ for~$k\leq m$. So the two bounds of Lemma~\ref{l.two.chain}(b) give
+\begin{align*}
+\mathfrak f_i&\leq C\sqrt\cgamma\sum_{L_0<k\leq m}\zeta'_k\,3^{\min\{s_{\rm f}(i-k),\,i-k\}}\Bigl(\sum_{l\leq k+2}3^{-\frac32(k\wedge i-l)_+}\,\overline M_l(u;V_i)^2\Bigr)^{\nf12},\\
+\mathfrak q_i&\leq C\sqrt\cgamma\sum_{L_0<k\leq m}\zeta'_k\sum_{k\wedge i<l\leq k+2}3^{l-k}\,\overline M_l(f;V_i)\,.
+\end{align*}
+In the second line~$l\geq L_0$, and~$\sum_{k\wedge i<l\leq k+2}3^{l-k}\leq14$. By~\eqref{e.blk.osc} and Minkowski's inequality, $\|\overline M_l(f;V_i)\|_{L^{2r}}\leq C(1+g)\sqrt{r\cgamma}$; hence~$\|\mathfrak q_i\|_{L^r}\leq Cr\cgamma(1+g)^{5/2}$.
+
+In the first line, for~$l\geq m$ the oscillation of~$u$ on a box of scale~$m$ is at most~$C(1+\chi_V)$. Let~$l\leq m-1$ and~$x'\in V_i$. The cube~$Q=x'+\cu_l$ lies in~$V$, where~$u$ is $\mathbf a_m$-harmonic. By Lemma~\ref{l.pre.homog}(e), that is~\cite[Lemma~C.2, (C.17)]{ABK26} with the index~$\nf12$ and~\cite[Lemma~2.11, (2.79)]{ABK26} with~$\mathbf g=0$ and~$s=\nf12$,
+\[
+M(Q;u)\leq C3^{-l/2}\bigl[\nabla u\bigr]_{\Besov{-1/2}{2}{2}(Q)}\leq C\lambda_{\nf14,2}^{-1/2}(Q;\mathbf a_m)\sqrt\nu\,\|\nabla u\|_{\underline L^2(Q)}\,.
+\]
+By Lemma~\ref{l.pre.homog}(b) for the translate~$Q$ of~$\cu_l$, \eqref{e.pre.ratio} and~\eqref{e.blk.energy}, we get~$\|M(Q;u)\|_{L^{4r}}\leq C3^{(\cgamma+1-\alpha)(m-l)}$. As~$2(\cgamma+1-\alpha)\leq1$ and~$(\cgamma+1-\alpha)(g+2)\leq1$, Minkowski's inequality bounds the~$L^r$ norm of the sum over~$l$ in the first line by~$C(1+g)$. With~$\sum_k3^{\min\{s_{\rm f}(i-k),i-k\}}\leq(1+g)3^{s_{\rm f}g}$, we obtain~$\|\mathfrak f_i\|_{L^r}\leq C\sqrt{(r+g)\cgamma}\,(1+g)^{3/2}3^{s_{\rm f}g}$.
+
+\emph{The fresh potential.} Let~$\mathsf f\in L^2(V)$, and let~$\varphi\in H^1_0(V)$ solve~$-\Delta\varphi=\mathsf f$. Expanding~$\varphi$ in products of sines gives~$\|\nabla^2\varphi\|_{L^2(V)}\leq\|\mathsf f\|_{L^2(V)}$, and~$(\nabla\varphi)_V=0$. Testing the equation of~$\psi$ with~$\varphi$ gives
+\[
+\int_V\mathsf f\psi=-\shom_{L_0}^{-1}\sum_{L_0<k\leq m}\int_V\mathbf j_k\xi\cdot\nabla\varphi\,.
+\]
+Fix~$k$. On each~$Q\in\mathcal Q_k(V)$ we subtract from~$\mathbf j_k$ and~$\nabla\varphi$ their means, and use the Poincar\'e inequality for~$\nabla\varphi$. In the remaining sum of the terms~$|Q|(\mathbf j_k\xi)_Q\cdot(\nabla\varphi)_Q$, we write~$(\nabla\varphi)_Q$ as the sum of the increments of the means of~$\nabla\varphi$ along the cubes of~$\mathcal Q_{k'}(V)$, $k\leq k'\leq m$, which contain~$Q$, and use the Poincar\'e inequality on each of these cubes. Taking the supremum over~$\|\mathsf f\|_{L^2(V)}\leq1$, the Cauchy--Schwarz inequality gives
+\begin{equation}\label{e.blk.potential}
+\phi_V\leq\frac C{\shom_{L_0}}\sum_{L_0<k\leq m}\Bigl(3^{k-m}\sup_V|\mathbf j_k|+\sum_{k\leq k'<m}3^{k'-m}\Bigl(\avsum_{Q'\in\mathcal Q_{k'}(V)}\bigl|(\mathbf j_k)_{Q'}\bigr|^2\Bigr)^{\nf12}\Bigr)\,.
+\end{equation}
+
+The average~$(\mathbf j_k)_{Q'}$ is the mean of the averages of~$\mathbf j_k$ over the~$3^{d(k'-k)}$ cubes of~$\mathcal Q_k(Q')$. These averages are centred and have~$\psi_2$ norms at most~$C3^{\cgamma k}$, by Assumption~\ref{a.shells}(i)--(iii). Their centres lie in a translate of~$3^k\Z^d$. Subtracting a common vector~$v$ with~$|v|_\infty\leq\nf12 3^k$ maps them injectively into~$3^k\Z^d$, and each cube lies in~$z+\cu_{k+1}$, where~$z$ is the image of its centre. So Lemma~\ref{l.pre.shell}(b) gives~$\|(\mathbf j_k)_{Q'}\|_{\psi_2}\leq C3^{\cgamma k}3^{-d(k'-k)/2}$.
+
+By Lemma~\ref{l.pre.subgauss}(c) and Assumption~\ref{a.shells}(i)--(iii) for the at most~$C3^{d(m-k)}$ cubes of scale~$k$ which cover~$V$, $\|\sup_V|\mathbf j_k|\|_{\psi_2}\leq C3^{\cgamma k}(1+m-k)^{1/2}$. As~$d\geq2$ and~$\shom_{L_0}^{-1}3^{\cgamma k}\leq C\sqrt\cgamma$, \eqref{e.blk.potential}, Lemma~\ref{l.pre.subgauss}(a) and Minkowski's inequality give~$\|\phi_V\|_{L^r}\leq C\sqrt{r\cgamma}\sum_k(1+m-k)3^{k-m}\leq C\sqrt{r\cgamma}$.
+
+\emph{Conclusion of Step~3.} Let~$2\leq q\leq16p$. By the bounds on the errors and on~$\mathfrak e_i$, $\|\mathcal E_{\nf1{16},i}\mathfrak e_i\|_{L^q}\leq C\sqrt{q\cgamma}\,\upsilon_{i-L_0}$. By the crude bound on the errors and the bound on~$\mathfrak f_i$ at the order~$3q$, the second term of~$r_i$ has~$L^q$ norm at most~$C(q+g)\cgamma(1+g)^{3/2}3^{s_{\rm f}g}\leq Cq\cgamma(1+g)^{5/2}3^{s_{\rm f}g}$. With the bound on~$\mathfrak q_i$, this proves~\eqref{e.blk.moments}.
+
+\emph{Step 4.} By~\eqref{e.blk.S} and~\eqref{e.blk.moments}, for~$2\leq q\leq16p$,
+\[
+\|\mathcal S\|_{L^q}\leq C\sqrt{q\cgamma}\Bigl(1+\sum_{t=0}^g\upsilon_t\Bigr)+Cq\cgamma(1+g)^{7/2}3^{s_{\rm f}g}\,.
+\]
+Here~$\sum_{t\leq g}\upsilon_t\leq C+(1+g)\sqrt\cgamma\leq C$. By Appendix~\ref{s.a-constants}, $3^{s_{\rm f}g}\leq3^{s_{\rm f}N_*h}\leq\sqrt3\,\cgamma^{-1/128}$, and in the range~$q\cgamma\leq16p\cgamma\leq16c(\cgamma/h)^{1/2}$. So the ratio of the last term to~$\sqrt{q\cgamma}$ is at most~$C\cgamma^{1/4-1/128}h^{13/4}$, which is at most one for~$\cgamma\leq\cgamma_0$. This proves~\eqref{e.blk.goal} and the lemma.
+\end{proof}
+
+\subsection{The first scales}\label{ss.blk.start}
+
+This subsection proves Proposition~\ref{p.start}. By Lemma~\ref{l.blk.defect} with~$V=\cu_m$, each cell vector of~$\cu_m$ is the cell vector of a child, multiplied by an independent fresh matrix, plus a defect of order~$\sqrt\cgamma$; the~$p$th power is expanded in the defect.
+
+\begin{proof}[Proof of Proposition~\ref{p.start}]
+Since~$\tau_{L_0}(0)=0$, the claim for~$g=0$ is Proposition~\ref{p.inner}(c), as~$p\leq c(\cgamma h)^{-1/2}\leq\cgamma^{-1/2}$.
+
+Let~$1\leq g\leq J_0h$ and~$m=L_0+g$. For~$y\in3^n\Z^d\cap\cu_{m-2}$ let~$\mathbf T_y$ and~$\mathbf D_y$ be those of Lemma~\ref{l.blk.defect} with~$V=\cu_m$, and let~$\boldsymbol\eta_y=\mathbf Q^t_{y+\cu_{L_0}}e'$, $\boldsymbol\zeta_y=(I+\mathbf T_y)^t\boldsymbol\eta_y$ and~$\boldsymbol\delta_y=\mathbf D_y^te'$. Then~$\mathbf Q^t_{\cu_m,y}e'=\boldsymbol\zeta_y+\boldsymbol\delta_y$.
+
+\emph{The main term.} By Theorem~\ref{t.fresh}(a), $\mathbf T_y$ is $\mathcal F_{(L_0,m]}$-measurable, and by Lemma~\ref{l.pre.pullback}(c), $\boldsymbol\eta_y$ is $\mathcal F_{\leq L_0}$-measurable; these $\sigma$-algebras are independent. The cell~$y+\cu_n$ is a cube in~$\cu_{m-2}$ of side length~$3^n\leq3^{m-g}$. So Theorem~\ref{t.fresh}(c), applied with~$\zeta=\boldsymbol\eta_y$ by Fubini's theorem, gives
+\begin{equation}\label{e.blk.main}
+\Bigl|\E|\boldsymbol\zeta_y|^p-e^{A_d(p)\tau_{L_0}(g)}\,\E|\boldsymbol\eta_y|^p\Bigr|\leq Cp^2\cgamma\,\E|\boldsymbol\eta_y|^p\,,
+\end{equation}
+and~$\E|\boldsymbol\eta_y|^p=\mathscr S_p(L_0)$ by Lemma~\ref{l.haar}, since the inner cube of~$y+\cu_{L_0}$ is its only cell.
+
+\emph{The defect.} For vectors~$a,b$ the mean value theorem gives~$||a+b|^p-|a|^p|\leq p|b|(|a|+|b|)^{p-1}$. Let~$K=\lceil p-1\rceil$ and~$\bar a=\max\{|a|,\nf12\}$. Since~$p-1-K\leq0$ and~$|a|+|b|\leq\bar a+|b|$, the binomial theorem gives
+\[
+(|a|+|b|)^{p-1}\leq\bar a^{\,p-1-K}(\bar a+|b|)^K=\sum_{i=0}^K\binom Ki\bar a^{\,p-1-i}|b|^i\,.
+\]
+We apply this with~$a=\boldsymbol\zeta_y$ and~$b=\boldsymbol\delta_y$, and use the Cauchy--Schwarz inequality and~$|\boldsymbol\delta_y|\leq|\mathbf D_y|$:
+\begin{equation}\label{e.blk.defectsum}
+\Bigl|\E|\boldsymbol\zeta_y+\boldsymbol\delta_y|^p-\E|\boldsymbol\zeta_y|^p\Bigr|\leq p\sum_{i=0}^{K}\binom Ki\bigl(\E\bar a^{\,2(p-1-i)}\bigr)^{1/2}\bigl(\E|\mathbf D_y|^{2(i+1)}\bigr)^{1/2}\,.
+\end{equation}
+
+We have~$\bar a\leq(1+|\mathbf T_y|)(1+|\mathbf Q_{y+\cu_{L_0}}-I|)$, and the two factors are independent. By Theorem~\ref{t.fresh}(a), Proposition~\ref{p.inner}(a) and Lemma~\ref{l.pre.subgauss}(a), $\|\,|\mathbf T_y|\,\|_{\psi_2}^2\leq C\cgamma J_0h$ and~$\|\,|\mathbf Q_{y+\cu_{L_0}}-I|\,\|_{\psi_2}^2\leq C\cgamma$. By~\eqref{e.blk.psi} with~$\theta_1=2p$ and~$\theta_2=0$, and as~$p^2\cgamma J_0h\leq J_0c^2\leq J_0$, we get~$\E\bar a^{\,2(p-1)}\leq\E e^{2p|\mathbf T_y|}\,\E e^{2p|\mathbf Q_{y+\cu_{L_0}}-I|}\leq C$. Hence~$\E\bar a^{\,2(p-1-i)}\leq C$ for~$0\leq i\leq K$, by Lyapunov's inequality if~$i<p-1$ and by~$\bar a\geq\nf12$ otherwise.
+
+The orders~$2(i+1)\leq2K+2\leq3p$ are at most~$16p$, so Lemma~\ref{l.blk.defect} bounds the last factor in~\eqref{e.blk.defectsum} by~$(C\sqrt{2(i+1)\cgamma})^{i+1}$. As~$\binom Ki\leq\nf{p^i}{i!}$ and~$p\sqrt\cgamma\leq c$, the right side of~\eqref{e.blk.defectsum} is at most
+\[
+Cp\sqrt\cgamma\,\sum_{i\geq0}\frac{(Cc)^i(2i+2)^{(i+1)/2}}{i!}\leq Cp\sqrt\cgamma\,,
+\]
+since~$(2i+2)^{(i+1)/2}/i!$ decays faster than every exponential.
+
+\emph{Conclusion.} By Lemma~\ref{l.haar}, $\mathscr S_p(m)=\avsum_y\E|\boldsymbol\zeta_y+\boldsymbol\delta_y|^p$. By Proposition~\ref{p.inner}(c), $\mathscr S_p(L_0)\geq e^{-Cp\sqrt\cgamma}\geq\nf12$ for small~$c$, and~$e^{A_d(p)\tau_{L_0}(g)}\geq1$, as~$A_d(p)>0$ and~$\tau_{L_0}(g)\geq0$. So~\eqref{e.blk.main} and the bound on the defect give~$\mathscr S_p(m)=e^{A_d(p)\tau_{L_0}(g)}\mathscr S_p(L_0)(1+R)$ with~$|R|\leq Cp^2\cgamma+Cp\sqrt\cgamma\leq Cp\sqrt\cgamma\leq\nf12$, for small~$c$. Hence~$0<\mathscr S_p(m)<\infty$, and
+\[
+\Bigl|\log\frac{\mathscr S_p(m)}{\mathscr S_p(L_0)}-A_d(p)\tau_{L_0}(g)\Bigr|=|\log(1+R)|\leq2|R|\leq Cp\sqrt\cgamma\,.\qedhere
+\]
+\end{proof}

@@ -1,0 +1,94 @@
+module
+
+public import IntermittentField.Propagation.Law.Meas
+public import IntermittentField.Propagation.Semigroup.Basic
+public import IntermittentField.Frozen.Defs.designLaw
+public import IntermittentField.Frozen.Defs.profile
+public import IntermittentField.Frozen.Defs.Design_HasMarginalConstant
+public import AnomalousScaling.Frozen.Defs.blockLength
+public import AnomalousScaling.Frozen.Defs.molecularRatio
+public import MatrixChaos.Frozen.Defs.brownianSL
+import IntermittentField.Propagation.Law.Model
+import IntermittentField.Propagation.Law.Bcf
+import IntermittentField.Propagation.Law.Time
+import IntermittentField.Propagation.Law.Semi
+import IntermittentField.Propagation.Law.Smooth
+import Mathlib.Analysis.Calculus.ContDiff.Basic
+
+/-! # One copy: the weak limit of the laws of the tuples
+
+`∫ f dμ_{m_N} → ∫_A ∫_ω f (A F_t(ω))` for `f ∈ C_c^∞` (`04:164`–`04:185`, `N = 1`). -/
+
+public section
+
+open MeasureTheory Homogenization AnomalousScaling Filter Topology
+open Algsuperdiff.Frozen.Assumptions Algsuperdiff.Section3
+open scoped NNReal ENNReal Matrix.Norms.Elementwise BoundedContinuousFunction ContDiff
+
+namespace IntermittentField
+
+variable {d r : ℕ}
+
+theorem pglaw_one_weak (hd : 2 ≤ d) {cstar κ : ℝ} (hc : 0 < cstar ∧ cstar ≤ 3 / 2)
+    (hκ : 2 / 3 < κ) (hr : r ≠ 0) {Ω₀ : Type} [MeasurableSpace Ω₀] {P₀ : Measure Ω₀}
+    [IsProbabilityMeasure P₀] {G₀ : ℝ≥0 → Ω₀ → Mat d}
+    (hG : MatrixChaos.IsSlBrownian P₀ G₀ (1 / 2) (1 / 2))
+    {γ : ℕ → ℝ} (hγ : ∀ N, 0 < γ N) (hγ0 : Tendsto γ atTop (𝓝 0))
+    {M : ℕ → ABKModel d} {R : ℝ} {j₁ : ℕ} {nflat m m₀ : ℕ → ℤ} {D : ℕ → Design d r}
+    (hna : ∀ N j, nflat N ≤ (D N).slot j)
+    (hR : ∀ N, molecularRatio (M N).nu (γ N) cstar (nflat N + 2) ≤ R)
+    (hm₀ : ∀ N, m₀ N = if (D N).ambient + 2 + ((j₁ : ℤ) - 1) * blockLength κ (γ N) ≤ m N then
+        m N - blockLength κ (γ N) * ((m N - ((D N).ambient + 2 + ((j₁ : ℤ) - 1) *
+          blockLength κ (γ N))) / blockLength κ (γ N)) else m N)
+    (hm : ∀ N, (D N).ambient + 2 ≤ m N) (hma : ∀ N, (D N).ambient + 2 ≤ m₀ N)
+    {e : ℝ} (he : 0 ≤ e)
+    (hone : ∀ᶠ N in atTop, ∀ s : ℤ, s ≤ m N → (D N).ambient + 2 + j₁ * blockLength κ (γ N) ≤ s →
+      ∀ g : (Fin 1 → Fin r → Mat d) → ℝ, ContDiff ℝ 4 g → pgsemiNorm g ≠ ⊤ →
+        |∫ x, g x ∂pglawOne (M N) (D N) s - ∫ x, g x ∂pglawOne (M N) (D N) (s - blockLength κ (γ N)) -
+          (Real.log (profile (M N).nu (γ N) cstar (s : ℝ)) -
+            Real.log (profile (M N).nu (γ N) cstar ((s - blockLength κ (γ N) : ℤ) : ℝ))) *
+            ∫ x, pgsemiL g x ∂pglawOne (M N) (D N) (s - blockLength κ (γ N))| ≤
+          e * γ N * (pgsemiNorm g).toReal)
+    {t : ℝ} (hτ : Tendsto (fun N ↦ Real.log (profile (M N).nu (γ N) cstar (m N : ℝ) /
+      profile (M N).nu (γ N) cstar (m₀ N : ℝ))) atTop (𝓝 t))
+    {π₀ : Measure (Fin r → Mat d)}
+    (hπ₀ : ∀ g : (Fin r → Mat d) →ᵇ ℝ,
+      Tendsto (fun N ↦ ∫ U, g U ∂designLaw (M N) (D N) (m₀ N) (hma N)) atTop (𝓝 (∫ U, g U ∂π₀)))
+    {f : (Fin r → Mat d) → ℝ} (hf : ContDiff ℝ ∞ f) (hfc : HasCompactSupport f) :
+    Tendsto (fun N ↦ ∫ U, f U ∂designLaw (M N) (D N) (m N) (hm N)) atTop
+      (𝓝 (∫ A, ∫ ω₀, f (fun j ↦ A j * MatrixChaos.brownianSL hG t.toNNReal ω₀) ∂P₀ ∂π₀)) := by
+  have hna' : ∀ N, nflat N ≤ (D N).ambient := fun N ↦
+    (hna N ⟨0, Nat.pos_of_ne_zero hr⟩).trans ((D N).slot_le _)
+  let f' : (Fin 1 → Fin r → Mat d) → ℝ := fun V ↦ f (V 0)
+  have hf4 : ContDiff ℝ 4 f := hf.of_le (WithTop.coe_le_coe.2 le_top)
+  have hf' : ContDiff ℝ 4 f' := hf4.comp (contDiff_apply ℝ (Fin r → Mat d) 0)
+  have hfc' : HasCompactSupport f' :=
+    hfc.comp_homeomorph (Homeomorph.funUnique (Fin 1) (Fin r → Mat d))
+  have hn' := pglaw_norm_ne_top hf' hfc'
+  obtain ⟨g, hg⟩ := pglaw_semi_bcf hd (by norm_num) hG t.toNNReal hf' hn'
+  have key := pglaw_model d hd hc hκ (n := 1) (by norm_num) hG hγ hγ0 (fun N ↦ (M N).nu_pos.le)
+    (R := R) (j₁ := j₁) (nflat := nflat) (a := fun N ↦ (D N).ambient) (m := m) (m₀ := m₀) hna' hR
+    hm₀ hma (fun N s ↦ pglawOne (M N) (D N) s) he hone hτ
+    (π' := π₀.map (fun (U : Fin r → Mat d) (_ : Fin 1) ↦ U)) ?_ hf' hn'
+  · have hL (N : ℕ) : ∫ x, f' x ∂pglawOne (M N) (D N) (m N) = ∫ U, f U ∂designLaw (M N) (D N) (m N) (hm N) :=
+      pglawOne_integral (M N) (D N) (hm N) hf'.continuous
+    have hRr : ∫ x, pgsemiP hG t.toNNReal f' x ∂π₀.map (fun (U : Fin r → Mat d) (_ : Fin 1) ↦ U) =
+        ∫ A, ∫ ω₀, f (fun j ↦ A j * MatrixChaos.brownianSL hG t.toNNReal ω₀) ∂P₀ ∂π₀ := by
+      have : pgsemiP hG t.toNNReal f' = ⇑g := funext fun V ↦ (hg V).symm
+      rw [this, integral_map pglawOne_measurable.aemeasurable
+        (pglaw_measurable g.continuous).aestronglyMeasurable]
+      refine integral_congr_ae (Eventually.of_forall fun A ↦ ?_)
+      show g (fun _ ↦ A) = _
+      rw [hg]
+      exact pglaw_semi_one hG t.toNNReal f A
+    simpa only [hL, hRr] using key
+  · intro g'
+    have e1 (N : ℕ) : ∫ x, g' x ∂pglawOne (M N) (D N) (m₀ N) =
+        ∫ U, g' (fun _ ↦ U) ∂designLaw (M N) (D N) (m₀ N) (hma N) :=
+      pglawOne_integral (M N) (D N) (hma N) g'.continuous
+    have e2 : ∫ x, g' x ∂π₀.map (fun (U : Fin r → Mat d) (_ : Fin 1) ↦ U) = ∫ U, g' (fun _ ↦ U) ∂π₀ :=
+      integral_map pglawOne_measurable.aemeasurable (pglaw_measurable g'.continuous).aestronglyMeasurable
+    simp only [e1, e2]
+    exact hπ₀ (g'.compContinuous ⟨fun U _ ↦ U, continuous_pi fun _ ↦ continuous_id⟩)
+
+end IntermittentField

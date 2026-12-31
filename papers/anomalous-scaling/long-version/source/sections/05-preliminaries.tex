@@ -1,0 +1,514 @@
+
+The proofs of Part~II use the symmetries and the finite range of the shells, the estimates of~\cite{ABK26}, perturbation and counting lemmas for coarse-grained errors, localized regularity, comparison on one cube, and estimates for one shell. Most proofs check the hypotheses of results of~\cite{ABK26}. We also prove Lemma~\ref{l.haar}.
+
+\subsection{Conventions}\label{ss.pre.conventions}
+
+This subsection fixes the notation of~\cite{ABK26} used in Part~II. In this section~$C$ denotes a positive constant depending only on~$d$ and~$\cstar$, unless another dependence is indicated. A \emph{rotated cube} of scale~$l$ is a set~$Q=R(x+\cu_l)$ with~$R\in O(d)$ and~$x\in\R^d$. Its triadic subcubes~$R(x+z+\cu_k)$, $z\in3^k\Z^d\cap\cu_l$, of scale~$k\leq l$ partition~$Q$ up to a null set; their set is~$\mathcal Q_k(Q)$.
+
+For~$w\in L^2(Q)$ let~$M(Q;w)=3^{-l}\|w-(w)_Q\|_{\underline L^2(Q)}$. The excess~$E(w,U)$ and the best affine fit~$\ell(w,U)$ on a cube or a box~$U$ are those of~\cite[(4.42)--(4.43)]{ABK26}.
+
+For~$s\in(0,1)$, $\mathfrak h_s(\mathbf g;Q)$ is the seminorm~$[\mathbf g]_{\underline W^{s,2}(Q)}$ of~\cite[(C.1)]{ABK26}, the square root of the average over~$x\in Q$ of~$\int_Q|\mathbf g(x)-\mathbf g(y)|^2|x-y|^{-d-2s}\,dy$, and~$[\mathbf F]_{\Besov{-s}{2}{2}(Q)}$ is the negative Besov seminorm of~\cite[(C.4)]{ABK26}:
+\begin{equation*}
+[\mathbf F]_{\Besov{-s}{2}{2}(Q)}^2=\sum_{k\leq l}3^{2sk}\avsum_{Q'\in\mathcal Q_k(Q)}\bigl|(\mathbf F)_{Q'}\bigr|^2\,.
+\end{equation*}
+If~$t\in(0,\nf14]$ and~$\mathbf g\in C^{0,1/2}(Q;\R^d)$, then integrating~$|x-y|^{1-d-2t}$ over a ball of radius~$\sqrt d\,3^l$ gives
+\begin{equation}\label{e.pre.holder}
+\mathfrak h_t(\mathbf g;Q)\leq C(d)\,3^{(1/2-t)l}\,[\mathbf g]_{C^{0,1/2}(Q)}\,.
+\end{equation}
+
+For a bounded uniformly elliptic field~$\mathbf a$ on a bounded open set~$U$, we use the quantity~$J(U,p,q;\mathbf a)$ of~\cite[(2.3)]{ABK26}, the matrices~$\mathbf s,\mathbf s_*,\mathbf k$ of~\cite[(2.5)]{ABK26} and the coarse-grained ellipticity constants~$\lambda_{s,q}$, $\Lambda_{s,q}$ of~\cite[(2.48)]{ABK26}, computed on rotated cubes with their triadic subcubes. For~$\sigma>0$ let
+\begin{equation*}
+\mathfrak J(Q;\mathbf a,\sigma)\coloneqq\max_{|e|=1}\max\bigl\{J(Q,\sigma^{-1/2}e,\sigma^{1/2}e;\mathbf a),\,J(Q,\sigma^{-1/2}e,\sigma^{1/2}e;\mathbf a^t)\bigr\}\,.
+\end{equation*}
+By~\cite[(2.39)]{ABK26} and the quadratic homogeneity of~$J$, the rotation~$(e_1,e_2)\mapsto2^{-1/2}(e_1-e_2,e_1+e_2)$ of~$\R^{2d}$ identifies~$\mathfrak J$ with the quantity maximized in~\cite[Definition~2.4]{ABK26} when~$\mathbf a_0=\sigma\Id$. We write~$\mathcal E_{s,p,q}(Q;\mathbf a,\sigma)$ for the homogenization error of that definition with~$\mathbf a_0=\sigma\Id$, and~$\mathcal E_s\coloneqq\mathcal E_{s,\infty,2}$.
+
+Thus~$\mathcal E_s(Q;\mathbf a,\sigma)^2$ is the sum over~$k\leq l$ of the maxima of~$\mathfrak J(\cdot;\mathbf a,\sigma)$ over~$\mathcal Q_k(Q)$ with weights~$(1-3^{-2s})3^{-2s(l-k)}$. By~\cite[(2.54)]{ABK26}, $\mathfrak J(Q;\mathbf a,\sigma)\leq\mathcal E_s(Q;\mathbf a,\sigma)^2$ and~$\mathcal E_s$ decreases in~$s$. Tail bounds~$X\leq\mathcal O_{\Gamma_a}(A)$ are those of~\cite[Appendix~A]{ABK26}.
+
+Every random quantity of Part~II is measurable, jointly in~$(\omega,R)$ when it depends on a rotation: the shells are continuous, solutions and coarse-grained quantities depend continuously on the field in the uniform topology at fixed~$\nu>0$, and the suprema of Part~II are over separable families (solutions parameterized by their trace and forcing, forcings in a ball of~$C^{0,1/2}$ with the uniform topology). On the null event where the series defining~$\mathbf k_m$ does not converge locally uniformly, $\mathbf k_m=0$ (Section~\ref{s.p1-intro}); the completed $\sigma$-algebras of Definition~\ref{d.residues}(a) contain it.
+
+\subsection{Symmetries and the proof of Lemma~\ref{l.haar}}\label{ss.pre.symmetries}
+
+The model is invariant in law under rigid motions, and shells of scale at most~$l$ are independent at distance~$\sqrt d\,3^l$. For~$R\in O(d)$, $y\in\R^d$ and a field~$\mathbf a$ let~$\mathbf a^{R,y}\coloneqq R^t\mathbf a(R(\cdot+y))R$; likewise~$\omega^{R,y}=(\mathbf j_k^{R,y})_{k\in\Z}$, and~$\mathbf g^{R,y}=R^t\mathbf g(R(\cdot+y))$ for a vector field~$\mathbf g$.
+
+\begin{lemma}[Finite range and pullback]\label{l.pre.pullback}
+Let~$l\in\Z$.
+\begin{enumerate}[label=(\alph*)]
+\item If Borel sets~$U,U'\subseteq\R^d$ satisfy~$|x-x'|\geq\sqrt d\,3^l$ for all~$x\in U$ and~$x'\in U'$, then~$\mathcal F_{\leq l}(U)$ and~$\mathcal F_{\leq l}(U')$ are independent.
+
+\item Let~$R\in O(d)$, $y\in\R^d$, $\xi\in\R^d$, $\mathbf g\in L^2(R(y+\cu_l);\R^d)$, and let~$\mathbf a$ be a bounded uniformly elliptic field on~$R(y+\cu_l)$. Then, for~$x\in\cu_l$,
+\begin{equation*}
+F\bigl(R(y+\cu_l),\xi,\mathbf g;\mathbf a\bigr)\bigl(R(x+y)\bigr)=F\bigl(\cu_l,R^t\xi,\mathbf g^{R,y};\mathbf a^{R,y}\bigr)(x)+\xi\cdot Ry\,.
+\end{equation*}
+For every~$R\in O(d)$ and~$y\in\R^d$, the sequence~$\omega^{R,y}$ has the law of~$\omega$, and~$\mathbf a_k(\omega)^{R,y}=\mathbf a_k(\omega^{R,y})$ for every~$k\in\Z$.
+
+\item For a bounded open set~$U$, the restriction of~$\mathbf a_l$ to~$\overline U$ is~$\mathcal F_{\leq l}(\overline U)$-measurable; so is every quantity of the measurability convention computed from this restriction.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) By Assumption~\ref{a.shells}(i),(ii), each~$\mathbf j_k$, $k\leq l$, has independent values on~$U$ and~$U'$, and the shells are independent. Independence holds on the~$\pi$-system of events depending on finitely many shells, hence for the generated and the completed~$\sigma$-algebras.
+
+(b) Let~$u(x)$ be the left side minus~$\xi\cdot Ry$. On~$\partial\cu_l$ it equals~$R^t\xi\cdot x$, and~$\nabla u(x)=R^t(\nabla F)(R(x+y))$. For~$\phi\in H^1_0(\cu_l)$, the change of variables~$z=R(x+y)$ turns~$\int\nabla\phi\cdot(\mathbf a^{R,y}\nabla u+\mathbf g^{R,y})$ into~$\int\nabla\psi\cdot(\mathbf a\nabla F+\mathbf g)=0$, with~$\psi=\phi(R^t\cdot-y)$. Uniqueness gives the identity.
+
+By Assumption~\ref{a.rotation} for~$R^t$ and Assumption~\ref{a.shells}(i),(ii), $\mathbf j_k^{R,y}$ has the law of~$\mathbf j_k$ for each~$k$, and the shells are independent. The event on which the series defining~$\mathbf k_k$ converges locally uniformly is invariant under~$\omega\mapsto\omega^{R,y}$, so~$\mathbf a_k(\omega)^{R,y}=\mathbf a_k(\omega^{R,y})$ everywhere.
+
+(c) Off a null event, $\mathbf k_l$ is on~$\overline U$ the locally uniform limit of finite sums of the continuous fields~$\mathbf j_k|_{\overline U}$, $k\leq l$. The second assertion follows from the measurability convention.
+\end{proof}
+
+The identity~$\int_{O(d)}|v\cdot R^te|^p\,dR=\kappa_{d,p}|v|^p$, for~$v\in\R^d$ and a unit vector~$e$, follows from the invariance of the Haar measure: if~$v=|v|S_1e_1$ and~$e=S_2e_1$ with~$S_1,S_2\in O(d)$, then~$v\cdot R^te=|v|\,(S_2^tRS_1e_1)\cdot e_1$.
+
+\begin{proof}[Proof of Lemma~\ref{l.haar}]
+Fix~$l\geq n+2$, $R\in O(d)$ and~$y\in3^n\Z^d\cap\cu_{l-2}$. By Lemma~\ref{l.pre.pullback}(b) with~$y=0$ and~$\mathbf a=\mathbf a_l$, we have~$\nabla u^R_l(Rx)=R\,\nabla F(\cu_l,R^te,0;\mathbf a_l(\omega^{R,0}))(x)$. Averaging over~$x\in y+\cu_n$,
+\begin{equation*}
+Re'\cdot\bigl(\nabla u^R_l\bigr)_{R(y+\cu_n)}=e'\cdot\mathbf Q_{\cu_l,y}(\omega^{R,0})R^te=\bigl(\mathbf Q_{\cu_l,y}(\omega^{R,0})^te'\bigr)\cdot R^te\,.
+\end{equation*}
+Since~$\omega^{R,0}$ has the law of~$\omega$, the expectation of the~$p$th power of the absolute value of the left side is~$\E|(\mathbf Q^t_{\cu_l,y}e')\cdot R^te|^p$. Integrate over~$R$, using the joint measurability in~$(\omega,R)$ and Fubini's theorem, and apply the Haar identity above with~$v=\mathbf Q^t_{\cu_l,y}e'$. As~$|e'|=1$ (Definition~\ref{d.range}), $B_p=\kappa_{d,p}$, and~\eqref{e.intro.structure} becomes~$\mathscr S_p(l)=\E\avsum_y|\mathbf Q^t_{\cu_l,y}e'|^p$, which does not involve~$e$.
+
+For~$z\in3^n\Z^d$, Lemma~\ref{l.pre.pullback}(b) with~$R=I$ and translation~$z$ gives~$\nabla F(z+\cu_l,\xi,0;\mathbf a_l(\omega))(x+z)=\nabla F(\cu_l,\xi,0;\mathbf a_l(\omega^{I,z}))(x)$. Averaging over~$x\in y+\cu_n$ yields~$\mathbf Q_{z+\cu_l,z+y}(\omega)=\mathbf Q_{\cu_l,y}(\omega^{I,z})$ for all~$y\in3^n\Z^d\cap\cu_{l-2}$ at once, and~$\omega^{I,z}$ has the law of~$\omega$.
+\end{proof}
+
+\subsection{Inputs from~\cite{ABK26}}\label{ss.pre.homog}
+
+The next lemma states the probabilistic results of~\cite{ABK26} used in Part~II and lists the deterministic ones by item. Assumption~\ref{a.shells} is the shell model of~\cite[Section~1.5]{ABK26}, and~$\mathbf a_m$ is the field of~\cite[(3.1)]{ABK26} (Section~\ref{s.p1-intro}).
+
+\begin{lemma}[Inputs from~\cite{ABK26}]\label{l.pre.homog}
+There are~$C\geq1$, $C_{\rm hom}\geq8$ and~$\cgamma_0\in(0,\nf14]$, depending only on~$d$ and~$\cstar$, such that the following hold for every~$\cgamma\in(0,\cgamma_0]$ and~$\nu>0$. The bounds of~(a)--(c) hold also with~$\cu_m$ replaced by any rotated cube of scale~$m$.
+\begin{enumerate}[label=(\alph*)]
+\item For every~$m\in\Z$ and~$s\in[8\cgamma,1]$, \eqref{e.intro.sigma} holds and
+\begin{equation*}
+\mathcal E_s(\cu_m;\mathbf a_m,\shom_m)\leq\mathcal O_{\Gamma_2}\bigl(Cs^{-1}\sqrt\cgamma\bigr)+\mathcal O_{\Gamma_{1/2}}\bigl(e^{-1/(C\cgamma)}\bigr)\,.
+\end{equation*}
+For all integers~$l'\leq l$,
+\begin{equation}\label{e.pre.ratio}
+\tfrac12\shom_{l'}\leq\shom_l\leq2\cdot3^{\cgamma(l-l')}\shom_{l'}\,,\qquad\shom_l^{-1}3^{\cgamma l}\leq\tfrac32\cstar^{-1/2}\sqrt\cgamma\,.
+\end{equation}
+
+\item For every~$m\in\Z$, $s\in[8\cgamma,1]$, $t\in[\cgamma,1]$ and~$1\leq q\leq(C\cgamma)^{-1}$,
+\begin{equation*}
+\E\bigl[\mathcal E_s(\cu_m;\mathbf a_m,\shom_m)^q\bigr]^{1/q}\leq Cs^{-1}\sqrt{q\cgamma}\,,\qquad
+\E\Bigl[\sup_{L\geq m-1}\bigl(\shom_{m-1}\lambda_{t,2}^{-1}(\cu_m;\mathbf a_L)\bigr)^q\Bigr]^{1/q}\leq C\,.
+\end{equation*}
+
+\item For every~$m\in\Z$ and~$\varepsilon\in(0,\nf12]$ with~$\cgamma\leq\varepsilon/C$,
+\begin{equation*}
+\sup_{L\leq m-C_{\rm hom}|\log\varepsilon|}\mathfrak J(\cu_m;\mathbf a_L,\shom_L)\leq\mathcal O_{\Gamma_1}(C\varepsilon\cgamma)+\mathcal O_{\Gamma_{1/4}}\bigl(C\varepsilon e^{-1/(C\cgamma)}\bigr)\,.
+\end{equation*}
+
+\item For every field~$\mathbf a$ with symmetric part~$\nu\Id$ and bounded skew part on a rotated cube: \cite[Proposition~2.21, (2.121)]{ABK26}, comparison with~$-\sigma_0\Delta$.
+
+\item For the same fields: \cite[Proposition~2.9; Lemma~2.11, (2.79)--(2.82); Lemma~2.12, (2.91); Lemma~2.13, (2.94); Lemma~C.2]{ABK26}, with the forcing measured by~$\mathfrak h_t$, $t\leq\nf14$.
+
+\item For the same fields: \cite[Lemma~2.22, (2.122)]{ABK26} with~$p=2$ and~$s\leq\nf14$.
+
+\item \cite[Lemma~4.11, (4.49)]{ABK26}, one step of excess decay, in the interior case~$z\in\cu_{m-1}$, for every field with symmetric part~$\nu\Id$ and bounded skew part in place of~$\mathbf a_L-(\mathbf k_L-\mathbf k_n)_{z+\cu_n}$, without the good event and with~$s^{-1}\mathcal E_n$ in place of~$\delta^{1/2}$, if~$\mathcal E_n\leq C^{-1}s^4$; \cite[Lemma~4.13, (4.50)--(4.52)]{ABK26}, the iteration over scales; and~\cite[Lemma~4.14, (4.69)]{ABK26}.
+
+\item \cite[Theorem~C, (1.16)--(1.17)]{ABK26} for the fields~$\mathbf a_L$, $L\geq m$, on~$\cu_m$, with constants independent of~$L$.
+
+\item \cite[Proposition~D.1, (D.3)]{ABK26}.
+
+\item The identities and inequalities~\cite[(2.5), (2.15), (2.16), (2.19)--(2.24), (2.39)--(2.41), (2.52)--(2.58), (2.60)--(2.63)]{ABK26} for every bounded uniformly elliptic field, and those of~\cite[Appendix~C]{ABK26}.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The results of~\cite{ABK26} apply to our law, with~$\cgamma\leq\cgamma_0\leq\nf14$. The deterministic ones, in~(d)--(f), the first two items of~(g), and~(j), hold for bounded uniformly elliptic fields on a cube, and on a rotated cube~$R(x+\cu_l)$ they apply to the pullback~$\mathbf a^{R,x}$ on~$\cu_l$ (Lemma~\ref{l.pre.pullback}(b)), which preserves the coarse-grained quantities and the seminorms. In~(e), the seminorm~$[\mathbf g]_{\underline H^t}$ of~\cite{ABK26} is~$\mathfrak h_t(\mathbf g;\cdot)$. In~(g), the proofs of~\cite[Lemmas~4.10 and~4.11]{ABK26} in the interior case use the good event only through the bound on~$\mathcal E_n$ it implies~\cite[Proposition~4.2]{ABK26}, and the field and the solution only in~$z+\cu_n$; the iteration lemma involves no probability. In~(h), the proof of Theorem~C works from its Step~3 on at a fixed cutoff~$L\geq m$, with the variable~$X_m(\alpha)$ of its Step~2, which does not depend on~$L$.
+
+(a) The bound on~$\mathcal E_s$ and~\eqref{e.intro.sigma} are~\cite[Proposition~3.1, (3.2)--(3.3)]{ABK26}. Let~$S_l\coloneqq(\nu^2+\cstar\cgamma^{-1}3^{2\cgamma l})^{1/2}$. By~(3.3), $S_l/(1+r)\leq\shom_l\leq S_l/(1-r)$ with~$r=C\cstar^{-2}\sqrt\cgamma|\log\cgamma|\leq\nf13$, for~$\cgamma_0$ small. For~$l'\leq l$ we have~$S_{l'}\leq S_l\leq3^{\cgamma(l-l')}S_{l'}$ and~$S_l\geq\cstar^{1/2}\cgamma^{-1/2}3^{\cgamma l}$. Since~$(1+r)/(1-r)\leq2$ and~$1+r\leq\nf43$, \eqref{e.pre.ratio} follows.
+
+(b) By~\cite[Lemma~A.4]{ABK26}, $X\leq\mathcal O_{\Gamma_\sigma}(A)$ implies~$\E[X^q]^{1/q}\leq Cq^{1/\sigma}A$. With~(a), $\E[\mathcal E_s^q]^{1/q}\leq Cs^{-1}\sqrt{q\cgamma}+Cq^2e^{-1/(C\cgamma)}$, and the second term is at most the first if~$q\leq\cgamma^{-1}$ and~$\cgamma_0$ is small. The proof of~\cite[Proposition~3.1]{ABK26} establishes the condition~$\mathcal S(m,E)$ of~\cite[Definition~3.2]{ABK26} for every~$m$, with~$E=C\cstar^{-1}$, and this condition is monotone in~$E$. Enlarging~$E$ to a constant admissible in~\cite[Proposition~3.6]{ABK26} with~$\sigma=\nf12$, which is possible for~$\cgamma\leq\cgamma_0$, its estimate~(3.47) gives~$\sup_{L\geq m-1}\shom_{m-1}\lambda^{-1}_{t,2}(\cu_m;\mathbf a_L)\leq C+\mathcal O_{\Gamma_{1/4}}(e^{-1/(C\cgamma)})$, and~\cite[Lemma~A.4]{ABK26} gives the moments.
+
+(c) Take~$E$ in~\cite[Proposition~3.23]{ABK26} a large multiple of~$\cstar^{-1}$. The condition~$\mathcal S(m-1,E)$ contains the hypothesis~(3.5) of that proposition for all scales~$k\leq m-1$, and its conditions~(3.153) hold if~$\cgamma\leq\cgamma_0$ and~$\cgamma\leq\varepsilon/C$. Thus~(3.154) gives the bound for the first quantity in the definition of~$\mathfrak J$. By Assumption~\ref{a.shells}(iv), $(-\mathbf j_k)_k$ has the law of~$(\mathbf j_k)_k$, so~$\mathbf a_L^t$ has the law of~$\mathbf a_L$ and satisfies the same bound. The maximum of the two is at most their sum, and~\cite[Lemma~A.1]{ABK26} adds the tail bounds.
+
+The bounds on rotated cubes follow from Lemma~\ref{l.pre.pullback}(b), since~$\mathbf a_L(\omega)^{R,x}=\mathbf a_L(\omega^{R,x})$ and~$\omega^{R,x}$ has the law of~$\omega$.
+\end{proof}
+
+\subsection{Perturbations of coarse-grained errors}\label{ss.pre.perturb}
+
+Coarse-grained errors change in a controlled way when a constant or a smooth skew field is added or the comparator is changed, and the error of a large cube is diluted where it is large only near a small cube. We prove this for weighted families of cubes. A \emph{weighted family}~$\mathcal A$ consists of finite sets~$\mathcal A_k$ of rotated cubes of scale~$k$, for the integers~$k$ up to a largest one, and weights~$w_k\geq0$ with~$\sum_kw_k<\infty$. It is \emph{closed under subdivision} if~$\mathcal Q_{k'}(Q)\subseteq\mathcal A_{k'}$ whenever~$Q\in\mathcal A_k$ and~$k'\leq k$. For a field~$\mathbf a$ and~$\sigma>0$ let
+\begin{equation*}
+\mathcal E_{\mathcal A}(\mathbf a,\sigma)\coloneqq\Bigl(\sum_kw_k\max_{Q\in\mathcal A_k}\mathfrak J(Q;\mathbf a,\sigma)\Bigr)^{1/2}\,,
+\end{equation*}
+with empty maxima equal to zero; thus~$\mathcal E_s(Q;\mathbf a,\sigma)=\mathcal E_{\mathcal A}(\mathbf a,\sigma)$ when~$\mathcal A_k=\mathcal Q_k(Q)$ and~$w_k$ are the weights of~$\mathcal E_s$. For a skew field~$\mathbf K$ on a set~$U$, $l\in\Z$ and~$\sigma>0$, we measure its size at scale~$l$ by
+\begin{equation*}
+\|\mathbf K\|_{(l)}\coloneqq\sigma^{-1}\bigl(3^l\|\nabla\mathbf K\|_{L^\infty(U)}+3^{2l}\|\nabla^2\mathbf K\|_{L^\infty(U)}\bigr)\,.
+\end{equation*}
+
+\begin{lemma}[Perturbations of coarse-grained errors]\label{l.pre.perturb}
+Let~$\sigma>0$, let~$\mathbf a$ be a field with symmetric part~$\nu\Id$ and bounded skew part on a bounded open set~$U$, and let~$\mathcal A$ be a weighted family of cubes contained in~$U$, with~$E=\mathcal E_{\mathcal A}(\mathbf a,\sigma)$.
+\begin{enumerate}[label=(\alph*)]
+\item Let~$H$ be a constant skew matrix and~$\sigma'>0$ with~$|\sigma'/\sigma-1|\leq\vartheta\leq\nf14$. Then
+\begin{equation*}
+\mathcal E_{\mathcal A}(\mathbf a+H,\sigma')\leq\sqrt5\bigl(1+\sigma^{-1}|H|\bigr)E+\Bigl(\sum_kw_k\Bigr)^{1/2}\bigl(\sqrt5\,\sigma^{-1}|H|+2\vartheta\bigr)\,.
+\end{equation*}
+Moreover, for every rotated cube~$Q\subseteq U$ and~$t>0$, we have~$\lambda_{t,2}(Q;\mathbf a+H)=\lambda_{t,2}(Q;\mathbf a)$ and~$\mathfrak J(Q;\sigma'\Id,\sigma)=(\sigma'-\sigma)^2/(2\sigma\sigma')\leq\nf23\vartheta^2$.
+
+\item Let~$l\in\Z$, let~$U$ be convex with~$\operatorname{diam}U\leq C_03^l$, let~$G\subseteq U$ be a Borel set with~$|G|>0$, and let~$\mathbf K\in W^{2,\infty}(U;\R^{d\times d}_{\rm skew})$ and~$\mathbf H=\mathbf K-(\mathbf K)_G$.
+\begin{enumerate}[label=(b.\arabic*)]
+\item If~$\mathcal A$ is closed under subdivision, its scales are at most~$l+2$, and~$w_k=(1-3^{-2s})3^{-2s(l-k)}$ with~$0<s\leq\nf1{32}$, then
+\begin{equation*}
+\mathcal E_{\mathcal A}(\mathbf a+\mathbf H,\sigma)\leq C(d,C_0)\,s^{-1}\bigl(1+E+\|\mathbf K\|_{(l)}\bigr)^2\bigl(E+\|\mathbf K\|_{(l)}\bigr)\,.
+\end{equation*}
+For~$B\geq0$, the same bound, with~$B$ in place of~$\|\mathbf K\|_{(l)}$, holds when each~$\mathfrak J(Q;\mathbf a+\mathbf H,\sigma)$ in~$\mathcal E_{\mathcal A}(\mathbf a+\mathbf H,\sigma)$ is replaced by its supremum over the fields~$\mathbf K\in W^{2,\infty}(U;\R^{d\times d}_{\rm skew})$ with~$\|\mathbf K\|_{(l)}\leq B$.
+\item If~$U$ is a rotated cube of scale~$l$, $s\in(0,\nf14]$, $\mathcal E_s(U;\mathbf a,\sigma)\leq1$, $\|\mathbf K\|_{(l)}\leq C(d)^{-1}$ and~$\delta\in(0,1]$, then
+\begin{equation*}
+\mathcal E_s(U;\mathbf a+\mathbf H,\sigma)^2\leq\bigl(1+\delta+C(d)\|\mathbf K\|_{(l)}\bigr)\mathcal E_s(U;\mathbf a,\sigma)^2+C(d)\delta^{-1}\|\mathbf K\|_{(l)}^2\,.
+\end{equation*}
+\end{enumerate}
+
+\item Let~$M\geq0$ be a function on rotated cubes with~$M(Q)\leq\avsum_{Q'\in\mathcal Q_{k-1}(Q)}M(Q')$ for every~$Q$ of scale~$k$. Let~$W$ be a rotated cube of scale~$l$, $0<s\leq\nf14$, $c\leq l$, $C_N\geq1$, and let~$N$ be the~$C_N\sqrt d\,3^c$-neighbourhood of a rotated cube of scale~$c$.
+
+For~$k\leq l$ let~$N_k$ and~$F_k$ be the maxima of~$M$ over the cubes of~$\mathcal Q_k(W)$ which meet~$N$ and which do not, and
+\begin{equation*}
+E_M^2\coloneqq(1-3^{-2s})\sum_{k\leq l}3^{-2s(l-k)}\max\{N_k,F_k\}\,.
+\end{equation*}
+Let~$F^2$ be the same sum with~$F_k$ in place of~$\max\{N_k,F_k\}$, and let~$N^2_*$ be the sum of~$(1-3^{-2s})3^{-2s(c-k)}N_k$ over~$k\leq c-2$. Then~$F\leq E_M\leq C(d,C_N)(F+3^{-s(l-c)}N_*)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Clauses~(a) and~(b) apply results of~\cite[Section~2]{ABK26} cube by cube, and~(b.2) uses~(a); the heart of the proof is the subdivision recursion in~(c).
+
+(a) Since~$H$ is constant and skew, $\nabla\cdot H\nabla v=0$, and~\cite[(2.3)]{ABK26} gives~$J(Q,p,q;\mathbf a+H)=J(Q,p,q+Hp;\mathbf a)$. With~$p=0$ and~\cite[(2.5)]{ABK26}, $\mathbf s_*$ is unchanged on every cube, hence so is~$\lambda_{t,2}$~\cite[(2.48)]{ABK26}. By~\cite[(2.40)]{ABK26} with~$h=0$, $p=\sigma^{-1/2}e$ and~$q=\sigma^{1/2}e$, the sum of~$J$ for~$\mathbf a$ and~$\mathbf a^t$ is at least~$\sigma e\cdot\mathbf s_*^{-1}e-2$, so
+\begin{equation*}
+\sigma\bigl|\mathbf s_*^{-1}(Q;\mathbf a)\bigr|\leq2\bigl(1+\mathfrak J(Q;\mathbf a,\sigma)\bigr)\,.
+\end{equation*}
+As~$J(Q,\cdot,\cdot;\mathbf a)^{1/2}$ is a seminorm and~$J(Q,0,q;\mathbf a)=\nf12\,q\cdot\mathbf s_*^{-1}q$, we get~$\mathfrak J(Q;\mathbf a+H,\sigma)^{1/2}\leq\mathfrak J^{1/2}+\sigma^{-1}|H|(1+\mathfrak J)^{1/2}$, with~$\mathfrak J=\mathfrak J(Q;\mathbf a,\sigma)$; the adjoint is treated with~$-H$. Likewise, for every field~$\mathbf b$ and every~$\sigma'>0$, \cite[(2.24)]{ABK26} and the last display give
+\begin{equation*}
+\mathfrak J(Q;\mathbf b,\sigma')^{1/2}\leq\Bigl(\frac{\sigma}{\sigma'}\Bigr)^{1/2}\Bigl(\mathfrak J(Q;\mathbf b,\sigma)^{1/2}+\Bigl|\frac{\sigma'}{\sigma}-1\Bigr|\bigl(1+\mathfrak J(Q;\mathbf b,\sigma)\bigr)^{1/2}\Bigr)\,.
+\end{equation*}
+Combine the two with~$\mathbf b=\mathbf a+H$, use~$(1+x)^{1/2}\leq1+x^{1/2}$ and~$\nf54(\sigma/\sigma')^{1/2}\leq\sqrt5$, and sum with the weights by Minkowski's inequality. For~$\sigma'\Id$, $\mathbf s=\mathbf s_*=\sigma'\Id$ and~$\mathbf k=0$, and~(2.5) gives the last identity.
+
+(b.1) Let~$B\geq\|\mathbf K\|_{(l)}$. By convexity, $\sigma^{-1}\|\mathbf H\|_{L^\infty(U)}\leq C_0B$, and for~$Q\in\mathcal A_k$ the size of~$\mathbf K$ at scale~$k$ on~$Q$ is at most~$9\cdot3^{-(l-k)}B$. Closure under subdivision gives, for~$Q\in\mathcal A_k$, $\max_{\mathcal Q_{k'}(Q)}\mathfrak J\leq w_{k'}^{-1}E^2$, and summing with the weights of~$\mathcal E_{1/8}(Q)$, which decay faster than~$3^{-2s(k-k')}$,
+\begin{equation*}
+\mathcal E_{1/8}(Q;\mathbf a,\sigma)^2\leq Cs^{-1}3^{2s(l-k)}E^2\,,\quad
+\sigma\lambda^{-1}_{1/8,2}(Q;\mathbf a)\leq2\bigl(1+\mathcal E_{1/8}(Q;\mathbf a,\sigma)\bigr)^2\leq Cs^{-1}(1+E)^23^{2s(l-k)}\,,
+\end{equation*}
+the second by~\cite[Lemma~2.6, (2.63)]{ABK26}. Pull~$Q$ back to~$\cu_0$ and apply~\cite[Lemma~2.20, (2.117)]{ABK26} with both exponents~$\nf18$, $\mu=1$ and~$\sigma_0=\sigma$. The perturbation has~$\|\nabla\mathbf H\|_{W^{1,\infty}}\lambda^{-1}_{1/8,2}\leq Cs^{-1}B(1+E)^2$, since~$2s<1$, and~$\sigma^{-2}\|\mathbf H\|^2_{\underline L^2}\leq CB^2$. As~$\mathcal E_{1/8,2,2}\leq\mathcal E_{1/8}$ and the adjoint field has the same errors, this gives
+\begin{equation*}
+\mathfrak J(Q;\mathbf a+\mathbf H,\sigma)\leq C\bigl(1+s^{-1}B(1+E)^2\bigr)^{1/3}\bigl((1+B^2)\mathcal E_{1/8}(Q;\mathbf a,\sigma)^2+B^2\bigr)+Cs^{-2}B^2(1+E)^4\,.
+\end{equation*}
+Exchanging the sums over scales shows~$\sum_kw_k\max_{Q\in\mathcal A_k}\mathcal E_{1/8}(Q;\mathbf a,\sigma)^2\leq CE^2$, because~$2s<\nf14$; and~$\sum_kw_k\leq3^{4s}\leq2$. Summing the last display with the weights gives the claim with~$B$ in place of~$\|\mathbf K\|_{(l)}$. As~$\mathbf K$ enters the last display only through~$B$, the bound with the supremum over~$\mathbf K$ follows in the same way.
+
+(b.2) Write~$B=\|\mathbf K\|_{(l)}$. Let~$Q\in\mathcal Q_k(U)$, $k\leq l$, and split~$\mathbf a+\mathbf H=\mathbf b+H_Q$ with~$\mathbf b=\mathbf a+\mathbf K-(\mathbf K)_Q$ and the constant~$H_Q=(\mathbf K)_Q-(\mathbf K)_G$, so that~$\sigma^{-1}|H_Q|\leq CB$.
+
+As~$\mathcal E_{3/8}(U;\mathbf a,\sigma)\leq\mathcal E_s(U;\mathbf a,\sigma)\leq1$, \cite[(2.52)]{ABK26} and Lemma~2.6 there give~$\sigma\lambda^{-1}_{3/8,2}(Q;\mathbf a)\leq3^{3(l-k)/4}\sigma\lambda^{-1}_{3/8,2}(U;\mathbf a)\leq8\cdot3^{3(l-k)/4}$. The pullback of~$\mathbf K-(\mathbf K)_Q$ to~$\cu_0$ has~$W^{1,\infty}$ norm at most~$C3^{-(l-k)}\sigma B$, as has its gradient. Hence the smallness condition~(2.113) of~\cite[Lemma~2.19]{ABK26} holds if~$C(d)$ is large, and~(2.114) with~$p=\sigma^{-1/2}e$, $q=\sigma^{1/2}e$, for~$\mathbf a$ and~$\mathbf a^t$, gives
+\begin{equation*}
+\mathfrak J(Q;\mathbf b,\sigma)\leq(1+\delta+CB)\mathfrak J(Q;\mathbf a,\sigma)+C\delta^{-1}B^23^{-(l-k)/2}\,.
+\end{equation*}
+The bound on~$\mathfrak J(Q;\mathbf a+H,\sigma)^{1/2}$ in the proof of~(a), for~$\mathbf b$ and~$H_Q$, with~$(1+x)^{1/2}\leq1+x^{1/2}$ and Young's inequality, gives~$\mathfrak J(Q;\mathbf b+H_Q,\sigma)\leq(1+CB)^2(1+\delta)\mathfrak J(Q;\mathbf b,\sigma)+C\delta^{-1}B^2$. Combining, taking maxima over~$\mathcal Q_k(U)$ and summing with the weights of~$\mathcal E_s$, of total mass one, gives the claim with~$3\delta$ in place of~$\delta$.
+
+(c) The first inequality holds because~$F_k\leq\max\{N_k,F_k\}$. Let~$k_0=c+2+\lceil\log_3((1+2C_N)\sqrt d)\rceil$. In the frame of~$W$ each coordinate projection of~$N$ has length at most~$(1+2C_N)\sqrt d\,3^c<3^{k-1}$ for~$k\geq k_0$, so a cube of~$\mathcal Q_k(W)$ meeting~$N$ has at most~$2^d$ of its~$3^d$ children meeting~$N$.
+
+Subadditivity gives~$N_k\leq(\nf23)^dN_{k-1}+F_{k-1}$ for~$k\geq k_0$, and~$N_k\leq N_{k-1}+F_{k-1}$ for all~$k$. Iterating down to~$c-2$,
+\begin{equation*}
+N_k\leq C(d,C_N)\Bigl((\nf23)^{d(k-c)}N_{c-2}+\sum_{c-2\leq k'<k}(\nf23)^{d(k-k')}F_{k'}\Bigr)\qquad(k\geq c-2)\,.
+\end{equation*}
+Insert this in~$E_M^2$ for~$k>c-2$. Since~$3^{2s}(\nf23)^d\leq\sqrt3\cdot\nf49<1$, the sums over~$k$ are geometric: the first contributes at most~$C(1-3^{-2s})3^{-2s(l-c)}N_{c-2}\leq C3^{-2s(l-c)}N_*^2$, the second at most~$CF^2$. The terms with~$k\leq c-2$ contribute at most~$F^2+3^{-2s(l-c)}N^2_*$.
+\end{proof}
+
+\subsection{The count of bad scales}\label{ss.pre.count}
+
+The iteration of excess decay in Lemma~\ref{l.pre.regularity} loses a factor at every scale where a coarse-grained error is large. Along a path of cubes such scales have density~$O(\cgamma)$, with exponential tails; the proof combines Lemma~\ref{l.pre.perturb} with~\cite[Proposition~D.1]{ABK26}. The paths have marked scales, at which the centre may move. Let~$\mathcal T\subseteq\Z$ be finite. For~$l\in\Z$ and~$x\in\R^d$, let~$x_l$ be the point of~$3^{t+1}\Z^d$ obtained by rounding each coordinate of~$x$ to a nearest multiple of~$3^{t+1}$, halves up, where~$t$ is the largest element of~$\mathcal T$ with~$t+2\leq l$; if there is none, let~$x_l=x$. For~$m\geq l$ let
+\begin{equation*}
+U_l(x)\coloneqq x_l+\cu_l\,,\qquad e_l(x;m)\coloneqq\mathcal E_{1/32}\bigl(U_l(x);\mathbf a_m-(\mathbf k_m-\mathbf k_l)_{U_l(x)},\shom_l\bigr)\,.
+\end{equation*}
+The constant skew matrix subtracted from~$\mathbf a_m$ does not change the solutions in~$U_l(x)$. If~$\mathcal T=\varnothing$, then~$U_l(x)=x+\cu_l$ for every~$l$.
+
+\begin{lemma}[The count of bad scales]\label{l.pre.count}
+Let~$\varepsilon\in(0,\nf12]$. There are~$C\geq1$ and~$\cgamma_0>0$, depending only on~$d$, $\cstar$ and~$\varepsilon$, such that the following hold for~$\cgamma\in(0,\cgamma_0]$ and every finite~$\mathcal T\subseteq\Z$.
+\begin{enumerate}[label=(\alph*)]
+\item For every~$x\in\R^d$, every finite nonempty set~$I$ of consecutive integers and every~$\vartheta\in[C\cgamma,1]$,
+\begin{equation*}
+\P\Bigl[\#\Bigl\{l\in I:\sup_{m\geq l}e_l(x;m)>\varepsilon\Bigr\}>\vartheta\,\#I\Bigr]\leq2\exp\Bigl(-\frac{\vartheta\,\#I}{C\cgamma}\Bigr)\,.
+\end{equation*}
+For~$\mathcal T=\varnothing$ this is the \emph{fixed-centre clause}, for the cubes~$x+\cu_l$.
+\item Let~$l_1\leq l_2$ and~$m\geq l_1$ be integers, let~$\mathcal Z$ be a subset of a cube of scale~$l_2$, $\vartheta\in[C\cgamma,1]$, and~$\varepsilon_l\geq\varepsilon$ for~$l\leq l_1$. Let
+\begin{equation*}
+\mathcal X\coloneqq\sup_{l_0\leq l_1}\ \sup_{x\in3^{l_0-1}\Z^d\cap\mathcal Z}\Bigl(\#\bigl\{l\in[l_0,l_1]:e_l(x;m)>\varepsilon_l\bigr\}-\vartheta(l_1-l_0+1)\Bigr)_+\,.
+\end{equation*}
+Then~$\P[\mathcal X>t]\leq C3^{d(l_2-l_1)}e^{-t/(C\cgamma)}$ for every~$t\geq0$, and~$\E[e^{q\mathcal X}]\leq1+C3^{d(l_2-l_1)}q\cgamma$ for~$0\leq q\leq(C\cgamma)^{-1}$.
+\end{enumerate}
+Both assertions hold also with~$U_l(x)$ replaced by~$R\,U_l(x)$ in the definition of~$e_l$, for every~$R\in O(d)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{l.pre.pullback}(b) with~$y=0$, the errors of the cubes~$R\,U_l(x)$ for~$\omega$ are those of the cubes~$U_l(x)$ for~$\omega^{R,0}$, which has the law of~$\omega$; so we may take~$R=I$. In~(a), Step~1 splits the cubes of~$U_l(x)$ into cubes far from~$x$ relative to their size, Step~2, the heart of the proof, bounds~$e_l(x;m)$ by two weighted sums of local variables, and Steps~3 and~4 give their moments and concentration.
+
+(a) \emph{Step 1.} Fix~$x$ and let~$s=2^{-8}$. Rounding moves each coordinate by at most~$\nf12\,3^{t+1}\leq\nf12\,3^{l-1}$, so~$U_l(x)\subseteq\{z:|z-x|_\infty<\nf23\,3^l\}$. If~$l'\leq l$, then~$x_l\in3^{l'}\Z^d$ or~$x_l=x_{l'}$, according as the marked scale~$t$ of~$l$ satisfies~$t+1\geq l'$ or not. So the cubes of~$\mathcal Q_{l'}(U_l(x))$ are centred in~$(x_{l'}+3^{l'}\Z^d)\cup3^{l'}\Z^d$, a set independent of~$l$.
+
+Fix~$C_{\rm d}=C_{\rm d}(d)\geq100\sqrt d$. For integers~$l'<\iota$, let~$\mathcal W_{\iota,l'}$ be the set of cubes~$Q=y+\cu_{l'}$ with~$y$ in this set, $3^{\iota-1}\leq|y-x|_\infty<3^\iota$, and~$|z-x|_\infty\geq C_{\rm d}3^{l'}$ for all~$z\in Q$. Then~$\#\mathcal W_{\iota,l'}\leq C3^{d(\iota-l')}$, and the closure of every~$Q\in\mathcal W_{\iota,l'}$ lies in~$\mathcal R_\iota=\{z:\nf9{10}\,3^{\iota-1}<|z-x|_\infty<\nf{11}{10}\,3^\iota\}$.
+
+Let~$r\leq l$ and~$Q_0\in\mathcal Q_r(U_l(x))$. Subdivide~$Q_0$ triadically, stopping at a cube~$Q$ of scale~$l'$ as soon as~$|z-x|_\infty\geq C_{\rm d}3^{l'}$ for all~$z\in Q$. The parent of a stopped cube of scale~$l'<r$ comes within~$C_{\rm d}3^{l'+1}$ of~$x$, so at most~$C$ cubes of each scale are stopped, each in some~$\mathcal W_{\iota,l'}$ with~$\iota\leq l$.
+
+Iterating~\cite[(2.15)]{ABK26} along the subdivision gives, for every field~$\mathbf b$ on~$U_l(x)$ with symmetric part~$\nu\Id$ and bounded skew part, and every~$\sigma>0$,
+\begin{equation}\label{e.pre.whitney}
+\mathfrak J(Q_0;\mathbf b,\sigma)\leq C\sum_{l'\leq r}3^{-d(r-l')}\max\Bigl\{\mathfrak J(Q;\mathbf b,\sigma):Q\subseteq Q_0,\ Q\in\bigcup_{\iota\leq l}\mathcal W_{\iota,l'}\Bigr\}\,.
+\end{equation}
+Indeed, at a scale~$l''$ at most~$C$ cubes are not yet stopped, and their contribution, at most~$C3^{-d(r-l'')}$ times the supremum of~$\mathfrak J(\cdot;\mathbf b,\sigma)$ over the subcubes of~$U_l(x)$, tends to zero as~$l''\to-\infty$, since this supremum is finite for a bounded, uniformly elliptic field.
+
+\emph{Step 2.} For~$Q\in\mathcal W_{\iota,l'}$ write~$E_Q=\mathcal E_s(Q;\mathbf a_{l'-2},\shom_{l'-2})$, and for~$l,k\in\Z$ write~$\zeta_{l,k}=3^{-\cgamma k}\sup_{U_l(x)}(|\mathbf j_k|+3^k|\nabla\mathbf j_k|+3^{2k}|\nabla^2\mathbf j_k|)$. Let
+\begin{equation*}
+Z_\iota\coloneqq\sum_{l'<\iota}3^{-s(\iota-l')}\max_{Q\in\mathcal W_{\iota,l'}}E_Q^2\,,\qquad\Xi_l\coloneqq\sum_{\iota\leq l}3^{-s(l-\iota)}Z_\iota\,,\qquad\Psi_l\coloneqq\cgamma\sum_{k\in\Z}3^{-2s|l-k|}\zeta_{l,k}^2\,.
+\end{equation*}
+We show that a bad scale~$l$ forces~$\Xi_l$ or~$\Psi_l$ above a fixed threshold. Fix~$l\leq m$, let~$\tilde{\mathbf a}=\mathbf a_m-(\mathbf k_m-\mathbf k_l)_{U_l(x)}$, and assume~$\Xi_l\leq1$ and~$\Psi_l\leq1$. Let~$Q\in\mathcal W_{\iota,l'}$ with~$\iota\leq l$ and~$Q\subseteq U_l(x)$, and let~$\sigma=\shom_{l'-2}$. Then~$E_Q^2\leq3^{s(\iota-l')}Z_\iota\leq3^{s(l-l')}\Xi_l$, and on~$Q$ we have~$\tilde{\mathbf a}=\mathbf a_{l'-2}+\mathbf K-(\mathbf K)_Q+H_Q$, where
+\begin{equation*}
+\mathbf K=\sum_{k=l'-1}^m\mathbf j_k\,,\qquad H_Q=\sum_{k=l'-1}^{l}(\mathbf j_k)_Q+\sum_{k=l+1}^m\bigl((\mathbf j_k)_Q-(\mathbf j_k)_{U_l(x)}\bigr)\,.
+\end{equation*}
+By~\eqref{e.pre.ratio}, $\sigma^{-1}\leq C\sqrt\cgamma\,3^{-\cgamma l'}$. Bound the derivatives of~$\mathbf j_k$ by~$\zeta_{l,k}$, the terms of~$H_Q$ with~$k\leq l$ by~$3^{\cgamma k}\zeta_{l,k}$ and those with~$k>l$ by~$\sqrt d\,3^{l-k+\cgamma k}\zeta_{l,k}$, and apply the Cauchy--Schwarz inequality against the weights of~$\Psi_l$, with~$\cgamma\leq s$. For the size of~$\mathbf K$ on~$Q$ at scale~$l'$, with~$\sigma$, this gives
+\begin{equation*}
+\|\mathbf K\|_{(l')}\leq C\sqrt\cgamma\sum_{k\geq l'-1}3^{-(k-l')/2}\zeta_{l,k}\leq C3^{s(l-l')}\Psi_l^{1/2}\,,\qquad\sigma^{-1}|H_Q|\leq C3^{2s(l-l')}\Psi_l^{1/2}\,.
+\end{equation*}
+By the two-sided bound~\cite[(3.3)]{ABK26} used in the proof of Lemma~\ref{l.pre.homog}(a), the ratio~$\Theta=\shom_l/\sigma$ satisfies~$\Theta\geq\nf12$ and~$|\Theta-1|\leq C3^{\cgamma(l-l')}(\cgamma(l-l'+2)+\sqrt\cgamma|\log\cgamma|)\leq C3^{s(l-l')}\sqrt\cgamma(1+|\log\cgamma|)$.
+
+Lemma~\ref{l.pre.perturb}(b.1), applied with~$U=G=Q$ to the family of all triadic subcubes of~$Q$ with the weights of~$\mathcal E_s(Q)$, and~\cite[(2.54)]{ABK26} give~$\mathfrak J(Q;\mathbf a_{l'-2}+\mathbf K-(\mathbf K)_Q,\sigma)^{1/2}\leq C3^{3s(l-l')}(\Xi_l^{1/2}+\Psi_l^{1/2})$. Lemma~\ref{l.pre.perturb}(a) for the single cube~$Q$, with~$\sigma'=\sigma$, adds the constant~$H_Q$: it multiplies this bound by~$C3^{2s(l-l')}$ and adds~$C3^{2s(l-l')}\Psi_l^{1/2}$. The change of comparator from~$\sigma$ to~$\Theta\sigma$ in its proof multiplies by~$C3^{s(l-l')}$ and adds~$C|\Theta-1|$.
+
+Altogether, $\mathfrak J(Q;\tilde{\mathbf a},\shom_l)\leq C3^{12s(l-l')}(\Xi_l+\Psi_l+\cgamma(1+|\log\cgamma|)^2)$. Insert this in~\eqref{e.pre.whitney} with~$\mathbf b=\tilde{\mathbf a}$ and~$\sigma=\shom_l$. As~$12s<\nf1{16}<d$, summing over~$l'\leq r$, and then over~$r\leq l$ with the weights of~$\mathcal E_{1/32}$, gives~$e_l(x;m)^2\leq C_{\rm e}(\Xi_l+\Psi_l+\cgamma(1+|\log\cgamma|)^2)$, with~$C_{\rm e}$ depending only on~$d$ and~$\cstar$.
+
+Choose~$t_*\in(0,1]$ and decrease~$\cgamma_0$ so that~$C_{\rm e}(2t_*+\cgamma(1+|\log\cgamma|)^2)\leq\varepsilon^2$. Then, for every~$l$,
+\begin{equation*}
+\Bigl\{\sup_{m\geq l}e_l(x;m)>\varepsilon\Bigr\}\subseteq\{\Xi_l>t_*\}\cup\{\Psi_l>t_*\}\,.
+\end{equation*}
+
+\emph{Step 3.} Let~$q=\lfloor1/(C_{\rm q}\cgamma)\rfloor$, and take~$C_{\rm q}$ and then~$\cgamma_0^{-1}$ so large that~$q\geq2d/s$ and~$2q$ lies in the range of Lemma~\ref{l.pre.homog}(b). Splitting the sum defining~$E_Q^2$ at the scale~$l'-2$, \cite[(2.15), (2.54)]{ABK26} give~$E_Q^2\leq2\sum_{Q''}\mathcal E_s(Q'';\mathbf a_{l'-2},\shom_{l'-2})^2$, with the sum over~$Q''\in\mathcal Q_{l'-2}(Q)$. Lemma~\ref{l.pre.homog}(b) on these~$9^d$ cubes gives~$\|E_Q^2\|_{L^q}\leq Cq\cgamma$.
+
+Bounding the maximum over~$\mathcal W_{\iota,l'}$ by the sum, and using~$\#\mathcal W_{\iota,l'}\leq C3^{d(\iota-l')}$ and~$d/q\leq s/2$, we get~$\|Z_\iota\|_{L^q}\leq Cq\cgamma$. Since~$U_l(x)$ is covered by~$C3^{d(l-k)_+}$ cubes of scale~$k$, Assumption~\ref{a.shells}(i)--(iii) give~$\P[\zeta_{l,k}>t]\leq C3^{d(l-k)_+}e^{-t^2}$ for~$t\geq1$. Hence~$\|\zeta_{l,k}\|^2_{L^{2q}}\leq C(q+1+(l-k)_+)$ and~$\|\cgamma3^{-s|l-k|}\zeta_{l,k}^2\|_{L^q}\leq Cq\cgamma$.
+
+By Lemma~\ref{l.pre.pullback}(c), $Z_\iota$ is measurable with respect to the restrictions to~$\mathcal R_\iota$ of the shells~$\mathbf j_k$ with~$9C_{\rm d}3^k\leq3^\iota$. If~$|\iota-\iota'|\geq3$, the distance between~$\mathcal R_\iota$ and~$\mathcal R_{\iota'}$ is at least~$7\cdot3^{\min\{\iota,\iota'\}}>\sqrt d\,3^k$ for every such~$k$ common to both. As in the proof of Lemma~\ref{l.pre.pullback}(a), the families~$(Z_\iota)$ indexed by two sets of integers at distance at least three are therefore independent. For each~$k$ the variables~$\zeta_{l,k}$ are functions of~$\mathbf j_k$, so they are independent across~$k$.
+
+\emph{Step 4.} Apply~\cite[Proposition~D.1, (D.3)]{ABK26}, with moment order~$q$, weight exponent~$s\geq1/q$, dependence range~$3$ and density~$\nf12\vartheta$, to the arrays~$(\indc_{\{\iota\leq l\}}Z_\iota/(Cq\cgamma))_{l,\iota}$ and~$(\cgamma3^{-s|l-k|}\zeta_{l,k}^2/(Cq\cgamma))_{l,k}$, whose weighted row sums are~$\Xi_l/(Cq\cgamma)$ and~$\Psi_l/(Cq\cgamma)$. If~$\vartheta\geq C\cgamma\geq2/q$, then~$(\nf12\vartheta)^{-1/q}\leq q^{1/q}\leq2$, and the threshold in~(D.3) multiplied by~$Cq\cgamma$ is at most~$C/C_{\rm q}\leq t_*$ when~$C_{\rm q}$ is large. Hence
+\begin{equation*}
+\P\bigl[\#\{l\in I:\Xi_l>t_*\}>\nf12\vartheta\,\#I\bigr]\leq\exp\bigl(-\tfrac1{96}sq\vartheta\,\#I\bigr)\leq\exp\bigl(-\vartheta\,\#I/(C\cgamma)\bigr)\,,
+\end{equation*}
+the same holds for~$\Psi$, and~(a) follows from the inclusion of events above.
+
+(b) Let~$l_0\leq l_1$ and~$n'=l_1-l_0+1$. The set~$3^{l_0-1}\Z^d\cap\mathcal Z$ has at most~$(3^{l_2-l_0+1}+1)^d\leq C3^{d(l_2-l_1)}3^{dn'}$ points. Since~$e_l(x;m)\leq\sup_{m'\geq l}e_l(x;m')$ for~$l\leq l_1\leq m$, and~$\varepsilon_l\geq\varepsilon$, a union bound and~(a) with~$\vartheta+t/n'$ in place of~$\vartheta$ give
+\begin{equation*}
+\P[\mathcal X>t]\leq\sum_{n'\geq1}C3^{d(l_2-l_1)}3^{dn'}\,2e^{-(\vartheta n'+t)/(C\cgamma)}\leq C3^{d(l_2-l_1)}e^{-t/(C\cgamma)}\,,
+\end{equation*}
+because~$\vartheta/(C\cgamma)\geq2d\log3$ if the constant in the condition~$\vartheta\geq C\cgamma$ is large; the events with~$\vartheta+t/n'>1$ are empty. Finally, $\E[e^{q\mathcal X}]=1+q\int_0^\infty e^{qt}\P[\mathcal X>t]\,dt\leq1+C3^{d(l_2-l_1)}q\cgamma$ for~$q\leq1/(2C\cgamma)$.
+\end{proof}
+
+\subsection{Normalized size and localized regularity}\label{ss.pre.regularity}
+
+This subsection proves H\"older regularity with exponent~$\nf78$ below the top scale, with a constant exponential in the count of Lemma~\ref{l.pre.count}, for solutions measured by their oscillation at the top scale and a H\"older seminorm of the forcing.
+
+\begin{definition}[Normalized size]\label{d.pre.size}
+For a rotated cube~$Q$ of scale~$k$ and~$\mathbf g\in L^2(Q;\R^d)$ let
+\begin{equation*}
+\delta_k(Q;\mathbf g)\coloneqq\shom_k^{-1}3^{k/2}[\mathbf g]_{C^{0,1/2}(Q)}\in[0,\infty]\,,
+\end{equation*}
+the seminorm being infinite if~$\mathbf g$ has no H\"older continuous representative. The \emph{normalized size} of~$u\in L^2(W)$ and~$\mathbf g$ on a rotated cube~$W$ of scale~$l$ is
+\begin{equation*}
+\mathcal N_W(u;\mathbf g)\coloneqq3^{-l}\|u-(u)_W\|_{\underline L^2(W)}+C_\delta\,\delta_l(W;\mathbf g)\,,
+\end{equation*}
+where~$C_\delta\geq1$ is fixed in Appendix~\ref{s.a-constants}.
+\end{definition}
+
+\begin{lemma}[Localized regularity]\label{l.pre.regularity}
+There are~$\varepsilon_0\in(0,\nf14]$, $\delta_{\rm cnt},t_0\in(0,1]$, $h_0\geq8$ and~$C_X,C\geq1$, depending only on~$d$ and~$\cstar$, such that the following hold if~$\cgamma\leq\cgamma_0$ (Lemma~\ref{l.pre.homog}).
+
+\begin{enumerate}[label=(\alph*)]
+\item If~$Q\subseteq W$ are rotated cubes of scales~$l'\leq l$, then~$\delta_{l'}(Q;\mathbf g)\leq2\cdot3^{-(1/2-\cgamma)(l-l')}\delta_l(W;\mathbf g)$. Both~$\delta_l(W;\cdot)$ and~$\mathcal N_W$ are seminorms, and~$\mathcal N_{R(y+\cu_l)}(u;\mathbf g)=\mathcal N_{\cu_l}(u(R(\cdot+y));\mathbf g^{R,y})$ for~$R\in O(d)$ and~$y\in\R^d$; likewise for~$\delta_l$.
+
+\item Let~$h\geq h_0$, let~$\mathcal T$ be a finite set of integers whose distinct elements differ by at least~$h$, let~$l_1\leq m$ be integers and~$z\in\R^d$, and let~$W=z+\cu_{l_1+1}$ and~$H_z=\{x:|x-z|_\infty<\nf{14}{27}\,3^{l_1}\}$. Let~$\mathcal X$ be the count of Lemma~\ref{l.pre.count}(b) for the paths of~$\mathcal T$, with the cutoff~$m$, $\vartheta=\delta_{\rm cnt}$, a set~$\mathcal Z$ containing~$\{x:|x-z|_\infty<\nf23\,3^{l_1}\}$, and the thresholds
+\begin{equation*}
+\varepsilon_l=\varepsilon_0\Bigl(1+\sum_{t\in\mathcal T,\ l+h\leq t\leq l_1}3^{-(t-l)/8}\Bigr)\,.
+\end{equation*}
+Let~$\mathbf K\in W^{2,\infty}(W;\R^{d\times d}_{\rm skew})$ be zero or satisfy~$\|\mathbf K\|_{(m)}\leq t_0$ with~$\sigma=\shom_m$, let~$u\in H^1(W)$ solve~$-\nabla\cdot(\mathbf a_m+\mathbf K)\nabla u=\nabla\cdot\mathbf g$ in~$W$, and let~$M=e^{C_X(\mathcal X+1)}\mathcal N_W(u;\mathbf g)$. Then, for every~$x\in H_z$ and every integer~$l\leq l_1$,
+\begin{equation*}
+3^{-l}\|u-(u)_{x+\cu_l}\|_{\underline L^2(x+\cu_l)}\leq CM3^{(l_1-l)/16}\,.
+\end{equation*}
+If~$M<\infty$, then~$u$ has a continuous representative~$\tilde u$ with~$[\tilde u]_{C^{0,7/8}(H_z)}\leq CM3^{l_1/8}$ and~$\|\tilde u-(u)_{z+\cu_{l_1}}\|_{L^\infty(H_z)}\leq CM3^{l_1}$. The same holds with~$W$, $H_z$, the cubes~$x+\cu_l$ and the cubes of the count rotated by any~$R\in O(d)$.
+
+\item Let~$W$ be a rotated cube of scale~$l$, and let~$u\in C(\overline W)$, $\mathbf f\in W^{1,\infty}(W;\R^d)$ and~$M,Z\geq0$ satisfy
+\begin{equation*}
+[u]_{C^{0,7/8}(W)}\leq M3^{l/8}\,,\quad\|u-(u)_W\|_{L^\infty(W)}\leq M3^l\,,\quad3^l\|\mathbf f\|_{L^\infty(W)}+3^{2l}\|\nabla\mathbf f\|_{L^\infty(W)}\leq3^{\cgamma l}Z\,.
+\end{equation*}
+Then~$\delta_{l'}(Q;\mathbf f(u-(u)_W))\leq C\sqrt\cgamma\,ZM3^{-(7/8-\cgamma)(l-l')}$ for every rotated cube~$Q\subseteq W$ of scale~$l'\leq l$. If~$\mathbf f=\nabla\cdot\mathbf q$ for a skew field~$\mathbf q\in W^{2,\infty}(W)$, the last condition holds with~$Z=d^{3/2}3^{-\cgamma l}(3^l\|\nabla\mathbf q\|_{L^\infty(W)}+3^{2l}\|\nabla^2\mathbf q\|_{L^\infty(W)})$. Under the hypotheses of~(b) with~$M<\infty$, the first two hold for~$\tilde u$ on~$z+\cu_{l_1}$ with~$CM$ in place of~$M$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The heart of the proof is~(b): one step of excess decay holds at every scale of a path where the error is small, the count bounds the number of other scales, and~\cite[Lemma~4.13]{ABK26} combines the two.
+
+(a) The first assertion follows from~$[\mathbf g]_{C^{0,1/2}(Q)}\leq[\mathbf g]_{C^{0,1/2}(W)}$ and~$\shom_{l'}^{-1}\leq2\cdot3^{\cgamma(l-l')}\shom_l^{-1}$, by~\eqref{e.pre.ratio}. The others hold because rigid motions preserve averages, normalized~$L^2$ norms and H\"older seminorms, and~$|R^tv|=|v|$.
+
+(b) By Lemma~\ref{l.pre.pullback}(b) and~(a), the pullback by~$R$ turns the rotated statement for~$\omega$ into the unrotated one for~$\omega^{R,0}$, as in the proof of Lemma~\ref{l.pre.count}; so let~$R=I$. Lemma~\ref{l.pre.homog}(g) with~$s=\nf14$ and a large step, and~\eqref{e.pre.holder} with~$t=\nf14$, give~$k_0\geq4$, $\varepsilon_*\in(0,1]$ and~$C'\geq1$, depending only on~$d$, for which one step of excess decay reads as follows.
+
+Let~$\mathbf b$ be a field with symmetric part~$\nu\Id$ and bounded skew part on a cube~$U$ of scale~$j$, let~$H$ be a constant skew matrix with~$e\coloneqq\mathcal E_{1/32}(U;\mathbf b-H,\shom_j)\leq\varepsilon_*$, and let~$-\nabla\cdot\mathbf b\nabla u=\nabla\cdot\mathbf g$ in~$U$. Then, for the concentric cube~$U'$ of scale~$j-k_0$,
+\begin{equation}\label{e.pre.onestep}
+E(u,U')\leq3^{-k_0/4}E(u,U)+C'\bigl(e\,|\nabla\ell(u,U)|+\delta_j(U;\mathbf g)\bigr)\,.
+\end{equation}
+
+Next, there is~$C_{\rm K}=C_{\rm K}(d)$ such that, if~$t_0\leq C_{\rm K}^{-1}$, $j\leq m$ and a cube~$U$ of scale~$j$ in~$W$ satisfies~$e'=\mathcal E_{1/32}(U;\mathbf a_m-(\mathbf k_m-\mathbf k_j)_U,\shom_j)\leq1$, then~$\mathcal E_{1/32}(U;\mathbf a_m+\mathbf K-(\mathbf k_m-\mathbf k_j+\mathbf K)_U,\shom_j)\leq\sqrt3\,e'+C_{\rm K}t_0$.
+
+Indeed, by~\eqref{e.pre.ratio} the size of~$\mathbf K$ on~$U$ at scale~$j$, with~$\sigma=\shom_j$, is at most~$2\cdot3^{-(1-\cgamma)(m-j)}t_0$, and Lemma~\ref{l.pre.perturb}(b.2) applies with~$\delta=1$ and~$G=U$.
+
+Let~$C_{\rm it}\geq1$ be the constant of~\cite[Lemma~4.13]{ABK26}. Choose~$\varepsilon_0\leq\nf16\varepsilon_*$, then~$t_0\leq C_{\rm K}^{-1}$ and~$\delta_{\rm cnt}$ small and~$h_0\geq\max\{8,k_0\}$ large, so that~$3\varepsilon_0+C_{\rm K}t_0\leq\varepsilon_*$ and
+\begin{equation*}
+C_{\rm it}(k_0+1)\bigl(\delta_{\rm cnt}+k_0/h_0\bigr)+C_{\rm it}C'(3\varepsilon_0+C_{\rm K}t_0)\leq\tfrac1{16}\log3\,,
+\end{equation*}
+and let~$C_X=C_{\rm it}(k_0+1)(2k_0+3)$.
+
+Let~$l_0\leq n\leq l_1$, let~$x\in3^{l_0-1}\Z^d$ with~$|x-z|_\infty<\nf23\,3^{l_1}$, and write~$U_j=U_j(x)$ and~$O_j=3^{-j}\|u-(u)_{U_j}\|_{\underline L^2(U_j)}$. By the geometry in the proof of Lemma~\ref{l.pre.count}, the points of~$U_j$ lie within~$\nf23\,3^j$ of~$x$, and its centre within~$\nf16\,3^j$; hence~$U_{j-1}\subseteq U_j\subseteq W$ for~$j\leq l_1$.
+
+Call~$j\in[l_0,l_1]$ \emph{good} if~$e_j(x;m)\leq\varepsilon_j$ and the cubes~$U_{j-k_0},\dots,U_j$ have the same centre. Since~$h\geq8$, $\varepsilon_j\leq\nf32\varepsilon_0$. So at a good scale~\eqref{e.pre.onestep} holds on~$U_j$ with~$\mathbf b=\mathbf a_m+\mathbf K$, the matrix~$H=(\mathbf k_m-\mathbf k_j+\mathbf K)_{U_j}$, $e\leq3\varepsilon_0+C_{\rm K}t_0\leq\varepsilon_*$ and~$U'=U_{j-k_0}$.
+
+By the definition of~$\mathcal X$, at most~$\delta_{\rm cnt}(l_1-l_0+1)+\mathcal X$ scales of~$[l_0,l_1]$ fail the first condition. The centre changes between~$U_{j'-1}$ and~$U_{j'}$ only if~$j'-2\in\mathcal T$; each change spoils the second condition for at most~$k_0$ scales, and at most~$(l_1-l_0+k_0)/h+1$ changes occur for~$j'\in[l_0-k_0+1,l_1]$. Hence the set~$\mathcal B$ of the scales of~$[l_0,l_1]$ which are not good satisfies
+\begin{equation*}
+|\mathcal B|+1\leq(\delta_{\rm cnt}+k_0/h)(l_1-l_0)+\mathcal X+2k_0+2\,.
+\end{equation*}
+
+Apply~\cite[Lemma~4.13, (4.51)]{ABK26} on~$[n,l_1]$, with the step~$k_0$, $\theta=3^{-1/4}$, the exceptional scales~$\mathcal B\cap[n,l_1]$, and, at good scales, the coefficients~$C' e$ of the slopes and the terms~$C'\delta_j(U_j;\mathbf g)$. By the choice of the constants, its exponent is at most~$\nf1{16}(l_1-l_0)\log3+C_X(\mathcal X+1)$. By~(a), $\delta_j(U_j;\mathbf g)\leq2\cdot3^{-(l_1+1-j)/4}\delta_{l_1+1}(W;\mathbf g)$, and~$O_{l_1}\leq3^{1+d/2}3^{-l_1-1}\|u-(u)_W\|_{\underline L^2(W)}$. As~$C_\delta\geq1$, this gives
+\begin{equation*}
+O_n\leq CM3^{(l_1-l_0)/16}\qquad(l_0\leq n\leq l_1)\,.
+\end{equation*}
+
+Let~$x\in H_z$ and~$l\leq l_1-2$, and round~$x$ coordinatewise to a nearest point~$x'\in3^{l-1}\Z^d$. Then~$|x'-z|_\infty<(\nf{14}{27}+\nf1{54})3^{l_1}<\nf23\,3^{l_1}$, and~$x+\cu_l\subseteq U_{l+1}(x')$, because the centre of~$U_{l+1}(x')$ is within~$\nf12\,3^l$ of~$x'$. The last display for~$x'$, with~$l_0=l$ and~$n=l+1$, gives the oscillation bound. For~$l\in\{l_1-1,l_1\}$ it holds because~$x+\cu_l\subseteq W$.
+
+Let~$M<\infty$ and~$m_l(x)=(u)_{x+\cu_l}$. By the oscillation bound, $|m_{l-1}-m_l|\leq CM3^{l_1/16}3^{15l/16}$ on~$H_z$, so these averages converge uniformly on~$H_z$ to a continuous~$\tilde u=u$ a.e., with~$|\tilde u-m_l|\leq CM3^{l_1/16}3^{15l/16}$.
+
+If~$x,y\in H_z$ and~$3^{l-2}<|x-y|_\infty\leq3^{l-1}$ with~$l<l_1$, then~$y+\cu_l\subseteq x+\cu_{l+1}$, and comparing~$m_l(x)$ and~$m_l(y)$ with~$m_{l+1}(x)$ gives~$|\tilde u(x)-\tilde u(y)|\leq CM3^{l_1/16}|x-y|^{15/16}$. As~$H_z$ is convex, with diameter less than~$10\cdot3^{l_1-2}$ in the maximum norm, dividing segments extends this to all~$x,y\in H_z$. It implies the H\"older bound, as~$|x-y|\leq C3^{l_1}$, and the last bound after averaging over~$y\in z+\cu_{l_1}\subseteq H_z$.
+
+(c) Let~$\mathbf g=\mathbf f(u-(u)_W)$. For~$x,y\in Q$, since~$|x-y|\leq(\sqrt d\,3^l)^{1/8}|x-y|^{7/8}$,
+\begin{equation*}
+|\mathbf g(x)-\mathbf g(y)|\leq\|\nabla\mathbf f\|_{L^\infty(W)}|x-y|M3^l+\|\mathbf f\|_{L^\infty(W)}M3^{l/8}|x-y|^{7/8}\leq\sqrt d\,MZ3^{\cgamma l-7l/8}|x-y|^{7/8}\,.
+\end{equation*}
+Hence~$3^{l'/2}[\mathbf g]_{C^{0,1/2}(Q)}\leq d^{3/16}3^{7l'/8}[\mathbf g]_{C^{0,7/8}(Q)}\leq CMZ3^{\cgamma l}3^{-7(l-l')/8}$, and~$\shom_{l'}^{-1}3^{\cgamma l'}\leq\nf32\cstar^{-1/2}\sqrt\cgamma$, by~\eqref{e.pre.ratio}, gives the bound. If~$\mathbf f=\nabla\cdot\mathbf q$, then~$|\mathbf f|\leq d^{3/2}|\nabla\mathbf q|$ and~$|\nabla\mathbf f|\leq d^{3/2}|\nabla^2\mathbf q|$. The last assertion follows from~(b), since~$z+\cu_{l_1}\subseteq H_z$.
+\end{proof}
+
+\subsection{Comparison on one cube}\label{ss.pre.compare}
+
+On a cube with a small coarse-grained error, a solution is close to the solution of the constant-coefficient problem with the same boundary values and forcing, and its energy is controlled by its oscillation; the forcing enters with a factor of the error, as it is paired with the flux defect cube by cube. In this subsection~$\mathbf a$ is a field with symmetric part~$\nu\Id$, $\nu>0$, and skew part bounded on bounded sets, the comparator is~$\sigma>0$, and~$s_{\rm f}\in(0,\nf18]$ is an index.
+
+\begin{lemma}[Comparison on one cube]\label{l.pre.compare}
+There are~$C$ and~$k_0\geq4$, depending only on~$d$ and~$s_{\rm f}$, such that the following hold for every rotated cube~$V=R(y+\cu_n)$ and every~$\mathbf g\in H^{s_{\rm f}}(V;\R^d)$, with~$\mathcal E_t=\mathcal E_t(V;\mathbf a,\sigma)$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Interior.} Let~$u\in H^1(V)$ solve~$-\nabla\cdot\mathbf a\nabla u=\nabla\cdot\mathbf g$ in~$V$. For~$V'=R(x+\cu_{n-2})$ with~$|x-y|_\infty\leq\nf13\,3^n$,
+\begin{equation*}
+\sigma^{-1/2}\sqrt\nu\|\nabla u\|_{\underline L^2(V')}\leq C(1+\mathcal E_{s_{\rm f}/8})^6\bigl(M(V;u)+\sigma^{-1}3^{s_{\rm f}n}\mathfrak h_{s_{\rm f}}(\mathbf g;V)\bigr)\,.
+\end{equation*}
+If~$u_0\in u+H^1_0(V)$ solves~$-\sigma\Delta u_0=\nabla\cdot\mathbf g$ in~$V$, then
+\begin{multline*}
+3^{-n}\|u-u_0\|_{\underline L^2(V)}+3^{-n/4}\|\nabla(u-u_0)\|_{\Hminusuls{-1/4}(V)}\\
+\leq C\mathcal E_{1/16}\,\sigma^{-1/2}\sqrt\nu\|\nabla u\|_{\underline L^2(V)}+C\mathcal E_{s_{\rm f}/8}(1+\mathcal E_{s_{\rm f}/8})\,\sigma^{-1}3^{s_{\rm f}n}\mathfrak h_{s_{\rm f}}(\mathbf g;V)\,,
+\end{multline*}
+where, for~$s\in(0,1)$, $\|\cdot\|_{\Hminusuls{-s}(V)}$ is the norm of~\cite[Section~1.9]{ABK26} dual to the mean-zero functions of~$\underline W^{s,2}(V)$. For~$\xi\in\R^d$ and~$t>0$, $\sigma^{-1/2}\sqrt\nu\|\nabla F(V,\xi,0;\mathbf a)\|_{\underline L^2(V)}\leq(1+2\mathcal E_t)|\xi|$.
+
+\item \emph{Faces.} Let~$R=I$, $s\in(0,\nf14]$, let~$\mathbf a$ be defined on~$\R^d$, let~$D$ be a cube of scale at least~$n+1$ with~$y\in D$, and let~$u\in\ell_\xi+H^1_0(D)$ solve~$\nabla\cdot\mathbf a\nabla u=0$ in~$D$. Let~$U_j=(y+\cu_j)\cap D$. If~$\mathcal E_{s/8}\leq C^{-1}s^4$, then, for~$k\geq k_0$,
+\begin{equation*}
+E(u,U_{n-k})\leq C\bigl(3^{-\frac k2}+3^{(1+\frac d2)k}s^{-4}\mathcal E_{s/8}\bigr)E(u,U_n)+C3^{(1+\frac d2)k}s^{-7}\mathcal E_{s/8}\bigl(|\nabla\ell(u,U_n)|+|\xi|\bigr)
+\end{equation*}
+and~$\sigma^{-1/2}\sqrt\nu\|\nabla u\|_{\underline L^2(U_{n-3})}\leq C3^{-n}\|u-(u)_{U_n}\|_{\underline L^2(U_n)}+Cs^{-3}|\xi|$.
+
+\item \emph{Pairing.} If~$u\in H^1(V)$ solves~$-\nabla\cdot\mathbf a\nabla u=\nabla\cdot\mathbf g$ in~$V$, then
+\begin{equation*}
+\bigl|\bigl((\mathbf a-\sigma)\nabla u\bigr)_V\bigr|\leq C\sigma^{1/2}\mathfrak J(V;\mathbf a,\sigma)^{1/2}\sqrt\nu\|\nabla u\|_{\underline L^2(V)}+C\mathcal E_{s_{\rm f}/8}(1+\mathcal E_{s_{\rm f}/8})\,3^{s_{\rm f}n}\mathfrak h_{s_{\rm f}}(\mathbf g;V)\,.
+\end{equation*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The comparison of~(a) uses~(c) on every subcube, so we prove~(c) before~(a); it is the heart of the proof. The results of~\cite{ABK26} used below are among those of Lemma~\ref{l.pre.homog}(d)--(g),(j), which hold on rotated cubes, so let~$R=I$.
+
+By~\cite[(2.54), (2.58), (2.63)]{ABK26}, for~$q\in\{1,2\}$ and~$t\in[\nf{s_{\rm f}}4,\nf12]$,
+\begin{equation}\label{e.pre.ellipticity}
+\sigma^{-1}\Lambda_{t,q}(V;\mathbf a)+\sigma\lambda_{t,q}^{-1}(V;\mathbf a)\leq4(1+\mathcal E_{s_{\rm f}/8})^2\,.
+\end{equation}
+
+For the energy bound of~(a), let~$F=F(V,\xi,0;\mathbf a)$ and~$X=\sigma^{-1/2}\sqrt\nu\|\nabla F\|_{\underline L^2(V)}$. Testing the equation of~$F$ with~$F-\ell_\xi\in H^1_0(V)$ gives~$\nu\|\nabla F\|^2_{\underline L^2(V)}=\xi\cdot(\mathbf a\nabla F)_V$, and~$(\nabla F)_V=\xi$. By~\cite[(2.16)]{ABK26} with~$(p,q)=(\sigma^{-1/2}\xi,\sigma^{1/2}\xi)$, the quadratic homogeneity of~$J$ and~$\mathfrak J\leq\mathcal E_t^2$, we get~$|X^2-|\xi|^2|\leq\sqrt2\,\mathcal E_t|\xi|X$, whence~$X\leq(1+\sqrt2\,\mathcal E_t)|\xi|$.
+
+(c) Let~$v\in H^1_0(V)$ solve~$-\nabla\cdot\mathbf a\nabla v=\nabla\cdot\mathbf g$. Then~$u-v$ is~$\mathbf a$-harmonic, $(\nabla v)_V=0$, and, by~\cite[Lemma~2.11, (2.82)]{ABK26} at the index~$s_{\rm f}$ and~\eqref{e.pre.ellipticity},
+\begin{equation*}
+\sqrt\nu\|\nabla v\|_{\underline L^2(V)}\leq C\sigma^{-1/2}(1+\mathcal E_{s_{\rm f}/8})\,3^{s_{\rm f}n}\mathfrak h_{s_{\rm f}}(\mathbf g;V)\,.
+\end{equation*}
+For a unit vector~$e$, \cite[(2.16)]{ABK26} with~$(p,q)=(\sigma^{-1/2}e,\sigma^{1/2}e)$ gives~$|e\cdot((\mathbf a-\sigma)\nabla(u-v))_V|\leq\sigma^{1/2}(2\mathfrak J)^{1/2}\sqrt\nu\|\nabla(u-v)\|_{\underline L^2(V)}$, where~$\mathfrak J=\mathfrak J(V;\mathbf a,\sigma)\leq\mathcal E_{s_{\rm f}/8}^2$. Let~$w^*\in\ell_e+H^1_0(V)$ be~$\mathbf a^t$-harmonic and~$\phi^*=w^*-\ell_e$. Testing the equation of~$w^*$ with~$v$, and that of~$v$ with~$\phi^*$,
+\begin{equation*}
+e\cdot\bigl((\mathbf a-\sigma)\nabla v\bigr)_V=\fint_V\nabla\phi^*\cdot\bigl(\mathbf g-(\mathbf g)_V\bigr)\,.
+\end{equation*}
+By the fractional Poincar\'e inequality, the right side is at most~$C\|\nabla\phi^*\|_{\Hminusuls{-s_{\rm f}}(V)}\mathfrak h_{s_{\rm f}}(\mathbf g;V)$. The pair~$(w^*,\ell_e)$ satisfies the hypotheses of~\cite[Proposition~2.21, (2.121)]{ABK26} in the field~$\mathbf a^t$, whose errors are those of~$\mathbf a$. With~\cite[(2.57)]{ABK26} and the energy bound for~$w^*$, it gives~$\|\nabla\phi^*\|_{\Hminusuls{-s_{\rm f}}(V)}\leq C3^{s_{\rm f}n}\mathcal E_{s_{\rm f}/8}(1+2\mathcal E_{s_{\rm f}/8})$. Collecting the bounds proves~(c).
+
+(a) By~\cite[(C.7)]{ABK26} at the index~$\nf14$, $3^{-n}\|u-u_0\|_{\underline L^2(V)}\leq C3^{-n/4}\|\nabla(u-u_0)\|_{\Hminusuls{-1/4}(V)}$, so it suffices to bound the latter. Since~$\nabla\cdot(\mathbf a\nabla u-\sigma\nabla u_0)=0$, \cite[Lemma~2.22, (2.122)]{ABK26} with~$(s,p)=(\nf14,2)$ and the subcubes of scale~$n-1$ bounds~$\sigma$ times the last norm by~$C$ times the quadratic mean of~$\|(\mathbf a-\sigma)\nabla u\|_{\underline W^{-1/4,2}(Q)}$ over~$Q\in\mathcal Q_{n-1}(V)$.
+
+For a cube~$Q$ of scale~$l$ and~$\mathbf F\in L^2(Q;\R^d)$ we have~$\|\mathbf F\|_{\underline W^{-1/4,2}(Q)}\leq C[\mathbf F]_{\Besov{-1/4}{2}{2}(Q)}$: for a test field~$\boldsymbol\psi$, apply~\cite[(C.12) and~(C.3)]{ABK26} to~$\boldsymbol\psi-(\boldsymbol\psi)_Q$, and bound~$(\mathbf F)_Q\cdot(\boldsymbol\psi)_Q$ by the term~$k=l$ of the seminorm. Hence
+\begin{equation*}
+3^{-n/4}\|\nabla(u-u_0)\|_{\Hminusuls{-1/4}(V)}\leq C\sigma^{-1}\Bigl(\sum_{l<n}3^{-\frac{n-l}2}\avsum_{Q\in\mathcal Q_l(V)}\bigl|\bigl((\mathbf a-\sigma)\nabla u\bigr)_Q\bigr|^2\Bigr)^{1/2}\,.
+\end{equation*}
+Insert~(c) on each~$Q$. Since~$\avsum_Q\|\nabla u\|^2_{\underline L^2(Q)}=\|\nabla u\|^2_{\underline L^2(V)}$, and the sum over~$l<n$ of~$3^{-(n-l)/2}$ times the maximum of~$\mathfrak J(\cdot;\mathbf a,\sigma)$ over~$\mathcal Q_l(V)$ is at most~$C\mathcal E_{1/4}^2\leq C\mathcal E_{1/16}^2$, the energy terms give the first term of the bound. In the forcing terms, $\mathcal E_{s_{\rm f}/8}(Q;\mathbf a,\sigma)\leq3^{s_{\rm f}(n-l)/8}\mathcal E_{s_{\rm f}/8}$ by~\cite[(2.55)]{ABK26}, $\avsum_Q\mathfrak h_{s_{\rm f}}(\mathbf g;Q)^2\leq\mathfrak h_{s_{\rm f}}(\mathbf g;V)^2$ by~\cite[(C.10)]{ABK26}, and~$\sum_{l<n}3^{-(1+3s_{\rm f})(n-l)/2}\leq C$.
+
+For the Caccioppoli inequality, dilate~$V$ to~$\cu_0$ and apply~\cite[Lemma~2.12, (2.91)]{ABK26} to~$u-(u)_V$, with the forcing~$\mathbf g-(\mathbf g)_V$, the datum~$h=0$ and the indices~$(\nf12,\nf{s_{\rm f}}3)$. The dilated centre~$\tilde x$ of~$V'$ satisfies~$|\tilde x|_\infty\leq\nf13$, so~$\tilde x+\cu_{-1}$ does not meet~$\partial\cu_0$ and the boundary condition is void.
+
+The exponent~$\alpha$ of the ratio of the ellipticity constants in~(2.91) is at most~$\nf{23}{11}$. By~\eqref{e.pre.ellipticity}, this ratio factor times~$\lambda_{s_{\rm f}/3,1}$ is at most~$C\sigma(1+\mathcal E_{s_{\rm f}/8})^{4\alpha-2}$, and times~$\lambda^{-1}_{s_{\rm f}/3,1}$ at most~$C\sigma^{-1}(1+\mathcal E_{s_{\rm f}/8})^{4\alpha+2}$, where~$2\alpha+1<6$. By the fractional Poincar\'e inequality, the dilated forcing has~$\underline H^{2s_{\rm f}/3}$ norm at most~$C3^{(1+s_{\rm f})n}\mathfrak h_{s_{\rm f}}(\mathbf g;V)$. Undoing the dilation and taking square roots gives the bound.
+
+(b) This is~\cite[Lemma~4.11, (4.49)]{ABK26} with~$\cu_m$ replaced by~$D$, $\mathbf g=0$ and~$h=\ell_\xi$, so that~$[\nabla h]_{W^{1/2,\infty}}=0$ and~$(\nabla h)_{U_{n-1}}=\xi$, read as in Lemma~\ref{l.pre.homog}(g). In both cases of the proofs of~\cite[Lemmas~4.10 and~4.11]{ABK26}, the good event enters only through the bound~$Cs^{-4}\mathcal E_{s/8}\leq\nf12$, and through bounds by~$C\sigma$ and~$C\sigma^{-1}$ for the coarse-grained ellipticity constants of cubes in~$V$ of volume at least~$3^{-4d}|V|$, which follow from~$\mathcal E_{s/8}\leq1$ by~\cite[(2.58) and~(2.60)--(2.63)]{ABK26}. The field enters only through its solutions and these quantities.
+
+The energy bound is~\cite[(4.47)]{ABK26} at the scale~$n-3$, after~(4.48) and~(4.46) are inserted and the term~$Cs^{-4}\mathcal E_{s/8}\|u-v\|$ is absorbed as in that proof, with volume comparison between~$U_{n-3}$ and the clamped cube of the proof of~\cite[Lemma~4.11]{ABK26} which contains it.
+\end{proof}
+
+\subsection{Sub-Gaussian variables and one shell}\label{ss.pre.shell}
+
+This subsection proves the estimates for one shell used in Part~II: bounds for the solution of the Laplace equation forced by a shell, and concentration of sums over separated cubes. The norm~$\|X\|_{\psi_2}$ of a random variable is that of Section~\ref{ss.st.range}, as in~\cite[Section~2.5]{Ver18}; for a random vector or matrix~$X$, $\|X\|_{\psi_2}$ is the norm of~$|X|$.
+
+\begin{lemma}[Sub-Gaussian variables]\label{l.pre.subgauss}
+There is an absolute constant~$C$ such that the following hold for random variables~$X,X_1,\dots,X_N$.
+\begin{enumerate}[label=(\alph*)]
+\item $C^{-1}\|X\|_{\psi_2}\leq\sup_{q\geq1}q^{-1/2}\E[|X|^q]^{1/q}\leq C\|X\|_{\psi_2}$.
+
+\item \emph{Hoeffding.} If~$X_1,\dots,X_N$ are real, independent and centred, then~$\|\sum_iX_i\|_{\psi_2}^2\leq C\sum_i\|X_i\|_{\psi_2}^2$.
+
+\item $\E e^{t|X|}\leq2e^{t^2\|X\|^2_{\psi_2}/2}$ for~$t\geq0$, and~$\|\max_i|X_i|\|_{\psi_2}\leq C(1+\log N)^{1/2}\max_i\|X_i\|_{\psi_2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) and~(b) are~\cite[Propositions~2.5.2 and~2.6.1]{Ver18}. (c) Let~$b=\|X\|_{\psi_2}$. Since~$t|X|\leq\nf12t^2b^2+X^2/(2b^2)$, Jensen's inequality gives~$\E e^{t|X|}\leq e^{t^2b^2/2}(\E e^{X^2/b^2})^{1/2}$. For the maximum let~$b=\max_i\|X_i\|_{\psi_2}$ and~$b'=b\,(\log_2(2N))^{1/2}$. Then~$\max_ie^{X_i^2/b'^2}\leq(\sum_ie^{X_i^2/b^2})^{b^2/b'^2}$, and Jensen's inequality gives~$\E\max_ie^{X_i^2/b'^2}\leq(2N)^{b^2/b'^2}=2$.
+\end{proof}
+
+\begin{lemma}[One shell]\label{l.pre.shell}
+There is~$C(d)$ such that the following hold for every~$k\in\Z$.
+\begin{enumerate}[label=(\alph*)]
+\item Let~$W$ be a cube of scale~$l$, $\xi$ a unit vector, and~$w=F(W,0,\mathbf j_k\xi;\Id)$, which is of class~$C^2$ in~$W$~\cite[Theorems~8.8 and~9.19]{GT01}. For~$x,y\in W$, with~$r=3^{-k}|x-y|$,
+\begin{equation*}
+\|\nabla w(x)\|_{\psi_2}\leq C3^{\cgamma k}\,,\qquad\|\nabla w(x)-\nabla w(y)\|_{\psi_2}\leq C3^{\cgamma k}r\bigl(1+\log^+r^{-1}\bigr)\,,
+\end{equation*}
+and~$\|\sup_W|\nabla w|\|_{\psi_2}\leq C3^{\cgamma k}(1+(l-k)_+)^{1/2}$.
+
+\item Let~$Z\subseteq3^k\Z^d$ be finite, and for~$z\in Z$ let~$Y_z$ be a centred random vector, measurable with respect to the restriction of~$\mathbf j_k$ to~$z+\cu_{k+1}$, with~$\|Y_z\|_{\psi_2}\leq a_z$. Then~$\|\sum_{z\in Z}Y_z\|_{\psi_2}\leq C(\sum_za_z^2)^{1/2}$.
+
+The same holds conditionally on a~$\sigma$-algebra~$\mathcal G$ independent of~$\mathbf j_k$, if each~$Y_z$ is measurable with respect to~$\mathcal G$ and this restriction, centred given~$\mathcal G$, with conditional~$\psi_2$ norm at most a~$\mathcal G$-measurable~$a_z$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Clause~(b) follows from the finite range and Hoeffding's inequality. Clause~(a) uses~(b) and two deterministic estimates for the Laplacian on~$W$; the heart of the proof is the second, the decay~\eqref{e.pre.decay} of a gradient forced in one cell, which we prove by duality.
+
+(b) Colour~$z\in3^k\Z^d$ by the residue of~$3^{-k}z$ modulo~$N=3+\lceil\sqrt d\,\rceil$. Distinct cubes~$z+\cu_{k+1}$ of one colour are at distance at least~$(N-3)3^k\geq\sqrt d\,3^k$, so, by Lemma~\ref{l.pre.pullback}(a) applied to one cube and the union of the others, the~$Y_z$ of one colour are independent. Lemma~\ref{l.pre.subgauss}(b) for the coordinates in each colour, and the triangle and Cauchy--Schwarz inequalities over the~$N^d$ colours, give the bound. Given~$\mathcal G$, the restrictions of~$\mathbf j_k$ to the cubes of one colour remain independent, and the same argument applies to the conditional laws.
+
+(a) By Assumption~\ref{a.shells}(i), $\nabla w(x)$ for~$(W,\mathbf j_k)$ has the law of~$3^{\cgamma k}\nabla w(3^{-k}x)$ for~$(3^{-k}W,\mathbf j_0)$, so let~$k=0$. Let~$S$ be the side length of~$W$. We use two deterministic estimates. First, let~$v\in H^1_0(W)$ solve~$-\Delta v=f\in L^\infty(W)$, let~$x,x'\in W$, and let~$0<t\leq C^{-1}S$ with~$r=|x-x'|\leq\nf t2$. Then
+\begin{equation}\label{e.pre.local}
+\begin{aligned}
+|\nabla v(x)|&\leq C\bigl(t^{-d/2}\|\nabla v\|_{L^2(W\cap B_{2t}(x))}+t\|f\|_{L^\infty}\bigr)\,,\\
+|\nabla v(x)-\nabla v(x')|&\leq Cr\bigl(t^{-1-d/2}\|\nabla v\|_{L^2(W\cap B_{2t}(x))}+(1+\log(t/r))\|f\|_{L^\infty}\bigr)\,.
+\end{aligned}
+\end{equation}
+Indeed, odd reflection across the faces of~$W$ which meet~$B_{2t}(x)$ extends~$v$ and~$f$ to~$B_{2t}(x)$, with~$-\Delta\tilde v=\tilde f$ there. The gradient of the Newtonian potential of~$\indc_{B_{2t}(x)}\tilde f$ is at most~$Ct\|f\|_{L^\infty}$, and it is log-Lipschitz as in~\eqref{e.pre.local}, by splitting the kernel at distance~$2r$ from~$x$. The difference of~$\tilde v$ and this potential is harmonic in~$B_{2t}(x)$, and the mean value property with a smooth radial weight bounds its first and second derivatives on~$B_{t/2}(x)$.
+
+If~$f=0$ in~$W\cap B_{2t}(x)$, the same argument writes~$\partial_iv(x)$ and~$\partial_i\partial_jv(x)$ as~$\int_W\boldsymbol\eta\cdot\nabla v$, with~$\boldsymbol\eta$ supported in~$W\cap B_{2t}(x)$ and~$\|\boldsymbol\eta\|_{L^2}\leq Ct^{-d/2}$, respectively~$Ct^{-1-d/2}$.
+
+Second, let~$\mathbf G\in W^{1,\infty}(W;\R^d)$ be supported in~$z+\cu_1$, let~$\chi=\sup(|\mathbf G|+|\nabla\mathbf G|)$, and let~$v\in H^1_0(W)$ solve~$-\Delta v=\nabla\cdot\mathbf G$. We show that, for~$x,x'\in W$ with~$r=|x-x'|\leq1$,
+\begin{equation}\label{e.pre.decay}
+|\nabla v(x)|\leq C\chi(1+|x-z|)^{-d}\,,\qquad|\nabla v(x)-\nabla v(x')|\leq C\chi(1+|x-z|)^{-d-1}r(1+\log r^{-1})\,.
+\end{equation}
+Testing the equation with~$v$, and the Poincar\'e inequality in~$H^1_0(W)$, give~$\|\nabla v\|_{L^2(W)}\leq C\chi\min\{1,S\}^{1+d/2}$. If~$|x-z|\leq8\sqrt d$, then~\eqref{e.pre.local} with~$t=C^{-1}\min\{1,S\}$ gives~$|\nabla v(x)|\leq C\chi\min\{1,S\}$ and the increment bound for~$r\leq\nf t2$; for~$r>\nf t2$ it follows from~$\min\{1,S\}\leq Cr$.
+
+If~$|x-z|>8\sqrt d$, then~$S\geq C^{-1}|x-z|$, as~$z+\cu_1$ meets~$W$. Let~$t=C^{-1}|x-z|$, write~$\partial_iv(x)=\int_W\boldsymbol\eta\cdot\nabla v$ as above, and let~$v^*\in H^1_0(W)$ solve~$-\Delta v^*=-\nabla\cdot\boldsymbol\eta$. Then~$\|\nabla v^*\|_{L^2}\leq Ct^{-d/2}$, and~$v^*$ is harmonic outside~$B_{2t}(x)$, so~\eqref{e.pre.local} at the points of~$z+\cu_1$ gives~$|\nabla v^*|\leq Ct^{-d}$ there.
+
+Hence~$|\partial_iv(x)|=|\int_W\nabla v^*\cdot\nabla v|=|\int_W\mathbf G\cdot\nabla v^*|\leq C\chi t^{-d}$. With the second-order~$\boldsymbol\eta$, the same argument bounds~$|\nabla^2v|$ by~$C\chi|x-z|^{-d-1}$ on the segment from~$x$ to~$x'$, which proves~\eqref{e.pre.decay}.
+
+Now let~$(\varphi_z)_{z\in\Z^d}$ be a smooth partition of unity with~$\operatorname{supp}\varphi_z\subseteq z+\cu_1$ and~$|\nabla\varphi_z|\leq C$. Let~$w_z=F(W,0,\varphi_z\mathbf j_0\xi;\Id)$, so that~$w$ is the finite sum of the~$w_z$, and~$\chi_z=\sup_{z+\cu_1}(|\mathbf j_0|+|\nabla\mathbf j_0|)$. By Assumption~\ref{a.shells}(ii),(iii) and a union bound over~$3^d$ unit cubes, $\|\chi_z\|_{\psi_2}\leq C$. The vector~$\nabla w_z(x)$ is measurable with respect to the restriction of~$\mathbf j_0$ to~$z+\cu_1$, and it is centred, being odd in~$\mathbf j_0$ (Assumption~\ref{a.shells}(iv)).
+
+By~\eqref{e.pre.decay}, its~$\psi_2$ norm is at most~$C(1+|x-z|)^{-d}$, and that of~$\nabla w_z(x)-\nabla w_z(y)$ is at most~$C(1+|x-z|)^{-d-1}r(1+\log r^{-1})$ if~$r\leq1$. Summing~$(1+|x-z|)^{-2d}$ over~$z$, (b) gives both bounds; for~$r>1$ the second follows from the first.
+
+For the supremum, let~$\mathcal N\subseteq W$ have at most~$C(1+S)^d$ points, with every point of~$W$ within distance~$1$ of~$\mathcal N$. By~\eqref{e.pre.decay}, $\sup_W|\nabla w|\leq\max_{\mathcal N}|\nabla w|+C\max_z\chi_z$, the maximum over the at most~$C(1+S)^d$ points~$z$ with~$(z+\cu_1)\cap W\neq\varnothing$. Lemma~\ref{l.pre.subgauss}(c) gives the bound, as~$\log(1+S)\leq C(1+l_+)$.
+\end{proof}
+

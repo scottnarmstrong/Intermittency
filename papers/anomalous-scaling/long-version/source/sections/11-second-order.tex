@@ -1,0 +1,278 @@
+
+This section proves Theorem~\ref{t.second}. Section~\ref{s.p1-ideas} explains why the first-order factors of the mixed moments in Theorem~\ref{t.second}(a) must be integrated at their own order~$q$, and how conditioning on the lower shells and a chain of cubes from the cell to the child achieve this.
+
+\subsection{Remainders observed in a window}\label{ss.so.window}
+
+This subsection bounds the moments of the cell averages of a solution in a window whose normalized size is bounded by a variable with a root expansion (Lemma~\ref{l.so.window}). The lemma bounds the second remainder of Theorem~\ref{t.second}(b) and the remainders along the chain of Subsection~\ref{ss.so.chain}.
+
+Throughout the section, $r$ is a residue and~$b\geq J_0$ a step of~$r$ at which~$\mathcal H_2(b-1)$ holds, with the scales~$m,L,L'$, the pairs~$i$ and the objects of Definitions~\ref{d.block} and~\ref{d.remainders}. The cells are the~$y\in3^n\Z^d\cap\cu_{m-2}$, and the pair of a cell~$y$ is the pair~$i$ with~$y\in I'_i$.
+
+A cube~$x+\cu_l$ with~$l\geq n+2$ and~$x\in3^{l-2}\Z^d$ is identified with the window~$(I,x,l)$ of Definition~\ref{d.wt.window}. Roots are formed with marked scales adapted to their windows (Section~\ref{s.p2-weighted}); Theorem~\ref{t.two.level} allows this, since its assertions at a root hold whatever the marked scales of the root. The shells are independent (Assumption~\ref{a.shells}(i)), so functions of the shells of disjoint sets of scales are independent. The letters~$C$ and~$C'$ denote constants depending only on the data.
+
+The statements of this section hold in the range (Definition~\ref{d.range}). In the proofs, $c_0$ is at most~$\nf14$, at most the numbers~$c_0$ of the statements used and at most~$(4eC)^{-1}$, with the constant~$C$ of Proposition~\ref{p.so.chain}; moreover~$256q_*^2(j+1)c_0^2$ is at most the number~$c_0$ of Proposition~\ref{p.block}(b) (Appendix~\ref{s.a-constants}).
+
+The threshold~$\cgamma_0(c)$ is at most the thresholds of the statements used, and small enough for finitely many inequalities~$h\geq C$ and~$\cgamma^ah^{C}\leq1$ with~$a>0$, among them~$\cgamma h^8\leq1$. Then~$p\sqrt\cgamma\leq c\leq c_0$ and~$p^2\cgamma\leq1$, so that~$p\cgamma\leq\sqrt{q\cgamma}$ for every~$q\geq1$, and~$4p\cgamma h^4\leq4c(\cgamma h^8)^{1/2}\leq1$.
+
+As~$p^2\cgamma h\leq c^2$, Proposition~\ref{p.block}(b) applies with~$p'=16q_*p$. By Theorem~\ref{t.fresh}(a) and Lemma~\ref{l.pre.subgauss}, every fresh matrix~$\mathbf T=\mathbf T_{V,g}(D)$ with~$1\leq g\leq J_0h$ satisfies~$\E e^{t|\mathbf T|}\leq2e^{Ct^2\cgamma J_0h}$ for~$t\geq0$, and~$(256q_*p)^2\cgamma J_0h\leq2^{16}q_*^2J_0$. Hence, for every such~$\mathbf T$,
+\begin{equation}\label{e.so.exp}
+\E\exp\bigl(256q_*p\,(|\mathbf P_i-I|+|\mathbf T_z|)\bigr)+\E\exp\bigl(256q_*p\,|\mathbf T|\bigr)\leq C\,.
+\end{equation}
+By Jensen's inequality, the bound persists when~$256q_*p$ is replaced by a smaller nonnegative number.
+
+The next lemma turns a bound on the normalized size of a solution into a bound on the moments of its cell averages, by means of the maximal observable of Definition~\ref{d.wt.window} and the weighted moments of Theorem~\ref{t.wt.moments}.
+
+\begin{lemma}\label{l.so.window}
+In the range, let~$V=(I,x,l)$ be a window whose scale is~$l=m_a$ for an integer~$a\geq0$ and a residue at which~$\mathcal H_2(a)$ holds. Let~$\xi\mapsto(\phi[\xi],\mathbf g[\xi])$ be linear, with~$-\nabla\cdot\mathbf a_l\nabla\phi[\xi]=\nabla\cdot\mathbf g[\xi]$ in~$W_V$ and~$\mathcal N_V(\phi[\xi];\mathbf g[\xi])\leq Y|\xi|$ for every~$\xi\in\R^d$, where~$Y\geq0$ has an admissible expansion at a root~$(V,c_V)$ whose marked scales are adapted to~$V$.
+
+For~$y\in3^n\Z^d\cap I_V$, let~$\mathbf r_y\in\R^d$ be the vector with~$\mathbf r_y\cdot\xi=e'\cdot(\nabla\phi[\xi])_{y+\cu_n}$ for all~$\xi$. If~$X\geq0$ is measurable with respect to the shells of the scales larger than~$l$, then
+\begin{equation*}
+\E\Bigl[X^p\avsum_{y\in3^n\Z^d\cap I_V}|\mathbf r_y|^p\Bigr]\leq\bigl(C\|X\|_{L^{2q_*p}}\,\mathfrak n_{2q_*p}(Y)\bigr)^p\,\mathscr S_p(l)\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+Let~$\zeta$ be a vector of the standard basis of~$\R^d$. The cell moment of~$\nabla\phi[\zeta]$ in Definition~\ref{d.wt.window} is~$\avsum_y|\mathbf r_y\cdot\zeta|^p$, so it is at most~$Y^pS^*_V(\mathbf a_l)$ by the bound stated in that definition. As~$|v|^p\leq d^{p/2}\sum_\zeta|v\cdot\zeta|^p$ for~$v\in\R^d$,
+\begin{equation*}
+\avsum_{y\in3^n\Z^d\cap I_V}|\mathbf r_y|^p\leq d^{p/2+1}\,Y^pS^*_V(\mathbf a_l)\,.
+\end{equation*}
+The variable~$X$ is measurable with respect to the outside $\sigma$-algebra~$\mathcal U_V$ of the root, so it is an expansion of degree zero with norm~$\|X\|_{L^q}$ (Definition~\ref{d.root.expansion}). Lemma~\ref{l.root.calculus}(a) gives an admissible expansion of~$XY$ with~$\mathfrak n_{q_*p}(XY)\leq\|X\|_{L^{2q_*p}}\mathfrak n_{2q_*p}(Y)$. Theorem~\ref{t.wt.moments}(b), at the scale~$m_a$ under~$\mathcal H_2(a)$, and~$B_p\leq1$, which holds as~$|e'|=1$, give
+\begin{equation*}
+\E\bigl[(XY)^pS^*_V(\mathbf a_l)\bigr]\leq\bigl(C\mathfrak n_{q_*p}(XY)\bigr)^p\,\E S^*_V(\mathbf a_l)\leq\bigl(C^2\mathfrak n_{q_*p}(XY)\bigr)^p\,\mathscr S_p(l)\,.
+\end{equation*}
+We multiply the first display by~$X^p$, take expectations and use this bound.
+\end{proof}
+
+\subsection{The coarse slope}\label{ss.so.slope}
+
+This subsection proves that, given the shells of the scales at most that of the grandchild, the coarse slope of a two-level configuration has moments of order~$4q$ of size~$\sqrt{q\cgamma}$, up to a factor which stays bounded after weighting by the observations of the grandchild (Lemma~\ref{l.so.slopes}). It then bounds the part of the mixed moments of Theorem~\ref{t.second}(a) which contains~$\Sigma_i$.
+
+By Section~\ref{s.p2-two}, Definition~\ref{d.two.level} and Theorem~\ref{t.two.level} apply also when the parent is replaced by a window of the same scale.
+
+\begin{lemma}\label{l.so.slopes}
+In the range, let~$\Sigma$ be the coarse slope of a two-level configuration with~$h_3=0$, or of such a configuration whose parent is replaced by an unrotated window of the same scale. Suppose that its grandchild~$W$ has a scale~$l=m_a$ for an integer~$a\geq0$ and a residue at which~$\mathcal H_2(a)$ holds, and that its child has scale at least~$l+Jh$. There is an~$\mathcal F_{\leq l}$-measurable random variable~$Z\geq1$ such that, for every real~$q\in[1,p]$,
+\begin{equation}\label{e.so.cond}
+\E\bigl[|\Sigma|^{4q}\,\big|\,\mathcal F_{\leq l}\bigr]^{1/(4q)}\leq C\sqrt{q\cgamma}\,Z\,,
+\end{equation}
+and
+\begin{equation}\label{e.so.weight}
+\E\Bigl[Z^{2p}\avsum_{y\in3^n\Z^d\cap I_W}|\mathbf Q^t_{W,y}e'|^p\Bigr]\leq C^{2p}\,\mathscr S_p(l)\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let~$\mathcal F\coloneqq\mathcal F_{\leq l}$, and let~$g\geq Jh$ be the difference of the scales of the child and of~$W$. By Theorem~\ref{t.two.level}(b) at the root scale~$l$, $\Sigma=\Sigma^{\rm lin}+\Sigma^{\rm rem}$, and the following holds. The matrix~$\Sigma^{\rm lin}$ is a function of the shells of the scales larger than~$l$, hence independent of~$\mathcal F$, and~$\|\,|\Sigma^{\rm lin}|\,\|_{L^{4q}}\leq C\sqrt{q\cgamma}$ for~$1\leq q\leq p$, since~$4p\cgamma h^4\leq1$.
+
+Next, $|\Sigma^{\rm rem}|\leq\sum_{(G,Y)\in\mathcal A}GY+Y_2$. Each~$G\geq0$ is a function of the shells of the scales larger than~$l$ with~$\|G\|_{L^{8q}}\leq C\sqrt{q\cgamma}$. The eighth powers of the variables~$Y$ and of~$Y_2$ have admissible expansions at the root~$(W,l+g)$ (Definition~\ref{d.two.level}(d)), and by the bounds of Theorem~\ref{t.two.level}(b) at the order~$8q_*p$,
+\begin{equation*}
+\sum_{(G,Y)\in\mathcal A}\mathfrak n_{8q_*p}(Y)+\frac{\mathfrak n_{8q_*p}(Y_2)}{\sqrt\cgamma}\leq C\sqrt{p\cgamma}\,h^C\cgamma^{-1/64}+C\sqrt p\,\bigl((1+g)3^{-c_Hg}+h\sqrt\cgamma\bigr)+Cp\sqrt\cgamma\leq C\,.
+\end{equation*}
+For the last inequality, $\sqrt{p\cgamma}\leq\cgamma^{1/4}$ and~$\sqrt p\leq\cgamma^{-1/4}$, as~$p\sqrt\cgamma\leq1$. Moreover~$3^{-h}\leq\cgamma^\kappa$, and~$(1+g)3^{-c_Hg}$ decreases in~$g\geq h$ once~$h$ is large, so that~$\sqrt p\,(1+g)3^{-c_Hg}\leq(1+Jh)\cgamma^{J\kappa c_H-1/4}$. Since~$J\kappa c_H>\nf14$ (Appendix~\ref{s.a-constants}) and~$h\leq1+|\log_3\cgamma|$, this and~$h^C\cgamma^{1/4-1/64}+h\cgamma^{1/4}$ are at most~$1$ for small~$\cgamma$.
+
+Let
+\begin{equation*}
+Z\coloneqq1+\sum_{(G,Y)\in\mathcal A}\E\bigl[Y^{8p}\,\big|\,\mathcal F\bigr]^{1/(8p)}+\cgamma^{-1/2}\,\E\bigl[Y_2^{8p}\,\big|\,\mathcal F\bigr]^{1/(8p)}\,.
+\end{equation*}
+Let~$1\leq q\leq p$ and~$(G,Y)\in\mathcal A$. By the conditional Cauchy--Schwarz inequality, the independence of~$G$ and~$\mathcal F$, and the conditional Lyapunov inequality,
+\begin{equation*}
+\E\bigl[(GY)^{4q}\,\big|\,\mathcal F\bigr]^{1/(4q)}\leq\|G\|_{L^{8q}}\,\E\bigl[Y^{8q}\,\big|\,\mathcal F\bigr]^{1/(8q)}\leq C\sqrt{q\cgamma}\,\E\bigl[Y^{8p}\,\big|\,\mathcal F\bigr]^{1/(8p)}\,.
+\end{equation*}
+In the same way~$\E[Y_2^{4q}|\mathcal F]^{1/(4q)}\leq\sqrt{q\cgamma}\,\cgamma^{-1/2}\E[Y_2^{8p}|\mathcal F]^{1/(8p)}$. Since~$\Sigma^{\rm lin}$ is independent of~$\mathcal F$, the conditional Minkowski inequality gives~\eqref{e.so.cond}.
+
+The weight~$\avsum_y|\mathbf Q^t_{W,y}e'|^p$ is $\mathcal F$-measurable, with expectation~$\mathscr S_p(l)$ by Lemma~\ref{l.haar}. Let~$Y$ be~$Y_2$ or one of the variables of~$\mathcal A$. H\"older's inequality with the exponents~$4$ and~$\nf43$, and the tower property, give
+\begin{equation*}
+\E\Bigl[\E\bigl[Y^{8p}\,\big|\,\mathcal F\bigr]^{1/4}\avsum_y|\mathbf Q^t_{W,y}e'|^p\Bigr]\leq\Bigl(\E\Bigl[Y^{8p}\avsum_y|\mathbf Q^t_{W,y}e'|^p\Bigr]\Bigr)^{1/4}\mathscr S_p(l)^{3/4}\,.
+\end{equation*}
+By Theorem~\ref{t.wt.moments}(c), applied to~$Y^8$ at the window~$W$ of scale~$m_a$ under~$\mathcal H_2(a)$, and by the bound~$\mathfrak n_{q_*p}(Y^8)\leq\mathfrak n_{8q_*p}(Y)^8$ of Lemma~\ref{l.root.calculus}(a), the expectation on the right side is at most~$(C\mathfrak n_{8q_*p}(Y)^8)^p\mathscr S_p(l)$. Minkowski's inequality for the norm~$f\mapsto(\E[|f|^{2p}\avsum_y|\mathbf Q^t_{W,y}e'|^p])^{1/(2p)}$ therefore gives
+\begin{equation*}
+\Bigl(\E\Bigl[Z^{2p}\avsum_y|\mathbf Q^t_{W,y}e'|^p\Bigr]\Bigr)^{1/(2p)}\leq\Bigl(1+C\sum_{(G,Y)\in\mathcal A}\mathfrak n_{8q_*p}(Y)+\frac{C\mathfrak n_{8q_*p}(Y_2)}{\sqrt\cgamma}\Bigr)\mathscr S_p(l)^{1/(2p)}\,,
+\end{equation*}
+and~\eqref{e.so.weight} follows from the bound on the norms.
+\end{proof}
+
+The lemma gives the part of Theorem~\ref{t.second}(a) which contains the coarse slope: for every real~$q\in[2,p]$,
+\begin{equation}\label{e.so.sigma}
+\E\avsum_{i,y}e^{2p|\mathbf P_i-I|}\,|\boldsymbol\eta'_y|^p\,|\Sigma_i|^q\leq(C\sqrt{q\cgamma})^q\,\mathscr S_p(L')\,.
+\end{equation}
+To prove it, fix a pair~$i$. The block satisfies the hypotheses of Lemma~\ref{l.so.slopes} with the grandchild~$W'_i$ of scale~$L'=m_{b-1-j}$, as~$\mathcal H_2(b-1-j)$ holds and~$L=L'+jh\geq L'+Jh$. Let~$Z_i$ be the variable of the lemma. As~$\mathbf P_i$ is independent of~$\mathcal F_{\leq L'}$ (Proposition~\ref{p.block}(a)), the conditional Cauchy--Schwarz inequality, \eqref{e.so.exp} and~\eqref{e.so.cond} at the order~$\nf q2\in[1,\nf p2]$ give
+\begin{equation*}
+\E\bigl[e^{2p|\mathbf P_i-I|}|\Sigma_i|^q\,\big|\,\mathcal F_{\leq L'}\bigr]\leq\bigl(\E e^{4p|\mathbf P_i-I|}\bigr)^{1/2}\,\E\bigl[|\Sigma_i|^{2q}\,\big|\,\mathcal F_{\leq L'}\bigr]^{1/2}\leq C\,(C\sqrt{q\cgamma}\,Z_i)^q\,.
+\end{equation*}
+The weight~$\avsum_y|\boldsymbol\eta'_y|^p$, the average over the cells of~$W'_i$, is $\mathcal F_{\leq L'}$-measurable with expectation~$\mathscr S_p(L')$. H\"older's inequality with the exponents~$\nf{2p}q$ and~$\nf{2p}{(2p-q)}$, and~\eqref{e.so.weight}, give
+\begin{equation*}
+\E\Bigl[Z_i^q\avsum_y|\boldsymbol\eta'_y|^p\Bigr]\leq\Bigl(\E\Bigl[Z_i^{2p}\avsum_y|\boldsymbol\eta'_y|^p\Bigr]\Bigr)^{q/(2p)}\mathscr S_p(L')^{1-q/(2p)}\leq C^q\,\mathscr S_p(L')\,.
+\end{equation*}
+Multiplying the previous bound by the weight, taking expectations and averaging over the pairs proves~\eqref{e.so.sigma}.
+
+\subsection{The chain of cubes}\label{ss.so.chain}
+
+This subsection bounds the part of the mixed moments of Theorem~\ref{t.second}(a) which contains the first remainder, by an induction along a chain of cubes from the cell to the child (Proposition~\ref{p.so.chain}), and completes the proof of Theorem~\ref{t.second}.
+
+The scales of the chain descend from~$L$ to~$L'$ in one step of~$jh$ scales, and from~$L'$ to~$L_0=n+2$ in steps of~$Jh$ scales, the last of which may be longer:
+\begin{equation*}
+L_s\coloneqq L'-(\mathrm{top}-1-s)Jh\quad(1\leq s<\mathrm{top})\,,\qquad L_{\rm top}\coloneqq L\,,\qquad\mbox{where}\quad\mathrm{top}\coloneqq1+\Bigl\lfloor\frac{L'-L_0}{Jh}\Bigr\rfloor\,.
+\end{equation*}
+Since~$L'-L_0=r+(b-1-j)h\geq Jh$, we have~$\mathrm{top}\geq2$ and~$L_{{\rm top}-1}=L'$. The difference~$L_s-L_{s-1}$ is~$jh$ if~$s=\mathrm{top}$, it is~$Jh$ if~$1<s<\mathrm{top}$, and it lies in~$[Jh,2Jh)$ if~$s=1$. As~$2J<j<J_0$ and~$N_*=j+3J+3$, these differences lie in~$[h,J_0h]$, and~$L_s-L_{s-2}\leq N_*h$.
+
+For~$1\leq s<\mathrm{top}$, $L_s$ is a scale~$m_a$ of the residue~$r$ with~$0\leq a\leq b-1$, and~$L_0$ is the scale~$m_0$ of the residue zero. So~$\mathcal H_2(b-1)$ gives~$\mathcal H_2(a)$ at every~$L_s=m_a$ of the residue~$r$, and~$\mathcal H_2(0)$ holds for the residue zero by Proposition~\ref{p.inner}(c), as~$p\leq\cgamma^{-1/2}$. Moreover, $\mathcal H_2(b-1)$ gives
+\begin{equation}\label{e.so.mono}
+\mathscr S_p(L_{s-1})\leq2\,\mathscr S_p(L_s)\qquad(1\leq s\leq\mathrm{top})\,.
+\end{equation}
+
+For a cell~$y$ and~$0\leq s\leq\mathrm{top}$, let~$V_s(y)$ be the window~$x+\cu_{L_s}$, $x\in3^{L_s-2}\Z^d$, whose inner cube contains~$y+\cu_n$. Thus~$V_{\rm top}(y)=W_z$ and~$V_{{\rm top}-1}(y)=W'_i$, where~$i=(z,z')$ is the pair of~$y$, and~$V_0(y)=y+\cu_{L_0}$ has the single cell~$y+\cu_n$.
+
+As~$y$ ranges over the cells, the inner cubes of the windows~$V_s(y)$ partition~$\cu_{m-2}$ up to a null set and contain equally many cells; moreover~$V_{s'}(y')=V_{s'}(y)$ for~$s'\geq s$ and every cell~$y'$ of~$V_s(y)$. For~$2\leq s\leq\mathrm{top}$, the windows~$V_s(y)$, $V_{s-1}(y)$ and~$V_{s-2}(y)$ are the parent, a child and a grandchild of a two-level configuration with~$h_3=0$ and the scales~$L_s>L_{s-1}>L_{s-2}$, whose parent is replaced by the window~$V_s(y)$.
+
+For~$0\leq s\leq\mathrm{top}$ let~$\boldsymbol\eta_{s,y}\coloneqq\mathbf Q^t_{V_s(y),y}e'$, and for~$1\leq s\leq\mathrm{top}$ let
+\begin{equation*}
+\mathbf T_s\coloneqq\mathbf T_{V_s(y),L_s-L_{s-1}}\bigl(I_{V_{s-1}(y)}\bigr)\,,\qquad\mathbf r_{s,y}\coloneqq\boldsymbol\eta_{s,y}-(I+\mathbf T_s)^t\boldsymbol\eta_{s-1,y}\,;
+\end{equation*}
+the matrix~$\mathbf T_s$ depends on~$y$ through the windows. Thus~$\boldsymbol\eta_{{\rm top},y}=\boldsymbol\eta_y$, $\boldsymbol\eta_{{\rm top}-1,y}=\boldsymbol\eta'_y$ and~$\mathbf T_{\rm top}=\mathbf T_{W_z,jh}(I'_i)$, so that~$\mathbf P_i=(I+\mathbf T_{\rm top})(I+\mathbf T_z)$, and Definition~\ref{d.remainders} gives
+\begin{equation}\label{e.so.top}
+\mathbf r^v_y=(I+\mathbf T_z)^t\,\mathbf r_{{\rm top},y}\,.
+\end{equation}
+By Theorem~\ref{t.fresh}(a), $\mathbf T_s$ is $\mathcal F_{(L_{s-1},L_s]}$-measurable, and by Lemma~\ref{l.pre.pullback}(c), $\boldsymbol\eta_{s,y}$ and~$\mathbf r_{s,y}$ are $\mathcal F_{\leq L_s}$-measurable. By Lemma~\ref{l.haar}, applied to each window~$V_s(y)$, $\E\avsum_{i,y}|\boldsymbol\eta_{s,y}|^p=\mathscr S_p(L_s)$.
+
+Finally, let~$\Upsilon_s\coloneqq1$ for~$1\leq s<\mathrm{top}$ and~$\Upsilon_{\rm top}\coloneqq e^{2|\mathbf P_i-I|+|\mathbf T_z|}$, where~$i$ is the pair of the cell. By Proposition~\ref{p.block}(a), $\Upsilon_{\rm top}$ is $\mathcal F_{(L',m]}$-measurable, and by~\eqref{e.so.exp} its moments of order at most~$128q_*p$ are at most~$C$.
+
+The induction controls the low powers of the remainder of one level by the induction hypothesis, and the high powers by the following first-order bounds.
+
+\begin{lemma}\label{l.so.crude}
+In the range, at every step~$b\geq J_0$ of a residue at which~$\mathcal H_2(b-1)$ holds:
+\begin{enumerate}[label=(\alph*)]
+\item for every cell~$y$ and every real~$q\in[1,p]$, $\E\bigl[e^{2p|\mathbf T_1|}|\boldsymbol\eta_{0,y}|^{p-q}|\mathbf r_{1,y}|^q\bigr]\leq(C\sqrt{q\cgamma})^q\,\mathscr S_p(L_0)$;
+\item for every~$2\leq s<\mathrm{top}$, $\E\avsum_{i,y}e^{2p|\mathbf T_s|}|\mathbf r_{s,y}|^p\leq(C\sqrt{p\cgamma})^p\,\mathscr S_p(L_{s-1})$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The window~$V_1(y)$ is a translate of~$\cu_{L_0+g}$ by a vector of~$3^n\Z^d$, with~$g=L_1-L_0\in[Jh,2Jh)$, and its child which contains the cell is~$V_0(y)=y+\cu_{L_0}$, whose inner cube is the cell. Hence~$\mathbf Q_{V_0(y)}=\mathbf Q_{V_0(y),y}$, and Lemma~\ref{l.blk.defect} with~$V=V_1(y)$ gives~$\mathbf Q_{V_1(y),y}=\mathbf Q_{V_0(y)}(I+\mathbf T_1)+\mathbf D_y$ with~$\|\,|\mathbf D_y|\,\|_{L^{2q}}\leq C\sqrt{q\cgamma}$. Therefore~$\mathbf r_{1,y}=\mathbf D_y^te'$.
+
+Next, $|\boldsymbol\eta_{0,y}|\leq1+|\mathbf Q_{V_0(y)}-I|$, and~$\mathbf Q_{V_0(y)}$ has the law of~$\mathbf Q_{\cu_{L_0}}$ (Lemma~\ref{l.haar}). By Proposition~\ref{p.inner}(a) and Lemma~\ref{l.pre.subgauss}, $\|\,|\mathbf Q_{\cu_{L_0}}-I|\,\|_{\psi_2}\leq C\sqrt\cgamma$, so that, as~$p^2\cgamma\leq1$,
+\begin{equation*}
+\E|\boldsymbol\eta_{0,y}|^{4p}\leq\E e^{4p|\mathbf Q_{\cu_{L_0}}-I|}\leq2e^{Cp^2\cgamma}\leq C\,.
+\end{equation*}
+By Proposition~\ref{p.inner}(c), $\mathscr S_p(L_0)\geq e^{-Cp\sqrt\cgamma}\geq e^{-C}$. H\"older's inequality with the exponents~$4$, $4$ and~$2$, Lyapunov's inequality and~\eqref{e.so.exp} give
+\begin{equation*}
+\E\bigl[e^{2p|\mathbf T_1|}|\boldsymbol\eta_{0,y}|^{p-q}|\mathbf r_{1,y}|^q\bigr]\leq\bigl(\E e^{8p|\mathbf T_1|}\bigr)^{1/4}\bigl(\E|\boldsymbol\eta_{0,y}|^{4p}\bigr)^{(p-q)/(4p)}\bigl(\E|\mathbf D_y|^{2q}\bigr)^{1/2}\leq C(C\sqrt{q\cgamma})^q\,,
+\end{equation*}
+which is at most~$(C'\sqrt{q\cgamma})^q\mathscr S_p(L_0)$, as~$q\geq1$.
+
+(b) Fix~$2\leq s<\mathrm{top}$ and a cell~$y$, and let~$w[\xi]$ and~$\mathbf g[\xi]$ be the difference and its forcing in Definition~\ref{d.two.level}(b), for the configuration formed by~$V_s(y)$, $V_{s-1}(y)$ and~$V_{s-2}(y)$:
+\begin{equation*}
+w[\xi]=F\bigl(V_s(y),\xi,0;\mathbf a_{L_s}\bigr)-F\bigl(V_{s-1}(y),(I+\mathbf T_s)\xi,0;\mathbf a_{L_{s-1}}\bigr)\quad\mbox{in }V_{s-1}(y)\,.
+\end{equation*}
+By Definition~\ref{d.cells}(b), $\mathbf r_{s,y'}\cdot\xi=e'\cdot(\nabla w[\xi])_{y'+\cu_n}$ for every~$\xi$ and every cell~$y'$ of~$V_{s-1}(y)$. By Theorem~\ref{t.two.level}(c), $-\nabla\cdot\mathbf a_{L_{s-1}}\nabla w[\xi]=\nabla\cdot\mathbf g[\xi]$ in~$V_{s-1}(y)$.
+
+By Theorem~\ref{t.two.level}(a), $\mathcal N_{V_{s-1}(y)}(w[\xi];\mathbf g[\xi])\leq Y_1|\xi|$, where~$Y_1$ has an admissible expansion at the root~$(V_{s-1}(y),L_s)$ with~$\mathfrak n_{2q_*p}(Y_1)\leq C\sqrt{p\cgamma}$. The matrix~$\mathbf T_s$ is $\mathcal F_{(L_{s-1},L_s]}$-measurable, and~$\|e^{2|\mathbf T_s|}\|_{L^{2q_*p}}\leq C$ by~\eqref{e.so.exp}. Lemma~\ref{l.so.window} at the scale~$L_{s-1}$, with~$X=e^{2|\mathbf T_s|}$, and an average over the windows~$V_{s-1}(y)$ prove~(b).
+\end{proof}
+
+\begin{proposition}\label{p.so.chain}
+In the range, at every step~$b\geq J_0$ of a residue at which~$\mathcal H_2(b-1)$ holds, for every~$1\leq s\leq\mathrm{top}$ and every real~$q\in(0,p]$, with~$q\geq1$ if~$s=\mathrm{top}$,
+\begin{equation}\label{e.so.chain}
+\E\avsum_{i,y}\Upsilon_s^p\,|\boldsymbol\eta_{s-1,y}|^{p-q}|\mathbf r_{s,y}|^q\leq\bigl(C\sqrt{\max\{q,1\}\cgamma}\bigr)^q\,\mathscr S_p(L_{s-1})\,.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We argue by induction on~$s$: after conditioning on the shells of the scales at most~$L_{s-2}$, the low powers of~$\mathbf r_{s-1,y}$ are controlled by the induction hypothesis and the high powers by Lemma~\ref{l.so.crude}. The heart of the proof is Step~2.
+
+Let~$C'\geq1$, depending only on the data, be such that~\eqref{e.so.exp}, the bound on the moments of~$\Upsilon_{\rm top}$, Lemmas~\ref{l.so.window}, \ref{l.so.slopes} and~\ref{l.so.crude}, and Theorem~\ref{t.two.level}(c) hold with~$C'$ in place of~$C$. We prove~\eqref{e.so.chain} with~$C=24C'^4$; then~$c_0\leq(4eC)^{-1}$ gives~$4eCp\sqrt\cgamma\leq1$. We omit the cell~$y$ from the notation when no confusion can arise.
+
+For~$s=1$ and~$q\in[1,p]$, \eqref{e.so.chain} follows from Lemma~\ref{l.so.crude}(a), since~$e^{2p|\mathbf T_1|}\geq1$. If~$s<\mathrm{top}$ and~\eqref{e.so.chain} holds at~$s$ for~$q=1$, it holds for~$q\in(0,1)$: H\"older's inequality, applied to~$|\boldsymbol\eta_{s-1}|^{p-q}|\mathbf r_s|^q=(|\boldsymbol\eta_{s-1}|^p)^{1-q}(|\boldsymbol\eta_{s-1}|^{p-1}|\mathbf r_s|)^q$, gives
+\begin{equation*}
+\E\avsum_{i,y}|\boldsymbol\eta_{s-1}|^{p-q}|\mathbf r_s|^q\leq\mathscr S_p(L_{s-1})^{1-q}\bigl(C\sqrt\cgamma\,\mathscr S_p(L_{s-1})\bigr)^q\,.
+\end{equation*}
+
+Let now~$2\leq s\leq\mathrm{top}$, assume~\eqref{e.so.chain} at~$s-1$ for every~$q\in(0,p]$, and fix~$q\in[1,p]$. Let~$\Sigma_s$, $w[\xi]$ and~$w'[\xi]$ be the coarse slope and the differences of Definition~\ref{d.two.level}(b) for the configuration formed by~$V_s(y)$, $V_{s-1}(y)$ and~$V_{s-2}(y)$; they are common to the cells of~$V_{s-2}(y)$.
+
+As in the proof of Lemma~\ref{l.so.crude}(b), $\mathbf r_{s,y'}\cdot\xi=e'\cdot(\nabla w[\xi])_{y'+\cu_n}$, and~$\Sigma_s^t\boldsymbol\eta_{s-2,y'}\cdot\xi$ is the cell average of~$e'\cdot\nabla F(V_{s-2}(y),\Sigma_s\xi,0;\mathbf a_{L_{s-2}})$. Hence, for every cell~$y'$ of~$V_{s-2}(y)$,
+\begin{equation}\label{e.so.split}
+\bigl(\mathbf r_{s,y'}-\Sigma_s^t\boldsymbol\eta_{s-2,y'}\bigr)\cdot\xi=e'\cdot\bigl(\nabla w'[\xi]\bigr)_{y'+\cu_n}\,.
+\end{equation}
+Also~$\boldsymbol\eta_{s-1}=(I+\mathbf T_{s-1})^t\boldsymbol\eta_{s-2}+\mathbf r_{s-1}$, so that~$|\boldsymbol\eta_{s-1}|\leq e^{|\mathbf T_{s-1}|}(|\boldsymbol\eta_{s-2}|+|\mathbf r_{s-1}|)$. By the convexity of the~$q$th power, the left side of~\eqref{e.so.chain} is at most~$2^{q-1}$ times
+\begin{equation}\label{e.so.two}
+\E\avsum_{i,y}\Upsilon_s^p|\boldsymbol\eta_{s-1}|^{p-q}|\mathbf r_s-\Sigma_s^t\boldsymbol\eta_{s-2}|^q+\E\avsum_{i,y}\Upsilon_s^pe^{(p-q)|\mathbf T_{s-1}|}\bigl(|\boldsymbol\eta_{s-2}|+|\mathbf r_{s-1}|\bigr)^{p-q}|\boldsymbol\eta_{s-2}|^q|\Sigma_s|^q\,.
+\end{equation}
+Let~$\mathcal F\coloneqq\mathcal F_{\leq L_{s-2}}$. The configuration satisfies the hypotheses of Lemma~\ref{l.so.slopes}: its grandchild has the scale~$L_{s-2}$, at which~$\mathcal H_2$ holds, and its child the scale~$L_{s-1}\geq L_{s-2}+Jh$. Let~$Z_s$ be the variable of the lemma; it is $\mathcal F$-measurable and common to the cells of~$V_{s-2}(y)$.
+
+The factors~$\Upsilon_s$ and~$\mathbf T_{s-1}$ are functions of the shells of the scales larger than~$L_{s-2}$, hence independent of~$\mathcal F$, while~$\boldsymbol\eta_{s-2}$ is $\mathcal F$-measurable. By~\eqref{e.so.weight} in each window~$V_{s-2}(y)$ and H\"older's inequality, for~$0\leq t\leq2p$,
+\begin{equation*}
+\E\avsum_{i,y}|\boldsymbol\eta_{s-2}|^pZ_s^t\leq C'^t\,\mathscr S_p(L_{s-2})\,.
+\end{equation*}
+
+\emph{Step 1.} We bound the first term of~\eqref{e.so.two}. By~\eqref{e.so.split} and Theorem~\ref{t.two.level}(c), the vectors~$\mathbf r_{s,y'}-\Sigma_s^t\boldsymbol\eta_{s-2,y'}$, $y'$ a cell of~$V_{s-2}(y)$, are the vectors~$\mathbf r_{y'}$ of Lemma~\ref{l.so.window} for the window~$V_{s-2}(y)$ and the pairs~$(w'[\xi],\mathbf g'[\xi])$, with a variable~$Y'$ which has an admissible expansion at the root~$(V_{s-2}(y),L_{s-1})$ and~$\mathfrak n_{2q_*p}(Y')\leq C'p\cgamma$. The factor~$\Upsilon_s$ is a function of the shells of the scales larger than~$L'\geq L_{s-1}$. Lemma~\ref{l.so.window} at the scale~$L_{s-2}$, with~$X=\Upsilon_s$, an average over the windows~$V_{s-2}(y)$ and~\eqref{e.so.mono} give
+\begin{equation*}
+\E\avsum_{i,y}\Upsilon_s^p|\mathbf r_s-\Sigma_s^t\boldsymbol\eta_{s-2}|^p\leq(C'^3p\cgamma)^p\,\mathscr S_p(L_{s-2})\leq2(C'^3p\cgamma)^p\,\mathscr S_p(L_{s-1})\,.
+\end{equation*}
+As~$\Upsilon_s$ is independent of~$\mathcal F_{\leq L_{s-1}}$, $\E\avsum_{i,y}\Upsilon_s^p|\boldsymbol\eta_{s-1}|^p\leq C'\mathscr S_p(L_{s-1})$. For~$q<p$, these two bounds and H\"older's inequality with the exponents~$\nf p{(p-q)}$ and~$\nf pq$ bound the first term of~\eqref{e.so.two} by~$2C'(C'^3p\cgamma)^q\mathscr S_p(L_{s-1})$; for~$q=p$, the display gives this bound directly. As~$p\cgamma\leq\sqrt{q\cgamma}$, it is at most~$(2C'^4\sqrt{q\cgamma})^q\mathscr S_p(L_{s-1})$.
+
+We expand the second term of~\eqref{e.so.two}. Since fractional powers are subadditive, $(|\boldsymbol\eta_{s-2}|+|\mathbf r_{s-1}|)^{p-q}$ is at most~$(|\boldsymbol\eta_{s-2}|+|\mathbf r_{s-1}|)^{\lfloor p-q\rfloor}$ times~$|\boldsymbol\eta_{s-2}|^{p-q-\lfloor p-q\rfloor}+|\mathbf r_{s-1}|^{p-q-\lfloor p-q\rfloor}$. Expanding the first factor by the binomial formula bounds the second term of~\eqref{e.so.two} by the sum over~$0\leq\imath\leq\lfloor p-q\rfloor$ of~$\binom{\lfloor p-q\rfloor}\imath$ times the sum of the two quantities
+\begin{equation}\label{e.so.term}
+\E\avsum_{i,y}\Upsilon_s^pe^{(p-q)|\mathbf T_{s-1}|}\,|\boldsymbol\eta_{s-2}|^{p-q'}|\mathbf r_{s-1}|^{q'}|\Sigma_s|^q
+\end{equation}
+with~$q'=\imath$ and~$q'=\imath+p-q-\lfloor p-q\rfloor$; in all cases~$0\leq q'\leq p-q$.
+
+\emph{Step 2.} Let~$0\leq q'\leq\nf p2$. We show that the quantity~\eqref{e.so.term} is at most
+\begin{equation*}
+C'\bigl(C'^2\sqrt{q\cgamma}\bigr)^q\bigl(C\sqrt{\max\{2q',1\}\cgamma}\bigr)^{q'}\,\mathscr S_p(L_{s-2})\,.
+\end{equation*}
+By the conditional H\"older inequality with the exponents~$4$, $2$ and~$4$, the independence of~$\Upsilon_s$ and~$\mathbf T_{s-1}$ from~$\mathcal F$ and from each other, and~\eqref{e.so.cond},
+\begin{equation*}
+\E\bigl[\Upsilon_s^pe^{(p-q)|\mathbf T_{s-1}|}|\mathbf r_{s-1}|^{q'}|\Sigma_s|^q\,\big|\,\mathcal F\bigr]\leq C'\,\E\bigl[|\mathbf r_{s-1}|^{2q'}\,\big|\,\mathcal F\bigr]^{1/2}\bigl(C'\sqrt{q\cgamma}\,Z_s\bigr)^q\,.
+\end{equation*}
+We multiply by the $\mathcal F$-measurable factor~$|\boldsymbol\eta_{s-2}|^{p-q'}=|\boldsymbol\eta_{s-2}|^{p/2}|\boldsymbol\eta_{s-2}|^{p/2-q'}$, average, and apply the Cauchy--Schwarz inequality and the tower property. This bounds~\eqref{e.so.term} by
+\begin{equation*}
+C'\bigl(C'\sqrt{q\cgamma}\bigr)^q\Bigl(\E\avsum_{i,y}|\boldsymbol\eta_{s-2}|^pZ_s^{2q}\Bigr)^{1/2}\Bigl(\E\avsum_{i,y}|\boldsymbol\eta_{s-2}|^{p-2q'}|\mathbf r_{s-1}|^{2q'}\Bigr)^{1/2}\,.
+\end{equation*}
+The first expectation is at most~$C'^{2q}\mathscr S_p(L_{s-2})$. Since~$2q'\leq p$ and~$\Upsilon_{s-1}=1$, the induction hypothesis~\eqref{e.so.chain} at~$s-1$, with~$2q'$ in place of~$q$, bounds the second by~$(C\sqrt{\max\{2q',1\}\cgamma})^{2q'}\mathscr S_p(L_{s-2})$; for~$q'=0$ it equals~$\mathscr S_p(L_{s-2})$. This proves the bound.
+
+\emph{Step 3.} Let~$\nf p2<q'\leq p-q$. We show that the quantity~\eqref{e.so.term} is at most
+\begin{equation*}
+C'\bigl(C'^2\sqrt{q\cgamma}\bigr)^q\bigl(2C'\sqrt{p\cgamma}\bigr)^{q'}\,\mathscr S_p(L_{s-2})\,.
+\end{equation*}
+H\"older's inequality with the exponents~$\nf p{q'}$ and~$\nf p{(p-q')}$ bounds~\eqref{e.so.term} by the product of
+\begin{equation*}
+\Bigl(\E\avsum_{i,y}\bigl(\Upsilon_s^pe^{(p-q)|\mathbf T_{s-1}|}\bigr)^{p/q'}|\mathbf r_{s-1}|^p\Bigr)^{q'/p}\quad\mbox{and}\quad\Bigl(\E\avsum_{i,y}|\boldsymbol\eta_{s-2}|^p|\Sigma_s|^{qp/(p-q')}\Bigr)^{(p-q')/p}\,.
+\end{equation*}
+In the first factor the weights are at least one and~$\nf p{q'}<2$; moreover~$\Upsilon_s$ is independent of~$\mathcal F_{\leq L_{s-1}}$, and~$\E\Upsilon_s^{2p}\leq C'$ for every pair. Lemma~\ref{l.so.crude}, part~(a) with~$q=p$ if~$s=2$ and part~(b) at~$s-1$ if~$s\geq3$, therefore bounds the first factor by
+\begin{equation*}
+\Bigl(C'\,\E\avsum_{i,y}e^{2p|\mathbf T_{s-1}|}|\mathbf r_{s-1}|^p\Bigr)^{q'/p}\leq C'\bigl(C'\sqrt{p\cgamma}\bigr)^{q'}\mathscr S_p(L_{s-2})^{q'/p}\,.
+\end{equation*}
+In the second factor~$\nf{qp}{(p-q')}\in[q,p]$. By~\eqref{e.so.cond} with~$p$ in place of~$q$ and the conditional Lyapunov inequality,
+\begin{equation*}
+\E\bigl[|\Sigma_s|^{qp/(p-q')}\,\big|\,\mathcal F\bigr]\leq\bigl(C'\sqrt{p\cgamma}\,Z_s\bigr)^{qp/(p-q')}\,,
+\end{equation*}
+and the bound on~$\E\avsum_{i,y}|\boldsymbol\eta_{s-2}|^pZ_s^t$ with~$t=\nf{qp}{(p-q')}$ shows that the second factor is at most~$(C'^2\sqrt{p\cgamma})^q\mathscr S_p(L_{s-2})^{(p-q')/p}$. Finally, $\nf q2\log\nf pq\leq\nf p{2e}<\nf{q'}e$, hence~$(\sqrt{p\cgamma})^q\leq2^{q'}(\sqrt{q\cgamma})^q$, and the bound follows.
+
+It remains to sum. The binomial coefficient is at most~$\nf{p^\imath}{\imath!}$, and~$C\sqrt{2p\cgamma}\leq1$. The terms with~$\imath=0$ have~$q'<1$, and Step~2 bounds each of them by~$C'(C'^2\sqrt{q\cgamma})^q\mathscr S_p(L_{s-2})$. If~$\imath\geq1$ and~$q'\leq\nf p2$, then~$\imath\leq q'<\imath+1\leq p$, and with~$\imath!\geq(\nf\imath e)^\imath$ and~$2(\imath+1)\leq4\imath$,
+\begin{equation*}
+\frac{p^\imath}{\imath!}\bigl(C\sqrt{2q'\cgamma}\bigr)^{q'}\leq\frac{p^\imath}{\imath!}\bigl(C\sqrt{2(\imath+1)\cgamma}\bigr)^\imath\leq\bigl(2eCp\sqrt\cgamma\bigr)^\imath\leq2^{-\imath}\,.
+\end{equation*}
+So the terms with~$q'\leq\nf p2$ add up to at most~$4C'(C'^2\sqrt{q\cgamma})^q\mathscr S_p(L_{s-2})$. The terms with~$q'>\nf p2$ are at most~$2p$ in number, their coefficients are at most~$2^p$, and~$2p\,2^p(2C'\sqrt{p\cgamma})^{p/2}=2p\,(8C'\sqrt{p\cgamma})^{p/2}\leq1$, since~$128C'\sqrt{p\cgamma}\leq4eCp\sqrt\cgamma\leq1$. By Step~3 they add up to at most~$C'(C'^2\sqrt{q\cgamma})^q\mathscr S_p(L_{s-2})$. With~\eqref{e.so.mono}, the second term of~\eqref{e.so.two} is at most~$10C'(C'^2\sqrt{q\cgamma})^q\mathscr S_p(L_{s-1})$.
+
+Adding Step~1, and using~$10C'\leq(10C')^q$ and~$(2C'^4)^q+(10C'^3)^q\leq(12C'^4)^q$, we bound the left side of~\eqref{e.so.chain} by
+\begin{equation*}
+2^{q-1}\bigl(12C'^4\sqrt{q\cgamma}\bigr)^q\,\mathscr S_p(L_{s-1})\leq\bigl(24C'^4\sqrt{q\cgamma}\bigr)^q\,\mathscr S_p(L_{s-1})\,.
+\end{equation*}
+This is~\eqref{e.so.chain} at~$s$ with the same constant~$C=24C'^4$; the constant at~$s-1$ entered only through the conditions~$C\sqrt{2p\cgamma}\leq1$ and~$4eCp\sqrt\cgamma\leq1$. Induction on~$s$ completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.second}]
+(a) Let~$q\in[2,p]$. By~\eqref{e.so.top}, $|\mathbf r^v_y|\leq(1+|\mathbf T_z|)|\mathbf r_{{\rm top},y}|\leq e^{|\mathbf T_z|}|\mathbf r_{{\rm top},y}|$, so that~$e^{2p|\mathbf P_i-I|}|\mathbf r^v_y|^q\leq\Upsilon_{\rm top}^p|\mathbf r_{{\rm top},y}|^q$. Proposition~\ref{p.so.chain} with~$s=\mathrm{top}$ gives
+\begin{equation*}
+\E\avsum_{i,y}e^{2p|\mathbf P_i-I|}\,|\boldsymbol\eta'_y|^{p-q}|\mathbf r^v_y|^q\leq(C\sqrt{q\cgamma})^q\,\mathscr S_p(L')\,.
+\end{equation*}
+By the convexity of the~$q$th power, $(|\mathbf r^v_y|+|\Sigma_i||\boldsymbol\eta'_y|)^q\leq2^{q-1}(|\mathbf r^v_y|^q+|\Sigma_i|^q|\boldsymbol\eta'_y|^q)$; this bound and~\eqref{e.so.sigma} prove~(a).
+
+(b) Fix a pair~$i=(z,z')$. The scales~$m>L>L'$ form a two-level configuration with~$h_3=0$, the child~$W_z$ and the grandchild~$W'_i$ (Section~\ref{s.p2-two}). By Lemma~\ref{l.two.remainders}, for every~$\xi\in\R^d$ and every cell~$y$ of~$W'_i$,
+\begin{equation*}
+\mathbf r^w_y\cdot\xi=e'\cdot\mathbf R^w_{i,y}\xi=e'\cdot\bigl(\nabla w'[\xi]\bigr)_{y+\cu_n}\,,
+\end{equation*}
+where~$w'[\xi]=w_z[\xi]-F(W'_i,\Sigma_i\xi,0;\mathbf a_{L'})$ is the second difference of that lemma.
+
+By Theorem~\ref{t.two.level}(c), $w'[\xi]$ solves in~$W'_i$ the equation of~$\mathbf a_{L'}$ with a forcing~$\mathbf g'[\xi]$ which is linear in~$\xi$, and~$\mathcal N_{W'_i}(w'[\xi];\mathbf g'[\xi])\leq Y'|\xi|$, where~$Y'$ has an admissible expansion at the root~$(W'_i,L)$ with~$\mathfrak n_{2q_*p}(Y')\leq Cp\cgamma$. As~$L'=m_{b-1-j}$ and~$\mathcal H_2(b-1)$ implies~$\mathcal H_2(b-1-j)$, Lemma~\ref{l.so.window} with~$X=1$ gives
+\begin{equation*}
+\E\avsum_{y\in3^n\Z^d\cap I'_i}|\mathbf r^w_y|^p\leq(Cp\cgamma)^p\,\mathscr S_p(L')\,.
+\end{equation*}
+Averaging over the pairs proves~(b).
+\end{proof}

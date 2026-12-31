@@ -1,0 +1,100 @@
+\newcommand{\etalchar}[1]{$^{#1}$}
+\providecommand{\noopsort}[1]{}
+\begin{thebibliography}{MMMP01}
+
+\bibitem[ABK26a]{ABK26}
+Scott Armstrong, Ahmed {Bou-Rabee}, and Tuomo Kuusi.
+\newblock {\noopsort{a}}{S}uperdiffusion and anomalous regularization in
+  self-similar random incompressible flows, 2026.
+\newblock arXiv:2601.22142v2.
+
+\bibitem[ABK26b]{SS}
+Scott Armstrong, Ahmed {Bou-Rabee}, and Tuomo Kuusi.
+\newblock Spontaneous stochasticity and anomalous dissipation in self-similar
+  random incompressible flows, 2026.
+\newblock Preprint. Available at
+  \url{https://github.com/scottnarmstrong/SpontaneousStochasticity}.
+
+\bibitem[AI26]{AZq}
+{AI agents, directed by S.~Armstrong and S.~Zahedi. \newblock Quenched
+  intermittency}, 2026.
+\newblock Preprint, draft of 31~December 2026.
+
+\bibitem[AZ26a]{AZ}
+Scott Armstrong and Shayan Zahedi.
+\newblock Anomalous scaling of structure functions in self-similar random
+  incompressible flows, 2026.
+\newblock Preprint, version of 11~December 2026.
+
+\bibitem[AZ26b]{AZ3}
+Scott Armstrong and Shayan Zahedi.
+\newblock The intermittent field of a self-similar random incompressible flow,
+  2026.
+\newblock Preprint, draft of 31~December 2026.
+
+\bibitem[BBC{\etalchar{+}}96]{BBCST96}
+R.~Benzi, L.~Biferale, S.~Ciliberto, M.~V. Struglia, and R.~Tripiccione.
+\newblock Generalized scaling in fully developed turbulence.
+\newblock {\em Phys. D}, 96(1--4):162--181, 1996.
+
+\bibitem[BCT{\etalchar{+}}93]{BCTBMS93}
+R.~Benzi, S.~Ciliberto, R.~Tripiccione, C.~Baudet, F.~Massaioli, and S.~Succi.
+\newblock Extended self-similarity in turbulent flows.
+\newblock {\em Phys. Rev. E}, 48(1):R29--R32, 1993.
+
+\bibitem[CGH90]{CGH90}
+B.~Castaing, Y.~Gagne, and E.~J. Hopfinger.
+\newblock Velocity probability density functions of high {R}eynolds number
+  turbulence.
+\newblock {\em Phys. D}, 46(2):177--200, 1990.
+
+\bibitem[CLMV01]{CLMV01}
+A.~Celani, A.~Lanotte, A.~Mazzino, and M.~Vergassola.
+\newblock Fronts in passive scalar turbulence.
+\newblock {\em Phys. Fluids}, 13(6):1768--1783, 2001.
+
+\bibitem[CRL{\etalchar{+}}03]{CRLMPA03}
+L.~Chevillard, S.~G. Roux, E.~L\'ev\^eque, N.~Mordant, J.-F. Pinton, and
+  A.~Arneodo.
+\newblock Lagrangian velocity statistics in turbulent flows: effects of
+  dissipation.
+\newblock {\em Phys. Rev. Lett.}, 91(21):214502, 2003.
+
+\bibitem[FGV01]{FGV01}
+Gregory Falkovich, Krzysztof Gaw\k{e}dzki, and Massimo Vergassola.
+\newblock Particles and fields in fluid turbulence.
+\newblock {\em Rev. Modern Phys.}, 73(4):913--975, 2001.
+
+\bibitem[GT01]{GT01}
+David Gilbarg and Neil~S. Trudinger.
+\newblock {\em Elliptic Partial Differential Equations of Second Order}.
+\newblock Classics in Mathematics. Springer-Verlag, Berlin, 2001.
+
+\bibitem[Kol62]{K62}
+A.~N. Kolmogorov.
+\newblock A refinement of previous hypotheses concerning the local structure of
+  turbulence in a viscous incompressible fluid at high {R}eynolds number.
+\newblock {\em J. Fluid Mech.}, 13(1):82--85, 1962.
+
+\bibitem[Kra94]{Kra94}
+Robert~H. Kraichnan.
+\newblock Anomalous scaling of a randomly advected passive scalar.
+\newblock {\em Phys. Rev. Lett.}, 72(7):1016--1019, 1994.
+
+\bibitem[MMMP01]{MMMP01}
+N.~Mordant, P.~Metz, O.~Michel, and J.-F. Pinton.
+\newblock Measurement of {L}agrangian velocity in fully developed turbulence.
+\newblock {\em Phys. Rev. Lett.}, 87(21):214501, 2001.
+
+\bibitem[Obo62]{O62}
+A.~M. Oboukhov.
+\newblock Some specific features of atmospheric turbulence.
+\newblock {\em J. Fluid Mech.}, 13(1):77--81, 1962.
+
+\bibitem[RY99]{RY99}
+Daniel Revuz and Marc Yor.
+\newblock {\em Continuous Martingales and {B}rownian Motion}, volume 293 of
+  {\em Grundlehren der mathematischen Wissenschaften}.
+\newblock Springer-Verlag, Berlin, third edition, 1999.
+
+\end{thebibliography}

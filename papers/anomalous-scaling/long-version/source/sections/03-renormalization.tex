@@ -1,0 +1,350 @@
+
+This section fixes the conventions of Parts~I and~II and states the renormalization step: the comparison, across one block of~$h$ scales, of the cell matrices of a cube with those of its children and grandchildren, with the estimates on the factors and the remainders of this comparison. Section~\ref{s.p1-proof} deduces Theorem~\ref{t.fixed.p.growth} and Corollary~\ref{c.as.upper} from these statements alone. Each statement is followed by the section of Part~II which proves it and by the idea of the proof; only Lemma~\ref{l.tau}, which is elementary, is proved here. The heuristics are in Section~\ref{s.p1-ideas}.
+
+\subsection{Data, range and constants}\label{ss.st.range}
+
+The next definition fixes the three numbers on which the constants of Parts~I and~II depend, the range of~$\cgamma$ and~$p$, and the form of the quantifiers.
+
+\begin{definition}[Data, range and constants]\label{d.range}
+The \emph{data} are~$d\geq2$, $\cstar\in(0,\nf32]$ and~$\kappa\in(\nf23,1)$. In Parts~I and~II, $\cgamma\in(0,\nf1{256}]$, a law satisfying Assumptions~\ref{a.shells} and~\ref{a.rotation} with these~$\cgamma$ and~$\cstar$, $n\in\Z$, $\nu>0$ and unit vectors~$e,e'$ are given, and~$h$, $L_0$, $\varrho_l$, $A_d$ and~$\mathscr S_p$ are as in Section~\ref{s.p1-intro}.
+
+For~$c\in(0,1]$ and~$\cgamma_0\in(0,\nf1{256}]$, the \emph{range}~$\mathcal R(c,\cgamma_0)$ is the set of pairs~$(\cgamma,p)$ with~$0<\cgamma\leq\cgamma_0$ and~$p$ real, $2\leq p\leq c(\cgamma h)^{-1/2}$.
+
+A statement holds \emph{in the range} if there are~$C\geq1$ and~$c_0\in(0,1]$, depending only on the data, and for every~$c\in(0,c_0]$ a number~$\cgamma_0(c)\in(0,\nf1{256}]$, depending only on the data and~$c$, such that it holds with this~$C$ for every~$(\cgamma,p)\in\mathcal R(c,\cgamma_0(c))$ and every choice of the law, $n$, $\nu$, $e$ and~$e'$. Integers~$j\geq4$ and~$J_0\geq j+2$, depending only on the data, are fixed throughout Parts~I and~II.
+\end{definition}
+
+We write~$I$ for the identity matrix~$\Id$, $\langle A,B\rangle\coloneqq\operatorname{tr}(A^tB)$ for~$A,B\in\R^{d\times d}$, and~$\|X\|_{\psi_2}\coloneqq\inf\{t>0:\E\exp(X^2/t^2)\leq2\}$ for a real random variable~$X$. Matrix norms are operator norms. We use the convention~$x^0=1$ for~$x\geq0$. The integers~$j$ and~$J_0$ are chosen in Appendix~\ref{s.a-constants}.
+
+\paragraph{The order of the constants.}
+In a statement which holds in the range, the constants~$C$ and~$c_0$ come first, then~$c\leq c_0$, and the threshold~$\cgamma_0(c)$ last. Hence~$c$ may be chosen small in terms of the constants of finitely many statements, and~$\cgamma_0$ afterwards; then~$c$ depends only on the data.
+
+Propositions~\ref{p.inner}, \ref{p.block}(b) and~\ref{p.oneshell}(a) and Theorem~\ref{t.mean} do not involve the range: they hold below thresholds~$\cgamma_0$ of their own. Appendix~\ref{s.a-constants} gives the order in which all the constants are chosen, and the main conditions on~$c$ and~$\cgamma_0$ with the places where they are used.
+
+\paragraph{Arithmetic of the range.}
+Since~$\cgamma\leq\nf1{256}$ and~$\kappa>\nf23$, the block length satisfies~$h\geq4$, $3^{-h}\leq\cgamma^\kappa$ and~$|\log\cgamma|\leq\kappa^{-1}(\log3)h\leq2h$. For real~$p\geq2$ we have~$2(p+d)\leq p(d+2)$, hence
+\begin{equation*}
+\frac{p^2}{2(d+2)}\leq A_d(p)\leq\frac{p^2}4
+\end{equation*}
+and~$p\leq2A_d(p)$.
+
+In the range, $p^2\cgamma h\leq c^2$. Hence~$p\sqrt\cgamma\leq ch^{-1/2}$, and by Theorem~\ref{t.fresh}(a) the fresh matrices of a bounded number of blocks have bounded exponential moments of order~$Cp$. Moreover, $p\cgamma h^5\leq c(\cgamma h^9)^{1/2}$; when~$\cgamma h^9\leq1$, which holds for small~$\cgamma$, it follows that~$p\cgamma h^4\leq p\sqrt\cgamma$ and~$p^3\cgamma^2h^5\leq p^2\cgamma$.
+
+The bounds on~$A_d(p)$ give~$A_d(p)\cgamma h\leq\nf{c^2}4$ in the range, and an error~$Cp^2\cgamma$ of one block is a fraction~$O(h^{-1})$ of~$A_d(p)\cgamma h$. The gain of the block from the scale~$L$ to the scale~$L+h$ is~$A_d(p)\tau_L(h)$, with~$\tau$ of Definition~\ref{d.fresh}. By Lemma~\ref{l.tau} it is at least~$(\log3)A_d(p)\cgamma h/(1+\varrho_L)$, so the error is a fraction~$O((1+\varrho_L)/h)$ of the gain (Section~\ref{s.p1-ideas}).
+
+\subsection{Cell matrices and residues}\label{ss.st.cells}
+
+The structure function is an expected moment of cell matrices, which the next definition introduces for every cube and every uniformly elliptic field.
+
+\begin{definition}[Solutions and cell matrices]\label{d.cells}
+We use the following notions.
+\begin{enumerate}[label=(\alph*)]
+\item A cube of scale~$l\in\Z$ is~$V=x+\cu_l$, $x\in\R^d$; its inner cube is~$I_V\coloneqq x+\cu_{l-2}$.
+
+For a nonempty bounded open set~$U\subseteq\R^d$, a field~$\mathbf a\in L^\infty(U;\R^{d\times d})$ with~$\zeta\cdot\mathbf a\zeta\geq\lambda|\zeta|^2$ for some~$\lambda>0$ and all~$\zeta\in\R^d$, $\xi\in\R^d$ and~$\mathbf g\in L^2(U;\R^d)$, $F(U,\xi,\mathbf g;\mathbf a)$ is the unique~$u\in\ell_\xi+H^1_0(U)$, $\ell_\xi(x)\coloneqq\xi\cdot x$, with~$-\nabla\cdot\mathbf a\nabla u=\nabla\cdot\mathbf g$ weakly in~$U$.
+
+For such~$U$ and~$w\in L^2(U)$, $\nabla\ell(w,U)\in\R^d$ is the slope of the affine function closest to~$w$ in~$L^2(U)$, and~$(f)_U\coloneqq\fint_Uf$.
+
+\item For a cube~$V$ of scale~$l$, the \emph{inner matrix}~$\mathbf Q_V$ is the matrix with~$\mathbf Q_V\xi\coloneqq(\nabla F(V,\xi,0;\mathbf a_l))_{I_V}$. If~$l\geq n+2$ and~$V=x+\cu_l$ with~$x\in3^n\Z^d$, the \emph{cell matrices} of~$V$ are the matrices~$\mathbf Q_{V,y}$, $y\in3^n\Z^d\cap I_V$, with~$\mathbf Q_{V,y}\xi\coloneqq(\nabla F(V,\xi,0;\mathbf a_l))_{y+\cu_n}$; thus~$\mathbf Q_V=\avsum_y\mathbf Q_{V,y}$.
+\end{enumerate}
+\end{definition}
+
+Since the symmetric part of~$\mathbf a_l$ is~$\nu\Id$ and~$\mathbf k_l$ is continuous, the inner matrix~$\mathbf Q_V$ is defined for every cube~$V$ and every realization, and for~$V=\cu_m$ the cell matrices are those of Section~\ref{s.p1-intro}. The solution operator~$F$ is defined for general fields because Definition~\ref{d.fresh} uses the constant field~$\shom_{l-g}\Id$, and Part~II uses modified fields.
+
+The proof follows the scales of one residue modulo~$h$, and it conditions on the shells below a given scale.
+
+\begin{definition}[$\sigma$-algebras and residues]\label{d.residues}
+We use the following $\sigma$-algebras and scales.
+\begin{enumerate}[label=(\alph*)]
+\item For a Borel set~$U\subseteq\R^d$ and~$l\in\Z$, $\mathcal F_{\leq l}(U)$ is the completed $\sigma$-algebra generated by~$\mathbf j_k(x)$, $k\leq l$, $x\in U$; $\mathcal F_{\leq l}\coloneqq\mathcal F_{\leq l}(\R^d)$, and~$\mathcal F_{(l,l']}$ is the completed $\sigma$-algebra generated by the shells~$\mathbf j_k$, $l<k\leq l'$.
+
+\item A \emph{residue} is an integer~$r\in\{0,\ldots,h-1\}$; its scales are~$m_b\coloneqq L_0+r+bh$ for integers~$b\geq0$. For~$K\geq1$ and an integer~$b\geq0$, $\mathcal H_K(b)$ is the condition: for all integers~$0\leq a\leq a'\leq b$, $0<\mathscr S_p(m_a)<\infty$, $\mathscr S_p(m_a)\leq K\mathscr S_p(m_{a'})$ and~$\mathscr S_p(L_0)\leq K\mathscr S_p(m_{a'})$.
+\end{enumerate}
+\end{definition}
+
+The completion in~(a) adds to a $\sigma$-algebra every subset of a null event of the probability space. Every integer~$m\geq L_0$ is a scale~$m_b$ of exactly one residue, and the base scale~$L_0$ is common to all residues. The condition~$\mathcal H_K(b)$ is the \emph{almost monotonicity} of the structure function on the scales~$L_0,m_0,\ldots,m_b$. The weighted moments of Section~\ref{s.p2-weighted} need it, and under its hypotheses Lemma~\ref{l.induction} propagates it with~$K=\nf32$ (Section~\ref{s.p1-ideas}).
+
+The first lemma turns the average over rotations in~\eqref{e.intro.structure} into a moment of cell vectors, and states that the cell matrices of translated cubes have the same law.
+
+\begin{lemma}[Haar identity and stationarity]\label{l.haar}
+For every real~$p\geq2$ and every integer~$l\geq n+2$, $\mathscr S_p(l)=\E\avsum_{y\in3^n\Z^d\cap\cu_{l-2}}|\mathbf Q^t_{\cu_l,y}e'|^p$; in particular~$\mathscr S_p(l)$ does not depend on the boundary slope~$e$. For every~$z\in3^n\Z^d$, the family~$(\mathbf Q_{z+\cu_l,z+y})_{y\in3^n\Z^d\cap\cu_{l-2}}$ has the law of~$(\mathbf Q_{\cu_l,y})_{y\in3^n\Z^d\cap\cu_{l-2}}$.
+\end{lemma}
+
+Lemma~\ref{l.haar} is proved in Section~\ref{s.p2-pre}. Pulling back by~$R\in O(d)$ turns the problem in~$R\cu_l$ into the problem in~$\cu_l$ with the field~$R^t\mathbf a_l(R\,\cdot)R$, which has the law of~$\mathbf a_l$ by Assumption~\ref{a.rotation}, and with the boundary slope~$R^te$; the cells of~$\cu_l$ are mapped to those of~$R\cu_l$. So the integrand in~\eqref{e.intro.structure} has the law of~$|\mathbf Q^t_{\cu_l,y}e'\cdot R^te|^p$, and since~$|e|=1$,
+\begin{equation*}
+\int_{O(d)}|v\cdot R^te|^p\,dR=\kappa_{d,p}|v|^p\qquad\text{for every }v\in\R^d.
+\end{equation*}
+The second assertion follows from the invariance of the law of the shells under all translations, Assumption~\ref{a.shells}(i) and~(ii).
+
+\subsection{The fresh field}\label{ss.st.fresh}
+
+One block of scales is described by two objects: the increment~$\tau$ of the logarithm of the explicit diffusivity of~\eqref{e.intro.sigma} across the block, and the fresh matrix, through which the shells of the block act on a cube in which the smaller shells have homogenized.
+
+\begin{definition}[The variable~$\tau$ and the fresh field]\label{d.fresh}
+The variable~$\tau$ is the logarithmic increment of the approximation in~\eqref{e.intro.sigma}, and the fresh matrix the linear effect of the shells of scales in~$(l-g,l]$ on a cube of scale~$l$.
+\begin{enumerate}[label=(\alph*)]
+\item For~$l\in\Z$ and integers~$g\geq0$,
+\begin{equation*}
+\tau_l(g)\coloneqq\frac12\log\frac{\varrho_l+3^{2\cgamma g}}{1+\varrho_l}\,.
+\end{equation*}
+\item For a cube~$V$ of scale~$l$, an integer~$g\geq1$ and a measurable~$D\subseteq V$ with~$|D|>0$, the \emph{fresh matrix}~$\mathbf T_{V,g}(D)$ is the matrix with
+\begin{equation*}
+\mathbf T_{V,g}(D)\xi\coloneqq\bigl(\nabla F\bigl(V,\xi,(\mathbf k_l-\mathbf k_{l-g})\xi;\shom_{l-g}\Id\bigr)-\xi\bigr)_D\,,\qquad\xi\in\R^d.
+\end{equation*}
+\item For~$1\leq i_1,i_2,i_3,i_4\leq d$ and~$\zeta\in\R^d$,
+\begin{equation*}
+\mathsf C_{i_1i_2i_3i_4}\coloneqq\frac{(d+1)\delta_{i_1i_3}\delta_{i_2i_4}-\delta_{i_1i_2}\delta_{i_3i_4}-\delta_{i_1i_4}\delta_{i_2i_3}}{(d-1)(d+2)}\,,\qquad
+\mathsf V(\zeta)\coloneqq\frac{(d+1)|\zeta|^2I-2\zeta\otimes\zeta}{(d-1)(d+2)}\,;
+\end{equation*}
+thus~$\mathsf V(\zeta)_{i_2i_4}=\sum_{i_1,i_3}\zeta_{i_1}\zeta_{i_3}\mathsf C_{i_1i_2i_3i_4}$, $\operatorname{tr}\mathsf V(\zeta)=|\zeta|^2$ and~$\zeta\cdot\mathsf V(\zeta)\zeta=|\zeta|^4/(d+2)$.
+\end{enumerate}
+\end{definition}
+
+Multiplying the numerator and the denominator in~(a) by~$\cstar\cgamma^{-1}3^{2\cgamma l}$ gives
+\begin{equation}\label{e.st.tau}
+\tau_l(g)=\frac12\log\frac{\nu^2+\cstar\cgamma^{-1}3^{2\cgamma(l+g)}}{\nu^2+\cstar\cgamma^{-1}3^{2\cgamma l}}\,.
+\end{equation}
+In~(b), the shells of scales at most~$l-g$ are replaced by their effective diffusivity, and the shells of scales in~$(l-g,l]$ act on the affine function~$\ell_\xi$ as a forcing. Hence~$\mathbf T_{V,g}(D)\xi$ is~$\shom_{l-g}^{-1}$ times the average over~$D$ of the gradient of the solution~$\psi\in H^1_0(V)$ of~$-\Delta\psi=\nabla\cdot((\mathbf k_l-\mathbf k_{l-g})\xi)$, and it is linear in the shells of scales in~$(l-g,l]$.
+
+Section~\ref{s.p1-proof} sums~$\tau$ over the blocks of a residue and compares the sum with~$(\log3)\cgamma(m-L_0)$ by means of the following properties.
+
+\begin{lemma}[Properties of~$\tau$]\label{l.tau}
+For~$l\in\Z$ and integers~$g,g'\geq0$: $\tau_l(g+g')=\tau_l(g)+\tau_{l+g}(g')$;
+\begin{equation*}
+\frac{(\log3)\cgamma g}{1+\varrho_l}\leq\tau_l(g)\leq(\log3)\cgamma g\,;\qquad
+0\leq(\log3)\cgamma g-\tau_l(g)\leq\min\Bigl\{\varrho_l(\log3)\cgamma g,\,\tfrac12\log(1+\varrho_l)\Bigr\}\,;
+\end{equation*}
+and~$\varrho_l$ is nonincreasing in~$l$.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{e.st.tau}, $\tau_l(g)$ is the increment from~$l$ to~$l+g$ of half the logarithm of~$\nu^2+\cstar\cgamma^{-1}3^{2\cgamma l}$, which gives the additivity. The quotient in Definition~\ref{d.fresh}(a) is the convex combination
+\begin{equation*}
+\frac{\varrho_l+3^{2\cgamma g}}{1+\varrho_l}=\frac{\varrho_l}{1+\varrho_l}\cdot1+\frac1{1+\varrho_l}\cdot3^{2\cgamma g}
+\end{equation*}
+of~$1$ and~$3^{2\cgamma g}\geq1$. It lies between~$1$ and~$3^{2\cgamma g}$, so~$0\leq\tau_l(g)\leq(\log3)\cgamma g$, and the concavity of the logarithm gives the lower bound on~$\tau_l(g)$. Subtracting the lower bound from~$(\log3)\cgamma g$ gives~$(\log3)\cgamma g-\tau_l(g)\leq\varrho_l(1+\varrho_l)^{-1}(\log3)\cgamma g\leq\varrho_l(\log3)\cgamma g$. Moreover,
+\begin{equation*}
+(\log3)\cgamma g-\tau_l(g)=\frac12\log(1+\varrho_l)-\frac12\log\bigl(1+3^{-2\cgamma g}\varrho_l\bigr)\leq\frac12\log(1+\varrho_l)\,.
+\end{equation*}
+Finally, $\varrho_{l+1}=3^{-2\cgamma}\varrho_l\leq\varrho_l$.
+\end{proof}
+
+The fresh matrix is sub-Gaussian at the scale~$\sqrt{\cgamma g}$, its covariance is~$\tau_{l-g}(g)\,\mathsf C$ up to~$O(\cgamma)$, and it multiplies the $p$th moment of a vector by~$e^{A_d(p)\tau_{l-g}(g)}$ up to~$O(p^2\cgamma)$, which is the source of the exponent~$A_d(p)$.
+
+\begin{theorem}[The fresh field]\label{t.fresh}
+In the range, the following holds for every~$l\in\Z$, every cube~$V$ of scale~$l$, every integer~$1\leq g\leq J_0h$, every measurable~$D\subseteq V$ with~$|D|>0$ and every cube~$Q\subseteq I_V$ of positive side at most~$3^{l-g}$. Let~$\mathbf T\coloneqq\mathbf T_{V,g}(Q)$.
+\begin{enumerate}[label=(\alph*)]
+\item $\mathbf T_{V,g}(D)$ is $\mathcal F_{(l-g,l]}$-measurable, $-\mathbf T_{V,g}(D)$ has the law of~$\mathbf T_{V,g}(D)$, and~$\bigl\||\mathbf T_{V,g}(D)|\bigr\|_{\psi_2}\leq C\sqrt{\cgamma g}$.
+
+\item For~$1\leq i_1,i_2,i_3,i_4\leq d$, $\bigl|\E[\mathbf T_{i_1i_2}\mathbf T_{i_3i_4}]-\tau_{l-g}(g)\,\mathsf C_{i_1i_2i_3i_4}\bigr|\leq C\cgamma$.
+
+\item For~$\zeta\in\R^d$, $\bigl|\E|(I+\mathbf T)^t\zeta|^p-e^{A_d(p)\tau_{l-g}(g)}|\zeta|^p\bigr|\leq Cp^2\cgamma\,|\zeta|^p$.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{t.fresh} is proved in Section~\ref{s.p2-fresh}. By the remark after Definition~\ref{d.fresh}, $\shom_{l-g}\mathbf T_{V,g}(D)$ is a sum of~$g$ independent terms, one for each shell of scale in~$(l-g,l]$. Each term changes sign with its shell, whose law is symmetric by Assumption~\ref{a.shells}(iv). Its $\psi_2$-norm is at most~$C\sqrt\cgamma\,\shom_{l-g}$, by the one-shell estimates of Section~\ref{s.p2-fresh} and~\eqref{e.intro.sigma}; this gives~(a).
+
+For~(b), isotropy, the vanishing trace and the gradient columns determine the covariance of the stationary one-shell matrix up to a factor, which Assumption~\ref{a.shells}(v) fixes; it is~$\cstar(\log3)3^{2\cgamma k}\,\mathsf C$ for the shell of scale~$k$. The sum of these covariances over the~$g$ fresh shells, divided by~$\shom_{l-g}^2$, is~$\tau_{l-g}(g)\,\mathsf C+O(\cgamma)$, by~\eqref{e.intro.sigma} and~\eqref{e.st.tau}. The average over~$Q$ and the boundary of~$V$ change it by~$O(\cgamma)$, as~$Q$ is small compared with the fresh scales and lies in~$I_V$.
+
+For~(c), $(I+\mathbf T)^t\zeta$ is~$\zeta$ plus a sum of independent symmetric vectors, one for each fresh shell. Its $p$th moment is expanded one shell at a time if~$p\geq4$, and at~$\zeta$ if~$2\leq p<4$; the terms of odd order vanish because the law of each shell is symmetric. The terms of second order give the exponent~$A_d(p)\tau_{l-g}(g)$ up to~$Cp^2\cgamma$, by the computation of Section~\ref{s.p1-intro} with~(b) and the identities for~$\mathsf V(\zeta)$ in Definition~\ref{d.fresh}(c). The remainders are at most~$C(p^2(\cgamma g)^{3/2}+p^4\cgamma^2g)\leq Cp^2\cgamma$, since~$\cgamma g^3\leq C$ and~$p^2\cgamma g\leq J_0c^2$ in the range.
+
+\subsection{The smallest scale}\label{ss.st.first}
+
+The inner matrix of a cube is close to the identity, and its mean normalizes the structure function along a residue; at the smallest scale~$L_0$ the inner cube is a single cell.
+
+\begin{proposition}[The inner matrix and the smallest scale]\label{p.inner}
+There is a function~$\beta:(0,\infty)\to\R$, depending only on~$\cgamma$ and the law, such that~$\E\mathbf Q_{\cu_l}=(1+\beta(\nu3^{-\cgamma l}))I$ for all~$l\in\Z$ and~$\nu>0$. There are~$\cgamma_0\in(0,\nf1{256}]$ and~$C\geq1$, depending only on~$d$ and~$\cstar$, such that for~$\cgamma\leq\cgamma_0$:
+
+\begin{enumerate}[label=(\alph*)]
+\item $|\beta|\leq C\sqrt\cgamma$, and for every~$l\in\Z$, almost surely~$|\mathbf Q_{\cu_l}-I|\leq C$, and~$\|\,|\mathbf Q_{\cu_l}-I|\,\|_{L^q}\leq C\sqrt{q\cgamma}$ for every~$q\geq1$;
+
+\item for every integer~$l\geq L_0$ and real~$p\geq2$, $\mathscr S_p(l)\geq(1+\beta(\nu3^{-\cgamma l}))^p\geq(\nf34)^p$;
+
+\item for every real~$2\leq p\leq\cgamma^{-1/2}$, $0<\mathscr S_p(L_0)<\infty$ and~$|\log\mathscr S_p(L_0)|\leq Cp\sqrt\cgamma$.
+\end{enumerate}
+\end{proposition}
+
+Proposition~\ref{p.inner} is proved in Section~\ref{s.p2-fresh}. The maximum principle bounds~$|\mathbf Q_V-I|$ by a constant depending only on~$d$, so~$\E[\mathbf Q_{\cu_l}]$ exists for every~$\cgamma$. Signed permutations of the coordinates make it scalar, by Assumption~\ref{a.shells}(iv), and the scaling of the shells makes it a function of~$\nu3^{-\cgamma l}$. For small~$\cgamma$, $|\mathbf Q_V-I|$ is also at most a constant times a homogenization error of~$V$, whose moment of order~$q$ is at most~$C\sqrt{q\cgamma}$ for~$q\leq c/\cgamma$ (Section~\ref{s.p2-pre}); this gives~(a).
+
+Part~(b) is Jensen's inequality, over the cells and then in the environment: $\mathscr S_p(l)\geq\E\bigl[|\mathbf Q^t_{\cu_l}e'|^p\bigr]\geq|\E[\mathbf Q_{\cu_l}]^te'|^p$. Part~(c) follows from~(a) and~(b), since the inner cube of~$\cu_{L_0}$ is one cell. In Section~\ref{s.p1-proof}, $(1+\beta_b)^p$ normalizes~$\mathscr S_p(m_b)$, and Section~\ref{s.p2-weighted} uses the lower bound~(b).
+
+The first~$J_0$ blocks of a residue are compared directly with the smallest scale.
+
+\begin{proposition}[The first scales]\label{p.start}
+In the range, for every integer~$0\leq g\leq J_0h$, $0<\mathscr S_p(L_0+g)<\infty$ and
+\begin{equation*}
+\Bigl|\log\frac{\mathscr S_p(L_0+g)}{\mathscr S_p(L_0)}-A_d(p)\tau_{L_0}(g)\Bigr|\leq Cp\sqrt\cgamma\,.
+\end{equation*}
+\end{proposition}
+
+Proposition~\ref{p.start} is proved in Section~\ref{s.p2-block}. The children of~$\cu_{L_0+g}$ have the scale~$L_0$ and contain one cell each. The cell matrix of~$\cu_{L_0+g}$ at~$y$ is~$\mathbf Q_{y+\cu_{L_0}}(I+\mathbf T_{\cu_{L_0+g},g}(y+\cu_n))$ plus a cell defect whose moments of order~$q\leq16p$ are at most~$C\sqrt{q\cgamma}$. The $p$th power is expanded in powers of the defect. The main term follows from the independence of the two factors, Theorem~\ref{t.fresh}(c) and Lemma~\ref{l.haar}, and the other terms are smaller by a factor~$Cp\sqrt\cgamma$.
+
+\subsection{The block}\label{ss.st.block}
+
+A step~$b$ of a residue compares the cell matrices of~$\cu_{m_b}$ with those of its children, of scale~$m_{b-1}$, and of its grandchildren, of scale~$m_{b-1-j}$.
+
+\begin{definition}[The block and its fresh matrices]\label{d.block}
+Let~$r$ be a residue, $b\geq J_0$ an integer (a \emph{step}), $m\coloneqq m_b$, $L\coloneqq m_{b-1}$ and~$L'\coloneqq m_{b-1-j}$.
+
+\begin{enumerate}[label=(\alph*)]
+\item The \emph{children} are~$W_z\coloneqq z+\cu_L$, $z\in3^{L-2}\Z^d\cap\cu_{m-2}$, with inner cubes~$I_z$. The \emph{grandchildren} are~$W'_i\coloneqq z'+\cu_{L'}$, $z'\in3^{L'-2}\Z^d\cap I_z$, with inner cubes~$I'_i$, indexed by the pairs~$i=(z,z')$. The cubes~$I'_i$ partition~$\cu_{m-2}$ up to a null set; $\avsum_i$ is the average over the pairs and~$\avsum_{i,y}$ the average over the pairs and the~$y\in3^n\Z^d\cap I'_i$.
+
+\item The \emph{fresh matrix} is~$\mathbf T_z\coloneqq\mathbf T_{\cu_m,h}(I_z)$ and the \emph{lagged factor} is~$\mathbf P_i\coloneqq(I+\mathbf T_{W_z,jh}(I'_i))(I+\mathbf T_z)$. For~$L'<k\leq m$, $\Delta_k\mathbf P_i\coloneqq\mathbf P_i-\mathbf P_i^{[k]}$, where~$\mathbf P_i^{[k]}$ is~$\mathbf P_i$ computed with~$\mathbf j_k$ replaced by~$0$.
+\end{enumerate}
+\end{definition}
+
+The cube~$W'_i$ lies in~$W_z$, and~$m-L=h$, $L-L'=jh$. Thus~$\mathbf T_z$ depends only on the shells of scales in~$(L,m]$, and~$\mathbf T_{W_z,jh}(I'_i)$ only on those of scales in~$(L',L]$. Since each factor of~$\mathbf P_i$ is linear in its shells, $\Delta_k\mathbf P_i$ is the product of the part of one factor which is linear in~$\mathbf j_k$ with the other factor.
+
+The comparison of the parent with the child and with the grandchild defines a coarse slope and two remainders.
+
+\begin{definition}[The coarse slope and the remainders]\label{d.remainders}
+Let~$b\geq J_0$ be a step of a residue, with the notation of Definition~\ref{d.block}.
+\begin{enumerate}[label=(\alph*)]
+\item For~$\xi\in\R^d$ let~$u[\xi]\coloneqq F(\cu_m,\xi,0;\mathbf a_m)$, $v_z[\xi]\coloneqq F(W_z,(I+\mathbf T_z)\xi,0;\mathbf a_L)$ and~$w_z[\xi]\coloneqq u[\xi]-v_z[\xi]$ on~$W_z$. The \emph{coarse slope}~$\Sigma_i$ is the matrix with~$\Sigma_i\xi\coloneqq\nabla\ell(w_z[\xi],W'_i)$.
+\item For~$y\in3^n\Z^d\cap I'_i$ the \emph{remainders} are
+\begin{equation*}
+\mathbf R^v_{i,y}\coloneqq\mathbf Q_{W_z,y}(I+\mathbf T_z)-\mathbf Q_{W'_i,y}\mathbf P_i\,,\qquad
+\mathbf R^w_{i,y}\coloneqq\mathbf Q_{\cu_m,y}-\mathbf Q_{W_z,y}(I+\mathbf T_z)-\mathbf Q_{W'_i,y}\Sigma_i\,,
+\end{equation*}
+so that~$\mathbf Q_{\cu_m,y}=\mathbf Q_{W'_i,y}(\mathbf P_i+\Sigma_i)+\mathbf R^v_{i,y}+\mathbf R^w_{i,y}$, and the \emph{observations} are~$\boldsymbol\eta_y\coloneqq\mathbf Q^t_{W_z,y}e'$, $\boldsymbol\eta'_y\coloneqq\mathbf Q^t_{W'_i,y}e'$, $\mathbf r^v_y\coloneqq(\mathbf R^v_{i,y})^te'$ and~$\mathbf r^w_y\coloneqq(\mathbf R^w_{i,y})^te'$.
+\end{enumerate}
+\end{definition}
+
+On~$W_z$ the field~$\mathbf a_m$ is~$\mathbf a_L+\mathbf k_m-\mathbf k_L$, so the correction solves
+\begin{equation*}
+-\nabla\cdot\mathbf a_L\nabla w_z[\xi]=\nabla\cdot\bigl((\mathbf k_m-\mathbf k_L)\nabla u[\xi]\bigr)\qquad\text{in }W_z\,,
+\end{equation*}
+with the boundary values~$u[\xi]-\ell_{(I+\mathbf T_z)\xi}$. The remainder~$\mathbf R^v_{i,y}$ is the defect of the factorization of the cell matrices of the child through those of the grandchild, multiplied by~$I+\mathbf T_z$, and it is of first order. The remainder~$\mathbf R^w_{i,y}\xi$ is the cell average of the gradient of the difference between~$w_z[\xi]$ and~$F(W'_i,\Sigma_i\xi,0;\mathbf a_{L'})$, which is of second order. Transposed and applied to~$e'$, the definitions of the two remainders read
+\begin{equation*}
+\mathbf Q^t_{\cu_m,y}e'=(I+\mathbf T_z)^t\boldsymbol\eta_y+\Sigma_i^t\boldsymbol\eta'_y+\mathbf r^w_y\,,
+\end{equation*}
+and~$(I+\mathbf T_z)^t\boldsymbol\eta_y=\mathbf P_i^t\boldsymbol\eta'_y+\mathbf r^v_y$.
+
+The last definition of the block concerns the dependence of the coarse slope on the shells.
+
+\begin{definition}[Means and resampling]\label{d.block.means}
+Let~$b\geq J_0$ be a step of a residue, with the notation of Definitions~\ref{d.block} and~\ref{d.remainders}.
+\begin{enumerate}[label=(\alph*)]
+\item $X_i\coloneqq\E[\Sigma_i\,|\,\mathcal F_{\leq L'}]$. For~$L'<k\leq m$, $\Sigma_i^{(k)}$ is~$\Sigma_i$ computed with~$\mathbf j_k$ replaced by an independent copy~$\mathbf j'_k$, on the product of the probability space with a copy of the law of~$\mathbf j_k$. $\mathcal G_i\coloneqq\mathcal F_{\leq L'}(\{x\in\R^d:\operatorname{dist}(x,W'_i)\geq2\sqrt d\,3^{L'}\})$.
+
+\item $\mu_b\coloneqq d^{-1}\operatorname{tr}\avsum_i\E\Sigma_i$, and~$\beta_a\coloneqq\beta(\nu3^{-\cgamma m_a})$ for integers~$a\geq0$, with~$\beta$ of Proposition~\ref{p.inner}.
+\end{enumerate}
+\end{definition}
+
+The conditional mean~$X_i$ integrates out the \emph{upper shells}, those of scales in~$(L',m]$, on which~$\mathbf P_i$ depends, and~$\Sigma_i^{(k)}$ measures the dependence of~$\Sigma_i$ on one of them. The shells of scales~$k\leq L'$ have the range of dependence~$\sqrt d\,3^k$, by Assumption~\ref{a.shells}(i) and~(ii), so~$\mathcal G_i$ is independent of~$\mathcal F_{\leq L'}(W'_i)$, and in particular of the observations~$\boldsymbol\eta'_y$.
+
+Section~\ref{s.p1-proof} expands~$|\mathbf Q^t_{\cu_m,y}e'|^p$ at~$(I+\mathbf T_z)^t\boldsymbol\eta_y$. The main term is bounded by Theorem~\ref{t.fresh}(c) and Proposition~\ref{p.block}(a), the linear term by Theorems~\ref{t.mean} and~\ref{t.decoupling}, and the terms of second order by Theorem~\ref{t.second} and Proposition~\ref{p.block}(b). The first of the six statements below says that the fresh matrices and the cell matrices depend on disjoint sets of shells, and that the lagged factor is close to the identity.
+
+\begin{proposition}[Independence and the lagged factor]\label{p.block}
+Let~$b\geq J_0$ be a step of a residue.
+\begin{enumerate}[label=(\alph*)]
+\item $\mathbf T_z$ is $\mathcal F_{(L,m]}$-measurable and~$\mathbf P_i$ is $\mathcal F_{(L',m]}$-measurable; $(\mathbf Q_{W_z,y})_y$ is $\mathcal F_{\leq L}(W_z)$-measurable and~$(\mathbf Q_{W'_i,y})_y$ is $\mathcal F_{\leq L'}(W'_i)$-measurable. In particular~$\mathbf T_z$ is independent of~$\mathcal F_{\leq L}$ and~$\mathbf P_i$ of~$\mathcal F_{\leq L'}$.
+
+\item There are~$c_0,\cgamma_0\in(0,1]$ and~$A_1,C\geq1$, depending only on the data. For~$\cgamma\leq\cgamma_0$, real~$p'\geq1$ with~$(p')^2\cgamma(j+1)h\leq c_0$, and each~$i$ and~$L'<k\leq m$, $\E\mathbf P_i=I$, $\|\,|\mathbf P_i-I|\,\|_{L^4}^2\leq C\cgamma(j+1)h$, $\|\,|\Delta_k\mathbf P_i|\,\|_{L^4}\leq C\sqrt\cgamma$ and
+\begin{equation*}
+\E\exp\bigl(16p'(|\mathbf P_i-I|+|\mathbf T_z|+|\Delta_k\mathbf P_i|)\bigr)\leq A_1\,.
+\end{equation*}
+\end{enumerate}
+\end{proposition}
+
+Proposition~\ref{p.block} is proved in Section~\ref{s.p2-block}. Part~(a) holds by construction, since the shells are independent and the cell matrices of a cube of scale~$l$ depend only on~$\mathbf a_l$ in that cube. For~(b), $\mathbf T_z$ and~$\mathbf T_{W_z,jh}(I'_i)$ are independent and centred, so~$\E[\mathbf P_i]=I$, and Theorem~\ref{t.fresh}(a), with~$g=h$ and~$g=jh$, bounds their $\psi_2$-norms by~$C\sqrt{\cgamma h}$ and~$C\sqrt{\cgamma jh}$. The one-shell estimates of Section~\ref{s.p2-pre} bound by~$C\sqrt\cgamma$ the $\psi_2$-norm of the part of a factor which is linear in one shell. The exponential moments follow when~$(p')^2\cgamma(j+1)h$ is small.
+
+The terms of second order involve mixed moments of the observation~$\boldsymbol\eta'_y$ and of the first-order remainders, which the next theorem bounds with~$q$, and not~$p$, under the square root (Section~\ref{s.p1-ideas}); it also bounds the second-order remainder.
+
+\begin{theorem}[Second-order remainders]\label{t.second}
+In the range, at every step~$b\geq J_0$ of a residue at which~$\mathcal H_2(b-1)$ holds:
+\begin{enumerate}[label=(\alph*)]
+\item for every real~$q\in[2,p]$,
+\begin{equation*}
+\E\avsum_{i,y}e^{2p|\mathbf P_i-I|}\,|\boldsymbol\eta'_y|^{p-q}\bigl(|\mathbf r^v_y|+|\Sigma_i||\boldsymbol\eta'_y|\bigr)^q\leq(C\sqrt{q\cgamma})^q\,\mathscr S_p(L')\,;
+\end{equation*}
+\item $\E\avsum_{i,y}|\mathbf r^w_y|^p\leq(Cp\cgamma)^p\,\mathscr S_p(L')$.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{t.second} is proved in Section~\ref{s.p2-second}; almost monotonicity enters through the weighted moments of Section~\ref{s.p2-weighted} at the scales of a chain from~$L_0$ to~$L'$. Conditionally on~$\mathcal F_{\leq L'}$, the coarse slope~$\Sigma_i$ is a function of the upper shells. For~$1\leq q'\leq p$, its conditional~$L^{4q'}$-norm is at most~$C\sqrt{q'\cgamma}\,Z$, where the moment of order~$2p$ of the random variable~$Z$, weighted by~$\avsum_y|\boldsymbol\eta'_y|^p$, is at most~$C^{2p}\mathscr S_p(L')$; this rests on the comparison on two levels of Section~\ref{s.p2-two}.
+
+The remainder~$\mathbf r^v_y$ is not separated from the observation by a gap of scales. It is bounded by an induction along a chain of cubes from the cell to the child, which starts from the cell defect. Since~$\mathbf P_i$ is independent of~$\mathcal F_{\leq L'}$, conditional H\"older inequalities then give~(a). Part~(b) follows from the estimate in Section~\ref{s.p2-two} of the difference between~$w_z[\xi]$ and~$F(W'_i,\Sigma_i\xi,0;\mathbf a_{L'})$, a product of two factors of first order.
+
+The mean of the coarse slope is scalar and of second order, and up to~$O(\cgamma)$ it is the relative increment of the means of the inner matrices.
+
+\begin{theorem}[The mean of the coarse slope]\label{t.mean}
+There are~$C$ and~$\cgamma_0$, depending only on the data, such that for~$\cgamma\leq\cgamma_0$, at every step~$b\geq J_0$ of every residue,
+\begin{equation*}
+\avsum_i\E\Sigma_i=\mu_bI\,,\qquad|\mu_b|\leq\max_i|\E\Sigma_i|\leq C\cgamma h^4\,,\qquad
+\bigl|(1+\beta_{b-1-j})\mu_b-\beta_b+\beta_{b-1}\bigr|\leq C\cgamma\,.
+\end{equation*}
+\end{theorem}
+
+Theorem~\ref{t.mean} is proved in Section~\ref{s.p2-first}. Signed permutations of the coordinates preserve the law of the shells and permute the pairs, so~$\avsum_i\E[\Sigma_i]$ is scalar, and~$|\E[\Sigma_i]|=|\E[X_i]|\leq C\cgamma h^4$ by Proposition~\ref{p.oneshell}(a).
+
+For the last inequality, average the definition of~$\mathbf R^w_{i,y}$ over the pairs and the cells, and take expectations. By Lemma~\ref{l.haar}, Propositions~\ref{p.inner} and~\ref{p.block}(a), and the centring of~$\mathbf T_z$ in Theorem~\ref{t.fresh}(a), the term of the parent has the mean~$(1+\beta_b)I$ and the term of the child the mean~$(1+\beta_{b-1})I$. The term~$\mathbf Q_{W'_i}\Sigma_i$ has the mean~$(1+\beta_{b-1-j})\E[\Sigma_i]$, up to a covariance of size~$C\sqrt\cgamma\cdot\cgamma h^4\leq C\cgamma$. Finally, $\avsum_y\mathbf R^w_{i,y}\xi$ is the mean gradient over~$I'_i$ of the difference between~$w_z[\xi]$ and~$F(W'_i,\Sigma_i\xi,0;\mathbf a_{L'})$. A coarse-grained Poincar\'e inequality and the estimate of this difference in Section~\ref{s.p2-two}, used at~$p=2$ and without almost monotonicity, bound the mean of its norm by~$C\cgamma|\xi|$.
+
+Theorems~\ref{t.mean} and~\ref{t.decoupling} rest on two further statements on the coarse slope. The first says that the conditional mean~$X_i$ is of second order, and that the changes of~$\Sigma_i$ under the resampling of one upper shell add up to~$O(\sqrt\cgamma)$, after weighting by the observation.
+
+\begin{proposition}[One-shell changes of the coarse slope]\label{p.oneshell}
+Let~$b\geq J_0$ be a step of a residue and~$i$ a pair.
+\begin{enumerate}[label=(\alph*)]
+\item There are~$C$ and~$\cgamma_0$, depending only on the data, such that if~$\cgamma\leq\cgamma_0$, then~$\|\,|X_i|\,\|_{L^2}\leq C\cgamma h^4$.
+\item In the range, if~$\mathcal H_2(b-1)$ holds, then
+\begin{equation*}
+\E\Bigl[\Bigl(\mathscr S_p(L')+\avsum_{y\in3^n\Z^d\cap I'_i}|\boldsymbol\eta'_y|^p\Bigr)\sum_{L'<k\leq m}\sqrt\cgamma\,\E\bigl[|\Sigma_i-\Sigma_i^{(k)}|^4\bigm|\mathcal F_{\leq L'}\bigr]^{1/4}\Bigr]\leq C\cgamma\,\mathscr S_p(L')\,.
+\end{equation*}
+\end{enumerate}
+\end{proposition}
+
+Proposition~\ref{p.oneshell} is proved in Section~\ref{s.p2-first}. For~(a), each upper shell is independent of~$\mathcal F_{\leq L'}$ and has the law of its negative, so~$X_i$ is the conditional mean of the part of~$\Sigma_i$ which is even in every upper shell. Inserting the upper shells one at a time writes this part as its value without them, which is small because the scale of~$W_z$ exceeds~$L'$ by~$jh$, plus~$(j+1)h$ second differences, whose conditional means have~$L^2$-norms at most~$C\cgamma h^3$.
+
+For~(b), the change of~$\Sigma_i$ under the resampling of one upper shell is the slope of the solution of a problem forced by the change of that shell. Its conditional~$L^4$-norm is~$\sqrt\cgamma$ times a factor which is summable over the upper shells, and the weight is integrated by the weighted moments of Section~\ref{s.p2-weighted}.
+
+The fluctuation of~$X_i$ is correlated with the observations in~$W'_i$ only through the shells of scales at most~$L'$ near~$W'_i$, and replacing these shells by their homogenized diffusivity changes~$X_i$ by~$O(p\cgamma)$ in the mean weighted by the observation.
+
+\begin{theorem}[Local stability]\label{t.stability}
+In the range, at every step~$b\geq J_0$ of a residue at which~$\mathcal H_2(b-1)$ holds, for every pair~$i$ there is a $\mathcal G_i$-measurable integrable random matrix~$\widetilde X_i$ with
+\begin{equation*}
+\E\Bigl[\Bigl(\mathscr S_p(L')+\avsum_{y\in3^n\Z^d\cap I'_i}|\boldsymbol\eta'_y|^p\Bigr)\,|X_i-\widetilde X_i|\Bigr]\leq Cp\cgamma\,\mathscr S_p(L')\,.
+\end{equation*}
+\end{theorem}
+
+Theorem~\ref{t.stability} is proved in Section~\ref{s.p2-local}. For~$\widetilde X_i$ one takes~$X_i$ computed with the shells of scales at most~$L'$ near~$W'_i$ replaced by their homogenized diffusivity, gradually in the distance to~$W'_i$, so it is $\mathcal G_i$-measurable. The difference of~$\Sigma_i$ and of the coarse slope~$\widetilde\Sigma_i$ of the modified fields is written exactly as two integrals over the modified region, each of which pairs the change of the field with the gradient of a solution and the gradient of an adjoint solution.
+
+In the first integral the solution is~$w_z[\xi]$, and the pairing is a homogenization error times an oscillation of~$w_z[\xi]$, each of size~$\sqrt{p\cgamma}$ in the weighted mean. In the second, the solution is~$u[\xi]$, which is not small, but the adjoint solution is the difference of those of~$\cu_m$ and of~$W_z$, of relative size~$\sqrt\cgamma$ near~$W'_i$; this pairing is of size~$\sqrt\cgamma\cdot\sqrt{p\cgamma}\leq p\cgamma$. The weight is integrated by the weighted moments of Section~\ref{s.p2-weighted} near~$W'_i$ and by independence far from it, and the conditional Jensen inequality passes from~$\Sigma_i-\widetilde\Sigma_i$ to~$X_i-\widetilde X_i$.
+
+The last theorem replaces the coarse slope by its mean in the linear term~$p\,\E\bigl[\avsum_{i,y}\langle\Phi_{i,y}(\mathbf P_i),\Sigma_i\rangle\bigr]$ of the expansion, where~$\Phi_{i,y}(A)=|A^t\boldsymbol\eta'_y|^{p-2}\,\boldsymbol\eta'_y\otimes A^t\boldsymbol\eta'_y$.
+
+\begin{theorem}[Decoupling of the coarse slope]\label{t.decoupling}
+In the range, the following holds at every step~$b\geq J_0$ of a residue at which~$\mathcal H_2(b-1)$ holds. For every pair~$i$ and~$y\in3^n\Z^d\cap I'_i$, let~$\Phi_{i,y}$ be a random map~$\R^{d\times d}\to\R^{d\times d}$ such that~$\Phi_{i,y}(A)$ is $\mathcal F_{\leq L'}(W'_i)$-measurable for every~$A$, and such that, almost surely, for all~$A,A'\in\R^{d\times d}$ simultaneously,
+\begin{align*}
+|\Phi_{i,y}(A)|&\leq e^{(p-1)|A-I|}\bigl(\mathscr S_p(L')+|\boldsymbol\eta'_y|^p\bigr)\,,\\
+|\Phi_{i,y}(A)-\Phi_{i,y}(A')|&\leq p\,e^{(p-2)(|A-I|+|A-A'|)}|A-A'|\bigl(\mathscr S_p(L')+|\boldsymbol\eta'_y|^p\bigr)\,.
+\end{align*}
+Then
+\begin{equation*}
+\Bigl|\E\avsum_{i,y}\bigl\langle\Phi_{i,y}(\mathbf P_i),\Sigma_i-\E\Sigma_i\bigr\rangle\Bigr|\leq Cp\cgamma\,\mathscr S_p(L')\,.
+\end{equation*}
+\end{theorem}
+
+Theorem~\ref{t.decoupling} is proved in Section~\ref{s.p2-first}. Write~$\Sigma_i-\E[\Sigma_i]=(\Sigma_i-X_i)+(X_i-\E[X_i])$. The first part is a sum of martingale differences, one for each upper shell, and the difference of the shell of scale~$k$ is orthogonal to~$\Phi_{i,y}(\mathbf P_i^{[k]})$. So only~$\Phi_{i,y}(\mathbf P_i)-\Phi_{i,y}(\mathbf P_i^{[k]})$ contributes. The Lipschitz condition bounds it by~$|\Delta_k\mathbf P_i|$, and conditional H\"older inequalities, with Proposition~\ref{p.block}(b), lead to the sum in Proposition~\ref{p.oneshell}(b).
+
+For the second part, the conditional expectation of~$\Phi_{i,y}(\mathbf P_i)$ given~$\mathcal F_{\leq L'}$ is $\mathcal F_{\leq L'}(W'_i)$-measurable, since~$\mathbf P_i$ is independent of~$\mathcal F_{\leq L'}$; hence it is independent of~$\widetilde X_i$. So~$X_i-\E[X_i]$ may be replaced by~$X_i-\widetilde X_i-\E[X_i-\widetilde X_i]$, and Theorem~\ref{t.stability}, with the growth condition on~$\Phi_{i,y}$, bounds the result.
+
+\subsection{The proofs in Part~II}\label{ss.st.guide}
+
+The statements of this section are proved in Part~II as in the following table.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}lll@{}}
+Section & Statements proved & Main tools\\
+\hline
+\ref{s.p2-pre} & Lemma~\ref{l.haar} & symmetries, \cite{ABK26}, perturbations\\
+\ref{s.p2-fresh} & Theorem~\ref{t.fresh}, Proposition~\ref{p.inner} & one-shell fields, perturbed vectors\\
+\ref{s.p2-root} & --- & expansions of homogenization errors\\
+\ref{s.p2-weighted} & --- & moments weighted by an observation\\
+\ref{s.p2-two} & --- & the correction and the coarse slope\\
+\ref{s.p2-block} & Propositions~\ref{p.start} and~\ref{p.block} & the cell defect at the first scales\\
+\ref{s.p2-second} & Theorem~\ref{t.second} & conditional moments, chains of cubes\\
+\ref{s.p2-local} & Theorem~\ref{t.stability} & modified fields, adjoint pairings\\
+\ref{s.p2-first} & Theorems~\ref{t.mean}, \ref{t.decoupling}, Proposition~\ref{p.oneshell} & sign symmetry, resampling, martingales\\
+\end{tabular}
+\end{center}
+

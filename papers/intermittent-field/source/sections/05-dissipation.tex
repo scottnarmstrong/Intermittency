@@ -1,0 +1,137 @@
+In this section a law as in Definition~\ref{d.model}, $\nu>0$, $m\in\Z$ and a unit vector~$e$ are given, and~$u\coloneqq u_m[e]$. We prove Lemma~\ref{l.chain}, Proposition~\ref{p.dissipation} and Corollary~\ref{c.dissipation}\textup{(a)}; for~$\nu=0$, see~\cite[Corollary~3.6]{AZq}. The oscillation of~$u$ on a cube is compared with those on the larger concentric cubes by harmonic approximation. A scale whose homogenization error exceeds a fixed threshold costs a fixed factor, and the number of such scales has an exponential tail above a fraction~$C_\epsilon\cgamma$ of the scales.
+
+Let~$D_P\coloneqq\fint_P\nu|\nabla u|^2$ for a cube~$P\subseteq\cu_m$. By~\eqref{e.cells.Y}, $(\nabla u)_Q=\bB_Qe$ and~$e\cdot\bY_Qe=D_Q/\shom_m$. For a cube~$V$, a field~$\mathbf a$ and~${\sigma>0}$, let~$\mathcal E_s(V;\mathbf a,\sigma)$ be the homogenization error of index~$s$ of~\cite[Section~5.1]{AZ}; it is nonincreasing in~$s$~\cite[(2.54)]{ABK26}. For a cube~$P$ of scale~$l\leq m$ let
+\begin{equation}\label{e.osc.shifted}
+\mathbf a_P\coloneqq\mathbf a_m-(\mathbf k_m-\mathbf k_l)_P\,,\qquad\mathcal E^s_P\coloneqq\mathcal E_s(P;\mathbf a_P,\shom_l)\,,
+\end{equation}
+so that~$\mathcal E_l=\mathcal E^{1/32}_{P_l}$ in Lemma~\ref{l.chain}. Since~$\mathbf a_P-\mathbf a_m$ is a constant skew matrix, $\mathbf a_P$ and~$\mathbf a_m$ have the same solutions in~$P$. To apply Lemma~\ref{l.osc.local} below \emph{on}~$P$ means to apply it to~$P$, $\mathbf a_P$ and~$\sigma=\shom_l$; its errors are then~$\mathcal E_t=\mathcal E^t_P\leq\mathcal E^{1/32}_P$ for~$t\geq\nf1{32}$. By~\cite[Lemma~5.2(a), (5.2)]{AZ} there is~$\cgamma_\sigma>0$, depending only on~$d$ and~$\cstar$, such that~$\nf12\,\shom_{l'}\leq\shom_l\leq2\cdot3^{\cgamma(l-l')}\shom_{l'}$ for~$\cgamma\leq\cgamma_\sigma$ and integers~$l'\leq l$.
+
+\subsection{Local comparisons and bad scales}\label{ss.osc.local}
+
+\begin{lemma}[Local comparisons]\label{l.osc.local}
+There is~$C<\infty$, depending only on~$d$, such that the following holds for every cube~$V=x+\cu_k$, every bounded field~$\mathbf a$ on~$V$ with symmetric part~$\nu\Id$, every~$\sigma>0$ and every~$w\in H^1(V)$ with~$-\nabla\cdot\mathbf a\nabla w=0$ in~$V$, where~$\mathcal E_t\coloneqq\mathcal E_t(V;\mathbf a,\sigma)$ and~$X_w\coloneqq\sigma^{-1/2}\nu^{1/2}\|\nabla w\|_{\ULtwo(V)}$.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $\sigma^{-1/2}\nu^{1/2}\|\nabla w\|_{\ULtwo(x+\cu_{k-2})}\leq C(1+\mathcal E_{1/8})^2\,3^{-k}\|w-(w)_V\|_{\ULtwo(V)}$.
+\item If~$w=F(V,\xi,0;\mathbf a)$ with~$\xi\in\R^d$, then~$X_w\leq(1+2\mathcal E_t)|\xi|$ for every~$t>0$.
+\item If~$v$ is harmonic in~$V$ and~$v-w\in H^1_0(V)$, then, for every cube~$P'=x'+\cu_{k-3}\subseteq V$, we have~$3^{-k}\|w-v\|_{\ULtwo(V)}+|(\nabla w)_{P'}-(\nabla v)_{P'}|\leq C\mathcal E_{1/16}X_w$.
+\item $|(\nabla w)_V|^2\leq\bigl(1+\sqrt2\,\mathcal E_t+2\mathcal E_t^2\bigr)X_w^2$ for every~$t>0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Assertion~(2) and the bound for~$w-v$ in~(3) are~\cite[Lemma~5.7(a)]{AZ} with zero forcing and the index~$s_{\rm f}=\nf18$. That lemma also bounds~$3^{-k/4}\|\nabla(w-v)\|_*$ by~$C\mathcal E_{1/16}X_w$, where~$\|\mathbf F\|_*$ is the supremum of~$|\fint_V\mathbf F\cdot\mathbf g|$ over the smooth fields~$\mathbf g$ with mean zero on~$V$ and~$\|\mathbf g\|_{\underline W^{1/4,2}(V)}\leq1$, with the norm of~\cite[Section~1.9]{ABK26}. Let~$\eta$ be a unit vector and~$\mathbf g\coloneqq(\mathbf 1_{P'}-3^{-3d})\eta$. The field~$\mathbf F\coloneqq\nabla(w-v)$ has mean zero on~$V$, as~$w-v\in H^1_0(V)$, so~$\eta\cdot(\mathbf F)_{P'}=3^{3d}\fint_V\mathbf F\cdot\mathbf g$. Also~$\mathbf g$ has mean zero on~$V$, and~$\|\mathbf g\|_{\underline W^{1/4,2}(V)}\leq C3^{-k/4}$ by scaling, since the indicator of a cube~$A\subseteq\cu_0$ has finite seminorm in~$W^{1/4,2}(\cu_0)$: its square is~$2\int_A\int_{\cu_0\setminus A}|z-z'|^{-d-1/2}\,dz'\,dz\leq C\int_A\operatorname{dist}(z,\partial A)^{-1/2}\,dz$. Smooth fields are dense in~$W^{1/4,2}(V)$, so~$|(\mathbf F)_{P'}|\leq C3^{-k/4}\|\mathbf F\|_*$, and~(3) follows.
+
+For~(1) and~(4) we use the matrix~$\mathbf s_*$ of~\cite[(2.5)]{ABK26}, the coarse-grained ellipticity constants~$\lambda_{t,q}$ and~$\Lambda_{t,q}$ of~\cite[(2.48)]{ABK26}, and the results of~\cite{ABK26} listed in~\cite[Lemma~5.2(e),(j)]{AZ} for the fields considered here. By~\cite[(2.58), (2.63)]{ABK26}, for every~$t>0$,
+\begin{equation}\label{e.osc.ellipticity}
+\max\bigl\{\sigma^{-1}\Lambda_{2t,1}(V;\mathbf a)\,,\ \sigma\lambda_{2t,1}^{-1}(V;\mathbf a)\,,\ \sigma\lambda_{t,2}^{-1}(V;\mathbf a)\bigr\}\leq1+\sqrt2\,\mathcal E_t+2\mathcal E_t^2\,.
+\end{equation}
+Dilate~$V$ to~$\cu_0$ and apply~\cite[Proposition~2.9, (2.73)]{ABK26}, with both indices equal to~$\nf14$, to~$w-(w)_V$ and the concentric cube, for which the boundary condition is void. The constants enter its right side through~$(\Lambda_{1/4,1}/\lambda_{1/4,1})^{1/2}\Lambda_{1/4,1}$, which by~\eqref{e.osc.ellipticity} with~$t=\nf18$ is at most~$4\sigma(1+\mathcal E_{1/8})^4$. This is~(1). By~\cite[(2.18)]{ABK26}, $(\nabla w)_V\cdot\mathbf s_*(V;\mathbf a)(\nabla w)_V\leq\nu\|\nabla w\|^2_{\ULtwo(V)}$, and~$|\mathbf s_*^{-1}(V;\mathbf a)|\leq\lambda_{t,2}^{-1}(V;\mathbf a)$ by~\cite[(2.52)]{ABK26}; with~\eqref{e.osc.ellipticity} this gives~(4).
+\end{proof}
+
+\begin{lemma}[Errors on concentric cubes]\label{l.osc.errors}
+There are~$C\geq1$, $c>0$ and~$\cgamma_0>0$, depending only on the data, such that, if~$\cgamma\leq\cgamma_0$, then for every cube~$P$ of scale~$l\leq m$ and every real~$r\in[1,c/\cgamma]$,
+\begin{equation}\label{e.osc.moments}
+\E\bigl[(\mathcal E^{1/32}_P)^r\bigr]^{1/r}\leq C\sqrt{r\cgamma}\,.
+\end{equation}
+For every~$\epsilon\in(0,1]$ there are~$C_\epsilon\geq1$ and~$\cgamma_\epsilon>0$, depending only on~$d$, $\cstar$ and~$\epsilon$, such that, if~$\cgamma\leq\cgamma_\epsilon$, then for~$x\in\R^d$ and integers~$j\leq i\leq m$, the number~$B$ of integers~$l\in[j,i]$ with~$\mathcal E^{1/32}_{x+\cu_l}>\epsilon$ satisfies
+\begin{equation}\label{e.osc.count}
+\P[B>t]\leq2\exp\Bigl(-\frac t{C_\epsilon\cgamma}\Bigr)\qquad\text{for every }t\geq C_\epsilon\cgamma(i-j+1)\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The bound~\eqref{e.osc.moments} is~\cite[Lemma~7.6]{AZ} for the cube~$P$, the cutoff~$m\geq l$ and the index~$\nf1{32}$, which exceeds the~$s_0$ of~\cite[Appendix~A]{AZ}: the matrix subtracted there is~$(\mathbf k_m-\mathbf k_l)_P$, the comparator is~$\shom_l$, the factor~$\Pi_{1/32}(l-m)$ is at most~$2$, and the range of~\cite[Definition~3.1]{AZ} contains~$(\cgamma,2)$ for every small~$\cgamma$. For~\eqref{e.osc.count}, $\mathcal E^{1/32}_{x+\cu_l}$ is the error~$e_l(x;m)$ of~\cite[Lemma~5.4]{AZ} with no marked scales. Let~$I\coloneqq[j,i]\cap\Z$. If~$t>\#I$, the event~$\{B>t\}$ is empty; otherwise the fixed-centre clause of~\cite[Lemma~5.4(a)]{AZ}, with~$\varepsilon=\nf\epsilon2$ and~$\vartheta=t/\#I$, gives~\eqref{e.osc.count}.
+\end{proof}
+
+\subsection{The backward chain and the moments}\label{ss.osc.chain}
+
+\begin{proof}[Proof of Lemma~\ref{l.chain}]
+Let~$\cgamma\leq\cgamma_\sigma$ and fix the cell~$Q=y+\cu_n$. Since~$|y|_\infty\leq\nf12\,3^{m-2}$, the cubes~$P_i$, $i\leq m-1$, lie in~$\cu_m$; and for~$i\geq n+3$ the cell~$Q^{(i-3)}$, which contains~$y$ and has side~$3^{i-3}$, lies in~$P_{i-2}$. Let~$E_i\coloneqq3^{-i}\min_\ell\|u-\ell\|_{\ULtwo(P_i)}$, the minimum being over the affine functions~$\ell$. We call a scale~$i\leq m-1$ \emph{good} if~$\mathcal E_i\leq\epsilon$ and \emph{bad} otherwise; the number~$\epsilon\in(0,1]$ is fixed in Step~2.
+
+\emph{Step 1: One comparison.} There are an integer~$k\geq4$ and~$C_0,C_1,C_2$, depending only on~$d$, with
+\begin{align}
+M_i&\leq|g_i|+C_0E_i+C_1\epsilon M_{i+2}&&\text{if~$i$ and~$i+2$ are good and~$n+3\leq i\leq m-3$}\,,\label{e.osc.osc}\\
+E_{i-k}&\leq\tfrac1{16}E_i+C_2\epsilon M_{i+2}&&\text{if~$i$ and~$i+2$ are good and~$i\leq m-3$}\,,\label{e.osc.excess}\\
+E_i&\leq M_i\leq3^{2+d}M_{i+2}&&\text{if~$i\leq m-3$}\,.\label{e.osc.crude}
+\end{align}
+The last line holds since constants are affine and~$|P_{i+2}|=3^{2d}|P_i|$. Let~${i\leq m-3}$, with~$i$ and~$i+2$ good. Lemma~\ref{l.osc.local}(1) on~$P_{i+2}$ and~$\shom_{i+2}\leq4\shom_i$~\cite[(5.2)]{AZ} give~$\shom_i^{-1/2}\nu^{1/2}\|\nabla u\|_{\ULtwo(P_i)}\leq CM_{i+2}$. Let~$v$ be harmonic in~$P_i$ with~$v-u\in H^1_0(P_i)$. By Lemma~\ref{l.osc.local}(3) on~$P_i$,
+\begin{equation}\label{e.osc.harmonic}
+3^{-i}\|u-v\|_{\ULtwo(P_i)}\leq C\epsilon M_{i+2}\,,\qquad\text{and}\qquad\bigl|g_i-(\nabla v)_{Q^{(i-3)}}\bigr|\leq C\epsilon M_{i+2}\quad\text{if }i\geq n+3\,.
+\end{equation}
+Let~$\ell$ be the affine function closest to~$v$ in~$L^2(P_i)$. Then~$3^{-i}\|v-\ell\|_{\ULtwo(P_i)}\leq E_i+C\epsilon M_{i+2}$, by comparison with the one closest to~$u$, and interior estimates for the harmonic function~$v-\ell$ give
+\begin{equation}\label{e.osc.interior}
+\sup_{P_{i-1}}\bigl(|\nabla v-\nabla\ell|+3^i|\nabla^2v|\bigr)\leq C\bigl(E_i+\epsilon M_{i+2}\bigr)\,.
+\end{equation}
+If~$i\geq n+3$, then~$Q^{(i-3)}\subseteq P_{i-1}$, so~\eqref{e.osc.harmonic} and~\eqref{e.osc.interior} give~$|\nabla\ell-g_i|\leq C(E_i+\epsilon M_{i+2})$. The triangle inequality, with~$3^{-i}\|{u-\ell}\|_{\ULtwo(P_i)}\leq E_i+C\epsilon M_{i+2}$ and~$3^{-i}\|{\ell-(\ell)_{P_i}}\|_{\ULtwo(P_i)}=|\nabla\ell|/\sqrt{12}$, gives~\eqref{e.osc.osc}. For~\eqref{e.osc.excess}, let~$\ell'$ be the first-order Taylor polynomial of~$v$ at~$y$. By~\eqref{e.osc.interior}, $3^{-(i-k)}\sup_{P_{i-k}}|v-\ell'|\leq C3^{-k}(E_i+\epsilon M_{i+2})$ for~$k\geq1$, and by~\eqref{e.osc.harmonic} and the ratio of volumes, $3^{-(i-k)}\|u-v\|_{\ULtwo(P_{i-k})}\leq C3^{k(1+d/2)}\epsilon M_{i+2}$. Fixing~$k\geq4$ with~$C3^{-k}\leq\nf1{16}$ in the first bound gives~\eqref{e.osc.excess}.
+
+\emph{Step 2: The recursion.} Let~$k_{\rm b}\coloneqq k$, so that~$H_{\rm b}=k+2$ and~$J_{\rm b}+H_{\rm b}=m-1$, and let~$n+3\leq j\leq J_{\rm b}$. Fix~$\varpi\in(0,1]$ with~$\varpi C_0\leq\nf18$, and put~$Z_i\coloneqq E_i+\varpi M_i$. If~$j\leq i\leq J_{\rm b}$ and the scales~$i$, $i+2$, $i+k$ and~$i+k+2$ are good, then~\eqref{e.osc.osc} at~$i$ and~\eqref{e.osc.excess} at~$i+k$ give
+\begin{equation*}
+Z_i\leq\varpi|g_i|+(1+\varpi C_0)\bigl(\tfrac1{16}E_{i+k}+C_2\epsilon M_{i+k+2}\bigr)+\varpi C_1\epsilon M_{i+2}
+\leq\varpi|g_i|+\Bigl(\frac9{128}+\frac{C\epsilon}\varpi\Bigr)\max_{2\leq l\leq H_{\rm b}}Z_{i+l}\,.
+\end{equation*}
+We fix~$\epsilon\in(0,1]$ such that the last coefficient is at most~$\nf14$, and a number~$K_{\rm b}\geq2\cdot3^{2+d}/\varpi$. By~\eqref{e.osc.crude}, $Z_i\leq2M_i\leq K_{\rm b}Z_{i+2}$ for every~$i\leq m-3$. Hence, for~$j\leq i\leq J_{\rm b}$,
+\begin{equation}\label{e.osc.recursion}
+Z_i\leq\varpi|g_i|+\alpha_i\max_{2\leq l\leq H_{\rm b}}Z_{i+l}\,,\qquad
+\alpha_i\coloneqq\begin{cases}\nf14&\text{if~$i$, $i+2$, $i+k$ and~$i+k+2$ are good}\,,\\K_{\rm b}&\text{otherwise}\,.\end{cases}
+\end{equation}
+For~$J_{\rm b}<i\leq m-1$ we use the maximum principle, which holds because~$\zeta\cdot\mathbf a_m\zeta=\nu|\zeta|^2$: it gives~$|u|\leq\sup_{\partial\cu_m}|\ell_e|\leq\nf12\sqrt d\,3^m$ in~$\cu_m$, and therefore~$Z_i\leq2M_i\leq\sqrt d\,3^{m-i}\leq\sqrt d\,3^{H_{\rm b}}$.
+
+\emph{Step 3: Paths.} A \emph{path} is a finite increasing sequence of integers which starts at~$j$, has increments in~$\{2,\dots,H_{\rm b}\}$, and all of whose terms except possibly the last are at most~$J_{\rm b}$. Its \emph{weight} is the product of the numbers~$\alpha_b$ over its terms~$b$ other than the last. Let~$\omega_i$ be the largest weight of a path with last term~$i$, with~$\omega_j=1$ and~$\omega_i=0$ if there is no such path, and~$\omega_{\rm top}$ the largest weight of a path with last term in~$(J_{\rm b},m-1]$. Iterating~\eqref{e.osc.recursion}, by downward induction on the starting point and with the maximum over~$l$ of a sum bounded by the sum of the maxima, we obtain
+\begin{equation}\label{e.osc.paths}
+Z_j\leq\varpi\sum_{i=j}^{J_{\rm b}}\omega_i|g_i|+\sqrt d\,3^{H_{\rm b}}\omega_{\rm top}\,.
+\end{equation}
+A path with last term~$i\leq J_{\rm b}$ has at least~$(i-j)/H_{\rm b}$ other terms, which are distinct and at most~$i-2$. Such a term~$b$ has~$\alpha_b=K_{\rm b}$ only if one of~$b$, $b+2$, $b+k$, $b+k+2$ is a bad scale; these scales lie in~$[j,i+H_{\rm b}]$, and a bad scale arises in this way from at most four terms. Hence at most~$4N_i$ terms have~$\alpha_b=K_{\rm b}$, and since~$4K_{\rm b}\geq1$ the weight is at most~$4^{-(i-j)/H_{\rm b}}(4K_{\rm b})^{4N_i}$. Likewise, a path with last term above~$J_{\rm b}$ has at least~$(J_{\rm b}+1-j)/H_{\rm b}$ other terms, all at most~$J_{\rm b}$, and weight at most~$4^{-(J_{\rm b}+1-j)/H_{\rm b}}(4K_{\rm b})^{4N_{J_{\rm b}}}$. As~$M_j\leq Z_j/\varpi$ and~$\varpi^{-1}\leq K_{\rm b}$, \eqref{e.osc.paths} gives~\eqref{e.chain}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{p.dissipation}]
+Let~$k_{\rm b}$, $K_{\rm b}$, $H_{\rm b}$ and~$\epsilon$ be as in Lemma~\ref{l.chain}, and~$C_\epsilon$ as in Lemma~\ref{l.osc.errors} for this~$\epsilon$. For random variables~$X=(X_Q)$ indexed by the cells~$Q\in\mathcal C_n(\cu_{m-2})$, such as~$M_i$, $g_i$ and~$N_i$ of Lemma~\ref{l.chain}, and for~$r\geq1$, we write~$\|X\|_r\coloneqq\E[\avsum_Q|X_Q|^r]^{1/r}$. The bounds of Lemma~\ref{l.osc.errors} are uniform in the centre of the cube, so they hold for these norms. We take~$\cgamma_q$ so small that Lemma~\ref{l.chain}, Lemma~\ref{l.osc.errors} at orders up to~$8q$, its count~\eqref{e.osc.count} for this~$\epsilon$ (that is, $\cgamma_q\leq\cgamma_\epsilon$) and Proposition~\ref{p.cross} at order~$8q$ apply, and that~$C_\epsilon\cgamma\leq\delta$ and~$64q\log(4K_{\rm b})C_\epsilon\cgamma\leq1$ for the number~$\delta$ of Step~3. This is possible since~$\cgamma h\to0$ as~$\cgamma\to0$.
+
+\emph{Step 1: Shallow cells.} Let~$m<n+k_{\rm b}+6$. Then~$D_Q\leq3^{d(k_{\rm b}+6)}D_{\cu_m}$, by the ratio of the volumes, and~$D_{\cu_m}/\shom_m\leq(1+2\mathcal E^{1/32}_{\cu_m})^2$ by Lemma~\ref{l.osc.local}(2) on~$\cu_m$; with~\eqref{e.osc.moments} at the order~$2q$ this gives the first bound of~\eqref{e.dissipation.fixed}. If moreover~$m\geq n+6$, then~$M_{n+3}\leq\sqrt d\,3^{k_{\rm b}+2}$, because~$|u|\leq\nf12\sqrt d\,3^m$.
+
+\emph{Step 2: Reduction to the oscillation.} Let~$m\geq n+k_{\rm b}+6$ and~$j\coloneqq n+3$. The cube~$P_{n+1}$ contains~$Q$ and has~$3^d$ times its volume, and~$\shom_j\leq2\shom_m$ by~\cite[(5.2)]{AZ}. Hence Lemma~\ref{l.osc.local}(1) on~$P_j$ gives~$D_Q/\shom_m\leq2\cdot3^dD_{P_{n+1}}/\shom_j\leq C(1+\mathcal E^{1/32}_{P_j})^4M_j^2$. By the Cauchy--Schwarz inequality and~\eqref{e.osc.moments} at the order~$8q$, $\|D_Q/\shom_m\|_q\leq C\|M_j\|_{4q}^2$. It remains to bound~$\|M_j\|_{4q}=\|M_{n+3}\|_{4q}$.
+
+\emph{Step 3: The weights.} Let~$W_i\coloneqq4^{-(i-j)/H_{\rm b}}(4K_{\rm b})^{4N_i}$ for~$j\leq i\leq J_{\rm b}$. Fix~$\delta\in(0,1)$, depending only on~$d$, with~$(4K_{\rm b})^{4\delta}\leq2^{1/H_{\rm b}}$, and let~$X_i\coloneqq(N_i-\delta(i-j+H_{\rm b}+1))_+$. For each cell, $N_i$ is the number~$B$ of~\eqref{e.osc.count} for the interval~$[j,i+H_{\rm b}]$, which has~$i-j+H_{\rm b}+1$ elements, all at most~$m-1$. Since~$C_\epsilon\cgamma\leq\delta$, \eqref{e.osc.count} gives~$\P[X_i>t]\leq2e^{-t/(C_\epsilon\cgamma)}$ for every~$t\geq0$, and integrating this bound gives~$\E[e^{aX_i}]\leq3$ for~$0\leq a\leq(2C_\epsilon\cgamma)^{-1}$. With~$a=32q\log(4K_{\rm b})$ and the choice of~$\delta$,
+\begin{equation*}
+\|W_i\|_{8q}\leq4^{-(i-j)/H_{\rm b}}\,2^{(i-j+H_{\rm b}+1)/H_{\rm b}}\,\bigl\|(4K_{\rm b})^{4X_i}\bigr\|_{8q}\leq C\,2^{-(i-j)/H_{\rm b}}\,.
+\end{equation*}
+The random factor in the last term of~\eqref{e.chain} is~$4^{-1/H_{\rm b}}W_{J_{\rm b}}$. Minkowski's inequality and the Cauchy--Schwarz inequality in~\eqref{e.chain} therefore give
+\begin{equation}\label{e.osc.sum}
+\|M_j\|_{4q}\leq C\sum_{i=j}^{J_{\rm b}}2^{-(i-j)/H_{\rm b}}\,\|g_i\|_{8q}+C\,.
+\end{equation}
+
+\emph{Step 4: The larger cells.} Let~$j\leq i\leq J_{\rm b}$. Every cell of scale~$i-3$ in~$\cu_{m-2}$ contains the same number of cells of scale~$n$, so~$Q^{(i-3)}$ is uniform in~$\mathcal C_{i-3}(\cu_{m-2})$ when~$Q$ is uniform in~$\mathcal C_n(\cu_{m-2})$. For a matrix~$B$ and the coordinate vectors~$e_\alpha$ we have~$|Be|^{8q}\leq|B|_{\rm F}^{8q}\leq d^{4q-1}\sum_\alpha|B^te_\alpha|^{8q}$. Hence
+\begin{equation}\label{e.osc.ancestors}
+\|g_i\|_{8q}^{8q}\leq d^{4q-1}\sum_{\alpha=1}^d\E\Bigl[\avsum_{Q'\in\mathcal C_{i-3}(\cu_{m-2})}\bigl|\bB_{Q'}^te_\alpha\bigr|^{8q}\Bigr]\leq d^{4q}\exp\Bigl(8Cq\sqrt\cgamma+\frac32A_d(8q)\,T\Bigr)\,.
+\end{equation}
+The second inequality is Proposition~\ref{p.cross}(2) with~$i-3$ in place of~$n$ and~$e_\alpha$ in place of~$e'$; it applies because~$i-1\geq n+2$, so that~$\varrho_{i-1}\leq\varrho_{n+2}\leq R$ and~$H_m(i-3)\leq H_m(n)\leq T$. Since~$\sum_{i\geq j}2^{-(i-j)/H_{\rm b}}\leq2H_{\rm b}$, \eqref{e.osc.sum} and~\eqref{e.osc.ancestors} give~$\|M_j\|_{4q}\leq C_{q,T}$.
+\end{proof}
+
+\subsection{Equipartition}\label{ss.osc.equi}
+
+By Lemma~\ref{l.osc.local}(4), the dissipation in a cube is bounded below by the squared mean gradient, up to a factor close to one. The corollary follows by comparing the means of the two sides.
+
+\begin{proof}[Proof of Corollary~\ref{c.dissipation}\textup{(a)}]
+Along the sequence, eventually~$\cgamma$ is below the thresholds of Lemma~\ref{l.osc.errors}, Lemma~\ref{l.height}(3) and Proposition~\ref{p.cross}, $h\geq H_*(1+R)$, the orders~$2$ and~$4$ are admissible in Proposition~\ref{p.cross} because~$\cgamma h\to0$, and~$H_m(n)\leq T\coloneqq\lambda+1$. For a cube~$P\subseteq\cu_m$ of scale~$l\leq m$ let~$w_P\coloneqq\sqrt2\,\mathcal E^{1/32}_P+2(\mathcal E^{1/32}_P)^2$. Lemma~\ref{l.osc.local}(4) on~$P$, and~\eqref{e.osc.moments} at the orders~$2$ and~$4$, give
+\begin{equation}\label{e.osc.lower}
+\bigl|(\nabla u)_P\bigr|^2\leq(1+w_P)\,\frac{D_P}{\shom_l}\,,\qquad\E\bigl[w_P^2\bigr]^{1/2}\leq C\sqrt\cgamma\,.
+\end{equation}
+
+\emph{Step 1: The first limit.} Let~$\mathcal P\coloneqq\mathcal C_{m-2}(\cu_m)$, a set of~$9^d$ cubes which contains~$\cu_{m-2}$, and put~$v_P\coloneqq(\nabla u)_P$ and~$\theta\coloneqq(\shom_{m-2}/\shom_m)\min_{P\in\mathcal P}(1+w_P)^{-1}$. By~\eqref{e.osc.lower}, $D_P/\shom_m\geq\theta|v_P|^2$ for every~$P\in\mathcal P$. Since~$u-\ell_e\in H^1_0(\cu_m)$, we have~$\avsum_{P\in\mathcal P}v_P=e$, and therefore
+\begin{equation}\label{e.osc.equi}
+\avsum_{P\in\mathcal P}\Bigl(\frac{D_P}{\shom_m}-\theta|v_P|^2\Bigr)+\theta\avsum_{P\in\mathcal P}|v_P-e|^2=\frac{D_{\cu_m}}{\shom_m}-\theta\,.
+\end{equation}
+All the terms on the left are nonnegative. By Lemma~\ref{l.height}(3) with~$n=m-2$, $\shom_{m-2}/\shom_m\to1$; since~$1-\sum_{P\in\mathcal P}w_P\leq\min_{P\in\mathcal P}(1+w_P)^{-1}\leq1$, \eqref{e.osc.lower} gives~$\E|\theta-1|\to0$. By Lemma~\ref{l.osc.local}(2) on~$\cu_m$ and~\eqref{e.osc.moments}, $\E[D_{\cu_m}/\shom_m]\leq1+C\sqrt\cgamma$. Hence the expectation of the right side of~\eqref{e.osc.equi} tends to zero, and so does that of each term on the left. Let~$P=\cu_{m-2}$. Then~$|\theta|v_P|^2-\theta|\leq2\theta|v_P-e|+\theta|v_P-e|^2$ and~$\E[\theta|v_P-e|]\leq\E[\theta]^{1/2}\E[\theta|v_P-e|^2]^{1/2}$, which gives the first limit of~\eqref{e.dissipation.equi}:
+\begin{equation*}
+\E\bigl|e\cdot\bY_Pe-1\bigr|=\E\Bigl|\frac{D_P}{\shom_m}-1\Bigr|\leq\E\Bigl[\frac{D_P}{\shom_m}-\theta|v_P|^2\Bigr]+\E\bigl|\theta|v_P|^2-\theta\bigr|+\E|\theta-1|\longrightarrow0\,.
+\end{equation*}
+
+\emph{Step 2: The two means.} The cells of scale~$n$ tile~$\cu_{m-2}$, so~$\avsum_QD_Q=D_{\cu_{m-2}}$, and~$\E[\avsum_QD_Q/\shom_n]=(\shom_m/\shom_n)\,\E[D_{\cu_{m-2}}/\shom_m]\to e^\lambda$ by Step~1 and Lemma~\ref{l.height}(3). Let~$S$ be a signed permutation matrix. It maps~$\cu_m$ onto itself and permutes~$\mathcal C_n(\cu_{m-2})$, and by~\cite[Lemma~5.1(b)]{AZ}, applied with the rotation~$S$ and no translation, the family~$(S^t\bB_{SQ}S)_Q$ has the law of~$(\bB_Q)_Q$. Hence the matrices~$\E[\avsum_Q\bB_Q^t\bB_Q]$ and~$\E[\avsum_Q\bB_Q\bB_Q^t]$ commute with every signed permutation matrix. They are therefore multiples of~$\Id$, and they have the same trace, so that~$\E[\avsum_Q|\bB_Qe|^2]=\cS_2(m;n)$. By Proposition~\ref{p.cross}(2) at~$p=2$, where~$A_d(2)=1$,
+\begin{equation}\label{e.osc.second}
+\Bigl|\log\frac{\cS_2(m;n)}{\cS_2(n+2;n)}-H_m(n)\Bigr|\leq2C\sqrt\cgamma+\frac Ch\Bigl(H_m(n)+\frac12\log(1+R)\Bigr)\longrightarrow0\,,
+\end{equation}
+and~$|\log\cS_2(n+2;n)|\leq C\sqrt\cgamma$ by~\cite[Proposition~3.8(c)]{AZ}. Thus~$\E[\avsum_Q|\bB_Qe|^2]\to e^\lambda$.
+
+\emph{Step 3: Convergence in mean.} By~\eqref{e.osc.lower} on the cell~$Q$, $(|\bB_Qe|^2-D_Q/\shom_n)_+\leq|\bB_Q|_{\rm F}^2\,w_Q$. As in~\eqref{e.osc.ancestors}, Proposition~\ref{p.cross}(2) at~$p=4$ and~$H_m(n)\leq T$ give~$\E[\avsum_Q|\bB_Q|_{\rm F}^4]\leq C_T$. The Cauchy--Schwarz inequality and~\eqref{e.osc.lower} give~$\E[\avsum_Q(|\bB_Qe|^2-D_Q/\shom_n)_+]\leq C_T\sqrt\cgamma$. By Step~2 the mean of~$D_Q/\shom_n-|\bB_Qe|^2$ tends to zero, and~$|x|=x+2x_-$ for real~$x$; hence~$\E[\avsum_Q|D_Q/\shom_n-|\bB_Qe|^2|]\to0$. This is~\eqref{e.dissipation.rs}, because~$3^{-2n}\tau_nD_Q=D_Q/\shom_n$. Since~$e\cdot\bY_Qe=(\shom_n/\shom_m)\,D_Q/\shom_n$, where~$\shom_n/\shom_m\to e^{-\lambda}$, and since~$\E[\avsum_Q|\bB_Qe|^2]$ is bounded, \eqref{e.dissipation.rs} is equivalent to the second limit of~\eqref{e.dissipation.equi}.
+
+The bound~$\varrho_{n+2}\leq R$ entered only through~$h\geq H_*(1+R)$ and the term~$h^{-1}\log(1+R)$ of~\eqref{e.osc.second}, so the proof applies when~$\varrho_{n+2}\leq R_0(\cgamma)$ with~$R_0(\cgamma)/|\log\cgamma|\to0$, as stated in Remark~\ref{r.ceiling}.
+\end{proof}

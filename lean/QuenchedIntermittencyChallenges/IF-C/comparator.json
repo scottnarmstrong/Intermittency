@@ -1,0 +1,34 @@
+{
+  "challenge_module": "QuenchedIntermittencyChallenges.«IF-C».Challenge",
+  "solution_module": "QuenchedIntermittencyChallenges.«IF-C».Solution",
+  "theorem_names": [
+    "IntermittencyChallenge.exists_isShellModel",
+    "IntermittencyChallenge.ae_summable_shells",
+    "IntermittencyChallenge.solution_wellPosed",
+    "IntermittencyChallenge.IFC.existsUnique_effectiveDiffusivity",
+    "IntermittencyChallenge.IFC.existsUnique_isInviscidLimit",
+    "IntermittencyChallenge.IFC.exists_isEnergyMeasure",
+    "IntermittencyChallenge.IFC.existsUnique_tendstoInL2_eulerProductRight",
+    "IntermittencyChallenge.IFC.exists_isSlBrownian",
+    "IntermittencyChallenge.IFC.existsUnique_rootPath",
+    "IntermittencyChallenge.IFC.exists_rootedMetricTree_of_isTreeData",
+    "IntermittencyChallenge.IFC.exists_isEdgeFamily",
+    "IntermittencyChallenge.IFC.exists_isSamplingLaw",
+    "IntermittencyChallenge.IFC.cellOf_eq_of_mem",
+    "IntermittencyChallenge.IFC.exists_iIndepFun_brownianSL",
+    "IntermittencyChallenge.IFC.tendsto_cells_translated",
+    "IntermittencyChallenge.IFC.tendsto_cells_hierarchical",
+    "IntermittencyChallenge.IFC.tendsto_cell_uniform",
+    "IntermittencyChallenge.IFC.tendsto_cells_nested",
+    "IntermittencyChallenge.IFC.tendsto_cells_separated",
+    "IntermittencyChallenge.IFC.tendsto_wedge",
+    "IntermittencyChallenge.IFC.tendsto_log_sin_angle"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

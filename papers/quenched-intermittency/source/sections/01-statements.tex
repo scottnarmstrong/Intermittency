@@ -1,0 +1,538 @@
+
+\section{The setting}\label{s.setting}
+
+We use the model of~\cite{AZ} and the notation of~\Pthree{Section~2}, which we recall.
+
+\subsection{Shells, cells and the structure function}\label{ss.setting.model}
+
+\begin{definition}[Data and model]\label{d.model}
+The \emph{data} are an integer~$d\geq2$ and numbers~$\cstar\in(0,\nf32]$ and~$\kappa\in(\nf23,1)$. Let~$\cgamma\in(0,\nf14]$. The \emph{shells}~$\mathbf j_k$, $k\in\Z$, are random fields on~$\R^d$ of class~$C^2$ with values in the antisymmetric matrices, whose law~$\P$ satisfies~\cite[Assumptions~1.1 and~1.2]{AZ} with these~$\cgamma$ and~$\cstar$, as in~\Pthree{Definition~2.1}. In summary: the shells are independent; $\mathbf j_k$ has the law of~$3^{\cgamma k}\mathbf j_0(3^{-k}\cdot)$; $\mathbf j_0$ is centred and stationary, its restrictions to two sets at distance at least~$\sqrt d$ are independent, and~$\mathbf j_0$ and its first two derivatives have Gaussian tails on the unit cube; the law of the sequence is invariant under a change of sign and under signed permutations of the coordinates, and the law of~$\mathbf j_0$ under rotations; and the potential part of~$\mathbf j_0(0)\xi$, its orthogonal projection in~$L^2(\P)$ onto the stationary gradients of~\cite[Assumption~1.1(v)]{AZ}, has mean square~$\cstar\log3$ for every unit vector~$\xi$. For~$\nu>0$ and~$m\in\Z$,
+\begin{equation}\label{e.model.field}
+\mathbf a_m\coloneqq\nu\Id+\mathbf k_m\,,\qquad\mathbf k_m\coloneqq\sum_{k\leq m}\mathbf j_k\,,
+\end{equation}
+where the series converges locally uniformly almost surely and~$\mathbf k_m\coloneqq0$ on the exceptional event, and~$\shom_m=\shom_m(\nu)>0$ is the effective diffusivity of~$\mathbf a_m$~\cite[Section~1.2]{AZ}. The same realization of the shells is used for all~$\nu$. For~$\nu\geq0$ and real~$l$ we put
+\begin{equation}\label{e.model.profile}
+S_l\coloneqq\bigl(\nu^2+\cstar\cgamma^{-1}3^{2\cgamma l}\bigr)^{1/2}\,,\qquad
+\varrho_l\coloneqq\frac{\nu^2\cgamma}{\cstar3^{2\cgamma l}}\,,\qquad
+h\coloneqq\lceil\kappa|\log_3\cgamma|\rceil\,,\qquad
+A_d(p)\coloneqq\frac{p(p+d)}{2(d+2)}\,.
+\end{equation}
+\end{definition}
+
+Unless other dependence is indicated, $C$ and~$c$ denote positive constants which depend only on the data and may change from line to line. Vector norms are Euclidean, and~$|x|_\infty$ is the maximum norm of~$x\in\R^d$; matrices carry the operator norm~$|\cdot|$ and the Frobenius norm~$|\cdot|_{\rm F}$; $B^t$ is the transpose of~$B$; $\Sph$ is the unit sphere of~$\R^d$; logarithms without subscript are natural, and~$\log0\coloneqq-\infty$.
+
+\begin{definition}[Cells, cell matrices and energy tensors]\label{d.cells}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let~$\cu_m\coloneqq(-\nf12 3^m,\nf12 3^m)^d$, $D\coloneqq\cu_0$ and~$A_*\coloneqq\cu_{-2}$. A \emph{cube of scale~$i\in\Z$} is a set~$x+\cu_i$ with~$x\in\R^d$, and a \emph{cell} of scale~$n\in\Z$ is a cube~$y+\cu_n$ with~$y\in3^n\Z^d$. For a cell~$I$ of scale at least~$n$, $\mathcal C_n(I)$ is the set of the cells of scale~$n$ contained in~$I$; for a union~$\mathcal O$ of cells of scale at least~$n$, $\mathcal C_n(\mathcal O)$ is the set of the cells of scale~$n$ contained in~$\mathcal O$. For a finite set, $\avsum$ is the uniform average over it, and~$(f)_U\coloneqq\fint_Uf$.
+
+\item For a bounded open set~$U\subseteq\R^d$, a bounded measurable matrix field~$\mathbf a$ on~$U$ with~$\zeta\cdot\mathbf a\zeta\geq\lambda|\zeta|^2$ for some~$\lambda>0$ and all~$\zeta\in\R^d$, and~$\xi\in\R^d$, $F(U,\xi,0;\mathbf a)$ is the solution~$u\in\ell_\xi+H^1_0(U)$ of~$-\nabla\cdot\mathbf a\nabla u=0$ in~$U$, where~$\ell_\xi(x)\coloneqq\xi\cdot x$ \cite[Definition~3.2]{AZ}. For~$\nu>0$ and~$m\in\Z$ we write~$u_m[\xi]\coloneqq F(\cu_m,\xi,0;\mathbf a_m)$, and~$J_m$ for the matrix field on~$\cu_m$ with~$J_m\xi=\nabla u_m[\xi]$.
+
+\item Let~$\nu>0$. For a cube~$V=z+\cu_s$ and a cube~$Q\subseteq V$, the matrix~$\bB_{V,Q}$ is defined by~$\bB_{V,Q}\,\xi\coloneqq\fint_Q\nabla F(V,\xi,0;\mathbf a_s)$ for~$\xi\in\R^d$. When the outer scale~$m$ is fixed, the \emph{cell matrix} and the \emph{energy tensor} of a cube~$Q\subseteq\cu_m$ are
+\begin{equation}\label{e.cells.Y}
+\bB_Q\coloneqq\bB_{\cu_m,Q}=\fint_QJ_m\,,\qquad\bY_Q\coloneqq\frac{\nu}{\shom_m}\fint_QJ_m^tJ_m\,.
+\end{equation}
+Thus~$\xi\cdot\bY_Q\xi=\shom_m^{-1}\fint_Q\nu|\nabla u_m[\xi]|^2$ is the dissipation of~$u_m[\xi]$ in~$Q$ in units of~$\shom_m$. We write~$u_m^\nu[\xi]$, $\bB^{(m,\nu)}_Q$ and~$\bY^{(m,\nu)}_Q$ when the outer scale and the viscosity must be shown. For a cell~$Q=y+\cu_n\subseteq\cu_{m-2}$, $\bB_Q$ is the cell matrix~$\mathbf Q_{\cu_m,y}$ of~\cite[Definition~3.2]{AZ}.
+
+\item Fix a unit vector~$e'\in\R^d$. For integers~$m\geq n+2$ and real~$p\geq2$, the \emph{structure function} is
+\begin{equation}\label{e.cells.S}
+\cS_p(m;n)\coloneqq\E\Bigl[\avsum_{Q\in\mathcal C_n(\cu_{m-2})}\bigl|\bB_Q^te'\bigr|^p\Bigr]\,.
+\end{equation}
+By~\cite[Lemma~3.4]{AZ}, this is the structure function~\cite[(1.3)]{AZ} for the cells of scale~$n$ in the central ninth~$\cu_{m-2}$ of~$\cu_m$. It may depend on~$e'$; no constant below depends on~$e'$.
+\end{enumerate}
+\end{definition}
+
+The structure function averages over the cells of the central ninth~$\cu_{m-2}$ of~$\cu_m$ and over the shells. The main object of this paper is the average over the cells alone, for one realization of the shells.
+
+\begin{definition}[The spatial average]\label{d.spatial}
+Let~$\nu>0$, let~$m\geq n+2$ be integers, $p\geq2$ real and~$\xi\in\R^d$. The \emph{spatial average} of order~$p$ and slope~$\xi$ is the random variable
+\begin{equation}\label{e.spatial.X}
+\Xs_{m,n}(p;\xi)\coloneqq\avsum_{Q\in\mathcal C_n(\cu_{m-2})}\bigl|\bB_Q\xi\bigr|^p\,.
+\end{equation}
+\end{definition}
+
+For a cube~$T$ of scale~$i$ and~$f\in L^2(T)$ let~$M(T;f)\coloneqq3^{-i}\|f-(f)_T\|_{\ULtwo(T)}$, with the~$L^2$ norm of the normalized Lebesgue measure on~$T$. For a cube~$T$, a field~$\mathbf a$ on~$T$ as in Definition~\ref{d.cells}\textup{(b)}, and numbers~$s>0$ and~$\sigma>0$, $\mathcal E_s(T;\mathbf a,\sigma)$ is the homogenization error of index~$s$ of~\cite[Section~5.1]{AZ}, that is, $\mathcal E_{s,\infty,2}$ of~\cite[Definition~2.4]{ABK26} with the comparison matrix~$\sigma\Id$; it is nonincreasing in~$s$.
+
+The spatial average is taken with the action~$\bB_Q\xi=(\nabla u_m[\xi])_Q$ of the cell matrices on the slope, and the structure function with the action~$\bB_Q^te'$ of their transposes on the observation direction. By~\Pthree{Lemma~6.1(3)}, for every unit vector~$\xi$, all integers~$m\geq n+2$ and every real~$p\geq2$,
+\begin{equation}\label{e.spatial.directions}
+d^{-p/2}\,\cS_p(m;n)\leq\E\bigl[\Xs_{m,n}(p;\xi)\bigr]\leq d^{p/2}\,\cS_p(m;n)\,,
+\end{equation}
+and~$\E[\Xs_{m,n}(2;\xi)]=\cS_2(m;n)$. As in~\cite[Theorem~1.3]{AZ}, the lower estimates at positive viscosity are stated for the scales~$n$ which satisfy the \emph{molecular condition}~$\varrho_{n+2}\leq C_{\rm mol}/h$, where~$C_{\rm mol}\geq0$ is a fixed number.
+
+\section{The inviscid field}\label{s.field}
+
+This section takes the viscosity to zero at a fixed intensity~$\cgamma$ and states the properties of the limit which we use or which follow from the results of~\cite{AZ3} and~\cite{AZ2}. Its exponents~$\xi_p$ and~$\mu_q$, and the increment exponent of Theorem~\ref{t.inc.annealed}, are rates of means over the shells: they are annealed. For one realization, Theorem~\ref{t.B}\textup{(e)} bounds the corresponding averages from above and gives the limit at order two, and~\textup{(f)} bounds from below the dimension of the sets which carry the energy measure; Section~\ref{s.results} compares one realization with these means.
+
+\subsection{The limit of vanishing viscosity}\label{ss.results.A}
+
+The next theorem takes the molecular diffusivity to zero at a fixed intensity~$\cgamma$; as in Definition~\ref{d.cells}\textup{(c)}, we write~$u_m^\nu[\xi]$, $J_m^\nu$ and~$\bB_Q^{(m,\nu)}$ to show the dependence on~$\nu$. Sobolev norms of vector and matrix fields are taken componentwise.
+
+\begin{theorem}[The inviscid field]\label{t.A}
+Let~$d\geq2$ and~$\cstar\in(0,\nf32]$. There exists~$\cgamma_A>0$, depending only on~$d$ and~$\cstar$, such that the following holds for every~$\cgamma\in(0,\cgamma_A]$ and every law as in Definition~\ref{d.model}. The limit~$\shom_m(0)\coloneqq\lim_{\nu\downarrow0}\shom_m(\nu)$ exists and is positive for every~$m\in\Z$; put~$\eta_m(\nu)\coloneqq\nu/\shom_m(0)$. There are~$\alpha\in[\nf34,1)$ and~$\kappa_0,\kappa'\in(0,1)$, depending only on~$d$, $\cstar$ and~$\cgamma$, such that~\textup{(a)--(d)} hold with constants~$C$ which depend only on~$d$, $\cstar$, $\cgamma$ and the parameters indicated.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{Selection.} For all~$m\in\Z$, $\xi\in\R^d$, $0<\mu\leq\nu\leq\shom_m(0)$ and~$1\leq p<\infty$,
+\begin{align}
+\E\bigl\|u_m^\nu[\xi]-u_m^\mu[\xi]\bigr\|_{L^\infty(\cu_m)}&\leq C3^m|\xi|\,\eta_m(\nu)^{\kappa_0}\,,\label{e.A.pair}\\
+\Bigl\|\sup_{0<t,t'\leq\nu}\bigl\|u_m^t[\xi]-u_m^{t'}[\xi]\bigr\|_{L^\infty(\cu_m)}\Bigr\|_{L^p(\P)}&\leq C3^m|\xi|\,\eta_m(\nu)^{\kappa'/p}\,,\label{e.A.osc}
+\end{align}
+with~$C$ independent of~$p$. Almost surely, for all~$m$ and~$\xi$, $u_m^\nu[\xi]$ converges uniformly on~$\overline{\cu}_m$, as~$\nu\downarrow0$, to a function~$u_m^0[\xi]\in C^\alpha(\overline{\cu}_m)$ which is linear in~$\xi$ and equals~$\ell_\xi$ on~$\partial\cu_m$.
+
+\item \emph{Cells and scaling.} For every~$m\in\Z$, every cell~$Q\subseteq\cu_m$ and every~$\xi\in\R^d$,
+\begin{equation}\label{e.A.cells}
+\bB_Q^{(m,0)}\xi\coloneqq\frac1{|Q|}\int_{\partial Q}u_m^0[\xi]\,n_Q\,dS=\lim_{\nu\downarrow0}\bB_Q^{(m,\nu)}\xi
+\end{equation}
+almost surely and in~$L^p(\P)$ for every~$p<\infty$, where~$n_Q$ is the outer unit normal. Moreover~$\E\bB^{(0,0)}_{A_*}=b_\cgamma\Id$ with~$|b_\cgamma-1|\leq C_{d,\cstar}\sqrt\cgamma\leq\nf14$. Let~$(T_k\omega)_i(x)\coloneqq3^{-\cgamma k}\mathbf j_{i+k}(3^kx;\omega)$, which preserves~$\P$. Almost surely, for all~$m,k\in\Z$, $\xi\in\R^d$ and~$y\in\overline{\cu}_m$,
+\begin{equation}\label{e.A.scaling}
+3^{-k}u^0_{m+k}[\xi](3^ky;\omega)=u^0_m[\xi](y;T_k\omega)\,.
+\end{equation}
+
+\item \emph{The signed gradient.} Let~$J^0_0\xi\coloneqq\nabla u^0_0[\xi]$ in~$D$, and~$\mathbf 1_DJ^0_0\xi\coloneqq\nabla w_\xi+\mathbf 1_D\xi$, where~$w_\xi$ is the extension by zero of~$u^0_0[\xi]-\ell_\xi$. For every~$s>\nf\cgamma2$ and~$1\leq p<\infty$ there is~$c>0$, depending only on~$d$, $\cstar$, $\cgamma$, $s$ and~$p$, such that for~$0<\nu\leq\shom_0(0)$,
+\begin{equation}\label{e.A.signed}
+\bigl\|\mathbf 1_DJ^\nu_0-\mathbf 1_DJ^0_0\bigr\|_{L^p(\P;H^{-s}(\R^d))}\leq C_{s,p}\,\eta_0(\nu)^c\,.
+\end{equation}
+The columns of~$M_\cgamma\coloneqq b_\cgamma^{-1}J^0_0$ are curl-free in~$D$, and~$\E\langle M_\cgamma,\mathbf 1_{A_*}\rangle=|A_*|\Id$. Almost surely, for all~$m$ and~$\xi$: $u^0_m[\xi]\in H^r(\cu_m)$ for every~$r<1-\nf\cgamma2$, and~$u^0_m[\xi]\notin H^{1-\cgamma/2}_{\rm loc}(V)$ for every connected open~$V\subseteq\cu_m$ on which~$u^0_m[\xi]$ is not constant. In particular, almost surely, $\mathbf 1_DJ^0_0\xi\notin H^{-\cgamma/2}(\R^d)$ for every~$\xi\neq0$.
+
+\item \emph{The energy measure.} There is a random Radon measure~$\Mg$ on~$\overline D$, with values in the symmetric nonnegative matrices, such that for every~$f\in C(\overline D)$, every cube~$Q\subseteq\overline D$ and every~$p<\infty$,
+\begin{equation}\label{e.A.measure}
+\frac{\nu}{\shom_0(\nu)}\int_{\overline D}f\,(J_0^\nu)^tJ_0^\nu\,dx\longrightarrow\int_{\overline D}f\,d\Mg\qquad\text{and}\qquad
+\frac{\nu}{\shom_0(\nu)}\int_{Q}(J_0^\nu)^tJ_0^\nu\,dx\longrightarrow\Mg(Q)
+\end{equation}
+in~$L^p(\P)$ as~$\nu\downarrow0$, and~$\Mg(\partial Q)=0$ almost surely. Write~$u_a\coloneqq u^0_0[e_a]$ for the coordinate vectors~$e_a$, and~$j_a\coloneqq\mathbf k_0\nabla u_a$, which is a distribution in~$D$ with~$\nabla\cdot j_a=0$. Almost surely, for every~$\chi\in C^\infty_c(D)$,
+\begin{equation}\label{e.A.DR}
+\begin{aligned}
+\shom_0(0)\,\Bigl(\int\chi\,d\Mg\Bigr)_{ab}
+&=-\frac12\bigl(\langle j_a,u_b\nabla\chi\rangle+\langle j_b,u_a\nabla\chi\rangle\bigr)\\
+&=\lim_{\epsilon\downarrow0}\frac12\int_D\chi\,\bigl([S_\epsilon,\mathbf k_0]\nabla u_a\cdot\nabla S_\epsilon u_b+[S_\epsilon,\mathbf k_0]\nabla u_b\cdot\nabla S_\epsilon u_a\bigr)\,dx\,,
+\end{aligned}
+\end{equation}
+where~$S_\epsilon$ is the convolution with~$\epsilon^{-d}\rho(\cdot/\epsilon)$ for a fixed even, nonnegative, smooth~$\rho$ of integral one supported in the unit ball, and~$[S,\mathbf k]v\coloneqq S(\mathbf kv)-\mathbf k\,Sv$. Almost surely, $\xi\cdot\Mg(V)\xi>0$ for every connected open~$V\subseteq D$ and every~$\xi$ such that~$u^0_0[\xi]$ is not constant on~$V$; in particular~$\Mg(D)$ is positive definite. Finally,
+\begin{equation}\label{e.A.mean}
+\E\,\Mg(D)=(1+\delta_\cgamma)\Id\,,\qquad|\delta_\cgamma|\leq C_{d,\cstar}\sqrt\cgamma\,|\log\cgamma|^{7/2}\,.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The estimates of~\cite{AZ} hold for~$\nu>0$, and no limit as~$\nu\downarrow0$ is constructed there. For the same shells, \cite{SS} proves in~$\R^d$ the convergence of the laws of the diffusion processes, of the solutions of the evolution problem, with a positive dissipation in the limit, and of the effective diffusivities~\cite[Theorems~1.1, 1.4 and~1.6]{SS}, and shows that the functions in the domain of the limiting generator belong locally to~$H^s$ for~$s<1-\nf\cgamma2$, and to~$H^{1-\cgamma/2}$ on no connected open set on which they are not constant~\cite[Theorem~1.8]{SS}. Theorem~\ref{t.A} contains the corresponding statements for the Dirichlet problem in a cube with affine boundary values, in which the cell matrices are defined. By~\textup{(a)} and~\textup{(b)}, the solutions and the cell matrices have limits at~$\nu=0$, and by~\eqref{e.A.scaling} the limits are exactly self-similar: the scale at which~$\varrho_l$ is of order one has disappeared. By~\textup{(c)}, the gradient converges as a distribution, in~$H^{-s}$ for~$s>\nf\cgamma2$, and for~$\xi\neq0$ its limit does not belong to~$H^{-\cgamma/2}$. By~\textup{(d)}, the dissipation~$\nu|\nabla u^\nu|^2\,dx$, in units of the effective diffusivity, converges to a random measure, and~\eqref{e.A.DR} identifies this measure with the defect in the local energy balance of the limit, in the form of Duchon and Robert~\cite{DR00}.
+
+\begin{definition}[The objects at zero viscosity]\label{d.inviscid}
+Let~$\cgamma\leq\cgamma_A$ and~$\nu=0$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For~$m\in\Z$ and a cell~$Q\subseteq\cu_m$, the cell matrix is~$\bB_Q\coloneqq\bB_Q^{(m,0)}$ of~\eqref{e.A.cells}. The spatial average~\eqref{e.spatial.X} and the structure function~\eqref{e.cells.S} at~$\nu=0$ are formed with these matrices. By~\eqref{e.A.scaling}, the structure function at~$\nu=0$ depends only on the depth~$N\coloneqq m-n\geq2$; we denote it by~$\cS^0_p(N)$. By~\eqref{e.model.profile}, the height of~\Pthree{Definition~2.3} is~$H_m(l)=\cgamma(m-l-2)\log3$.
+\item The measures~$(\nu/\shom_m(\nu))(J_m^\nu)^tJ_m^\nu\,dx$ converge as in~\eqref{e.A.measure} to a measure~$\mathcal M_{\cgamma,m}$ on~$\overline{\cu}_m$, with~$\mathcal M_{\cgamma,0}=\Mg$ and~$\mathcal M_{\cgamma,m}(3^mE;\omega)=3^{dm}\Mg(E;T_m\omega)$ for Borel sets~$E\subseteq\overline D$, by the dilation of~$\cu_m$ onto~$D$; the energy tensor is~$\bY_Q\coloneqq|Q|^{-1}\mathcal M_{\cgamma,m}(Q)$.
+\item For~$q\geq1$ and~$N\geq2$, the moments of the dissipation, with the slope averaged over the unit sphere with its uniform probability measure~$\sigma$, are
+\begin{equation}\label{e.inviscid.D}
+\mathscr D_q(N)\coloneqq\E\Bigl[\avsum_{Q\in\mathcal C_{-N}(A_*)}\int_{\mathbb S^{d-1}}\bigl(\xi\cdot\bY_Q\xi\bigr)^q\,d\sigma(\xi)\Bigr]\qquad(m=0)\,.
+\end{equation}
+\end{enumerate}
+\end{definition}
+
+\begin{remark}[The gradient on the central ninth]\label{r.A.ninth}
+Let~$e$ be a unit vector and let~$T_{A_*}e$ be the limit of~$\mathbf 1_{A_*}J^\nu_0e$ in~$L^p(\P;H^{-s}(\R^d))$, $s>\nf\cgamma2$. Almost surely, $T_{A_*}e\in H^{-\cgamma/2}(\R^d)$ if and only if~$u^0_0[e]$ is constant on~$A_*$, and this event has probability less than one. Hence~$\E\|T_{A_*}e\|^p_{H^{-s}(\R^d)}=\infty$ for every~$s\leq\nf\cgamma2$ and~$p\geq1$, the norm being infinite off the space. For the laws of Theorem~\ref{t.noflat} the event has probability zero; we do not know whether this holds for every law.
+\end{remark}
+
+\subsection{Exponents of the inviscid field}\label{ss.results.B}
+
+At~$\nu=0$ the structure function depends only on the depth~$N=m-n$ (Definition~\ref{d.inviscid}). Part~\textup{(a)} of the next theorem is the limit~$\nu\downarrow0$, taken at a fixed depth with Theorem~\ref{t.A}\textup{(b)}, of~\cite[Theorem~1.3 and Proposition~3.8(c)]{AZ}, which determine the growth of~$\cS_p$ up to the relative error~$C/h$. These estimates do not give an exponent at a fixed~$\cgamma$, nor a lower bound for a single realization of the shells. Parts~\textup{(b)}--\textup{(f)} give the exponent~$\xi_p$ at each fixed~$\cgamma$, its value at~$p=2$, the exponents of the moments of the dissipation, upper bounds and a two-sided law at order two for almost every realization, and a lower bound for the dimension of the sets which carry the energy measure.
+
+\begin{theorem}[Exponents of the inviscid field]\label{t.B}
+There exist~$\cgamma_B\in(0,\cgamma_A]$, $c_{\rm rg}>0$ and~$C<\infty$, depending only on the data, such that the following holds for every~$\cgamma\in(0,\cgamma_B]$ and every law as in Definition~\ref{d.model}, with~$p_*\coloneqq c_{\rm rg}(\cgamma h)^{-1/2}\geq4$. The constants~$C_{p,\cgamma}$, $C_\cgamma$ and~$c_\cgamma>0$ depend only on the data, $\cgamma$ and~$p$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{Moments.} For every real~$p\in[2,p_*]$ and every integer~$N\geq2$,
+\begin{equation}\label{e.B.moments}
+\bigl|\log\cS^0_p(N)-\cgamma A_d(p)(N-2)\log3\bigr|\leq Cp\sqrt\cgamma+\frac Ch\,\cgamma A_d(p)(N-2)\,.
+\end{equation}
+
+\item \emph{Existence.} For every~$p\in[2,p_*]$ and all integers~$N_1,N_2\geq2$, with~$N\coloneqq N_1+N_2$,
+\begin{equation}\label{e.B.joining}
+\cS^0_p(N)\leq C_{p,\cgamma}(N+3)^{p(40+d+\cgamma)}\,\cS^0_p(N_1)\,\cS^0_p(N_2)\,.
+\end{equation}
+Consequently the limit
+\begin{equation}\label{e.B.xi}
+\xi_p\coloneqq\lim_{N\to\infty}\frac{\log_3\cS^0_p(N)}{N}
+\end{equation}
+exists, does not depend on~$e'$, and~$\log\cS^0_p(N)\geq N\xi_p\log3-C_{p,\cgamma}\log(N+2)$ for every~$N\geq2$. The function~$p\mapsto\xi_p$ is convex on~$[2,p_*]$, $p\mapsto\xi_p/p$ is nondecreasing, and
+\begin{equation}\label{e.B.bounds}
+\max\Bigl\{\frac{p\cgamma}2\,,\ \cgamma A_d(p)\Bigl(1-\frac Ch\Bigr)\Bigr\}\leq\xi_p\leq\cgamma A_d(p)\Bigl(1+\frac Ch\Bigr)\,,
+\end{equation}
+and~$\xi_{2+x}-\cgamma A_d(2+x)\leq C\cgamma xh^{-1/2}$ for~$0<x\leq h^{-1/2}$.
+
+\item \emph{Second order.} For every~$N\geq2$,
+\begin{equation}\label{e.B.second}
+c_\cgamma(N+2)^{-C_\cgamma}3^{\cgamma N}\leq\cS^0_2(N)\leq C_\cgamma(N+2)^{C_\cgamma}3^{\cgamma N}\,;\qquad\text{in particular }\xi_2=\cgamma\,.
+\end{equation}
+
+\item \emph{Dissipation.} For every real~$q\in[1,\nf{p_*}2]$ and~$N\geq2$, with~$\mathscr D_q$ as in~\eqref{e.inviscid.D},
+\begin{equation}\label{e.B.dissipation}
+\bigl|\log\mathscr D_q(N)-\log\cS^0_{2q}(N)+\cgamma qN\log3\bigr|\leq C_{2q,\cgamma}\log(N+2)\,.
+\end{equation}
+Consequently~$\mu_q\coloneqq\lim_{N\to\infty}N^{-1}\log_3\mathscr D_q(N)$ exists, $\mu_q=\xi_{2q}-\cgamma q$, $\mu_1=0$ and
+\begin{equation}\label{e.B.mu}
+\Bigl|\mu_q-\frac{2\cgamma q(q-1)}{d+2}\Bigr|\leq\frac Ch\,\cgamma A_d(2q)\,.
+\end{equation}
+
+\item \emph{One environment.} Almost surely, for all~$p\in[2,p_*]$ and~$q\in[1,\nf{p_*}2]$,
+\begin{equation}\label{e.B.quenched}
+\limsup_{N\to\infty}\frac1N\log_3\avsum_{Q\in\mathcal C_{-N}(A_*)}\bigl|\bB_Q\bigr|_{\rm F}^p\leq\xi_p\,,\qquad
+\limsup_{N\to\infty}\frac1N\log_3\avsum_{Q\in\mathcal C_{-N}(A_*)}\bigl(\tr\bY_Q\bigr)^q\leq\mu_q\,,
+\end{equation}
+where~$m=0$, $\nu=0$ and~$\log0\coloneqq-\infty$. Almost surely, for every unit vector~$\xi$,
+\begin{equation}\label{e.B.unrotated}
+\lim_{N\to\infty}\frac1N\log_3\avsum_{Q\in\mathcal C_{-N}(D)}\bigl|\bB_Q\xi\bigr|^2=\cgamma\,,
+\end{equation}
+and the same limit holds with~$A_*$ in place of~$D$ on the event that~$\xi\cdot\Mg(A_*)\xi>0$.
+
+\item \emph{Dimension.} Let~$\mu_{\tr}$ be the restriction of~$\tr\Mg$ to~$\overline{A_*}$ and~$\delta\coloneqq d+2\cgamma-\xi_4$. Almost surely, $\mu_{\tr}$ has no atoms, $\iint|x-y|^{-\alpha}\,d\mu_{\tr}(x)\,d\mu_{\tr}(y)<\infty$ for every~$\alpha\in(0,\delta)$, and every Borel set of positive~$\mu_{\tr}$-measure has Hausdorff dimension at least~$\delta$. Moreover~$\delta\geq d-\frac{4\cgamma}{d+2}-\frac{C\cgamma}h$.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{t.B} determines~$\xi_p$ only at~$p=2$, where~$\xi_2=\cgamma=\cgamma A_d(2)$. For~$p>2$ it places~$\xi_p$ within the relative error~$C/h$ of~$\cgamma A_d(p)$, and we do not know whether~$\xi_p=\cgamma A_d(p)$ for some~$p>2$ at a fixed~$\cgamma$, nor the sign of the difference or its order in~$\cgamma$. The inequality~\eqref{e.B.joining} is one-sided: it gives the lower bound for~$3^{-\xi_pN}\cS^0_p(N)$ by a negative power of~$N$ which follows~\eqref{e.B.xi}, but for~$p>2$ we have neither a lower bound for~$\cS^0_p(N_1+N_2)$ by a multiple of~$\cS^0_p(N_1)\cS^0_p(N_2)$ nor an upper bound for~$3^{-\xi_pN}\cS^0_p(N)$ by a power of~$N$, and for no~$p$ a bound with a constant in place of the power of~$N$. For one realization of the shells, \eqref{e.B.quenched} is an upper bound; along the slopes of positive energy in~$A_*$ and for~$\cgamma\leq\cgamma_{\rm q}$, Theorem~\ref{t.exponents} gives the corresponding limits, equal to~$\xi_p$ and~$\mu_q$, for~$p\leq\pflat$ and~$q\leq\nf\pflat2$, with~$\cgamma_{\rm q}$ and~$\pflat$ as there. The limit~\eqref{e.B.unrotated} for~$A_*$ holds on the event~$\xi\cdot\Mg(A_*)\xi>0$, which for the laws of Theorem~\ref{t.noflat} has probability one, simultaneously for all~$\xi$ (Remark~\ref{r.A.ninth} and Corollary~\ref{c.every}). Step~4 of Section~\ref{s.order} extends the ranges of existence of~$\xi_p$ and~$\mu_q$ for sufficiently small~$\cgamma$.
+
+\subsection{Increments of the inviscid field}\label{ss.inviscid.increments}
+
+The structure functions of the preceding theorems are moments of cell averages of the gradient. The next theorem concerns the increments of the inviscid field itself.
+
+\begin{theorem}[Increments of the inviscid field]\label{t.inc.annealed}
+Let~$\cgamma\in(0,\cgamma_B]$ and~$p\in[2,p_*]$, with~$\cgamma_B$, $p_*$ and~$\xi_p$ as in Theorem~\ref{t.B}, and let the law be as in Definition~\ref{d.model}. For unit vectors~$e,v\in\R^d$ and~$0<r\leq3^{-4}$ let
+\begin{equation}\label{e.increments}
+\mathscr I_p(r;e,v)\coloneqq\E\fint_{A_*}\bigl|u^0_0[e](x+rv)-u^0_0[e](x)\bigr|^p\,dx\,.
+\end{equation}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{Upper bound.} There is~$C$, depending only on the data, $\cgamma$ and~$p$, such that for every integer~$N\geq4$ and~$r\in[3^{-N-1},3^{-N})$,
+\begin{equation}\label{e.increments.upper}
+\E\Bigl[\sup_{|e|=|v|=1}\fint_{A_*}\bigl|u^0_0[e](x+rv)-u^0_0[e](x)\bigr|^p\,dx\Bigr]\leq C\,r^p\,\cS^0_p(N)\,.
+\end{equation}
+\item \emph{Averaged directions.} For all unit vectors~$e$ and~$v$, the averages of~$\mathscr I_p(r;e,\cdot)$ and of~$\mathscr I_p(r;\cdot,v)$ over the unit sphere are~$r^{p-\xi_p+o(1)}$ as~$r\downarrow0$.
+\item \emph{Fixed directions.} There is~$\cgamma_{\rm mix}\in(0,\cgamma_B]$, depending only on the data, such that, if~$\cgamma\leq\cgamma_{\rm mix}$, then~$\mathscr I_p(r;e,v)=r^{p-\xi_p+o(1)}$ as~$r\downarrow0$ for all unit vectors~$e$ and~$v$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Further statements at zero viscosity}\label{ss.inviscid.more}
+
+The limits as~$\cgamma\to0$ of~\Pthree{Section~3.1}, stated there for~$\nu>0$, hold also at~$\nu=0$. A \emph{sequence of models} is as in~\Pthree{Section~3.1}.
+
+\begin{corollary}[The genealogy at zero viscosity]\label{c.genealogy}
+The conclusions of~\Pthree{Theorem~3.2 and Corollaries~3.3--3.8}, except~\Pthree{(3.7)}, which concerns~$\nu>0$, hold also for sequences of models in which~$\nu=0$ for some or all terms. At these terms, the cell matrices, the energy tensors and the heights~$H_m(l)=\cgamma(m-l-2)\log3$ are those of Definition~\ref{d.inviscid}, defined when~$\cgamma\leq\cgamma_A$, and, in~\Pthree{Corollary~3.5(b)}, $\mu_e\coloneqq e\cdot\mathcal M_{\cgamma,m}e$. \Pthree{Corollary~3.8(b)} holds for every~$\nu\geq0$, with a constant~$\cgamma_0\leq\cgamma_A$.
+\end{corollary}
+
+The limit of the cell matrices in~\Pthree{Theorem~3.2} is also that of the composition chaos and of the separable ordered chaos of~\cite{AZ4} (see~\Pthree{Remark~3.12} and, for the heights at~$\nu=0$, the end of~Section~\ref{ss.zg.genealogy}). At a fixed~$\cgamma$, the normalized limiting gradient~$M_\cgamma$ of Theorem~\ref{t.A}\textup{(c)} is distinguished from the separable chaoses by its pairing with divergence-free test fields.
+
+\begin{proposition}[Not a separable chaos]\label{p.signed}
+Let~$\cgamma\leq\cgamma_A$ and let~$M_\cgamma$ be the field of Theorem~\ref{t.A}\textup{(c)}. Almost surely, $\langle M_\cgamma e,w\rangle=0$ for every~$e\in\R^d$ and every~$w\in C^\infty_c(D;\R^d)$ with~$\nabla\cdot w=0$. On every nonempty open subset of~$D$, the law of~$M_\cgamma$ therefore differs from the law of the continuous separable ordered chaos with covariance~$\Chat$ of~\Pthree{(2.12)}, a kernel which satisfies~\textup{(K2)} of~\cite{AZ4} and equals one at the origin, and intensity~$\alpha^2\in(0,d)$, and from that of its triadic version for~$0<|\alpha|<\alpha_0$, where~$\alpha_0>0$ may depend on the kernel and on the subset: each of these fields has positive variance on some divergence-free test function supported in the subset~\cite[Theorem~5.1(i),(ii)]{AZ4}.
+\end{proposition}
+
+By~\Ptwo{Proposition~3.16(a),(b)}, at every~$\nu>0$ the lower exponents of the means of the cell-gradient structure functions grow without bound with the order. The same holds for the inviscid cells.
+
+\begin{proposition}[The exponents of the expectation at zero viscosity]\label{p.zero.annealed}
+Let the law be as in Definition~\ref{d.model} with~$\cgamma\leq\min\{\cgamma_{\rm SS},\cgamma_2,\cgamma_A\}$, where~$\cgamma_{\rm SS}$ is the threshold of~\cite[Section~3.2]{SS} and~$\cgamma_2$ is as in~\Ptwo{Proposition~3.16(b)}, and let~$\xi$ be a unit vector. At~$\nu=0$, with the cell matrices of~Theorem~\ref{t.A}\textup{(b)} for~$m=0$, let~$\zeta^{\rm ann}_p(\xi)$ be the lower limit of~$-N^{-1}\log_3\E[I_{0,-N}(p;\xi)]$ as~$N\to\infty$, with~$I_{m,n}(p;\xi)$ as in~\Ptwo{(3.25)}. Then~$\zeta^{\rm ann}_p(\xi)$ has the lower bounds of~\Ptwo{Proposition~3.16(a) and~(b)}.
+\end{proposition}
+
+\section{Main results}\label{s.results}
+
+\subsection{The lower bound at positive viscosity}\label{ss.results.lower}
+
+The first theorem bounds from below, by a multiple of the structure function, the average of~$|\bB_Q\xi|^p$ over the cells~$Q$ of scale~$n$ in a cell~$U$ of the central ninth, for the unit slopes~$\xi$ whose dissipation per unit volume in~$U$, in units of~$\shom_m$, is at least~$\eta$. The event on which the bound holds does not depend on the slope.
+
+\begin{theorem}[Lower bound in the interior]\label{t.lower}
+Let~$C_{\rm mol}\geq0$. There exist constants~$c_\flat,c_0\in(0,1]$ and~$C_{\rm exp},C_\alpha,C_6,C_1\in[1,\infty)$ and integers~$k_0,\Delta\geq1$, depending only on the data, and constants~$c_{\rm s}\in(0,1]$ and~$\cgamma_*>0$, depending only on the data and~$C_{\rm mol}$, such that the following holds for every~$\cgamma\in(0,\cgamma_*]$ and every law as in Definition~\ref{d.model}. Let
+\begin{equation}\label{e.lower.range}
+\pflat\coloneqq c_\flat(\cgamma h)^{-1/2}\,,\qquad p\in[2,\pflat]\,,\qquad k_{\rm in}\coloneqq\max\bigl\{2,\lceil C_6p/h\rceil\bigr\}\,h+2\,,
+\end{equation}
+and let~$n\in\Z$ and~$\nu>0$ satisfy~$\varrho_{n+2}\leq C_{\rm mol}/h$. Let~$m\in\Z$, let~$U\subseteq\cu_{m-2}$ be a cell of scale~$m'$ with~$m'-n\geq k_0+k_{\rm in}$, let~$k$ be an integer with~$k_0\leq k\leq m'-n-k_{\rm in}$, and let~$\eta>0$ satisfy
+\begin{equation}\label{e.lower.eta}
+C_1(k+3)^{12}\,3^{2C_\alpha\sqrt\cgamma\,(m-m')}\Bigl(3^{-\frac34\lfloor k/8\rfloor}+3^{-\frac{k}{10\Delta}}\Bigr)\leq\frac\eta5\,.
+\end{equation}
+Then there is an event~$\mathsf G$, defined without reference to any slope, with~$\P[\mathsf G^c]\leq C_1\exp(-c_0k)$, on which, for every~$\xi\in\Sph$ such that~$\xi\cdot\bY_U\xi\geq\eta$,
+\begin{equation}\label{e.lower.bound}
+\avsum_{Q\in\mathcal C_n(U)}\bigl|\bB_Q\xi\bigr|^p\geq c_{\rm s}^p\,\eta^{p/2}\,3^{-\cgamma\left(A_d(p)(1+C_{\rm exp}/h)-\frac p2\right)(m-m'+k)}\,\cS_p(m;n)\,.
+\end{equation}
+\end{theorem}
+
+The constant~$c_\flat$ is fixed in Definition~\ref{d.mom.range}; it is at most~$c_{\rm rg}$, so that~$\pflat\leq p_*$, and~$\cgamma_*$ is so small that~$\pflat\geq2$ for every~$\cgamma\leq\cgamma_*$. In~\eqref{e.lower.bound}, $\xi\cdot\bY_U\xi$ is the dissipation of~$u_m[\xi]$ per unit volume in~$U$, in units of~$\shom_m$, and the exponent~$A_d(p)(1+C_{\rm exp}/h)-\nf p2$ is nonnegative. For the central ninth itself and a depth~$k$ of order~$\log(m-n)$, the theorem gives the following.
+
+\begin{corollary}[The central ninth]\label{c.ninth}
+Let~$C_{\rm mol}\geq0$ and let~$c_\flat$, $C_1$, $\cgamma_*$ and~$\pflat$ be as in Theorem~\ref{t.lower}. There exist~$C_{\rm n}<\infty$, depending only on the data, and~$c_{\rm n}\in(0,1]$, depending only on the data and~$C_{\rm mol}$, such that for every~$\cgamma\in(0,\cgamma_*]$ and~$\eta\in(0,1]$ there is~$N_0<\infty$, depending only on the data, $C_{\rm mol}$, $\cgamma$ and~$\eta$, with the following property. For every law as in Definition~\ref{d.model}, every real~$p\in[2,\pflat]$, every~$n\in\Z$ and~$\nu>0$ with~$\varrho_{n+2}\leq C_{\rm mol}/h$, and every integer~$m=n+N$ with~$N\geq N_0$, there is an event~$\mathsf G_m$ with~$\P[\mathsf G_m^c]\leq C_1(N+3)^{-3}$ on which, for every~$\xi\in\Sph$ such that~$\xi\cdot\bY_{\cu_{m-2}}\xi\geq\eta$,
+\begin{equation}\label{e.ninth.bound}
+\Xs_{m,n}(p;\xi)\geq c_{\rm n}^p\,\eta^{p/2}\,(N+3)^{-C_{\rm n}\cgamma A_d(p)}\,\cS_p(m;n)\,.
+\end{equation}
+In particular, for fixed~$n$, $\nu$, $p$ and~$\eta$, almost surely~\eqref{e.ninth.bound} holds for all sufficiently large~$m$ and all~$\xi\in\Sph$ with~$\xi\cdot\bY^{(m,\nu)}_{\cu_{m-2}}\xi\geq\eta$.
+\end{corollary}
+
+\subsection{Exponents at zero viscosity}\label{ss.results.zero}
+
+At zero viscosity, in the unit cube, for small~$\cgamma$ and the orders up to~$\pflat$, the lower bound and the upper bounds~\eqref{e.B.quenched} give the exponents of the spatial average for one realization: they are those of the structure function, along every unit slope whose energy in the central ninth is positive.
+
+\begin{theorem}[Exponents of one realization]\label{t.exponents}
+There exists~$\cgamma_{\rm q}\in(0,\cgamma_B]$, depending only on the data, such that the following holds for every~$\cgamma\in(0,\cgamma_{\rm q}]$ and every law as in Definition~\ref{d.model}, with~$\pflat=c_\flat(\cgamma h)^{-1/2}$ as in Theorem~\ref{t.lower}. Let~$m=0$ and~$\nu=0$. Almost surely, for all real~$p\in[2,\pflat]$ and~$q\in[1,\nf\pflat2]$ and every~$\xi\in\Sph$ such that~$\xi\cdot\Mg(A_*)\xi>0$,
+\begin{equation}\label{e.exponents}
+\lim_{N\to\infty}\frac1N\log_3\avsum_{Q\in\mathcal C_{-N}(A_*)}\bigl|\bB_Q\xi\bigr|^p=\xi_p
+\qquad\text{and}\qquad
+\lim_{N\to\infty}\frac1N\log_3\avsum_{Q\in\mathcal C_{-N}(A_*)}\bigl(\xi\cdot\bY_Q\xi\bigr)^q=\mu_q\,.
+\end{equation}
+\end{theorem}
+
+The first average in~\eqref{e.exponents} is the spatial average~$\Xs_{0,-N}(p;\xi)$ at~$\nu=0$. By~Theorem~\ref{t.A}\textup{(d)}, almost surely~$\xi\cdot\Mg(A_*)\xi>0$ for every~$\xi$ such that~$u^0_0[\xi]$ is not constant on~$A_*$.
+
+\subsection{Flat zones}\label{ss.results.flat}
+
+A \emph{flat zone} of the inviscid field is a nonempty open subset~$V$ of the central ninth~$\cu_{m-2}$ on which~$u^0_m[\xi]$ is constant for some~$\xi\in\Sph$. If~$u^0_0[\xi]$ is constant on~$A_*$, then~$\bB_Q\xi=0$ for every cell~$Q\subseteq A_*$, by~\eqref{e.A.cells}, and~$\xi\cdot\Mg(A_*)\xi=0$, by the local energy identity~\eqref{e.A.DR}, so that~$\xi\cdot\bY_Q\xi=0$ for these cells; the two averages in~\eqref{e.exponents} vanish for every~$N$. For every law and~$\cgamma\leq\cgamma_A$, the probability that a given open cube of side~$\ell\leq\nf19$ in~$A_*$ is a flat zone is at most~$2e\exp(-c\ell^{2+d}/\cgamma)$.
+
+\begin{proposition}[Flat zones are rare]\label{p.flat.cube}
+There exists~$c>0$, depending only on~$d$ and~$\cstar$, such that for every~$\cgamma\in(0,\cgamma_A]$, every law as in Definition~\ref{d.model} and every open cube~$Q=x_0+(-\nf12\ell_Q,\nf12\ell_Q)^d\subseteq A_*$ of side~$\ell_Q\in(0,\nf19]$,
+\begin{equation}\label{e.flat.cube}
+\P\bigl[\text{there is }\xi\in\Sph\text{ such that }u^0_0[\xi]\text{ is constant on }Q\bigr]\leq2e\exp\bigl(-c\,\ell_Q^{2+d}\,\cgamma^{-1}\bigr)\,.
+\end{equation}
+\end{proposition}
+
+We do not know whether the probability in~\eqref{e.flat.cube} vanishes for every law. It does for the laws with the following property, which include the Gaussian ones. Let
+\begin{equation}\label{e.AN.space}
+\cB\coloneqq C^2\bigl(\overline D;\R^{d\times d}_{\rm skew}\bigr)\,,\qquad\|\mathbf b\|_{\cB}\coloneqq\|\mathbf b\|_{L^\infty(D)}+\|\nabla\mathbf b\|_{L^\infty(D)}+\|\nabla^2\mathbf b\|_{L^\infty(D)}\,,
+\end{equation}
+the Banach space of the antisymmetric matrix fields of class~$C^2$ on~$\overline D$. A map~$f$ from~$\cB$ to a Banach space~$E$ is \emph{real-analytic} if every~$\mathbf b_0\in\cB$ has a neighbourhood on which~$f(\mathbf b)=\sum_{k\geq0}P_k(\mathbf b-\mathbf b_0)$, where each~$P_k$ is a continuous homogeneous polynomial of degree~$k$ from~$\cB$ to~$E$ and the series converges absolutely in~$E$.
+
+\begin{definition}[The property~\textup{(AN)}]\label{d.AN}
+A law as in Definition~\ref{d.model} has the property~\textup{(AN)} if, for every integer~$L\geq1$ and every real-analytic function~$f\colon\cB\to\R$ with~$f(0)\neq0$,
+\begin{equation}\label{e.AN}
+\P\bigl[f(\bK_L)=0\bigr]=0\,,\qquad\text{where}\qquad\bK_L\coloneqq\sum_{n=-L+1}^{0}\mathbf j_n\big|_{\overline D}\,.
+\end{equation}
+\end{definition}
+
+\begin{proposition}[Laws with the property~\textup{(AN)}]\label{p.AN}
+Let~$\mathcal J\coloneqq C^2(\R^d;\R^{d\times d}_{\rm skew})$, with the topology of the locally uniform convergence of the fields and of their first two derivatives. A law as in Definition~\ref{d.model} has the property~\textup{(AN)} in each of the following cases.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The shell~$\mathbf j_0$ is a centred Gaussian random field in~$\mathcal J$.
+\item $\mathbf j_0=\mathbf g_0+\mathbf r_0$, where~$\mathbf g_0$ and~$\mathbf r_0$ are independent random fields in~$\mathcal J$, $\mathbf g_0$ is centred Gaussian, and the support of the law of~$\mathbf r_0$ in~$\mathcal J$ is contained in that of~$\mathbf g_0$.
+\item $\mathbf j_0=\sum_{i\in I}W_i\mathbf F_i$, where~$(\mathbf F_i)_{i\in I}$ is a countable random family in~$\mathcal J$ which is locally finite, that is, almost surely only finitely many~$\mathbf F_i$ do not vanish identically on any given bounded set, and, conditionally on~$(\mathbf F_i)_{i\in I}$, the real random variables~$W_i$ are independent and their laws have no atoms.
+\end{enumerate}
+\end{proposition}
+
+A law as in Definition~\ref{d.model} has a \emph{Gaussian component of strength}~$\cG>0$ if, on a product probability space, $\mathbf j_k=\mathbf g_k+\mathbf r_k$ for every~$k\in\Z$, where the sequences~$(\mathbf g_k)_{k\in\Z}$ and~$(\mathbf r_k)_{k\in\Z}$ are independent and~$(\mathbf g_k)_{k\in\Z}$ is centred Gaussian and satisfies~\cite[Assumptions~1.1 and~1.2]{AZ} with~$\cgamma$ and with~$\cG$ in place of~$\cstar$; no condition is put on~$(\mathbf r_k)_{k\in\Z}$.
+
+\begin{theorem}[No flat zones]\label{t.noflat}
+Let~$\cgamma\in(0,\cgamma_A]$ and let the law be as in Definition~\ref{d.model} with the property~\textup{(AN)} or with a Gaussian component of some strength~$\cG>0$. There is an event of probability one on which, for every~$m\in\Z$, every~$\xi\in\Sph$ and every nonempty open subset~$V$ of the central ninth~$\cu_{m-2}$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $u^0_m[\xi]$ is not constant on~$V$;
+\item $u^0_m[\xi]\notin H^{1-\cgamma/2}_{\rm loc}(V)$;
+\item $\xi\cdot\mathcal M_{\cgamma,m}(V)\xi>0$; in particular the matrix~$\mathcal M_{\cgamma,m}(V)$ is positive definite, and the closed support of the restriction of the measure~$\xi\cdot\mathcal M_{\cgamma,m}\xi$ to~$\cu_{m-2}$ is~$\overline{\cu}_{m-2}$.
+\end{enumerate}
+On the same event, the limit~$T_{A_*}\xi$ of~$\mathbf 1_{A_*}J^\nu_0\xi$ of~Remark~\ref{r.A.ninth} does not belong to~$H^{-\cgamma/2}(\R^d)$, for any~$\xi\in\Sph$.
+\end{theorem}
+
+With Theorem~\ref{t.exponents}, this gives the exponents of one realization along every unit slope, in the unit cube, for~$\cgamma\leq\cgamma_{\rm q}$ and the orders of Theorem~\ref{t.exponents}.
+
+\begin{corollary}[Every slope]\label{c.every}
+Let the law be as in Definition~\ref{d.model} with the property~\textup{(AN)} or with a Gaussian component of some strength~$\cG>0$, and let~$m=0$ and~$\nu=0$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item If~$\cgamma\leq\cgamma_{\rm q}$, then almost surely the two limits~\eqref{e.exponents} hold for all real~$p\in[2,\pflat]$ and~$q\in[1,\nf\pflat2]$ and every~$\xi\in\Sph$.
+\item If~$\cgamma\leq\cgamma_B$, then almost surely, for every~$\xi\in\Sph$ and every real~$p\geq2$,
+\begin{equation}\label{e.every.two}
+\lim_{N\to\infty}\frac1N\log_3\avsum_{Q\in\mathcal C_{-N}(A_*)}\bigl|\bB_Q\xi\bigr|^2=\cgamma
+\quad\text{and}\quad
+\liminf_{N\to\infty}\frac1N\log_3\avsum_{Q\in\mathcal C_{-N}(A_*)}\bigl|\bB_Q\xi\bigr|^p\geq\frac{p\cgamma}2\,.
+\end{equation}
+\item If~$\cgamma\leq\cgamma_A$, then for every open cube~$Q\subseteq A_*$,
+\begin{equation}\label{e.every.tail}
+\begin{aligned}
+\lim_{\varepsilon\downarrow0}\P\Bigl[\inf_{\xi\in\Sph}\xi\cdot\Mg(Q)\xi<\varepsilon\Bigr]&=0\,,\\
+\lim_{\varepsilon\downarrow0}\P\Bigl[\inf_{\xi\in\Sph}\bigl\|u^0_0[\xi]-(u^0_0[\xi])_Q\bigr\|_{\ULtwo(Q)}<\varepsilon\Bigr]&=0\,.
+\end{aligned}
+\end{equation}
+\end{enumerate}
+\end{corollary}
+
+The limits~\eqref{e.every.tail} come with no rate, and are stated for a fixed law, intensity and cube.
+
+\begin{remark}[Examples]\label{r.AN.examples}
+Case~\textup{(a)} of Proposition~\ref{p.AN} contains the Gaussian shells of~\cite[Section~1.2]{SS}, obtained by convolution of white noises with a smooth kernel of small amplitude, when the kernel is radial; for a kernel which is only invariant under the signed permutations of the coordinates, the law of~$\mathbf j_0$ need not be invariant under rotations, as Definition~\ref{d.model} requires. Case~\textup{(c)} contains, in dimension two, the law of Remark~\ref{r.flat.signs} with the signs replaced by independent marks which are uniform in~$[-1,1]$; the assumptions of Definition~\ref{d.model} are verified as in that remark, with~$\cstar$ multiplied by~$\nf13$. With the signs themselves the law is of the form~\textup{(c)} except that the weights have atoms, and the property~\textup{(AN)} fails.
+\end{remark}
+
+\subsection{Orders of size \texorpdfstring{$\cgamma^{-1/2}$}{gamma\textasciicircum(-1/2)}}\label{ss.results.sep}
+
+At high orders the logarithmic rates separate. For a sequence~$(x_N)$ of nonnegative numbers indexed by the depth~$N=m-n$, we call~$\liminf_{N\to\infty}N^{-1}\log_3x_N$ its \emph{lower logarithmic rate} and~$\limsup_{N\to\infty}N^{-1}\log_3x_N$ its \emph{upper logarithmic rate}. For laws with a Gaussian component and an order~$p=\Lambda\cgamma^{-1/2}$, with~$\Lambda$ large and then~$\cgamma$ small, the lower logarithmic rate of the structure function is at least~$a\Lambda^2-b$, which is quadratic in~$\Lambda$, and, almost surely, simultaneously for every unit slope, the upper logarithmic rate of the spatial average is at most~$C_{\rm reg}\Lambda$, which is linear in~$\Lambda$; this holds at each fixed positive viscosity, with the molecular condition for the structure function, and at zero viscosity in the unit cube.
+
+\begin{theorem}[Separation]\label{t.sep}
+Let~$\cG>0$. There exist~$a>0$ and~$b,\Lambda_*<\infty$, depending only on~$d$, $\cstar$ and~$\cG$, and, for every~$\Lambda\geq\Lambda_*$ and~$C_{\rm mol}\geq0$, a number~$\cgamma_0\in(0,\min\{\cgamma_A,\cgamma_{\rm SS}\}]$ with~$\Lambda\cgamma_0^{-1/2}\geq2$, depending only on the data, $\cG$, $\Lambda$ and~$\max\{1,C_{\rm mol}\}$, such that the following holds for every~$\cgamma\in(0,\cgamma_0]$ and every law as in Definition~\ref{d.model} with a Gaussian component of strength~$\cG$, as defined before Theorem~\ref{t.noflat}. Let~$p\coloneqq\Lambda\cgamma^{-1/2}$; thus~$p\geq2$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item \emph{The structure function.} For every~$\nu>0$ and~$n\in\Z$ with~$\varrho_{n+2}\leq C_{\rm mol}/h$,
+\begin{equation}\label{e.sep.annealed}
+\liminf_{m\to\infty}\frac{\log_3\cS_p(m;n)}{m-n}\geq a\Lambda^2-b\,.
+\end{equation}
+At zero viscosity, with no condition on a viscosity or on a scale~$n$, the structure function~$\cS^0_p(N)$ of Definition~\ref{d.inviscid}\textup{(a)} satisfies
+\begin{equation}\label{e.sep.inviscid}
+\liminf_{N\to\infty}\frac{\log_3\cS^0_p(N)}{N}\geq a\Lambda^2-b\,.
+\end{equation}
+\item \emph{One realization.} Let~$C_{\rm reg}$ be the constant of~\cite[Proposition~2.2]{SS}, which depends only on~$d$ and~$\cstar$. For every~$\nu>0$, almost surely, for all~$n\in\Z$, $\xi\in\Sph$ and real~$r\geq2$,
+\begin{equation}\label{e.sep.quenched}
+\limsup_{m\to\infty}\frac{\log_3\Xs_{m,n}(r;\xi)}{m-n}\leq C_{\rm reg}\sqrt\cgamma\,r\,,
+\end{equation}
+and at~$\nu=0$, almost surely, for all~$\xi\in\Sph$ and real~$r\geq2$, the same bound holds for the upper limit of~$N^{-1}\log_3\Xs_{0,-N}(r;\xi)$ as~$N\to\infty$.
+\item \emph{Separation.} $a\Lambda^2-b>C_{\rm reg}\Lambda$. Consequently, for every real~$r\geq p$, the lower limits in~\eqref{e.sep.annealed} and~\eqref{e.sep.inviscid} at the order~$r$ are at least~$(r/p)(a\Lambda^2-b)$, which is larger than the bound~$C_{\rm reg}\sqrt\cgamma\,r$ of~\textup{(b)} for the upper limits of the spatial averages of order~$r$: at every order~$r\geq p$, the lower logarithmic rate of the structure function exceeds the upper logarithmic rate of the spatial average, at positive viscosity under the molecular condition and at zero viscosity.
+\end{enumerate}
+In particular the theorem applies to the laws with Gaussian shells, with~$\mathbf r_k=0$ and~$\cG=\cstar$.
+\end{theorem}
+
+Here~$\cgamma_{\rm SS}>0$ is the threshold of~\cite[Section~3.2]{SS}, which depends only on~$d$ and~$\cstar$, and the constants~$a$, $b$ and~$\Lambda_*$ do not depend on~$\kappa$ or~$C_{\rm mol}$. The inviscid bound~\eqref{e.sep.inviscid} is not deduced from~\eqref{e.sep.annealed} by a limit in~$m$: for~$C_{\rm mol}=0$ no~$\nu>0$ satisfies the molecular condition. It is proved at a fixed depth~$N$, with~$m=0$ and~$n=-N$. The molecular condition with the constant~$\max\{1,C_{\rm mol}\}$, for which~$\cgamma_0$ is chosen, holds at the scale~$n=-N$ for all sufficiently small~$\nu>0$; the lower bound for~$\cS_p(0;-N)$ which gives~\eqref{e.sep.annealed} does not depend on~$\nu$; and~$\cS_p(0;-N)\to\cS^0_p(N)$ as~$\nu\downarrow0$, by~Theorem~\ref{t.A}\textup{(b)}. The limit~$N\to\infty$ is taken last. Part~\textup{(b)} does not use the Gaussian component: at positive viscosity it is~\Ptwo{Theorem~3.15(a)}, which holds for every law as in Definition~\ref{d.model} with~$\cgamma\leq\cgamma_{\rm SS}$ and has no molecular condition, and at zero viscosity it follows, for~$\cgamma\leq\cgamma_A$, from~\eqref{e.A.cells} and the H\"older continuity of~$u^0_0[\xi]$ with the exponent~$1-C_{\rm reg}\sqrt\cgamma$ (Theorem~\ref{t.A}\textup{(a)} and~\eqref{e.inv.parameters}). Theorem~\ref{t.sep} compares a lower rate with an upper rate; it does not assert that either sequence has a limit at these orders. Problem~\ref{pb.open.order} states what Theorems~\ref{t.exponents} and~\ref{t.sep} give together.
+
+Without a Gaussian component the conclusion of Theorem~\ref{t.sep}\textup{(a)} can fail. In the next theorem the shells are bounded, and the rates of the structure function at the orders~$\Lambda\cgamma^{-1/2}$ grow at most like~$\Lambda\log\Lambda$, instead of like~$\Lambda^2$. Sections~\ref{ss.bounded}--\ref{ss.b.proof} prove it and the corollary below.
+
+\begin{theorem}[Bounded shells]\label{t.bounded}
+Let~$M_0>0$. There is~$C<\infty$, depending only on~$d$ and~$\cstar$, and for every~$\Lambda\geq1$ a number~$\cgamma_0\in(0,\cgamma_A]$ with~$\Lambda\cgamma_0^{-1/2}\geq2$, depending only on the data, $M_0$ and~$\Lambda$, such that the following holds for every~$\cgamma\in(0,\cgamma_0]$ and every law as in Definition~\ref{d.model} for which, almost surely, $|\mathbf j_0|+|\nabla\mathbf j_0|+|\nabla^2\mathbf j_0|\leq M_0$ on~$\R^d$. Let~$p\coloneqq\Lambda\cgamma^{-1/2}$. For every~$\nu>0$ and~$n\in\Z$, with no molecular condition,
+\begin{equation}\label{e.bounded}
+\limsup_{m\to\infty}\frac{\log_3\cS_p(m;n)}{m-n}\leq C(1+M_0)\Lambda\log(2+\Lambda)\,,\qquad\limsup_{N\to\infty}\frac{\log_3\cS^0_p(N)}{N}\leq C(1+M_0)\Lambda\log(2+\Lambda)\,.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[No separation as in Theorem~\ref{t.sep} for bounded shells]\label{c.bounded}
+Let the law of~$\mathbf j_0$ be as in Theorem~\ref{t.bounded} and such that, for every~$\cgamma\in(0,\nf14]$, the independent shells~$\mathbf j_k$ with the laws of~$3^{\cgamma k}\mathbf j_0(3^{-k}\cdot)$ form a law as in Definition~\ref{d.model}. There are no numbers~$a>0$ and~$b,\Lambda_*<\infty$ with the following property: for every~$\Lambda\geq\Lambda_*$ there is~$\cgamma_0'>0$ such that, for every~$\cgamma\in(0,\cgamma_0']$, with~$p=\Lambda\cgamma^{-1/2}$, the bound~\eqref{e.sep.annealed} holds for every~$\nu>0$ and~$n\in\Z$ with~$\varrho_{n+2}\leq1/h$. The same holds with~\eqref{e.sep.inviscid} in place of~\eqref{e.sep.annealed}.
+\end{corollary}
+
+The corollary applies to the law of Remark~\ref{r.flat.signs}, with the signs or with marks which are uniform in~$[-1,1]$. It does not exclude a weaker separation for bounded shells; Theorems~\ref{t.order}, \ref{t.bs.laplace}\textup{(b)} and~\ref{t.bs.div}\textup{(b)} give such separation, and Problem~\ref{pb.open.sep} states what remains open.
+
+\subsection{Increments}\label{ss.results.increments}
+
+Theorem~\ref{t.inc.annealed} concerns the mean over the shells; the next theorem concerns one realization. For unit vectors~$\xi,v$, $p\geq2$ and small~$r>0$ let
+\begin{equation*}
+\mathscr I^\omega_p(r;\xi,v)\coloneqq\fint_{A_*}\bigl|u^0_0[\xi](x+rv)-u^0_0[\xi](x)\bigr|^p\,dx\,.
+\end{equation*}
+
+\begin{theorem}[Increments in one realization]\label{t.increments}
+Let~$\cgamma\in(0,\cgamma_{\rm q}]$ and let the law be as in Definition~\ref{d.model}. Almost surely:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item for all real~$p\in[2,p_*]$ and all~$\xi,v\in\Sph$,
+\begin{equation*}
+\liminf_{r\downarrow0}\frac{\log\mathscr I^\omega_p(r;\xi,v)}{\log r}\geq p-\xi_p\,;
+\end{equation*}
+\item for all real~$p\in[2,\pflat]$ and all~$\xi\in\Sph$ such that~$\xi\cdot\Mg(A_*)\xi>0$,
+\begin{equation*}
+\lim_{r\downarrow0}\frac{\log\int_{\Sph}\mathscr I^\omega_p(r;\xi,v)\,d\sigma(v)}{\log r}=p-\xi_p\,,
+\end{equation*}
+and the same holds with the average over~$v\in\{e_1,\dots,e_d\}$ in place of the integral.
+\end{enumerate}
+\end{theorem}
+
+For a fixed direction~$v$ we prove only the upper bound on the moments in~\textup{(a)}. For the laws of Corollary~\ref{c.every}, \textup{(b)} holds for every~$\xi\in\Sph$. The proof is in Section~\ref{ss.zero.increments}.
+
+\subsection{Upper rates, large orders and local dimensions}\label{ss.results.large}
+
+For~$p\geq2$ let~$A^\pm(p)$ be the upper and lower limits of~$N^{-1}\log_3\cS_p(m;n)$ as~$N=m-n\to\infty$ (at~$\nu=0$: of~$N^{-1}\log_3\cS^0_p(N)$), and~$Q^\pm(p;\xi)$ those of~$N^{-1}\log_3\Xs_{m,n}(p;\xi)$ (at~$\nu=0$: of~$N^{-1}\log_3\Xs_{0,-N}(p;\xi)$); at~$\nu>0$, $n$ is fixed and~$m\to\infty$. The three theorems below are proved in Sections~\ref{ss.zero.upper} and~\ref{ss.zero.large}.
+
+\begin{theorem}[Upper rates at positive viscosity]\label{t.p.upper}
+Let~$C_{\rm mol}\geq0$. There is~$\cgamma_2>0$, depending only on the data and~$C_{\rm mol}$, such that for every law, $\cgamma\leq\cgamma_2$ and~$\nu>0$, almost surely, $Q^+(p;\xi)=A^+(p)$ for every~$n$ with~$\varrho_{n+2}\leq C_{\rm mol}/h$, every~$\xi\in\Sph$ and every~$p\in[2,\pflat]$.
+\end{theorem}
+
+In the rest of this subsection, except in Remark~\ref{r.l.viscous}, $m=0$ and~$\nu=0$. For~$\xi\in\Sph$ let~$u_\xi\coloneqq u^0_0[\xi]$ and let~$\mu_\xi\coloneqq\xi\cdot\Mg\xi$, a finite nonnegative measure on~$\overline D$. For~$N\geq2$ put
+\begin{equation}\label{e.l.s}
+g_N(\xi)\coloneqq3^{-N}\max_{Q\in\mathcal C_{-N}(A_*)}\bigl|\bB_Q\xi\bigr|\,,\qquad
+s(\xi)\coloneqq\liminf_{N\to\infty}\Bigl(-\frac1N\log_3g_N(\xi)\Bigr)\in[0,\infty]\,,
+\end{equation}
+and let~$\alpha_{\rm H}(\xi)\coloneqq\sup\{\alpha\in(0,1]:u_\xi\in C^{0,\alpha}(\overline{A_*})\}$. Thus~$Q^+(p;\xi)$ is the upper limit of $N^{-1}\log_3\Xs_{0,-N}(p;\xi)$. Almost surely, for every~$\xi$, $\mu_\xi(A_*)>0$ if and only if~$u_\xi$ is not constant on~$A_*$: one direction is~Theorem~\ref{t.A}\textup{(d)} as recalled after~Theorem~\ref{t.exponents}, the other the local energy identity~\eqref{e.A.DR}.
+
+\begin{theorem}[The roughest cells]\label{t.large}
+Let~$\cgamma\leq\cgamma_A$. Almost surely, for every~$\xi\in\Sph$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item for every real~$p\geq2$, $p\,s(\xi)\leq p-Q^+(p;\xi)\leq p\,s(\xi)+d$; hence~$\lim_{p\to\infty}Q^+(p;\xi)/p=1-s(\xi)$;
+\item $s(\xi)\geq1-\Creg\sqrt\cgamma$; if~$u_\xi$ is constant on~$A_*$, then~$s(\xi)=+\infty$, and otherwise~$s(\xi)=\alpha_{\rm H}(\xi)\leq1$.
+\end{enumerate}
+\begin{enumerate}[label=\textup{(\alph*)},start=3]
+\item Let~$\cgamma_5\in(0,\cgamma_{\rm q}]$, depending only on the data, be such that~$\pflat\geq3$ for~$\cgamma\leq\cgamma_5$. For~$\cgamma\leq\cgamma_5$ let~$P\coloneqq\pflat$, $t\coloneqq(1-h^{-1/2})P$ and~$b\coloneqq(\xi_P-\xi_t)/(P-t)$. Then~$t\geq2$, $b\geq\frac{\cgamma P}{d+2}(1-\frac C{\sqrt h})$, and almost surely, for every~$\xi\in\Sph$ with~$\mu_\xi(A_*)>0$,
+\begin{equation}\label{e.l.bracket}
+1-\Creg\sqrt\cgamma\leq s(\xi)\leq1-b\leq1-\frac{c_\flat}{d+2}\Bigl(1-\frac C{\sqrt h}\Bigr)\sqrt{\frac\cgamma h}\,.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The exponent~$s(\xi)$ is uniform over~$\overline{A_*}$, and can be smaller than every pointwise H\"older exponent: for~$0<\alpha<1$, let~$f$ on~$[0,1]$ be the sum of copies of a smooth bump at~$2^{-j}$, $j\geq2$, of widths~$\ell_j=2^{-j^2}$ and heights~$\ell_j^\alpha$; it has uniform exponent~$\alpha$, is smooth off zero and is~$o(x^k)$ at zero for every~$k>0$.
+
+\begin{remark}[Positive viscosity]\label{r.l.viscous}
+Fix~$\nu>0$. For~$n\in\Z$ let~$N\coloneqq m-n$ and~$s(n;\xi)\coloneqq1-\limsup_{m\to\infty}N^{-1}\log_3\max_{Q\in\mathcal C_n(\cu_{m-2})}|\bB_Q\xi|$. Almost surely, for all~$n$ and~$\xi\in\Sph$, the proof of~(a) gives~$p\,s(n;\xi)\leq p-Q^+(p;\xi)\leq p\,s(n;\xi)+d$, and~\Ptwo{Theorem~3.15(a)}, as in~\eqref{e.sep.quenched}, gives~$s(n;\xi)\geq1-\Creg\sqrt\cgamma$ for~$\cgamma\leq\cgamma_{\rm SS}$. For~$\cgamma\leq\min\{\cgamma_2,\cgamma_5\}$ and~$\varrho_{n+2}\leq C_{\rm mol}/h$, the secant~\eqref{e.l.secant} with~$Q^+=A^+$ (Theorem~\ref{t.p.upper}) and~\cite[Theorem~1.3]{AZ} give~$s(n;\xi)\leq1-\frac{\cgamma P}{d+2}(1-\frac C{\sqrt h})$ almost surely for every such~$n$ and every~$\xi\in\Sph$, with~$C$ depending on the data and~$C_{\rm mol}$.
+\end{remark}
+
+For~$x\in D$ and~$r>0$ let~$B(x,r)\coloneqq x+(-r,r)^d$ and, if~$B(x,r)\subseteq D$, $O_\xi(x,r)\coloneqq\|u_\xi-(u_\xi)_{B(x,r)}\|_{\ULtwo(B(x,r))}$, the root-mean-square oscillation. Let~$\vartheta^-_\xi(x)$ and~$\vartheta^+_\xi(x)$ be the lower and upper limits, as~$r\downarrow0$, of~$\log O_\xi(x,r)/\log r$, and~$\dimloc(\mu_\xi,x)$ and~$\Dimloc(\mu_\xi,x)$ those of~$\log\mu_\xi(B(x,r))/\log r$; a quotient with~$\log0$ in the numerator is~$+\infty$.
+
+\begin{theorem}[Local dimensions of the energy measure]\label{t.dim}
+Let~$\cgamma\leq\cgamma_B$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Almost surely, for every~$\xi\in\Sph$ and every~$x\in D$,
+\begin{equation}\label{e.l.identity}
+\dimloc(\mu_\xi,x)=d+\cgamma-2+2\vartheta^-_\xi(x)\,,\qquad\Dimloc(\mu_\xi,x)=d+\cgamma-2+2\vartheta^+_\xi(x)\,.
+\end{equation}
+\item Almost surely, for every~$\xi\in\Sph$ with~$\mu_\xi(A_*)>0$ and every~$x\in A_*$, $\dimloc(\mu_\xi,x)\geq d+\cgamma-2+2s(\xi)$. If~$\cgamma\leq\cgamma_5$, then almost surely, for every such~$\xi$, there is~$x\in A_*$ with~$\dimloc(\mu_\xi,x)\leq d+\cgamma-2b$, with~$b$ as in Theorem~\textup{\ref{t.large}(c)}. Hence
+\begin{equation}\label{e.l.least}
+d+\cgamma-2\Creg\sqrt\cgamma\leq\inf_{x\in A_*}\dimloc(\mu_\xi,x)\leq d+\cgamma-\frac{2c_\flat}{d+2}\Bigl(1-\frac C{\sqrt h}\Bigr)\sqrt{\frac\cgamma h}\,.
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\subsection{The order of separation}\label{ss.results.order}
+
+In the heuristic of~\cite[Section~1.4]{AZ}, the cells which carry the moment of order~$p$ are present in a typical realization only while their codimension, $\cgamma p^2/(2(d+2))$, is less than~$d$; at a differentiability point~$p$ of a convex exponent the codimension is~$p\xi'_p-\xi_p$. For a fixed law of the shell, with~$m=0$ and~$\nu=0$, Theorem~\ref{t.order} shows that~$\xi_{\lambda\cgamma^{-1/2}}$ tends as~$\cgamma\downarrow0$ to~$\Upsilon(\lambda)$, the logarithm in base~$3$ of an exponential moment of the axial strain of one shell, and that the limiting codimension~$\lambda\Upsilon'(\lambda)-\Upsilon(\lambda)$ reaches~$d$ at a finite critical coefficient~$\Lambda_{\rm c}$. For every~$\varepsilon\in(0,\nf12)$ and each sufficiently small fixed~$\cgamma$, almost surely for all unit slopes of positive energy in~$A_*$, the spatial average has the exponent~$\xi_p$ up to the order~$(1-\varepsilon)\Lambda_{\rm c}\cgamma^{-1/2}$, and beyond~$(1+\varepsilon)\Lambda_{\rm c}\cgamma^{-1/2}$ the lower rate of the structure function exceeds the upper rate of the spatial average; whether there is a single transition between the two orders is open (Problem~\ref{pb.open.order}).
+
+Corollary~\ref{c.order.gauss} locates the order beyond which the lower rate of the structure function exceeds the bound~$p(1-s(\xi))$ of Theorem~\ref{t.large}\textup{(a)} for the upper rate of the spatial average, and also~$1-s(\xi)$ and the infimum over~$A_*$ of the lower local dimension of the energy measure. For Gaussian shells~$\Lambda_{\rm c}=(2d(d+2))^{1/2}$, the coefficient of~\cite[Section~1.4]{AZ}, and~$\Lambda_{\rm t}=2\Lambda_{\rm c}$.
+
+\begin{definition}[The profile of a law of the shell]\label{d.order.strain}
+A \emph{law of the shell} is the law of a random field~$\mathbf j_0$ such that, for every~$\cgamma\in(0,\nf14]$, the independent shells~$\mathbf j_k$ with the laws of~$3^{\cgamma k}\mathbf j_0(3^{-k}\cdot)$ form a law as in Definition~\ref{d.model}. For such a law, or for a law as in Definition~\ref{d.model} with shell~$\mathbf j_0$, let~$\boldsymbol\Psi(0)$ be the one-shell matrix of~\cite[Lemma~6.1(c)]{AZ} for~$\mathbf j_0$, as in the proof of Lemma~\ref{l.sep.direction}, and
+\begin{equation}\label{e.order.strain}
+\mathsf X\coloneqq\cstar^{-1/2}\,e_1\cdot\boldsymbol\Psi(0)e_1\,,\qquad
+\Upsilon(\lambda)\coloneqq\log_3\E\bigl[e^{\lambda\mathsf X}\bigr]\quad(\lambda\in\R)\,.
+\end{equation}
+By~\cite[(6.2) and Lemma~6.1(b),(c)]{AZ}, $\mathsf X$ has Gaussian tails, so~$\Upsilon$ is finite and smooth. The \emph{critical coefficient} and, when the critical coefficient is finite, the \emph{terminal coefficient} are
+\begin{equation}\label{e.order.Lambda}
+\Lambda_{\rm c}\coloneqq\sup\bigl\{\lambda>0:\lambda\Upsilon'(\lambda)-\Upsilon(\lambda)<d\bigr\}\,,\qquad
+\Lambda_{\rm t}\coloneqq\sup\bigl\{\lambda>0:\Upsilon(\lambda)\leq\lambda\,\Upsilon'(\Lambda_{\rm c})\bigr\}\,.
+\end{equation}
+\end{definition}
+
+\begin{theorem}[The order of separation]\label{t.order}
+Fix a law of the shell.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $0<\Lambda_{\rm c}<\Lambda_{\rm t}<\infty$.
+\item For every~$\varepsilon\in(0,\nf12)$ there is~$\cgamma_\varepsilon\in(0,\cgamma_A]$, depending only on the data, the law and~$\varepsilon$, such that the following holds for every~$\cgamma\in(0,\cgamma_\varepsilon]$, with~$m=0$, $\nu=0$, $A^\pm$ and~$Q^\pm$ as in Section~\ref{ss.results.large}, and~$p_\pm\coloneqq(1\pm\varepsilon)\Lambda_{\rm c}\cgamma^{-1/2}$. We have~$2<p_-<p_+<\cgamma^{-3/4}$. For every real~$p\in[2,\cgamma^{-3/4}]$ the limit~$\xi_p\coloneqq\lim_{N\to\infty}N^{-1}\log_3\cS^0_p(N)$ exists, and it is convex in~$p$. Almost surely, for every~$\xi\in\Sph$ with~$\xi\cdot\Mg(A_*)\xi>0$, and for every~$\xi\in\Sph$ if at this~$\cgamma$ the law has the property~\textup{(AN)} or a Gaussian component of positive strength,
+\begin{equation}\label{e.order.sep}
+Q^-(p;\xi)=Q^+(p;\xi)=\xi_p\quad\text{for real }p\in[2,p_-]\,,\qquad
+Q^+(p;\xi)<A^-(p)\quad\text{for real }p>p_+\,;
+\end{equation}
+hence the first separation order~$r_{\rm sep}(\xi)\coloneqq\inf\{r\geq2:A^-(r)>Q^+(r;\xi)\}$ lies in~$[p_-,p_+]$.
+\item For every~$\lambda>0$, with~$\xi_p$ as in~\textup{(b)}, $\xi_{\lambda\cgamma^{-1/2}}\to\Upsilon(\lambda)$ as~$\cgamma\downarrow0$.
+\end{enumerate}
+\end{theorem}
+
+\AddToHookNext{env/enumerate/before}{\leavevmode}% anchor of the corollary heading (the corollary opens with a list)
+\begin{corollary}[The terminal order; Gaussian shells]\label{c.order.gauss}
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The number~$\cgamma_\varepsilon$ of Theorem~\ref{t.order} can be chosen such that, moreover, for every~$\cgamma\in(0,\cgamma_\varepsilon]$, almost surely, for every~$\xi$ as in Theorem~\ref{t.order}\textup{(b)}, with~$\theta\coloneqq\Upsilon'(\Lambda_{\rm c})\sqrt\cgamma$, the terminal order~$r_{\rm term}(\xi)\coloneqq\inf\{r\geq2:A^-(r)>r(1-s(\xi))\}$ lies in~$[(1-\varepsilon)\Lambda_{\rm t}\cgamma^{-1/2},(1+\varepsilon)\Lambda_{\rm t}\cgamma^{-1/2}]$, $1-s(\xi)$ in~$[(1-\varepsilon)\theta,(1+\varepsilon)\theta]$, and~$d+\cgamma-\inf_{x\in A_*}\dimloc(\mu_\xi,x)$ in~$[2(1-\varepsilon)\theta,2(1+\varepsilon)\theta]$.
+\item If~$\mathbf j_0$ is a centred Gaussian field, then~$\Upsilon(\lambda)=\lambda^2/(2(d+2))$, $\Lambda_{\rm c}=(2d(d+2))^{1/2}$, $\Lambda_{\rm t}=2\Lambda_{\rm c}$ and~$\Upsilon'(\Lambda_{\rm c})=(2d/(d+2))^{1/2}$. For every~$\varepsilon\in(0,\nf12)$ there is~$\cgamma_{\rm G}\in(0,\cgamma_A]$, depending only on the data and~$\varepsilon$, such that for each~$\cgamma\in(0,\cgamma_{\rm G}]$ and each law as in Definition~\ref{d.model} with centred Gaussian shell~$\mathbf j_0$, the conclusions of Theorem~\ref{t.order}\textup{(b)} and of~\textup{(a)} hold, with a single event of probability one for all~$\xi\in\Sph$.
+\end{enumerate}
+\end{corollary}
+
+\subsection{Bounded shells at the orders \texorpdfstring{$\Lambda\cgamma^{-1/2}$}{Lambda gamma\textasciicircum(-1/2)}}\label{ss.results.bshells}
+
+For shells bounded in~$C^2$, Theorem~\ref{t.bounded} bounds the upper rate~$A^+(\Lambda\cgamma^{-1/2})$ by~$C(1+M_0)\Lambda\log(2+\Lambda)$, with~$\Lambda\geq1$ fixed and then~$\cgamma$ small; the rates~$A^\pm$ and~$Q^+$ are those of Section~\ref{ss.results.large}. If moreover~$\mathbf j_0$ is the Laplacian of a field bounded in~$W^{3,\infty}$, Theorem~\ref{t.bs.laplace} improves the bound to~$C(1+M_2)\Lambda$, and this order in~$\Lambda$ is sharp over these laws: for some of them, and~$\cstar$ small, the lower rate is at least~$a\Lambda-b$ with~$a>\Creg$, and for each fixed sufficiently small~$\cgamma$ and each fixed viscosity in the regimes below, almost surely the rates separate for all unit slopes and all~$r\geq\Lambda_*\cgamma^{-1/2}$.
+
+If~$\mathbf j_0$, bounded in~$C^2$, is the divergence of a bounded field, the integral~$\sigma_0^2$ of its covariance vanishes and the upper rate is at most of the order~$\Lambda(\log(2+\Lambda))^{1/2}$, and in fact of the order~$\Lambda$ (end of Section~\ref{s.bshells}). For shells, bounded or not, with~$\sigma_0^2\geq\sigma_*^2>0$, the lower rate is at least of order~$\Lambda\log\Lambda$ for~$\Lambda$ large and then~$\cgamma$ small, and the rates separate likewise (Theorem~\ref{t.bs.div}). All lower bounds hold at zero viscosity and at positive viscosity under the molecular condition; Problem~\ref{pb.open.sep} states what remains open.
+
+\begin{definition}[Bounded divergence-form and Laplacian shells; integrated covariance]\label{d.bs.classes}
+Let the law be as in Definition~\ref{d.model} and let~$M>0$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The law has \emph{bounded divergence-form shells with constant~$M$} if, almost surely, $|\mathbf j_0|+|\nabla\mathbf j_0|+|\nabla^2\mathbf j_0|\leq M$ on~$\R^d$ and~$(\mathbf j_0)_{ab}=\sum_{c=1}^d\partial_c(\mathbf T_0)_{abc}$ in~$\mathcal D'(\R^d)$ for some~$\mathbf T_0\in L^\infty(\R^d;\R^{d\times d\times d})$ with~$\|\mathbf T_0\|_{L^\infty(\R^d)}\leq M$.
+\item It has \emph{bounded Laplacian shells with constant~$M$} if, almost surely, the same bound on~$\mathbf j_0$ holds and~$\mathbf j_0=\Delta\mathbf m_0$ in~$\mathcal D'(\R^d)$ for some~$\mathbf m_0\in W^{3,\infty}(\R^d;\R^{d\times d})$ with~$\sum_{i=0}^3\|\nabla^i\mathbf m_0\|_{L^\infty(\R^d)}\leq M$.
+\item Its \emph{integrated covariance} is~$\sigma_0^2\coloneqq\frac2{d(d-1)}\int_{\R^d}\E[\tr(\mathbf j_0(z)^t\mathbf j_0(0))]\,dz$; the integrand vanishes for~$|z|\geq\sqrt d$.
+\end{enumerate}
+The arrays~$\mathbf T_0$ and~$\nabla^i\mathbf m_0$ carry the Euclidean norm of their components, and need not depend measurably on the sample.
+\end{definition}
+
+\begin{theorem}[Bounded Laplacian shells]\label{t.bs.laplace}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let~$M_2>0$. There is~$C<\infty$, depending only on~$d$ and~$\cstar$, and for every~$\Lambda\geq1$ a number~$\cgamma_0\in(0,\cgamma_A]$ with~$\Lambda\cgamma_0^{-1/2}\geq2$, depending only on the data, $M_2$ and~$\Lambda$, such that for every~$\cgamma\in(0,\cgamma_0]$ and every law with bounded Laplacian shells with constant~$M_2$, with~$p\coloneqq\Lambda\cgamma^{-1/2}$, we have~$A^+(p)\leq C(1+M_2)\Lambda$ at every~$\nu>0$ and~$n\in\Z$, with no molecular condition, and at~$\nu=0$.
+\item There is~$c_{\max}\in(0,\nf32]$, depending only on~$d$, such that if~$\cstar\leq c_{\max}$, there are the law of a field~$\mathbf j_0$ and numbers~$M_2,b<\infty$, $a>\Creg$ and~$\Lambda_*\geq2$ with~$(a-\Creg)\Lambda_*>b$, depending only on~$d$ and~$\cstar$, such that: for every~$\cgamma\in(0,\nf14]$, the independent shells with the laws of~$3^{\cgamma k}\mathbf j_0(3^{-k}\cdot)$ form a law as in Definition~\ref{d.model} with bounded Laplacian shells with constant~$M_2$; and for every~$C_{\rm mol}\geq0$ there is~$\cgamma_0\in(0,\min\{\cgamma_A,\cgamma_{\rm SS}\}]$, depending only on the data and~$\max\{1,C_{\rm mol}\}$, such that for~$\cgamma\in(0,\cgamma_0]$ and real~$r\geq2$, at~$\nu=0$ and at every~$\nu>0$ for every~$n$ with~$\varrho_{n+2}\leq C_{\rm mol}/h$, we have~$A^-(r)\geq a\sqrt\cgamma\,r-b$ and, for each fixed such~$\nu$, almost surely, $A^-(r)>Q^+(r;\xi)$ for all~$r\geq\Lambda_*\cgamma^{-1/2}$, all~$\xi\in\Sph$ and, if~$\nu>0$, all such~$n$.
+\end{enumerate}
+\end{theorem}
+
+For example, let~$\psi\in C^\infty_c(B_{1/10})$ be radial and not identically zero, where~$B_\rho\coloneqq\{x\in\R^d:|x|<\rho\}$, and put~$\mathbf j_0\coloneqq\epsilon\sum_{x\in\Pi}W_x\mathbf E_x\psi(\cdot-x)$, where~$\Pi$ is the set of points of a homogeneous Poisson process of intensity~$\lambda>0$ in~$\R^d$ having no other point of the process at distance less than~$\nf25$, the marks~$\mathbf E_x$ are uniform on the Frobenius unit sphere of the antisymmetric matrices, the weights~$W_x$ are all equal to~$1$ or all uniform in~$[-1,1]$, all independent given the process, and~$\epsilon>0$ is small enough for Definition~\ref{d.model}; for~$d=2$ these examples include the sign law of Remark~\ref{r.flat.signs} and its variant with uniform weights in Remark~\ref{r.AN.examples}. If~$\int\psi\neq0$, then~$\sigma_0^2>0$, and by Theorems~\ref{t.bounded} and~\ref{t.bs.div}\textup{(b)} the order~$\Lambda\log(2+\Lambda)$ of Theorem~\ref{t.bounded} is attained for each sufficiently large fixed~$\Lambda$ and then sufficiently small~$\cgamma$, at~$\nu=0$ and at~$\nu>0$ under the molecular condition; if~$\int\psi=0$, then solving the radial equation with~$\phi=0$ beyond the outer radius of~$\supp\psi$ gives a radial~$\phi\in C^\infty_c(B_{1/10})$ with~$\Delta\phi=\psi$, so Theorem~\ref{t.bs.laplace}\textup{(a)} applies, and among the laws of Corollary~\ref{c.bounded} neither a lower bound of the order~$\Lambda\log\Lambda$ nor an upper bound of the order~$\Lambda$ holds for all.
+
+\begin{theorem}[Divergence-form shells and positive integrated covariance]\label{t.bs.div}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Every law with bounded divergence-form shells has~$\sigma_0^2=0$. Theorem~\ref{t.bs.laplace}\textup{(a)} holds with~$M_1$, bounded divergence-form shells and~$C(1+M_1)\Lambda\sqrt{\log(2+\Lambda)}$ in place of~$M_2$, bounded Laplacian shells and~$C(1+M_2)\Lambda$.
+\item Let~$\sigma_*>0$. There are~$a_1>0$ and~$b_1,b_2,\Lambda_*<\infty$, depending only on~$d$, $\cstar$ and~$\sigma_*$, such that~$g(\Lambda)\coloneqq a_1\Lambda\log(2+\Lambda)-b_1\Lambda-b_2>\Creg\Lambda$ for~$\Lambda\geq\Lambda_*$, and, for every~$\Lambda\geq\Lambda_*$ and~$C_{\rm mol}\geq0$, a number~$\cgamma_0\in(0,\min\{\cgamma_A,\cgamma_{\rm SS}\}]$ with~$\Lambda\cgamma_0^{-1/2}\geq2$, depending only on the data, $\sigma_*$, $\Lambda$ and~$\max\{1,C_{\rm mol}\}$, with the following property. Let~$\cgamma\in(0,\cgamma_0]$, $p\coloneqq\Lambda\cgamma^{-1/2}$, and let the law be as in Definition~\ref{d.model} with~$\sigma_0^2\geq\sigma_*^2$, bounded or not. At~$\nu=0$ and at every~$\nu>0$ for every~$n$ with~$\varrho_{n+2}\leq C_{\rm mol}/h$, we have~$A^-(p)\geq g(\Lambda)$; if~$\Lambda=\Lambda_*$, then~$A^-(r)\geq(r/p)g(\Lambda_*)>\Creg\sqrt\cgamma\,r$ for every real~$r\geq p$, and for each fixed such~$\nu$, almost surely, $A^-(r)>\Creg\sqrt\cgamma\,r\geq Q^+(r;\xi)$ for all~$r\geq p$, all~$\xi\in\Sph$ and, if~$\nu>0$, all such~$n$.
+\end{enumerate}
+\end{theorem}

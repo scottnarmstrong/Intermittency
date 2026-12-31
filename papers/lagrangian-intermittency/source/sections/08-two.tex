@@ -1,0 +1,87 @@
+In this section we prove Theorem~\ref{t.A}\textup{(a)}, Theorem~\ref{t.C} and the second-moment and cell-gradient assertions of Remark~\ref{r.B}. Throughout, a law as in Definition~\ref{d.model} with~$\cgamma\leq\cgamma_{\rm SS}$, a viscosity~$\nu>0$, integers~$n$ and~$m\geq n+2$ and a unit vector~$\xi$ are given. We put~$u\coloneqq u_m[\xi]$ and~$f\coloneqq2\nu|\nabla u|^2$, with a Borel representative of~$\nabla u$, write~$D_P\coloneqq D_P[\xi]$ for a cube~$P\subseteq\cu_m$, and~$T=T(\cu_m)$ as in Definition~\ref{d.process}.
+
+By Proposition~\ref{p.process}(d), the second moment of the increment is the mean dissipation along the path. The duality~\eqref{e.process.duality} moves the time integral to the particle of the reversed field~$\mathbf a_m^t$: the integral over the starting points in~$\cu_{m-2}$ of the mean dissipation along the path is the integral over~$x\in\cu_m$ of~$f(x)$ times the expected time which the reversed particle started at~$x$ spends in~$\cu_{m-2}$ before~$\tau_n\wedge T$. This time is at most~$\tau_n$, which gives the upper bound in~\eqref{e.A.two} once the energy of~$u$ in~$\cu_m$ is bounded. For the lower bound it suffices that, with probability bounded below, the reversed particle started in~$\cu_{m-3}$ stays in~$\cu_{m-2}$ for a time of order~$\tau_n$, and the dissipation in~$\cu_{m-3}$ is at least~$\nf12\shom_m$.
+
+For the constant~$2$ in Theorem~\ref{t.C} we compare the occupation time with~$\tau_n\indc_{\cu_{m-2}}$. Let~$K\geq3$. Every~$x\in\cu_m$ lies in the closed middle third of a cube~$z+\cu_{m-K}$ with~$z$ in a fixed grid of~$3^{d(K+2)}$ points, and this cube lies within sup-norm distance~$3^{m-K}$ of~$x$. If~$m-K-n$ is large, then by the exit estimate of Proposition~\ref{p.exit}, outside an event of small probability for the environment, the reversed particle started in the middle third of any of these cubes leaves the cube before the time~$\tau_n$ only with small probability. The expected occupation time is then close to~$\tau_n$ at the points whose sup-norm distance from the complement of~$\cu_{m-2}$ is at least~$3^{m-K}$, and close to zero at the points whose sup-norm distance from~$\cu_{m-2}$ is at least~$3^{m-K}$. These two regions are unions of some of the~$3^{dK}$ cubes~$P$ of Lemma~\ref{l.equi}, which tile~$\cu_m$, and differ from~$\cu_{m-2}$ and from~$\cu_m\setminus\cu_{m-2}$ by layers of volume~$O(3^{-K})|\cu_{m-2}|$; by that lemma the expectation of~$\max_P|D_P/\shom_m-1|$ is small. Hence the expectation over the environments of the integral over the starting points is~$2\tau_n\shom_m|\cu_{m-2}|$ up to small errors; on the exceptional environments the integral is bounded through~$D_{\cu_m}$, whose second moment is bounded. The order of the choices matters: first~$K$, on which the threshold of Lemma~\ref{l.equi} and the number~$3^{d(K+2)}$ of terms in the union bound over the grid depend; then the separation~$m-K-n$, which makes the exit probability small; and~$\cgamma$ last.
+
+\subsection{The reversed occupation time}\label{ss.two.duality}
+
+Let~$\omega\in\Omega_\natural$, let~$V\subseteq\cu_m$ be a Borel set and~$t\geq0$. Since~$A_t=\int_0^tf(X_s)\indc_{\{s<T\}}\,ds$, Proposition~\ref{p.process}(c) on~$U=\cu_m$ with~$\psi=\indc_V$ and~$\phi=f$, integrated over the time in~$[0,t]$ by Tonelli's theorem, gives
+\begin{equation}\label{e.two.duality}
+\int_V\Ep^x_\omega[A_t]\,dx=\int_{\cu_m}f(x)\,\Ep^x_{-\omega}\Bigl[\int_0^{t\wedge T}\indc_V(X_s)\,ds\Bigr]\,dx\,.
+\end{equation}
+By~\eqref{e.process.gn}, $\Ep^x_\omega[\Mp_t^2]=\Ep^x_\omega[A_t]$ for almost every~$x\in\cu_m$. Hence~$\SLag_2(m,n;\xi,\omega)=\DLag_2(m,n;\xi,\omega)$ for~$\omega\in\Omega_\natural$, and by~\eqref{e.two.duality} with~$V=\cu_{m-2}$ and~$t=\tau_n$ both are equal to
+\begin{equation}\label{e.two.occupation}
+\frac{\tau_n}{|\cu_{m-2}|}\int_{\cu_m}f(x)\,w(x)\,dx\,,\qquad w(x)\coloneqq\frac1{\tau_n}\,\Ep^x_{-\omega}\Bigl[\int_0^{\tau_n\wedge T}\indc_{\cu_{m-2}}(X_s)\,ds\Bigr]\in[0,1]\,.
+\end{equation}
+The integrands in~\eqref{e.path.SL} are measurable in the sample and the starting point (Section~\ref{s.diffusion}), so~\eqref{e.two.occupation} is a random variable on~$\Omega_\natural$. As~$\P[\Omega_\natural]=1$, $\SLag_2(m,n;\xi)=\DLag_2(m,n;\xi)$ is the expectation of~\eqref{e.two.occupation}.
+
+We also need the energy of~$u$ in~$\cu_m$. Let~$C_{\rm loc}$ and~$c_{\rm loc}$ be the constants of Lemma~\ref{l.local}. By Lemma~\ref{l.local}(c), $D_{\cu_m}\leq\shom_m(1+\sqrt2\,\mathcal E(\cu_m))^2$, and by Lemma~\ref{l.local}(d) with~$r=4$, $\|\mathcal E(\cu_m)\|_{L^4(\P)}\leq2C_{\rm loc}\sqrt\cgamma$ if~$\cgamma\leq c_{\rm loc}/4$. Hence, with~$\cgamma_{\rm D}\coloneqq\min\{c_{\rm loc}/4,(\sqrt2-1)^2/(8C_{\rm loc}^2)\}$, which depends only on~$d$ and~$\cstar$,
+\begin{equation}\label{e.two.energy}
+\Bigl\|\frac{D_{\cu_m}}{\shom_m}\Bigr\|_{L^2(\P)}\leq\bigl\|1+\sqrt2\,\mathcal E(\cu_m)\bigr\|_{L^4(\P)}^2\leq\bigl(1+2\sqrt2\,C_{\rm loc}\sqrt\cgamma\bigr)^2\leq2\qquad\text{for }\cgamma\leq\cgamma_{\rm D}\,.
+\end{equation}
+In particular~$\E[D_{\cu_m}]\leq2\shom_m$ for~$\cgamma\leq\cgamma_{\rm D}$. Let~$C_{\rm t}$ denote the constant~$C$ of~\eqref{e.exit.threshold}.
+
+\subsection{Order two}\label{ss.two.order}
+
+\begin{proof}[Proof of Theorem~\ref{t.A}\textup{(a)}]
+Let~$C_{\rm ex}$ and~$c_{\rm ex}$ be as in Proposition~\ref{p.exit}, put~$b_0\coloneqq\max\{1,C_{\rm ex},1/c_{\rm ex}\}$, which depends only on~$d$, and
+\begin{equation*}
+c\coloneqq\frac{3^{-d}}{128\,b_0}\,,\qquad C\coloneqq4\cdot9^d\,.
+\end{equation*}
+Let~$\cgamma_1>0$ be at most the number~$\cgamma_1$ of Proposition~\ref{p.exit}, at most~$\cgamma_{\rm D}$, and at most the threshold~$\cgamma_{3,1/8}$ of Lemma~\ref{l.equi} for~$K=3$ and~$\varepsilon=\nf18$, and such that~$C_{\rm t}\cgamma|\log\cgamma|^6\leq1$ for~$\cgamma\leq\cgamma_1$; it depends only on~$d$ and~$\cstar$. Let~$\cgamma\leq\cgamma_1$.
+
+\emph{Upper bound.} In~\eqref{e.two.occupation}, $w\leq1$ and~$\int_{\cu_m}f=2|\cu_m|D_{\cu_m}=2\cdot9^d|\cu_{m-2}|D_{\cu_m}$. Taking the expectation and using~\eqref{e.two.energy}, $\SLag_2(m,n;\xi)\leq2\cdot9^d\tau_n\E[D_{\cu_m}]\leq C\tau_n\shom_m$.
+
+\emph{Lower bound.} Let~$\Xi\coloneqq\Xi_{m-2}(0)$ and~$t_0\coloneqq\tau_n/(40b_0)\leq\tau_n$. Proposition~\ref{p.exit}(b) applies with~$i=m-2\geq n$ and~$z=0$; let~$\omega\in\Omega_\natural$ belong to its event of probability one and satisfy~$\Xi\leq40$. Then~$3^{2(m-2-n)}\tau_n\geq40b_0t_0\geq C_{\rm ex}\,\Xi\,t_0$, and~\eqref{e.exit} with the sign~$-$ bounds~$\Pp^x_{-\omega}[T(\cu_{m-2})\leq t_0]$ by~$\exp(-40\,c_{\rm ex}b_0\,3^{2(m-2-n)})\leq e^{-40}$ for every~$x\in\cu_{m-3}$, since~$c_{\rm ex}b_0\geq1$. Up to the time~$T(\cu_{m-2})\leq T$ the reversed particle stays in~$\cu_{m-2}$; hence, for~$x\in\cu_{m-3}$,
+\begin{equation*}
+\tau_n\,w(x)\geq t_0\,\Pp^x_{-\omega}\bigl[T(\cu_{m-2})>t_0\bigr]\geq\bigl(1-e^{-40}\bigr)\,t_0\geq\frac{t_0}2\,.
+\end{equation*}
+We keep only~$x\in\cu_{m-3}$ in~\eqref{e.two.occupation} and use~$|\cu_{m-3}|=3^{-d}|\cu_{m-2}|$ and~$\fint_{\cu_{m-3}}f=2D_{\cu_{m-3}}$: the quantity~\eqref{e.two.occupation} is at least~$3^{-d}t_0D_{\cu_{m-3}}$.
+
+The cube~$\cu_{m-3}$ is one of the cubes~$P$ of Lemma~\ref{l.equi} with~$K=3$. By~\eqref{e.equi} with~$\varepsilon=\nf18$ and Markov's inequality, $\P[D_{\cu_{m-3}}<\nf12\shom_m]\leq\P[|D_{\cu_{m-3}}/\shom_m-1|>\nf12]\leq\nf14$. By~\eqref{e.exit.threshold} with~$q=1$ and Markov's inequality, $\P[\Xi>40]\leq\nf5{40}=\nf18$. With probability at least~$\nf58$ therefore, $\omega$ is as above and~$D_{\cu_{m-3}}\geq\nf12\shom_m$, and then~\eqref{e.two.occupation} is at least~$3^{-d}t_0\shom_m/2=3^{-d}\tau_n\shom_m/(80b_0)$. Taking the expectation, $\SLag_2(m,n;\xi)\geq\nf58\cdot3^{-d}\tau_n\shom_m/(80b_0)=c\,\tau_n\shom_m$.
+\end{proof}
+
+The constants found here depend only on~$d$ and~$\cstar$. Part~(b) of Theorem~\ref{t.A} is proved in Section~\ref{s.path}, with constants of its own; the theorem holds with the smaller of the two values of~$c$ and of~$\cgamma_1$, the larger value of~$C$, and~$\cgamma_R$ replaced by its minimum with~$\cgamma_1$, since each of these changes weakens~\eqref{e.A.two}--\eqref{e.A.dissipation}.
+
+\subsection{The constant two}\label{ss.two.constant}
+
+\begin{proof}[Proof of Theorem~\ref{t.C}]
+Let~$\varepsilon>0$ and~$\eta\coloneqq\min\{\varepsilon,1\}$. For~$\omega\in\Omega_\natural$ let~$I\coloneqq(\tau_n\shom_m)^{-1}$ times the quantity~\eqref{e.two.occupation}. By Section~\ref{ss.two.duality},
+\begin{equation*}
+\E[I]=\frac{\SLag_2(m,n;\xi)}{\tau_n\shom_m}\,,\qquad 0\leq I\leq\frac1{|\cu_{m-2}|}\int_{\cu_m}\frac f{\shom_m}=2\cdot9^d\,\frac{D_{\cu_m}}{\shom_m}\,.
+\end{equation*}
+Let~$K\geq3$ and~$J\geq0$ be integers, to be chosen, assume~$m-n\geq K+J$, and put~$i\coloneqq m-K$ and~$s\coloneqq3^i$.
+
+\emph{Step 1: Geometry.} The cubes~$z+\cu_i$, $z\in3^i\Z^d\cap\cu_m$, are the~$3^{dK}$ cubes~$P$ of Lemma~\ref{l.equi}; we call them tiles. Up to null sets, which we disregard, they tile~$\cu_m$, and since~$3^{K-2}$ is odd, $\cu_{m-2}$ is the union of~$3^{d(K-2)}$ of them. Let
+\begin{equation*}
+U^\pm\coloneqq\bigl\{x:|x|_\infty<\tfrac12\,3^{m-2}\pm s\bigr\}\,,\qquad\alpha_\pm\coloneqq\frac{|U^\pm|}{|\cu_{m-2}|}=\bigl(1\pm2\cdot3^{2-K}\bigr)^d\,.
+\end{equation*}
+Each of~$U^-$ and~$U^+$ is a union of tiles: one layer of tiles is removed from~$\cu_{m-2}$, respectively added to it, along each face, and~$U^+\subseteq\cu_m$. Let~$\mathcal Z\coloneqq3^{i-2}\Z^d\cap\cu_m$; it has~$3^{d(K+2)}$ points, since~$3^m/3^{i-2}=3^{K+2}$ is odd. Every~$x\in\cu_m$ has a point~$z\in\mathcal Z$ with~$|x-z|_\infty\leq\nf12\,3^{i-2}=s/18$; then~$x\in z+\cu_{i-1}$, and every point of~$z+\cu_i$ is at distance less than~$s/2+s/18<s$ from~$x$ in the sup norm. Hence~$z+\cu_i\subseteq\cu_{m-2}$ if~$x\in U^-$, and~$z+\cu_i$ does not meet~$\cu_{m-2}$ if~$x\in\cu_m\setminus U^+$.
+
+\emph{Step 2: Exit.} Assume~$9^J\geq3C_{\rm ex}$ and put~$\delta_{\rm ex}\coloneqq\exp(-c_{\rm ex}9^J)$. Let~$\Omega_1\subseteq\Omega_\natural$ be an event of probability one on which the assertion of Proposition~\ref{p.exit}(b) holds at the scale~$i\geq n$ for each of the finitely many centres~$z\in\mathcal Z$, and let~$\mathcal G$ be the event that~$\omega\in\Omega_1$ and~$\Xi_i(z)\leq9^{i-n}/C_{\rm ex}$ for every~$z\in\mathcal Z$. Since~$9^{i-n}/C_{\rm ex}\geq9^J/C_{\rm ex}\geq3$,~\eqref{e.exit.threshold} and a union bound over~$\mathcal Z$ give
+\begin{equation}\label{e.two.bad}
+\P[\mathcal G^c]\leq2\cdot3^{d(K+2)}\exp\Bigl(-\frac{9^J}{C_{\rm ex}C_{\rm t}\cgamma|\log\cgamma|^6}\Bigr)\eqqcolon\pi_\cgamma\,.
+\end{equation}
+On~$\mathcal G$ the time~$t=\tau_n$ satisfies~$9^{i-n}\tau_n\geq C_{\rm ex}\Xi_i(z)\,t$ for every~$z\in\mathcal Z$, and~\eqref{e.exit} with the sign~$-$ gives~$\Pp^x_{-\omega}[T(z+\cu_i)\leq\tau_n]\leq\exp(-c_{\rm ex}9^{i-n})\leq\delta_{\rm ex}$ for~$x\in z+\overline{\cu_{i-1}}$. Let~$x\in\cu_m$, with~$z\in\mathcal Z$ as in Step~1. On the event~$\{T(z+\cu_i)>\tau_n\}$ the reversed particle stays in~$z+\cu_i$ up to the time~$\tau_n$. If~$x\in U^-$, then~$z+\cu_i\subseteq\cu_{m-2}\subseteq\cu_m$, so that on this event~$T>\tau_n$ and the time integral in~$w(x)$ equals~$\tau_n$; hence~$w(x)\geq1-\delta_{\rm ex}$. If~$x\in\cu_m\setminus U^+$, the particle does not visit~$\cu_{m-2}$ before~$\tau_n$ on this event, and~$w(x)\leq\delta_{\rm ex}$.
+
+\emph{Step 3: The two bounds.} Let~$\Delta_K\coloneqq\max_P|D_P/\shom_m-1|$, the maximum over the tiles, and recall~$\int_Pf=2|P|D_P$. On~$\mathcal G$ we keep the tiles in~$U^-$ for the lower bound, and for the upper bound we use~$w\leq1$ on~$U^+$ and~$w\leq\delta_{\rm ex}$ on~$\cu_m\setminus U^+$:
+\begin{equation*}
+2(1-\delta_{\rm ex})\,\alpha_-(1-\Delta_K)\leq I\leq2\alpha_+(1+\Delta_K)+2\cdot9^d\delta_{\rm ex}\frac{D_{\cu_m}}{\shom_m}\,.
+\end{equation*}
+Off~$\mathcal G$ we use~$I\geq0$ and, for~$\cgamma\leq\cgamma_{\rm D}$, the bound~$\E[I\indc_{\mathcal G^c}]\leq4\cdot9^d\,\P[\mathcal G^c]^{1/2}$, from the Cauchy--Schwarz inequality and~\eqref{e.two.energy}. Since~$(1-\Delta_K)\indc_{\mathcal G}\geq\indc_{\mathcal G}-\Delta_K$ and~$\E[D_{\cu_m}]\leq2\shom_m$, we obtain
+\begin{equation}\label{e.two.final}
+2(1-\delta_{\rm ex})\,\alpha_-\bigl(1-\pi_\cgamma-\E[\Delta_K]\bigr)\leq\E[I]\leq2\alpha_+\bigl(1+\E[\Delta_K]\bigr)+4\cdot9^d\bigl(\delta_{\rm ex}+\pi_\cgamma^{1/2}\bigr)\,.
+\end{equation}
+
+\emph{Step 4: The choices.} First choose~$K=K(d,\eta)\geq3$ with~$|\alpha_\pm-1|\leq\eta/16$. Then choose~$J=J(d,\eta)$ with~$9^J\geq3C_{\rm ex}$ and~$\delta_{\rm ex}\leq\eta/(32\cdot9^d)$, and put~$N_0\coloneqq K+J$. Last choose~$\cgamma_\varepsilon>0$ such that every~$\cgamma\leq\cgamma_\varepsilon$ is at most~$\cgamma_{\rm D}$, the number~$\cgamma_1$ of Proposition~\ref{p.exit} and the threshold~$\cgamma_{K,\eta/32}$ of Lemma~\ref{l.equi}, and satisfies~$C_{\rm t}\cgamma|\log\cgamma|^6\leq1$ and~$\pi_\cgamma^{1/2}\leq\eta/(32\cdot9^d)$; this is possible because~$\cgamma|\log\cgamma|^6$ increases on~$(0,e^{-6}]$ and tends to zero. These numbers depend only on~$d$, $\cstar$ and~$\varepsilon$. Let~$\cgamma\leq\cgamma_\varepsilon$ and~$m\geq n+N_0$. Then~$\E[\Delta_K]\leq\eta/32$ by~\eqref{e.equi}, $\pi_\cgamma\leq\pi_\cgamma^{1/2}\leq\eta/32$ and~$\delta_{\rm ex}\leq\eta/32$, and~\eqref{e.two.final} gives
+\begin{equation*}
+\E[I]\geq2\Bigl(1-\frac\eta{32}\Bigr)\Bigl(1-\frac\eta{16}\Bigr)^2\geq2-\frac{5\eta}{16}\,,\qquad
+\E[I]\leq2\Bigl(1+\frac\eta{16}\Bigr)\Bigl(1+\frac\eta{32}\Bigr)+\frac\eta4\leq2+\frac\eta2\,.
+\end{equation*}
+Hence~$|\E[I]-2|\leq\eta\leq\varepsilon$, which is~\eqref{e.C}.
+\end{proof}
+
+\begin{proof}[Proof of the second-moment and cell-gradient assertions of Remark~\ref{r.B}]
+Along the sequence of Remark~\ref{r.B}, $\cgamma\to0$ and~$m-n\to\infty$, so for each~$\varepsilon>0$ all but finitely many terms satisfy~$\cgamma\leq\cgamma_\varepsilon$ and~$m-n\geq N_0$, with the numbers of Theorem~\ref{t.C}. Hence~$\SLag_2(m,n;\xi)/(\tau_n\shom_m)\to2$. By~\eqref{e.cells.time}, $\tau_n\shom_m=3^{2n}\shom_m/\shom_n$, and by the last inequality of~\eqref{e.height.id}, which is~\Pthree{Lemma~2.4(3)} and whose right side tends to zero, the difference~$\log(\shom_m/\shom_n)-H_m(n)$ tends to zero. As~$H_m(n)\to\lambda$, we get~$3^{-2n}\SLag_2(m,n;\xi)\to2e^\lambda$. By~\Pthree{Proposition~2.6(2)} with~$p=2$ and~$A_d(2)=1$, $\E[|F_\lambda\xi|^2]=e^\lambda$, so that~$\E[(\sqrt2\,|F_\lambda\xi|\,Z)^2]=2\,\E[|F_\lambda\xi|^2]\,\E[Z^2]=2e^\lambda$ by independence. Under a ceiling~$\varrho_{n+2}\leq R$,~\Pthree{Corollary~3.3(a)} gives~$\bB_Q\to F_\lambda$ in law for~$Q$ uniform in~$\mathcal C_n(\cu_{m-2})$, and~$M\mapsto|M\xi|$ is continuous.
+\end{proof}

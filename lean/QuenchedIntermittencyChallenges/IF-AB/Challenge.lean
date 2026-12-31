@@ -1,0 +1,867 @@
+module
+public import Mathlib.Analysis.CStarAlgebra.Matrix
+public import Mathlib.Analysis.Calculus.ContDiff.Operations
+public import Mathlib.Analysis.Matrix.MeasurableSpace
+public import Mathlib.Analysis.Matrix.Normed
+public import Mathlib.Analysis.SpecialFunctions.Log.Base
+public import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLog
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.EReal.Inv
+public import Mathlib.LinearAlgebra.UnitaryGroup
+public import Mathlib.MeasureTheory.Integral.Average
+public import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+public import Mathlib.Probability.Independence.Basic
+public import Mathlib.Topology.Algebra.Star.Unitary
+public import Mathlib.Analysis.Analytic.Basic
+public import Mathlib.Analysis.Calculus.ContDiff.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Basic
+public import Mathlib.Analysis.Calculus.FDeriv.Defs
+public import Mathlib.Analysis.Normed.Algebra.MatrixExponential
+public import Mathlib.MeasureTheory.Constructions.HaarToSphere
+public import Mathlib.MeasureTheory.Measure.Haar.Basic
+public import Mathlib.MeasureTheory.Measure.Prod
+public import Mathlib.MeasureTheory.VectorMeasure.Basic
+public import Mathlib.MeasureTheory.VectorMeasure.Integral
+public import Mathlib.Probability.BrownianMotion.Basic
+public import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
+public import Mathlib.Topology.ContinuousMap.Compact
+public import Mathlib.Analysis.Distribution.Sobolev
+public import Mathlib.Analysis.Distribution.TestFunction
+public import Mathlib.Analysis.Fourier.FourierTransform
+public import Mathlib.Topology.MetricSpace.HausdorffDimension
+public import Mathlib.MeasureTheory.VectorMeasure.Decomposition.Jordan
+/-! # The intermittent field of a self-similar random incompressible flow
+
+*Quenched intermittency*, Theorems 3.1 (`t.A`, the inviscid field) and 3.4 (`t.B`, its exponents). The clause
+references on the targets give the correspondence with the paper.
+The coordinate shell law, weak Dirichlet problem, and diffusivity via mean Dirichlet energy
+are given below. Face averages compute the inviscid cell flux exactly.
+The statements use compact Mathlib definitions because the library definitions exceed the
+1,000-line limit for a standalone Challenge. The integrands in the `∫⁻` expectations are
+measurable up to null sets.
+
+The cutoff series gives `ν I` at a point of divergence. The chosen Dirichlet and inviscid
+solutions and positive-viscosity diffusivity have arbitrary values where their defining
+predicates are empty. Dirichlet representatives are unique modulo null sets. The inviscid
+limit is extended by its affine boundary data. Dual Sobolev pairings are zero where
+undefined, with existence checked at each use. Energy measures are specified by their
+convergence predicate and are unique almost surely. Depth-dependent conclusions use `N ≥ 2`.
+
+The theorems give separate constants for the clauses. To recover common constants, take the minimum of the thresholds
+and of the constants `c_rg`, and the maximum of the constants `C`. Limits characterize the diffusivity and exponents,
+so their values agree across the clauses. The separate central-ninth observation in Remark 3.3 is outside these two
+theorems.
+
+`IF-AB.Solution` proves the targets through the bridges and the library.
+-/
+@[expose] public section
+
+open Filter MeasureTheory ProbabilityTheory
+open scoped ENNReal NNReal Topology Matrix Matrix.Norms.Elementwise Pointwise
+
+namespace IntermittencyChallenge
+noncomputable section
+variable {d : ℕ}
+
+/-! ### A. Vectors, matrices and cubes -/
+
+/-- Points and vectors of `ℝ^d`. -/
+abbrev Vec (d : ℕ) := Fin d → ℝ
+
+/-- Real `d × d` matrices. -/
+abbrev Mat (d : ℕ) := Matrix (Fin d) (Fin d) ℝ
+
+/-- The Euclidean norm `|x|`. -/
+def vnorm (x : Vec d) : ℝ := ‖(WithLp.toLp 2 x : EuclideanSpace ℝ (Fin d))‖
+
+/-- The operator norm `|A|` for the Euclidean norm. -/
+def opNorm (A : Mat d) : ℝ := ‖Matrix.toEuclideanCLM (n := Fin d) (𝕜 := ℝ) A‖
+
+/-- The open cube `x + □_l`, `□_l = (-3^l/2, 3^l/2)^d`. -/
+def cube (x : Vec d) (l : ℤ) : Set (Vec d) := {y | ∀ i, |y i - x i| < (3 : ℝ) ^ l / 2}
+
+/-- The lattice point `3^n z`. -/
+def latticePt (n : ℤ) (z : Fin d → ℤ) : Vec d := fun i ↦ (3 : ℝ) ^ n * z i
+
+/-- The indices `z` of the cells `3^n z + □_n` with centre `3^n z ∈ 3^n ℤ^d ∩ □_k`. -/
+def cells (d : ℕ) (n k : ℤ) : Set (Fin d → ℤ) := {z | latticePt n z ∈ cube 0 k}
+
+/-- The average over a finite set of indices: the sum divided by the number of terms. -/
+def avg (s : Set (Fin d → ℤ)) (f : (Fin d → ℤ) → ℝ) : ℝ := (∑ᶠ z ∈ s, f z) / s.ncard
+
+/-! ### B. The shell model: Assumptions 2.1 and 2.2 of [AZ] -/
+
+/-- The space `𝒥 = C²(ℝ^d; ℝ^{d×d}_skew)` of shells. -/
+structure Shell (d : ℕ) where
+  /-- The matrix field. -/
+  toFun : Vec d → Mat d
+  contDiff : ContDiff ℝ 2 toFun
+  skew : ∀ x, (toFun x)ᵀ = -toFun x
+
+instance : CoeFun (Shell d) fun _ ↦ Vec d → Mat d := ⟨Shell.toFun⟩
+
+/-- The σ-algebra of `𝒥` generated by the point evaluations `j ↦ j(x)`; it is the Borel σ-algebra of
+the topology of locally uniform convergence of `j`, `∇j` and `∇²j`. -/
+instance instMeasurableSpaceShell : MeasurableSpace (Shell d) :=
+  MeasurableSpace.comap Shell.toFun MeasurableSpace.pi
+
+/-- The sample space `Ω = 𝒥^ℤ`; `ω k` is the shell `𝐣_k`. -/
+abbrev Env (d : ℕ) := ℤ → Shell d
+
+/-- The translation `τ_y j = j(· + y)`. -/
+def Shell.translate (y : Vec d) (j : Shell d) : Shell d :=
+  ⟨fun x ↦ j (x + y), j.contDiff.comp (contDiff_id.add contDiff_const), fun x ↦ j.skew (x + y)⟩
+
+/-- `sup_{□_0} |j| + √d sup_{□_0} |∇j| + d sup_{□_0} |∇²j|`, with the operator norm of matrices and
+the induced norms `|∇j| = sup |Dj(v)|`, `|∇²j| = sup |D²j(u, v)|` over `|u| ≤ 1`, `|v| ≤ 1`. -/
+def c2Norm (j : Shell d) : ℝ≥0∞ :=
+  (⨆ x ∈ cube (0 : Vec d) 0, ENNReal.ofReal (opNorm (j x))) +
+  ENNReal.ofReal √d * (⨆ x ∈ cube (0 : Vec d) 0, ⨆ v : {v : Vec d // vnorm v ≤ 1},
+    ENNReal.ofReal (opNorm (fderiv ℝ j x v.1))) +
+  d * ⨆ x ∈ cube (0 : Vec d) 0, ⨆ u : {v : Vec d // vnorm v ≤ 1}, ⨆ v : {v : Vec d // vnorm v ≤ 1},
+    ENNReal.ofReal (opNorm (fderiv ℝ (fderiv ℝ j) x u.1 v.1))
+
+/-- A signed permutation matrix. -/
+def IsSignedPermutation (S : Mat d) : Prop :=
+  ∃ (σ : Equiv.Perm (Fin d)) (s : Fin d → ℝ), (∀ i, s i = 1 ∨ s i = -1) ∧
+    ∀ i j, S i j = if i = σ j then s j else 0
+
+/-- For a law `μ` on `𝒥`: `f ∈ L²(μ)` has the gradient `g ∈ L²(μ; ℝ^d)`,
+`g_i = ∂_i f = lim_{t → 0} t⁻¹ (f ∘ τ_{t e_i} - f)` in `L²(μ)`. -/
+def HasGradient (μ : Measure (Shell d)) (f : Shell d → ℝ) (g : Shell d → Vec d) : Prop :=
+  MemLp f 2 μ ∧ ∀ i, MemLp (fun j ↦ g j i) 2 μ ∧
+    Tendsto (fun t : ℝ ↦ eLpNorm
+      (fun j ↦ t⁻¹ * (f (j.translate (t • Pi.single i 1)) - f j) - g j i) 2 μ) (𝓝[≠] 0) (𝓝 0)
+
+/-- `g = Π_pot F` in `L²(μ; ℝ^d)`: `g` is an `L²`-limit of gradients, and `F - g` is orthogonal to
+every gradient. -/
+def IsPotentialPart (μ : Measure (Shell d)) (F g : Shell d → Vec d) : Prop :=
+  (∃ (f : ℕ → Shell d → ℝ) (G : ℕ → Shell d → Vec d), (∀ n, HasGradient μ (f n) (G n)) ∧
+    ∀ i, MemLp (fun j ↦ g j i) 2 μ ∧
+      Tendsto (fun n ↦ eLpNorm (fun j ↦ G n j i - g j i) 2 μ) atTop (𝓝 0)) ∧
+  ∀ f G, HasGradient μ f G → ∫ j, (F j - g j) ⬝ᵥ G j ∂μ = 0
+
+/-- Assumption 2.1 (shell model) for the law `P` of the shells, with the parameters `γ` and `c*`.
+Laws of random fields are compared on `Vec d → Mat d` with the product σ-algebra. -/
+structure IsShellModel (P : Measure (Env d)) (γ cstar : ℝ) : Prop where
+  /-- `P` is a probability law. -/
+  isProbabilityMeasure : IsProbabilityMeasure P
+  /-- (i) The shells are independent. -/
+  indep : iIndepFun (fun (k : ℤ) (ω : Env d) ↦ ω k) P
+  /-- (i) `𝐣_k` has the law of `3^{γk} 𝐣_0(3^{-k} ·)`. -/
+  scaling : ∀ k : ℤ, P.map (fun ω ↦ (ω k).1) =
+    P.map fun ω x ↦ (3 : ℝ) ^ (γ * k) • ω 0 ((3 : ℝ) ^ (-k) • x)
+  /-- (ii) `𝐣_0(x)` is integrable with mean zero (entrywise). -/
+  mean_zero : ∀ x i k, Integrable (fun ω ↦ ω 0 x i k) P ∧ ∫ ω, ω 0 x i k ∂P = 0
+  /-- (ii) `τ_y 𝐣_0` has the law of `𝐣_0`. -/
+  stationary : ∀ y, P.map (fun ω x ↦ ω 0 (x + y)) = P.map fun ω ↦ (ω 0).1
+  /-- (ii) Range of dependence `√d`. -/
+  range_dependence : ∀ U U' : Set (Vec d), MeasurableSet U → MeasurableSet U' →
+    (∀ x ∈ U, ∀ x' ∈ U', √d ≤ vnorm (x - x')) →
+      Indep (⨆ x ∈ U, MeasurableSpace.comap (fun ω : Env d ↦ ω 0 x) inferInstance)
+        (⨆ x ∈ U', MeasurableSpace.comap (fun ω : Env d ↦ ω 0 x) inferInstance) P
+  /-- (iii) Gaussian tails. -/
+  tail : ∀ t : ℝ, 1 ≤ t →
+    P {ω | ENNReal.ofReal t < c2Norm (ω 0)} ≤ ENNReal.ofReal (Real.exp (-t ^ 2))
+  /-- (iv) The symmetries: signed permutations, and `𝐣 ↦ -𝐣`. -/
+  symm : ∀ S : Mat d, IsSignedPermutation S →
+    P.map (fun ω k x ↦ Sᵀ * ω k (S *ᵥ x) * S) = P.map fun ω k ↦ (ω k).1
+  neg : P.map (fun ω k x ↦ -ω k x) = P.map fun ω k ↦ (ω k).1
+  /-- (v) `E |Π_pot(𝐣_0(0) ξ)|² = c* log 3` for every unit vector `ξ`. -/
+  normalization : ∀ ξ : Vec d, vnorm ξ = 1 → ∃ g : Shell d → Vec d,
+    IsPotentialPart (P.map fun ω ↦ ω 0) (fun j ↦ j 0 *ᵥ ξ) g ∧
+      ∫ ω, vnorm (g (ω 0)) ^ 2 ∂P = cstar * Real.log 3
+
+/-- Assumption 2.2: for every `R ∈ O(d)`, `x ↦ R 𝐣_0(Rᵗx) Rᵗ` has the law of `𝐣_0`. -/
+def IsRotationInvariant (P : Measure (Env d)) : Prop :=
+  ∀ R ∈ Matrix.orthogonalGroup (Fin d) ℝ,
+    P.map (fun ω x ↦ R * ω 0 (Rᵀ *ᵥ x) * Rᵀ) = P.map fun ω ↦ (ω 0).1
+
+/-- The coefficient field `𝐚_m = ν I + 𝐤_m`, `𝐤_m = ∑_{k ≤ m} 𝐣_k`. The series converges almost
+surely at every point (`ae_summable_shells`); the exceptional set is null. -/
+def coeffField (ν : ℝ) (m : ℤ) (ω : Env d) (x : Vec d) : Mat d :=
+  ν • (1 : Mat d) + ∑' r : ℕ, ω (m - r) x
+
+/-! ### C. The Dirichlet problem -/
+
+/-- `φ ∈ C_c^∞(U)`. -/
+def IsTest (U : Set (Vec d)) (φ : Vec d → ℝ) : Prop :=
+  ContDiff ℝ (⊤ : ℕ∞) φ ∧ HasCompactSupport φ ∧ tsupport φ ⊆ U
+
+/-- The gradient of a smooth function. -/
+def grad (φ : Vec d → ℝ) (x : Vec d) : Vec d := fun i ↦ fderiv ℝ φ x (Pi.single i 1)
+
+/-- `w ∈ H¹₀(U)` with the weak gradient `Dw`: they are the limits in `L²(U)` of some
+`φ_n ∈ C_c^∞(U)` and of `∇φ_n`. -/
+def IsH10 (U : Set (Vec d)) (w : Vec d → ℝ) (Dw : Vec d → Vec d) : Prop :=
+  MemLp w 2 (volume.restrict U) ∧ (∀ i, MemLp (fun x ↦ Dw x i) 2 (volume.restrict U)) ∧
+  ∃ φ : ℕ → Vec d → ℝ, (∀ n, IsTest U (φ n)) ∧
+    Tendsto (fun n ↦ eLpNorm (fun x ↦ φ n x - w x) 2 (volume.restrict U)) atTop (𝓝 0) ∧
+    ∀ i, Tendsto (fun n ↦ eLpNorm (fun x ↦ grad (φ n) x i - Dw x i) 2 (volume.restrict U))
+      atTop (𝓝 0)
+
+/-- `s = (u, ∇u)`, where `u ∈ ξ·x + H¹₀(U)` is a weak solution of `-∇·a∇u = 0` in `U`. -/
+def IsSolution (U : Set (Vec d)) (a : Vec d → Mat d) (ξ : Vec d)
+    (s : (Vec d → ℝ) × (Vec d → Vec d)) : Prop :=
+  IsH10 U (fun x ↦ s.1 x - ξ ⬝ᵥ x) (fun x ↦ s.2 x - ξ) ∧
+    ∀ φ, IsTest U φ → ∫ x in U, (a x *ᵥ s.2 x) ⬝ᵥ grad φ x = 0
+
+/-- The solution `(u, ∇u)` of the Dirichlet problem `-∇·a∇u = 0` in `U`, `u ∈ ξ·x + H¹₀(U)`; it
+exists and is unique up to null sets for the fields of the model (`solution_wellPosed`). -/
+def solution (U : Set (Vec d)) (a : Vec d → Mat d) (ξ : Vec d) :
+    (Vec d → ℝ) × (Vec d → Vec d) :=
+  Classical.epsilon (IsSolution U a ξ)
+
+/-- `ϱ_m = ν² γ / (c* 3^{2γm})`. -/
+def molecularRatio (ν γ cstar : ℝ) (m : ℤ) : ℝ := ν ^ 2 * γ / (cstar * (3 : ℝ) ^ (2 * γ * m))
+
+/-- The block length `h = ⌈κ |log₃ γ|⌉`. -/
+def blockLength (κ γ : ℝ) : ℤ := ⌈κ * |Real.logb 3 γ|⌉
+
+/-- `A_d(p) = p(p + d) / (2(d + 2))`. -/
+def growthExponent (d : ℕ) (p : ℝ) : ℝ := p * (p + d) / (2 * (d + 2))
+
+-- Lean names the proofs of instance arguments in a definition `_proof_i` and, within one file, reuses such a proof
+-- for a later definition that needs the same proposition; it does not reuse one from another module. The Solution
+-- imports this vocabulary as separate modules, so this line clears that cache of proof names here, where a module
+-- ends, to give the same names. It changes no definition and no statement.
+run_cmd Lean.modifyEnv fun env ↦ Lean.Meta.auxLemmasExt.setState env {}
+
+/-! ### D. Cell matrices, energies and the effective diffusivity (IF, LAG, QI) -/
+
+/-- `J_m(x)`: the matrix whose `k`-th column is `∇u_m[e_k](x)`, `u_m[ξ]` the solution in `□_m` for
+the field `𝐚_m` with the boundary values `ξ·x`. -/
+def gradMatrix (ν : ℝ) (m : ℤ) (ω : Env d) (x : Vec d) : Mat d :=
+  Matrix.of fun i k ↦ (solution (cube 0 m) (coeffField ν m ω) (Pi.single k 1)).2 x i
+
+/-- `𝔹_Q = ⨍_Q J_m`. -/
+def cellMatrix (ν : ℝ) (m : ℤ) (Q : Set (Vec d)) (ω : Env d) : Mat d :=
+  Matrix.of fun i k ↦ ⨍ x in Q, gradMatrix ν m ω x i k
+
+/-- `s = σ̄_m(ν)`, the effective diffusivity of `𝐚_m`: for every unit vector `ξ`, the mean energy of
+the Dirichlet problem for `𝐚_m` in `□_L` with the boundary values `ξ·x` converges to `s`. -/
+def IsEffectiveDiffusivity (P : Measure (Env d)) (ν : ℝ) (m : ℤ) (s : ℝ) : Prop :=
+  0 < s ∧ ∀ ξ : Vec d, vnorm ξ = 1 → Tendsto (fun L : ℕ ↦ ∫⁻ ω, ENNReal.ofReal
+    (⨍ x in cube 0 L, ν * vnorm ((solution (cube 0 L) (coeffField ν m ω) ξ).2 x) ^ 2) ∂P)
+    atTop (𝓝 (ENNReal.ofReal s))
+
+/-- The effective diffusivity `σ̄_m(ν)` of `𝐚_m` (`existsUnique_effectiveDiffusivity`). -/
+def effectiveDiffusivity (P : Measure (Env d)) (ν : ℝ) (m : ℤ) : ℝ :=
+  Classical.epsilon (IsEffectiveDiffusivity P ν m)
+
+/-- The height `H_m(l) = ½ log ((ϱ_{l+2} + 3^{2γ(m-l-2)}) / (ϱ_{l+2} + 1))`, `l ≤ m - 2`.
+The inviscid cell matrix below reuses the auxiliary proofs generated for this definition. -/
+def height (ν γ cstar : ℝ) (m l : ℤ) : ℝ :=
+  1 / 2 * Real.log ((molecularRatio ν γ cstar (l + 2) + (3 : ℝ) ^ (2 * γ * (m - l - 2))) /
+    (1 + molecularRatio ν γ cstar (l + 2)))
+
+/-! ### E. The inviscid limit (IF, QI) -/
+
+/-- `u = u⁰_m[ξ]`: `u` is continuous on the closed cube with the boundary values `ξ·x` (and
+extended by `ξ·x`), and `u^ν_m[ξ] → u` uniformly on `□_m` as `ν ↓ 0`. -/
+def IsInviscidLimit (m : ℤ) (ξ : Vec d) (ω : Env d) (u : Vec d → ℝ) : Prop :=
+  Continuous u ∧ (∀ x, x ∉ cube 0 m → u x = ξ ⬝ᵥ x) ∧
+    Tendsto (fun ν : ℝ ↦ eLpNorm
+      (fun x ↦ (solution (cube 0 m) (coeffField ν m ω) ξ).1 x - u x) ∞ (volume.restrict (cube 0 m)))
+      (𝓝[>] 0) (𝓝 0)
+
+/-- The inviscid solution `u⁰_m[ξ]` (it exists almost surely). -/
+def inviscidSolution (m : ℤ) (ξ : Vec d) (ω : Env d) : Vec d → ℝ :=
+  Classical.epsilon (IsInviscidLimit m ξ ω)
+
+/-- The inviscid cell matrix `𝔹^{(m,0)}_Q`, `Q = c + □_n`: `|Q|⁻¹ ∫_{∂Q} u⁰_m[ξ] n_Q dS`, with the
+surface integrals over the two faces normal to `e_i` written as averages over `Q`. -/
+def inviscidCellMatrix (m : ℤ) (c : Vec d) (n : ℤ) (ω : Env d) : Mat d :=
+  Matrix.of fun i k ↦ ((3 : ℝ) ^ n)⁻¹ * ⨍ x in cube c n,
+    (inviscidSolution m (Pi.single k 1) ω (Function.update x i (c i + (3 : ℝ) ^ n / 2)) -
+      inviscidSolution m (Pi.single k 1) ω (Function.update x i (c i - (3 : ℝ) ^ n / 2)))
+
+/-- The inviscid structure function `𝒮⁰_p(N)`, at the outer scale `0` and cells of scale `-N`. -/
+def inviscidStructureFn (P : Measure (Env d)) (e' : Vec d) (p : ℝ) (N : ℤ) : ℝ≥0∞ :=
+  ∫⁻ ω, ENNReal.ofReal (avg (cells d (-N) (-2)) fun z ↦
+    vnorm ((inviscidCellMatrix 0 (latticePt (-N) z) (-N) ω)ᵀ *ᵥ e') ^ p) ∂P
+
+/-! ### F. The sphere, cells and scales (IF, LAG, QI) -/
+
+/-- The uniform probability measure `σ` on the unit sphere `𝕊^{d-1}`. -/
+def sphereProb (d : ℕ) : Measure (Metric.sphere (0 : EuclideanSpace ℝ (Fin d)) 1) :=
+  ((volume : Measure (EuclideanSpace ℝ (Fin d))).toSphere Set.univ)⁻¹ •
+    (volume : Measure (EuclideanSpace ℝ (Fin d))).toSphere
+
+/-! ### G. The energy measure (IF, QI) -/
+
+/-- `μ = M_{γ,m}`, the energy measure: a random matrix-valued measure on the closed cube `□̄_m` with
+`(ν / σ̄_m(ν)) ∫_{□_m} f (J^ν_m)ᵗ J^ν_m dx → ∫ f dμ` in `L^p(P)` as `ν ↓ 0`, for every `f ∈ C(□̄_m)`
+and every `p ∈ (0, ∞)`. -/
+def IsEnergyMeasure (P : Measure (Env d)) (m : ℤ)
+    (μ : Env d → VectorMeasure (Vec d) (Mat d)) : Prop :=
+  (∀ ω E, MeasurableSet E → μ ω E = μ ω (E ∩ closure (cube 0 m))) ∧
+  (∀ E, MeasurableSet E → Measurable fun ω ↦ μ ω E) ∧
+  ∀ f : Vec d → ℝ, ContinuousOn f (closure (cube 0 m)) → ∀ p : ℝ, 0 < p →
+    Tendsto (fun ν : ℝ ↦ ∫⁻ ω, ENNReal.ofReal (opNorm
+      ((ν / effectiveDiffusivity P ν m) • (Matrix.of fun i k ↦
+          ∫ x in cube 0 m, f x * ((gradMatrix ν m ω x)ᵀ * gradMatrix ν m ω x) i k) -
+        ∫ᵛ x, f x ∂• μ ω) ^ p) ∂P) (𝓝[>] 0) (𝓝 0)
+
+/-- `𝒟_q(N) = E ⨍_{Q ∈ 𝒞_{-N}(□_{-2})} ∫ (ξ·𝕐_Q ξ)^q dσ(ξ)`, `𝕐_Q = |Q|⁻¹ M_γ(Q)`, for the energy
+measure `μ` at the outer scale `0`. -/
+def dissipationMoment (P : Measure (Env d)) (μ : Env d → VectorMeasure (Vec d) (Mat d)) (q : ℝ)
+    (N : ℤ) : ℝ≥0∞ :=
+  ∫⁻ ω, ENNReal.ofReal (avg (cells d (-N) (-2)) fun z ↦
+    ∫ ξ : Metric.sphere (0 : EuclideanSpace ℝ (Fin d)) 1, (ξ.1.ofLp ⬝ᵥ
+      ((volume (cube (latticePt (-N) z) (-N))).toReal⁻¹ • μ ω (cube (latticePt (-N) z) (-N))) *ᵥ
+        ξ.1.ofLp) ^ q ∂sphereProb d) ∂P
+
+-- Lean names the proofs of instance arguments in a definition `_proof_i` and, within one file, reuses such a proof
+-- for a later definition that needs the same proposition; it does not reuse one from another module. The Solution
+-- imports this vocabulary as separate modules, so this line clears that cache of proof names here, where a module
+-- ends, to give the same names. It changes no definition and no statement.
+run_cmd Lean.modifyEnv fun env ↦ Lean.Meta.auxLemmasExt.setState env {}
+
+/-! ### The Sobolev and scaling vocabulary of Theorem 3.1 -/
+
+theorem shellDilate_skew (γ : ℝ) (k n : ℤ) (ω : Env d) (x : Vec d) :
+    ((3 : ℝ) ^ (-γ * (k : ℝ)) • ω (n + k) ((3 : ℝ) ^ k • x))ᵀ =
+      -((3 : ℝ) ^ (-γ * (k : ℝ)) • ω (n + k) ((3 : ℝ) ^ k • x)) := by
+  rw [Matrix.transpose_smul, (ω (n + k)).skew, smul_neg]
+
+/-- The dilation of the environment by one triadic scale factor `3^k`. -/
+def shellDilate (γ : ℝ) (k : ℤ) (ω : Env d) : Env d := fun n ↦
+  ⟨fun x ↦ (3 : ℝ) ^ (-γ * (k : ℝ)) • ω (n + k) ((3 : ℝ) ^ k • x),
+   (ω (n + k)).contDiff.comp (contDiff_id.const_smul ((3 : ℝ) ^ k)) |>.const_smul ((3 : ℝ) ^ (-γ * (k : ℝ))),
+   shellDilate_skew γ k n ω⟩
+
+/-- Bessel-potential norm bound for an `L²` function, in Euclidean coordinates. -/
+def HasSobolevNormLE {d : ℕ} (s : ℝ)
+    (f : Vec d → ℝ) (C : ℝ) : Prop :=
+  let E := EuclideanSpace ℝ (Fin d)
+  ∃ (u v : Lp ℂ 2 (volume : Measure E)),
+    (∀ᵐ x ∂(volume : Measure E), u x = Complex.ofReal (f (WithLp.ofLp x))) ∧
+    TemperedDistribution.besselPotential E ℂ s (MeasureTheory.Lp.toTemperedDistribution u) =
+      MeasureTheory.Lp.toTemperedDistribution v ∧
+    ‖v‖ ≤ C
+
+/-- Local Bessel-potential membership, tested after multiplication by smooth cutoffs. -/
+def MemLocalSobolev {d : ℕ}
+    (s : ℝ) (U : TopologicalSpace.Opens (Vec d)) (u : Vec d → ℝ) : Prop :=
+  ∀ zeta : TestFunction U ℝ ⊤, ∃ C : ℝ, HasSobolevNormLE s (fun x => zeta x * u x) C
+
+/-- Matrix test fields, componentwise smooth with compact support. -/
+abbrev MatrixTest (d : ℕ) :=
+  Fin d → Fin d → TestFunction (⊤ : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin d))) ℝ ⊤
+
+/-- Evaluate a matrix test field. -/
+def testMatrix (Φ : MatrixTest d) (x : EuclideanSpace ℝ (Fin d)) : Mat d :=
+  Matrix.of fun i j ↦ Φ i j x
+
+/-- Squared Fourier Sobolev norm of a matrix test field. -/
+def sobolevNormSq (s : ℝ)
+    (Φ : MatrixTest d) : ℝ≥0∞ :=
+  ∫⁻ ξ : EuclideanSpace ℝ (Fin d), ENNReal.ofReal ((1 + 4 * Real.pi ^ 2 * ‖ξ‖ ^ 2) ^ s) *
+    ∑ i, ∑ j, ‖FourierTransform.fourier
+      (fun x : EuclideanSpace ℝ (Fin d) => ((Φ i j x : ℝ) : ℂ)) ξ‖ₑ ^ 2
+
+/-- The dual Sobolev norm, infinite for an unbounded pairing. -/
+def sobolevNegNorm (s : ℝ)
+    (L : (MatrixTest d) → ℝ) : ℝ≥0∞ :=
+  ⨆ (Φ : MatrixTest d)
+    (_ : sobolevNormSq s Φ ≤ 1), ‖L Φ‖ₑ
+
+/-- Frobenius pairing integrated over Euclidean space. -/
+def funPairing (Φ g : EuclideanSpace ℝ (Fin d) → Mat d) : ℝ :=
+  ∫ x, ((Φ x)ᵀ * g x).trace
+
+/-- The distribution `𝟙_D J⁰₀`, with affine boundary values accounted for in the diagonal term. -/
+def signedGradientPairing (ω : Env d)
+    (Φ : EuclideanSpace ℝ (Fin d) → Mat d) : ℝ :=
+  (∑ i, ∑ k, -∫ x, (inviscidSolution 0 (Pi.single k 1) ω (WithLp.ofLp x) -
+      (Pi.single k 1) ⬝ᵥ (WithLp.ofLp x)) *
+        fderiv ℝ (fun y ↦ Φ y i k) x (EuclideanSpace.single i 1)) +
+    ∑ k, ∫ x in WithLp.ofLp ⁻¹' cube (0 : Vec d) 0, Φ x k k
+
+/-- Dual pairing by convergence on test sequences approximating the second argument. -/
+def IsSobolevPairing (s : ℝ)
+    (L : (MatrixTest d) → ℝ)
+    (g : EuclideanSpace ℝ (Fin d) → Mat d) (c : ℝ) : Prop :=
+  (∃ φ : ℕ → MatrixTest d,
+    ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ i k, HasSobolevNormLE s
+      (fun y : Vec d ↦ φ n i k (WithLp.toLp 2 y) - g (WithLp.toLp 2 y) i k) ε) ∧
+  ∀ φ : ℕ → MatrixTest d,
+    (∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop, ∀ i k, HasSobolevNormLE s
+      (fun y : Vec d ↦ φ n i k (WithLp.toLp 2 y) - g (WithLp.toLp 2 y) i k) ε) →
+    Tendsto (fun n ↦ L (φ n)) atTop (𝓝 c)
+
+/-- The value of the dual pairing, extended by zero when the pairing is undefined. -/
+def sobolevPairing (s : ℝ)
+    (L : (MatrixTest d) → ℝ)
+    (g : EuclideanSpace ℝ (Fin d) → Mat d) : ℝ :=
+  @dite _ (∃ c, IsSobolevPairing s L g c) (Classical.propDecidable _)
+    Classical.choose (fun _ ↦ 0)
+
+/-! ### Well-posedness and non-vacuity -/
+
+/-- Isotropic models satisfying Definition 2.1 exist for sufficiently small positive `cstar`.
+The shell assumptions are Assumptions 2.1 and 2.2 of [AZ], *Anomalous scaling of structure functions in self-similar random incompressible flows*. -/
+theorem exists_isShellModel (d : ℕ) (hd : 2 ≤ d) :
+    ∃ c0 : ℝ, 0 < c0 ∧ c0 ≤ 3 / 2 ∧ ∀ cstar : ℝ, 0 < cstar → cstar ≤ c0 → ∀ γ : ℝ, 0 < γ → γ ≤ 1 / 4 →
+      ∃ P : MeasureTheory.Measure (Env d), IsShellModel P γ cstar ∧ IsRotationInvariant P := by
+  sorry
+
+/-- The series `∑_{k ≤ m} 𝐣_k(x)` converges, almost surely for all `m` and `x`. -/
+theorem ae_summable_shells (hd : 2 ≤ d) {P : Measure (Env d)} {γ cstar : ℝ}
+    (hγ : 0 < γ ∧ γ ≤ 1 / 4) (hcstar : 0 < cstar) (hP : IsShellModel P γ cstar) :
+    ∀ᵐ ω ∂P, ∀ (m : ℤ) (x : Vec d), Summable fun r : ℕ ↦ ω (m - r) x := by
+  sorry
+
+/-- Almost surely, for every `ν > 0` and `m`, the Dirichlet problem for `𝐚_m` in a bounded open set
+has a solution `(u, ∇u)`, unique up to null sets. -/
+theorem solution_wellPosed (hd : 2 ≤ d) {P : Measure (Env d)} {γ cstar : ℝ}
+    (hγ : 0 < γ ∧ γ ≤ 1 / 4) (hcstar : 0 < cstar) (hP : IsShellModel P γ cstar) :
+    ∀ᵐ ω ∂P, ∀ (ν : ℝ) (m : ℤ) (U : Set (Vec d)) (ξ : Vec d), 0 < ν →
+      IsOpen U → Bornology.IsBounded U → U.Nonempty →
+      IsSolution U (coeffField ν m ω) ξ (solution U (coeffField ν m ω) ξ) ∧
+      ∀ s, IsSolution U (coeffField ν m ω) ξ s →
+        s.1 =ᵐ[volume.restrict U] (solution U (coeffField ν m ω) ξ).1 ∧
+        s.2 =ᵐ[volume.restrict U] (solution U (coeffField ν m ω) ξ).2 := by
+  sorry
+
+/-- The positive-viscosity effective diffusivity is uniquely specified by the mean energy limit. -/
+theorem existsUnique_effectiveDiffusivity (d : ℕ) (hd : 2 ≤ d) (γ cstar : ℝ)
+    (hγ : 0 < γ ∧ γ ≤ 1 / 4) (hcstar : 0 < cstar) (P : Measure (Env d)) (hP : IsShellModel P γ cstar)
+    (ν : ℝ) (hν : 0 < ν) (m : ℤ) : ∃! s, IsEffectiveDiffusivity P ν m s := by
+  sorry
+
+/-- The dual pairing has a unique value whenever the approximating sequences give a limit. -/
+theorem sobolevPairing_wellPosed (s : ℝ) (L : MatrixTest d → ℝ)
+    (g : EuclideanSpace ℝ (Fin d) → Mat d) (h : ∃ c, IsSobolevPairing s L g c) :
+    IsSobolevPairing s L g (sobolevPairing s L g) ∧ ∀ c, IsSobolevPairing s L g c →
+      c = sobolevPairing s L g := by
+  sorry
+
+/-- t.A(a): two continuous, affinely extended inviscid limits agree everywhere. -/
+theorem isInviscidLimit_unique {m : ℤ} {ξ : Vec d} {ω : Env d} {u v : Vec d → ℝ}
+    (hu : IsInviscidLimit m ξ ω u) (hv : IsInviscidLimit m ξ ω v) : u = v := by
+  sorry
+
+/-- t.A(a): the chosen inviscid solution equals any inviscid limit. -/
+theorem inviscidSolution_eq {m : ℤ} {ξ : Vec d} {ω : Env d} {u : Vec d → ℝ}
+    (hu : IsInviscidLimit m ξ ω u) : inviscidSolution m ξ ω = u := by
+  sorry
+
+/-- t.A(a): the continuous inviscid limit exists uniquely almost surely. -/
+theorem existsUnique_isInviscidLimit (d : ℕ) (hd : 2 ≤ d) (cstar : ℝ)
+    (hcstar : 0 < cstar ∧ cstar ≤ 3 / 2) :
+    ∃ γA : ℝ, 0 < γA ∧ γA ≤ 1 / 4 ∧ ∀ γ : ℝ, 0 < γ → γ ≤ γA →
+      ∀ P : Measure (Env d), IsShellModel P γ cstar → IsRotationInvariant P →
+      ∀ᵐ ω ∂P, ∀ (m : ℤ) (ξ : Vec d), ∃! u, IsInviscidLimit m ξ ω u := by
+  sorry
+
+/-! ### Theorems 3.1 and 3.4 -/
+
+/-- t.A, opening assertion: the positive inviscid diffusivity limit. -/
+theorem existsUnique_tendsto_sigmaBar (d : ℕ) (hd : 2 ≤ d) (cstar : ℝ)
+    (hcstar : 0 < cstar ∧ cstar ≤ 3 / 2) :
+    ∃ γA : ℝ, 0 < γA ∧ γA ≤ 1 / 4 ∧ ∀ γ : ℝ, 0 < γ → γ ≤ γA →
+      ∀ P : Measure (Env d), IsShellModel P γ cstar → IsRotationInvariant P →
+      ∀ m : ℤ, ∃! s : ℝ, 0 < s ∧
+        Tendsto (fun ν : {v : ℝ // 0 < v} ↦ effectiveDiffusivity P ν.1 m)
+          (comap Subtype.val (𝓝[>] 0)) (𝓝 s) := by
+  sorry
+
+/-- t.A(a), (e.A.pair) and (e.A.osc): selection rates, Hölder regularity and slope linearity. -/
+theorem inviscid_selection (d : ℕ) (hd : 2 ≤ d) (cstar : ℝ)
+    (hcstar : 0 < cstar ∧ cstar ≤ 3 / 2) :
+    ∃ γA : ℝ, 0 < γA ∧ γA ≤ 1 / 4 ∧ ∀ γ : ℝ, 0 < γ → γ ≤ γA →
+      ∃ α κ₀ κ' C : ℝ, (3 / 4 ≤ α ∧ α < 1) ∧ (0 < κ₀ ∧ κ₀ < 1) ∧ (0 < κ' ∧ κ' < 1) ∧
+      ∀ P : Measure (Env d), IsShellModel P γ cstar → IsRotationInvariant P →
+      ∀ s₀ : ℤ → ℝ, (∀ m, Tendsto (fun ν : {v : ℝ // 0 < v} ↦
+        effectiveDiffusivity P ν.1 m) (comap Subtype.val (𝓝[>] 0))
+          (𝓝 (s₀ m))) →
+      let u := fun (ν : {v : ℝ // 0 < v}) (m : ℤ) (ξ : Vec d) (ω : Env d) ↦
+        (solution (cube 0 m) (coeffField ν.1 m ω) ξ).1
+      (∀ (m : ℤ) (ξ : Vec d) (μ ν : {v : ℝ // 0 < v}), μ.1 ≤ ν.1 → ν.1 ≤ s₀ m →
+        ∫⁻ ω, eLpNorm (fun x ↦ u ν m ξ ω x - u μ m ξ ω x) ⊤ (volume.restrict (cube 0 m))
+          ∂P ≤
+          ENNReal.ofReal (C * (3 : ℝ) ^ m * vnorm ξ * (ν.1 / s₀ m) ^ κ₀)) ∧
+      (∀ (m : ℤ) (ξ : Vec d) (ν : {v : ℝ // 0 < v}), ν.1 ≤ s₀ m → ∀ p : ℝ, 1 ≤ p →
+        (∫⁻ ω, (⨆ (t : {v : ℝ // 0 < v}) (t' : {v : ℝ // 0 < v}) (_ : t.1 ≤ ν.1 ∧ t'.1 ≤ ν.1),
+          eLpNorm (fun x ↦ u t m ξ ω x - u t' m ξ ω x) ⊤ (volume.restrict (cube 0 m))) ^ p
+            ∂P) ^ (1 / p) ≤
+          ENNReal.ofReal (C * (3 : ℝ) ^ m * vnorm ξ * (ν.1 / s₀ m) ^ (κ' / p))) ∧
+      (∀ᵐ ω ∂P, ∀ (m : ℤ) (ξ : Vec d),
+        IsInviscidLimit m ξ ω (inviscidSolution m ξ ω) ∧
+        ∃ K : ℝ, ∀ x ∈ closure (cube 0 m), ∀ y ∈ closure (cube 0 m),
+          |inviscidSolution m ξ ω x - inviscidSolution m ξ ω y| ≤ K * ‖x - y‖ ^ α) ∧
+      (∀ᵐ ω ∂P, ∀ (m : ℤ) (a b : ℝ) (ξ η : Vec d),
+        inviscidSolution m (a • ξ + b • η) ω =
+          a • inviscidSolution m ξ ω + b • inviscidSolution m η ω) := by
+  sorry
+
+/-- t.A(b), (e.A.cells): almost-sure and moment convergence of the cells. -/
+theorem tendsto_cubeMatrix_inviscidCellMatrix (d : ℕ) (hd : 2 ≤ d) (cstar : ℝ)
+    (hcstar : 0 < cstar ∧ cstar ≤ 3 / 2) :
+    ∃ γA : ℝ, 0 < γA ∧ γA ≤ 1 / 4 ∧ ∀ γ : ℝ, 0 < γ → γ ≤ γA →
+      ∀ P : Measure (Env d), IsShellModel P γ cstar → IsRotationInvariant P →
+      ∀ (m n : ℤ) (y : Fin d → ℤ), cube (latticePt n y) n ⊆ cube 0 m →
+        (∀ᵐ ω ∂P, Tendsto (fun ν : {v : ℝ // 0 < v} ↦
+          cellMatrix ν.1 m (cube (latticePt n y) n) ω) (comap Subtype.val (𝓝[>] 0))
+            (𝓝 (inviscidCellMatrix m (latticePt n y) n ω))) ∧
+        ∀ p : ℝ, 0 < p → Tendsto (fun ν : {v : ℝ // 0 < v} ↦ ∫⁻ ω,
+          ENNReal.ofReal (opNorm
+            (cellMatrix ν.1 m (cube (latticePt n y) n) ω -
+              inviscidCellMatrix m (latticePt n y) n ω) ^ p) ∂P)
+          (comap Subtype.val (𝓝[>] 0)) (𝓝 0) := by
+  sorry
+
+/-- t.A(b): the mean matrix at the central ninth and its normalization. -/
+theorem integral_inviscidCellMatrix (d : ℕ) (hd : 2 ≤ d) (cstar : ℝ)
+    (hcstar : 0 < cstar ∧ cstar ≤ 3 / 2) :
+    ∃ C γA : ℝ, 0 < C ∧ 0 < γA ∧ γA ≤ 1 / 4 ∧ ∀ γ : ℝ, 0 < γ → γ ≤ γA →
+      C * Real.sqrt γ ≤ 1 / 4 ∧
+      ∀ P : Measure (Env d), IsShellModel P γ cstar → IsRotationInvariant P →
+      ∃ b : ℝ, |b - 1| ≤ C * Real.sqrt γ ∧ ∀ i j : Fin d,
+        Integrable (fun ω ↦ inviscidCellMatrix 0 0 (-2) ω i j) P ∧
+        ∫ ω, inviscidCellMatrix 0 0 (-2) ω i j ∂P = b * (1 : Mat d) i j := by
+  sorry
+
+/-- t.A(b), (e.A.scaling): exact dilation of the inviscid field and its law. -/
+theorem inviscidSolution_scaling (d : ℕ) (hd : 2 ≤ d) (cstar : ℝ)
+    (hcstar : 0 < cstar ∧ cstar ≤ 3 / 2) :
+    ∃ γA : ℝ, 0 < γA ∧ γA ≤ 1 / 4 ∧ ∀ γ : ℝ, 0 < γ → γ ≤ γA →
+      ∀ P : Measure (Env d), IsShellModel P γ cstar → IsRotationInvariant P →
+      (∀ k : ℤ, MeasurePreserving (shellDilate γ k) P
+        P) ∧
+      ∀ᵐ ω ∂P, ∀ (m k : ℤ) (ξ : Vec d), ∀ y ∈ closure (cube 0 m),
+        ((3 : ℝ) ^ k)⁻¹ * inviscidSolution (m + k) ξ ω ((3 : ℝ) ^ k • y) =
+          inviscidSolution m ξ (shellDilate γ k ω) y := by
+  sorry
+
+/-- t.A(c): subcritical Sobolev membership and critical local nonmembership. -/
+theorem inviscidSolution_sobolev (d : ℕ) (hd : 2 ≤ d) (cstar : ℝ)
+    (hcstar : 0 < cstar ∧ cstar ≤ 3 / 2) :
+    ∃ γA : ℝ, 0 < γA ∧ γA ≤ 1 / 4 ∧ ∀ γ : ℝ, 0 < γ → γ ≤ γA →
+      ∀ P : Measure (Env d), IsShellModel P γ cstar → IsRotationInvariant P →
+      ∀ᵐ ω ∂P, ∀ (m : ℤ) (ξ : Vec d),
+        (∀ r : ℝ, r < 1 - γ / 2 → ∃ (f : Vec d → ℝ) (C : ℝ),
+          HasSobolevNormLE r f C ∧
+          f =ᵐ[volume.restrict (cube 0 m)] inviscidSolution m ξ ω) ∧
+        ∀ V : TopologicalSpace.Opens (Vec d), (V : Set (Vec d)) ⊆ cube 0 m →
+          IsConnected (V : Set (Vec d)) →
+          (¬ ∃ a : ℝ, ∀ x ∈ (V : Set (Vec d)), inviscidSolution m ξ ω x = a) →
+          ¬ MemLocalSobolev (1 - γ / 2) V (inviscidSolution m ξ ω) := by
+  sorry
+
+/-- t.A(d), (e.A.measure), and Definition 3.2: energy measures and their dilation. -/
+theorem exists_isEnergyMeasure (d : ℕ) (hd : 2 ≤ d) (cstar : ℝ)
+    (hcstar : 0 < cstar ∧ cstar ≤ 3 / 2) :
+    ∃ γA : ℝ, 0 < γA ∧ γA ≤ 1 / 4 ∧ ∀ γ : ℝ, 0 < γ → γ ≤ γA →
+      ∀ P : Measure (Env d), IsShellModel P γ cstar → IsRotationInvariant P →
+      (∀ m : ℤ, ∃ μ, IsEnergyMeasure P m μ) ∧
+      ∀ (μ₀ : Env d → VectorMeasure (Vec d) (Mat d)), IsEnergyMeasure P 0 μ₀ →
+      ∀ (m : ℤ) (μ : Env d → VectorMeasure (Vec d) (Mat d)), IsEnergyMeasure P m μ →
+        ∀ᵐ ω ∂P, ∀ E : Set (Vec d), MeasurableSet E → E ⊆ closure (cube 0 0) →
+          μ ω ((3 : ℝ) ^ m • E) =
+            (3 : ℝ) ^ ((d : ℤ) * m) • μ₀ (shellDilate γ m ω) E := by
+  sorry
+
+/-- t.A(d), (e.A.measure): almost-sure uniqueness of the energy measure. -/
+theorem isEnergyMeasure_ae_eq (hd : 2 ≤ d) {P : Measure (Env d)} {γ cstar : ℝ}
+    (hγ : 0 < γ ∧ γ ≤ 1 / 4) (hcstar : 0 < cstar) (hP : IsShellModel P γ cstar) (m : ℤ)
+    {μ μ' : Env d → VectorMeasure (Vec d) (Mat d)}
+    (hμ : IsEnergyMeasure P m μ) (hμ' : IsEnergyMeasure P m μ') :
+    ∀ᵐ ω ∂P, μ ω = μ' ω := by
+  sorry
+
+/-- t.A(d), (e.A.measure) and (e.A.mean): cube limits, positivity and the mean. -/
+theorem isEnergyMeasure_properties (d : ℕ) (hd : 2 ≤ d) (cstar : ℝ)
+    (hcstar : 0 < cstar ∧ cstar ≤ 3 / 2) :
+    ∃ C γA : ℝ, 0 < C ∧ 0 < γA ∧ γA ≤ 1 / 4 ∧ ∀ γ : ℝ, 0 < γ → γ ≤ γA →
+      ∀ P : Measure (Env d), IsShellModel P γ cstar → IsRotationInvariant P →
+      ∀ μ : Env d → VectorMeasure (Vec d) (Mat d), IsEnergyMeasure P 0 μ →
+      (∀ᵐ ω ∂P, ∀ E, MeasurableSet E → (μ ω E).PosSemidef) ∧
+      (∀ (c : Vec d) (r : ℝ), 0 < r → Metric.ball c r ⊆ closure (cube 0 0) →
+        (∀ p : ℝ, 0 < p → Tendsto (fun ν : {v : ℝ // 0 < v} ↦ ∫⁻ ω,
+          ENNReal.ofReal (opNorm
+            ((ν.1 / effectiveDiffusivity P ν.1 0) • (Matrix.of fun a b ↦
+                ∫ x in Metric.ball c r,
+                  ((gradMatrix ν.1 0 ω x).transpose * gradMatrix ν.1 0 ω x) a b) -
+              μ ω (Metric.ball c r)) ^ p) ∂P)
+          (comap Subtype.val (𝓝[>] 0)) (𝓝 0)) ∧
+        ∀ᵐ ω ∂P, μ ω (frontier (Metric.ball c r)) = 0) ∧
+      (∀ᵐ ω ∂P, ∀ V : Set (Vec d), IsOpen V → IsConnected V → V ⊆ cube 0 0 →
+        ∀ ξ : Vec d, (¬ ∃ a : ℝ, ∀ x ∈ V, inviscidSolution 0 ξ ω x = a) →
+          0 < ξ ⬝ᵥ (μ ω V) *ᵥ ξ) ∧
+      (∀ᵐ ω ∂P, (μ ω (cube 0 0)).PosDef) ∧
+      ∃ δ : ℝ, |δ| ≤ C * Real.sqrt γ * |Real.log γ| ^ (7 / 2 : ℝ) ∧ ∀ a b : Fin d,
+        Integrable (fun ω ↦ μ ω (cube 0 0) a b) P ∧
+        ∫ ω, μ ω (cube 0 0) a b ∂P = (1 + δ) * (1 : Mat d) a b := by
+  sorry
+
+/-- t.A(c), (e.A.signed): convergence of the signed gradient in the dual Sobolev norm. -/
+theorem signedGradient_rate (d : ℕ) (hd : 2 ≤ d) (cstar : ℝ)
+    (hcstar : 0 < cstar ∧ cstar ≤ 3 / 2) :
+    ∃ γA : ℝ, 0 < γA ∧ γA ≤ 1 / 4 ∧ ∀ γ : ℝ, 0 < γ → γ ≤ γA →
+      ∀ s : ℝ, γ / 2 < s → ∀ p : ℝ, 1 ≤ p → ∃ c C : ℝ, 0 < c ∧
+      ∀ P : Measure (Env d), IsShellModel P γ cstar → IsRotationInvariant P →
+      ∀ s₀ : ℝ, Tendsto (fun ν : {v : ℝ // 0 < v} ↦
+        effectiveDiffusivity P ν.1 0) (comap Subtype.val (𝓝[>] 0)) (𝓝 s₀) →
+      ∀ ν : {v : ℝ // 0 < v}, ν.1 ≤ s₀ →
+        (∫⁻ ω, sobolevNegNorm s (fun Φ ↦
+            funPairing (testMatrix Φ)
+              (fun x ↦ (cube (0 : Vec d) 0).indicator (gradMatrix ν.1 0 ω) (WithLp.ofLp x)) -
+            signedGradientPairing ω (testMatrix Φ)) ^ p ∂P) ^ (1 / p) ≤
+          ENNReal.ofReal (C * (ν.1 / s₀) ^ c) := by
+  sorry
+
+/-- t.A(c): the columns of the signed gradient are curl-free. -/
+theorem signedGradient_curl_free (d : ℕ) (hd : 2 ≤ d) (cstar : ℝ)
+    (hcstar : 0 < cstar ∧ cstar ≤ 3 / 2) :
+    ∃ γA : ℝ, 0 < γA ∧ γA ≤ 1 / 4 ∧ ∀ γ : ℝ, 0 < γ → γ ≤ γA →
+      ∀ P : Measure (Env d), IsShellModel P γ cstar → IsRotationInvariant P →
+      ∀ᵐ ω ∂P, ∀ (k i j : Fin d) (φ : EuclideanSpace ℝ (Fin d) → ℝ),
+        ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
+        tsupport φ ⊆ WithLp.ofLp ⁻¹' cube (0 : Vec d) 0 →
+        signedGradientPairing ω (fun x ↦ Matrix.single i k (fderiv ℝ φ x (EuclideanSpace.single j 1))) =
+          signedGradientPairing ω (fun x ↦ Matrix.single j k (fderiv ℝ φ x (EuclideanSpace.single i 1))) := by
+  sorry
+
+/-- t.A(c): the mean normalized signed gradient paired with the central ninth. -/
+theorem integral_sobolevPairing_signedGradient (d : ℕ) (hd : 2 ≤ d) (cstar : ℝ)
+    (hcstar : 0 < cstar ∧ cstar ≤ 3 / 2) :
+    ∃ γA : ℝ, 0 < γA ∧ γA ≤ 1 / 4 ∧ ∀ γ : ℝ, 0 < γ → γ ≤ γA →
+      ∀ P : Measure (Env d), IsShellModel P γ cstar → IsRotationInvariant P →
+      ∃ b : ℝ, (∀ i j : Fin d,
+        ∫ ω, inviscidCellMatrix 0 0 (-2) ω i j ∂P = b * (1 : Mat d) i j) ∧
+      ∀ s : ℝ, γ / 2 < s → s < 1 / 2 →
+        let pairing : Env d → Fin d → Fin d → ℝ := fun ω i k ↦
+          sobolevPairing s (fun Φ ↦ signedGradientPairing ω (testMatrix Φ))
+            (fun x ↦ (WithLp.ofLp ⁻¹' cube (0 : Vec d) (-2)).indicator
+              (fun _ ↦ Matrix.single i k (1 : ℝ)) x)
+        (∀ᵐ ω ∂P, ∀ i k, IsSobolevPairing s
+          (fun Φ ↦ signedGradientPairing ω (testMatrix Φ))
+          (fun x ↦ (WithLp.ofLp ⁻¹' cube (0 : Vec d) (-2)).indicator
+            (fun _ ↦ Matrix.single i k (1 : ℝ)) x) (pairing ω i k)) ∧
+        ∀ i k, Integrable (fun ω ↦ pairing ω i k) P ∧
+          ∫ ω, b⁻¹ * pairing ω i k ∂P =
+            (volume (cube (0 : Vec d) (-2))).toReal * (1 : Mat d) i k := by
+  sorry
+
+/-- t.A(c): the critical negative Sobolev norm of each nonzero loading is infinite. -/
+theorem sobolevNegNorm_signedGradient_eq_top (d : ℕ) (hd : 2 ≤ d) (cstar : ℝ)
+    (hcstar : 0 < cstar ∧ cstar ≤ 3 / 2) :
+    ∃ γA : ℝ, 0 < γA ∧ γA ≤ 1 / 4 ∧ ∀ γ : ℝ, 0 < γ → γ ≤ γA →
+      ∀ P : Measure (Env d), IsShellModel P γ cstar → IsRotationInvariant P →
+      ∀ᵐ ω ∂P, ∀ ξ : Vec d, ξ ≠ 0 →
+        sobolevNegNorm (γ / 2) (fun Φ ↦ signedGradientPairing ω
+          (fun x ↦ Matrix.vecMulVec (testMatrix Φ x *ᵥ ξ) ξ)) = ⊤ := by
+  sorry
+
+/-- t.A(d), (e.A.DR): divergence-free flux, the energy defect and its commutator limit. Dilating a mollifier
+from the closed unit ball into the open ball only rescales the mollification parameter. -/
+theorem energyMeasure_duchonRobert (d : ℕ) (hd : 2 ≤ d) (cstar : ℝ)
+    (hcstar : 0 < cstar ∧ cstar ≤ 3 / 2) :
+    ∃ γA : ℝ, 0 < γA ∧ γA ≤ 1 / 4 ∧ ∀ γ : ℝ, 0 < γ → γ ≤ γA →
+      ∀ P : Measure (Env d), IsShellModel P γ cstar → IsRotationInvariant P →
+      ∀ σ₀ : ℝ, Tendsto (fun ν : {v : ℝ // 0 < v} ↦
+        effectiveDiffusivity P ν.1 0) (comap Subtype.val (𝓝[>] 0)) (𝓝 σ₀) →
+      ∀ μ : Env d → VectorMeasure (Vec d) (Mat d), IsEnergyMeasure P 0 μ →
+      ∀ ρ : EuclideanSpace ℝ (Fin d) → ℝ, ContDiff ℝ (⊤ : ℕ∞) ρ → (∀ x, ρ (-x) = ρ x) →
+        (∀ x, 0 ≤ ρ x) → (∫ x, ρ x) = 1 → tsupport ρ ⊆ Metric.ball 0 1 →
+      ∀ᵐ ω ∂P,
+        let L := fun Φ ↦ signedGradientPairing ω (testMatrix Φ)
+        let u : Fin d → EuclideanSpace ℝ (Fin d) → ℝ := fun a x ↦
+          inviscidSolution 0 (Pi.single a 1) ω (WithLp.ofLp x)
+        let k : EuclideanSpace ℝ (Fin d) → Mat d := fun x ↦
+          coeffField 0 0 ω (WithLp.ofLp x)
+        let g : Fin d → (EuclideanSpace ℝ (Fin d) → Vec d) → EuclideanSpace ℝ (Fin d) → Mat d :=
+          fun a ψ x ↦ Matrix.of fun l c ↦ if c = a then ((k x).transpose *ᵥ ψ x) l else 0
+        let j : Fin d → (EuclideanSpace ℝ (Fin d) → Vec d) → ℝ := fun a ψ ↦
+          sobolevPairing (3 / 4 * γ) L (g a ψ)
+        let ρε : ℝ → EuclideanSpace ℝ (Fin d) → ℝ := fun ε z ↦ ε⁻¹ ^ d * ρ (ε⁻¹ • z)
+        let Sε : ℝ → Fin d → EuclideanSpace ℝ (Fin d) → ℝ := fun ε a x ↦
+          ∫ y, ρε ε (x - y) * u a y
+        let gradSε : ℝ → Fin d → EuclideanSpace ℝ (Fin d) → Vec d := fun ε a x l ↦
+          fderiv ℝ (Sε ε a) x (EuclideanSpace.single l 1)
+        let comm : ℝ → Fin d → EuclideanSpace ℝ (Fin d) → Vec d := fun ε a x l ↦
+          j a (fun y ↦ ρε ε (x - y) • Pi.single l 1) - (k x *ᵥ gradSε ε a x) l
+        ∀ χ : EuclideanSpace ℝ (Fin d) → ℝ, ContDiff ℝ (⊤ : ℕ∞) χ → HasCompactSupport χ →
+          tsupport χ ⊆ WithLp.ofLp ⁻¹' cube (0 : Vec d) 0 →
+        let gradχ : EuclideanSpace ℝ (Fin d) → Vec d := fun x l ↦
+          fderiv ℝ χ x (EuclideanSpace.single l 1)
+        (∀ a : Fin d, IsSobolevPairing (3 / 4 * γ) L (g a gradχ) 0) ∧
+        ∀ a b : Fin d,
+          (IsSobolevPairing (3 / 4 * γ) L (g a fun x ↦ u b x • gradχ x)
+              (j a fun x ↦ u b x • gradχ x) ∧
+            IsSobolevPairing (3 / 4 * γ) L (g b fun x ↦ u a x • gradχ x)
+              (j b fun x ↦ u a x • gradχ x)) ∧
+          (∀ᶠ ε in 𝓝[>] 0, ∀ x ∈ tsupport χ, ∀ c l : Fin d,
+            IsSobolevPairing (3 / 4 * γ) L (g c fun y ↦ ρε ε (x - y) • Pi.single l 1)
+              (j c fun y ↦ ρε ε (x - y) • Pi.single l 1)) ∧
+          σ₀ * (∫ᵛ x, χ (WithLp.toLp 2 x) ∂• μ ω) a b =
+            -(1 / 2) * (j a (fun x ↦ u b x • gradχ x) + j b (fun x ↦ u a x • gradχ x)) ∧
+          Tendsto (fun ε ↦ (1 / 2) * ∫ x in WithLp.ofLp ⁻¹' cube (0 : Vec d) 0,
+              χ x * (comm ε a x ⬝ᵥ gradSε ε b x + comm ε b x ⬝ᵥ gradSε ε a x))
+            (𝓝[>] 0) (𝓝 (σ₀ * (∫ᵛ x, χ (WithLp.toLp 2 x) ∂• μ ω) a b)) := by
+  sorry
+
+/-- t.B(a), (e.B.moments): the logarithmic moment estimate. -/
+theorem log_inviscidStructureFn_sub_le (d : ℕ) (hd : 2 ≤ d) (cstar : ℝ)
+    (hcstar : 0 < cstar ∧ cstar ≤ 3 / 2) (κ : ℝ) (hκ : 2 / 3 < κ ∧ κ < 1) :
+    ∃ γB crg C : ℝ, 0 < γB ∧ γB ≤ 1 / 4 ∧ 0 < crg ∧ 0 < C ∧ ∀ γ : ℝ, 0 < γ → γ ≤ γB →
+      4 ≤ crg * (γ * blockLength κ γ) ^ (-(1 / 2 : ℝ)) ∧
+      ∀ P : Measure (Env d), IsShellModel P γ cstar → IsRotationInvariant P →
+      ∀ e' : Vec d, vnorm e' = 1 →
+      ∀ p : ℝ, 2 ≤ p → p ≤ crg * (γ * blockLength κ γ) ^ (-(1 / 2 : ℝ)) →
+      ∀ (N : ℤ), 2 ≤ N →
+        0 < inviscidStructureFn P e' p N ∧ inviscidStructureFn P e' p N < ⊤ ∧
+        |Real.log (inviscidStructureFn P e' p N).toReal -
+            γ * growthExponent d p * (N - 2) * Real.log 3| ≤
+          C * p * Real.sqrt γ + C / blockLength κ γ * γ * growthExponent d p * (N - 2) := by
+  sorry
+
+/-- t.B(b), (e.B.joining): the one-sided joining estimate. -/
+theorem inviscidStructureFn_joining (d : ℕ) (hd : 2 ≤ d) (cstar : ℝ)
+    (hcstar : 0 < cstar ∧ cstar ≤ 3 / 2) (κ : ℝ) (hκ : 2 / 3 < κ ∧ κ < 1) :
+    ∃ γB crg : ℝ, 0 < γB ∧ γB ≤ 1 / 4 ∧ 0 < crg ∧ ∀ γ : ℝ, 0 < γ → γ ≤ γB →
+      4 ≤ crg * (γ * blockLength κ γ) ^ (-(1 / 2 : ℝ)) ∧
+      ∀ p : ℝ, 2 ≤ p → p ≤ crg * (γ * blockLength κ γ) ^ (-(1 / 2 : ℝ)) →
+      ∃ Cpγ : ℝ, 0 < Cpγ ∧
+      ∀ P : Measure (Env d), IsShellModel P γ cstar → IsRotationInvariant P →
+      ∀ e' : Vec d, vnorm e' = 1 →
+      ∀ (N₁ N₂ : ℤ), 2 ≤ N₁ → 2 ≤ N₂ →
+        inviscidStructureFn P e' p (N₁ + N₂) ≤
+          ENNReal.ofReal (Cpγ * ((N₁ + N₂ : ℝ) + 3) ^ (p * (40 + d + γ))) *
+            inviscidStructureFn P e' p N₁ * inviscidStructureFn P e' p N₂ := by
+  sorry
+
+/-- t.B(c), (e.B.second): the second moment and its exact exponent. -/
+theorem inviscidStructureFn_two (d : ℕ) (hd : 2 ≤ d) (cstar : ℝ)
+    (hcstar : 0 < cstar ∧ cstar ≤ 3 / 2) :
+    ∃ γB : ℝ, 0 < γB ∧ γB ≤ 1 / 4 ∧ ∀ γ : ℝ, 0 < γ → γ ≤ γB →
+      ∃ cγ Cγ : ℝ, 0 < cγ ∧ 0 < Cγ ∧
+      ∀ P : Measure (Env d), IsShellModel P γ cstar → IsRotationInvariant P →
+      ∀ e' : Vec d, vnorm e' = 1 →
+        (∀ (N : ℤ), 2 ≤ N →
+          ENNReal.ofReal (cγ * ((N : ℝ) + 2) ^ (-Cγ) * (3 : ℝ) ^ (γ * N)) ≤
+              inviscidStructureFn P e' 2 N ∧
+            inviscidStructureFn P e' 2 N ≤
+              ENNReal.ofReal (Cγ * ((N : ℝ) + 2) ^ Cγ * (3 : ℝ) ^ (γ * N))) ∧
+        Tendsto (fun k : ℕ ↦ Real.logb 3 (inviscidStructureFn P e' 2 (k + 2)).toReal /
+          ((k : ℝ) + 2)) atTop (𝓝 γ) := by
+  sorry
+
+/-- t.B(b), (e.B.xi) and (e.B.bounds): existence, convexity and bounds for the exponents. -/
+theorem exists_inviscidExponent (d : ℕ) (hd : 2 ≤ d) (cstar : ℝ)
+    (hcstar : 0 < cstar ∧ cstar ≤ 3 / 2) (κ : ℝ) (hκ : 2 / 3 < κ ∧ κ < 1) :
+    ∃ γB crg C : ℝ, 0 < γB ∧ γB ≤ 1 / 4 ∧ 0 < crg ∧ 0 < C ∧ ∀ γ : ℝ, 0 < γ → γ ≤ γB →
+      let h : ℝ := blockLength κ γ
+      let pstar : ℝ := crg * (γ * h) ^ (-(1 / 2 : ℝ))
+      4 ≤ pstar ∧
+      ∃ Cpγ : ℝ → ℝ,
+      ∀ P : Measure (Env d), IsShellModel P γ cstar → IsRotationInvariant P →
+      ∃ ξ : ℝ → ℝ,
+        (∀ e' : Vec d, vnorm e' = 1 → ∀ p : ℝ, 2 ≤ p → p ≤ pstar →
+          Tendsto (fun k : ℕ ↦ Real.logb 3 (inviscidStructureFn P e' p (k + 2)).toReal /
+            ((k : ℝ) + 2)) atTop (𝓝 (ξ p)) ∧
+          ∀ (N : ℤ), 2 ≤ N →
+            N * ξ p * Real.log 3 - Cpγ p * Real.log (N + 2) ≤
+              Real.log (inviscidStructureFn P e' p N).toReal) ∧
+        ConvexOn ℝ (Set.Icc 2 pstar) ξ ∧
+        MonotoneOn (fun p ↦ ξ p / p) (Set.Icc 2 pstar) ∧
+        (∀ p : ℝ, 2 ≤ p → p ≤ pstar →
+          max (p * γ / 2) (γ * growthExponent d p * (1 - C / h)) ≤ ξ p ∧
+          ξ p ≤ γ * growthExponent d p * (1 + C / h)) ∧
+        ∀ x : ℝ, 0 < x → x ≤ h ^ (-(1 / 2 : ℝ)) →
+          ξ (2 + x) - γ * growthExponent d (2 + x) ≤ C * γ * x * h ^ (-(1 / 2 : ℝ)) := by
+  sorry
+
+/-- t.B(d), (e.B.dissipation) and (e.B.mu): the dissipation moments and exponents. -/
+theorem dissipationMoment_exponent (d : ℕ) (hd : 2 ≤ d) (cstar : ℝ)
+    (hcstar : 0 < cstar ∧ cstar ≤ 3 / 2) (κ : ℝ) (hκ : 2 / 3 < κ ∧ κ < 1) :
+    ∃ γB crg C : ℝ, 0 < γB ∧ γB ≤ 1 / 4 ∧ 0 < crg ∧ 0 < C ∧ ∀ γ : ℝ, 0 < γ → γ ≤ γB →
+      let h : ℝ := blockLength κ γ
+      let pstar : ℝ := crg * (γ * h) ^ (-(1 / 2 : ℝ))
+      4 ≤ pstar ∧
+      ∃ Cpγ : ℝ → ℝ,
+      ∀ P : Measure (Env d), IsShellModel P γ cstar → IsRotationInvariant P →
+      ∀ μ : Env d → VectorMeasure (Vec d) (Mat d), IsEnergyMeasure P 0 μ →
+      ∀ e' : Vec d, vnorm e' = 1 →
+        (∀ q : ℝ, 1 ≤ q → q ≤ pstar / 2 → ∀ (N : ℤ), 2 ≤ N →
+          0 < dissipationMoment P μ q N ∧ dissipationMoment P μ q N < ⊤ ∧
+          |Real.log (dissipationMoment P μ q N).toReal -
+              Real.log (inviscidStructureFn P e' (2 * q) N).toReal + γ * q * N * Real.log 3| ≤
+            Cpγ (2 * q) * Real.log (N + 2)) ∧
+        (∀ q : ℝ, 1 ≤ q → q ≤ pstar / 2 → ∃ μq : ℝ,
+          Tendsto (fun k : ℕ ↦ Real.logb 3 (dissipationMoment P μ q (k + 2)).toReal /
+            ((k : ℝ) + 2)) atTop (𝓝 μq) ∧
+          Tendsto (fun k : ℕ ↦
+            Real.logb 3 (inviscidStructureFn P e' (2 * q) (k + 2)).toReal /
+              ((k : ℝ) + 2)) atTop (𝓝 (μq + γ * q)) ∧
+          |μq - 2 * γ * q * (q - 1) / (d + 2)| ≤ C / h * γ * growthExponent d (2 * q)) ∧
+        Tendsto (fun k : ℕ ↦ Real.logb 3 (dissipationMoment P μ 1 (k + 2)).toReal /
+          ((k : ℝ) + 2)) atTop (𝓝 0) := by
+  sorry
+
+/-- t.B(e), (e.B.quenched) and (e.B.unrotated): almost-sure bounds and the order-two limit. -/
+theorem quenched_exponents (d : ℕ) (hd : 2 ≤ d) (cstar : ℝ)
+    (hcstar : 0 < cstar ∧ cstar ≤ 3 / 2) (κ : ℝ) (hκ : 2 / 3 < κ ∧ κ < 1) :
+    ∃ γB crg : ℝ, 0 < γB ∧ γB ≤ 1 / 4 ∧ 0 < crg ∧ ∀ γ : ℝ, 0 < γ → γ ≤ γB →
+      let pstar : ℝ := crg * (γ * blockLength κ γ) ^ (-(1 / 2 : ℝ))
+      4 ≤ pstar ∧
+      ∀ P : Measure (Env d), IsShellModel P γ cstar → IsRotationInvariant P →
+      ∀ μ : Env d → VectorMeasure (Vec d) (Mat d), IsEnergyMeasure P 0 μ →
+      ∀ e' : Vec d, vnorm e' = 1 →
+      let B : ℕ → (Fin d → ℤ) → Env d → Mat d := fun N y ω ↦
+        inviscidCellMatrix 0 (latticePt (-(N : ℤ)) y) (-(N : ℤ)) ω
+      ∃ ξ μq : ℝ → ℝ,
+      (∀ p : ℝ, 2 ≤ p → p ≤ pstar →
+        Tendsto (fun k : ℕ ↦ Real.logb 3 (inviscidStructureFn P e' p (k + 2)).toReal /
+          ((k : ℝ) + 2)) atTop (𝓝 (ξ p))) ∧
+      (∀ q : ℝ, 1 ≤ q → q ≤ pstar / 2 →
+        Tendsto (fun k : ℕ ↦ Real.logb 3 (dissipationMoment P μ q (k + 2)).toReal /
+          ((k : ℝ) + 2)) atTop (𝓝 (μq q))) ∧
+      (∀ᵐ ω ∂P,
+        (∀ p : ℝ, 2 ≤ p → p ≤ pstar → ∀ ε : ℝ, 0 < ε → ∀ᶠ N : ℕ in atTop,
+          avg (cells d (-(N : ℤ)) (-2)) (fun y ↦ ((B N y ω)ᵀ * B N y ω).trace ^ (p / 2)) ≤
+            (3 : ℝ) ^ (N * (ξ p + ε))) ∧
+        ∀ q : ℝ, 1 ≤ q → q ≤ pstar / 2 → ∀ ε : ℝ, 0 < ε → ∀ᶠ N : ℕ in atTop,
+          avg (cells d (-(N : ℤ)) (-2)) (fun y ↦
+            Matrix.trace
+              (((volume (cube (latticePt (-(N : ℤ)) y) (-(N : ℤ)))).toReal)⁻¹ •
+              μ ω (cube (latticePt (-(N : ℤ)) y) (-(N : ℤ)))) ^ q) ≤
+            (3 : ℝ) ^ (N * (μq q + ε))) ∧
+      ∀ᵐ ω ∂P, ∀ v : Vec d, vnorm v = 1 →
+        Tendsto (fun N : ℕ ↦ Real.logb 3 (avg (cells d (-(N : ℤ)) 0) fun y ↦
+          vnorm (B N y ω *ᵥ v) ^ 2) / N) atTop (𝓝 γ) ∧
+        (0 < v ⬝ᵥ (μ ω (cube 0 (-2))) *ᵥ v →
+          Tendsto (fun N : ℕ ↦ Real.logb 3 (avg (cells d (-(N : ℤ)) (-2)) fun y ↦
+            vnorm (B N y ω *ᵥ v) ^ 2) / N) atTop (𝓝 γ)) := by
+  sorry
+
+/-- t.B(f): the atomless energy measure, its finite Riesz energy and dimension bound. -/
+theorem dimension_energyMeasure (d : ℕ) (hd : 2 ≤ d) (cstar : ℝ)
+    (hcstar : 0 < cstar ∧ cstar ≤ 3 / 2) (κ : ℝ) (hκ : 2 / 3 < κ ∧ κ < 1) :
+    ∃ γB crg C : ℝ, 0 < γB ∧ γB ≤ 1 / 4 ∧ 0 < crg ∧ 0 < C ∧ ∀ γ : ℝ, 0 < γ → γ ≤ γB →
+      let pstar : ℝ := crg * (γ * blockLength κ γ) ^ (-(1 / 2 : ℝ))
+      4 ≤ pstar ∧
+      ∀ P : Measure (Env d), IsShellModel P γ cstar → IsRotationInvariant P →
+      ∀ μ : Env d → VectorMeasure (Vec d) (Mat d), IsEnergyMeasure P 0 μ →
+      ∀ e' : Vec d, vnorm e' = 1 →
+      ∀ ξ₄ : ℝ, Tendsto (fun k : ℕ ↦
+        Real.logb 3 (inviscidStructureFn P e' 4 (k + 2)).toReal / ((k : ℝ) + 2))
+          atTop (𝓝 ξ₄) →
+      let δ : ℝ := d + 2 * γ - ξ₄
+      d - 4 * γ / (d + 2) - C * γ / blockLength κ γ ≤ δ ∧
+      ∀ᵐ ω ∂P,
+        let τ : Measure (Vec d) := (SignedMeasure.totalVariation ((μ ω).mapRange
+          (Matrix.traceAddMonoidHom (Fin d) ℝ) continuous_id.matrix_trace)).restrict
+            (closure (cube 0 (-2)))
+        (∀ x : Vec d, τ {x} = 0) ∧
+        (∀ α : ℝ, 0 < α → α < δ →
+          ∫⁻ x, ∫⁻ y, ENNReal.ofReal (vnorm (x - y)) ^ (-α) ∂τ ∂τ < ⊤) ∧
+        ∀ E : Set (Vec d), MeasurableSet E → 0 < τ E → ENNReal.ofReal δ ≤ dimH E := by
+  sorry
+
+end
+end IntermittencyChallenge
+end

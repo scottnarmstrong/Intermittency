@@ -1,0 +1,134 @@
+\newcommand{\etalchar}[1]{$^{#1}$}
+\providecommand{\noopsort}[1]{}
+\begin{thebibliography}{HJK{\etalchar{+}}86}
+
+\bibitem[ABK26a]{ABK26}
+Scott Armstrong, Ahmed {Bou-Rabee}, and Tuomo Kuusi.
+\newblock {\noopsort{a}}{S}uperdiffusion and anomalous regularization in
+  self-similar random incompressible flows, 2026.
+\newblock arXiv:2601.22142v2.
+
+\bibitem[ABK26b]{SS}
+Scott Armstrong, Ahmed {Bou-Rabee}, and Tuomo Kuusi.
+\newblock Spontaneous stochasticity and anomalous dissipation in self-similar
+  random incompressible flows, 2026.
+\newblock Preprint. Available at
+  \url{https://github.com/scottnarmstrong/SpontaneousStochasticity}.
+
+\bibitem[AI26a]{AZ2}
+{AI agents, directed by S.~Armstrong and S.~Zahedi. \newblock Lagrangian
+  intermittency and refined similarity in self-similar random incompressible
+  flows}, 2026.
+\newblock Preprint, draft of 31~December 2026.
+
+\bibitem[AI26b]{AZ4}
+{AI agents, directed by S.~Armstrong and S.~Zahedi. \newblock Non-symmetric
+  matrix multiplicative chaos and isotropic stochastic flows}, 2026.
+\newblock Preprint, version of 12~December 2026.
+
+\bibitem[AI26c]{AZq}
+{AI agents, directed by S.~Armstrong and S.~Zahedi. \newblock Quenched
+  intermittency}, 2026.
+\newblock Preprint, draft of 31~December 2026.
+
+\bibitem[AZ26a]{AZ}
+Scott Armstrong and Shayan Zahedi.
+\newblock Anomalous scaling of structure functions in self-similar random
+  incompressible flows, 2026.
+\newblock Preprint, version of 11~December 2026.
+
+\bibitem[AZ26b]{AZ3}
+Scott Armstrong and Shayan Zahedi.
+\newblock The intermittent field of a self-similar random incompressible flow,
+  2026.
+\newblock Preprint, draft of 31~December 2026.
+
+\bibitem[BMP92]{BMP92}
+G.~Brown, G.~Michon, and J.~Peyri\`ere.
+\newblock On the multifractal analysis of measures.
+\newblock {\em J. Statist. Phys.}, 66(3-4):775--790, 1992.
+
+\bibitem[FGV01]{FGV01}
+Gregory Falkovich, Krzysztof Gaw\k{e}dzki, and Massimo Vergassola.
+\newblock Particles and fields in fluid turbulence.
+\newblock {\em Rev. Modern Phys.}, 73(4):913--975, 2001.
+
+\bibitem[Fri95]{Fri95}
+Uriel Frisch.
+\newblock {\em Turbulence: The Legacy of {A}. {N}. {K}olmogorov}.
+\newblock Cambridge University Press, 1995.
+
+\bibitem[HJK{\etalchar{+}}86]{HJKPS86}
+Thomas~C. Halsey, Mogens~H. Jensen, Leo~P. Kadanoff, Itamar Procaccia, and
+  Boris~I. Shraiman.
+\newblock Fractal measures and their singularities: the characterization of
+  strange sets.
+\newblock {\em Phys. Rev. A}, 33(2):1141--1151, 1986.
+
+\bibitem[Kah85]{Kah85}
+Jean-Pierre Kahane.
+\newblock Sur le chaos multiplicatif.
+\newblock {\em Ann. Sci. Math. Qu\'ebec}, 9(2):105--150, 1985.
+
+\bibitem[Kol62]{K62}
+A.~N. Kolmogorov.
+\newblock A refinement of previous hypotheses concerning the local structure of
+  turbulence in a viscous incompressible fluid at high {R}eynolds number.
+\newblock {\em J. Fluid Mech.}, 13(1):82--85, 1962.
+
+\bibitem[KOW26]{KOW26}
+{\c{S}}efika Kuzgun, Felix Otto, and Christian Wagner.
+\newblock Intermittency of geometric {B}rownian motion on {$\mathbf{SL}(n)$},
+  2026.
+\newblock arXiv:2602.07167v2.
+
+\bibitem[KP76]{KP76}
+Jean-Pierre Kahane and Jacques Peyri\`ere.
+\newblock Sur certaines martingales de {B}enoit {M}andelbrot.
+\newblock {\em Adv. Math.}, 22(2):131--145, 1976.
+
+\bibitem[Kra94]{Kra94}
+Robert~H. Kraichnan.
+\newblock Anomalous scaling of a randomly advected passive scalar.
+\newblock {\em Phys. Rev. Lett.}, 72(7):1016--1019, 1994.
+
+\bibitem[Man74]{Man74}
+Benoit~B. Mandelbrot.
+\newblock Intermittent turbulence in self-similar cascades: divergence of high
+  moments and dimension of the carrier.
+\newblock {\em J. Fluid Mech.}, 62(2):331--358, 1974.
+
+\bibitem[Mol96]{Mol96}
+G.~M. Molchan.
+\newblock Scaling exponents and multifractal dimensions for independent random
+  cascades.
+\newblock {\em Comm. Math. Phys.}, 179(3):681--702, 1996.
+
+\bibitem[MOW25]{MOW25}
+Peter~S. Morfe, Felix Otto, and Christian Wagner.
+\newblock A critical drift-diffusion equation: intermittent behavior via
+  geometric {B}rownian motion on {$\mathbf{SL}(n)$}, 2025.
+\newblock arXiv:2511.15473v1.
+
+\bibitem[Obu62]{Obu62}
+A.~M. Obukhov.
+\newblock Some specific features of atmospheric turbulence.
+\newblock {\em J. Fluid Mech.}, 13(1):77--81, 1962.
+
+\bibitem[OW24]{OW24}
+Felix Otto and Christian Wagner.
+\newblock A critical drift-diffusion equation: intermittent behavior, 2024.
+\newblock arXiv:2404.13641v3.
+
+\bibitem[PMS88]{PMS88}
+R.~R. Prasad, C.~Meneveau, and K.~R. Sreenivasan.
+\newblock Multifractal nature of the dissipation field of passive scalars in
+  fully turbulent flows.
+\newblock {\em Phys. Rev. Lett.}, 61(1):74--77, 1988.
+
+\bibitem[RV14]{RV14}
+R\'emi Rhodes and Vincent Vargas.
+\newblock Gaussian multiplicative chaos and applications: a review.
+\newblock {\em Probab. Surv.}, 11:315--392, 2014.
+
+\end{thebibliography}

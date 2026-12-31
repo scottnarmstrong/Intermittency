@@ -1,0 +1,52 @@
+
+\section{Open problems}\label{s.open}
+
+All problems are at a fixed small intensity unless stated otherwise.
+
+\begin{problem}[Around the order one]\label{pb.exact}
+For~$\cgamma\leq\cgamma_{\rm diff}$, is~$T$ differentiable, and strictly concave, on a neighbourhood of~$q=1$? For~$R_n=P_n$ in Proposition~\ref{p.typical.stationary}, do the averaged laws of the states converge, and is the limit ergodic? Is~$T$ differentiable at one for~$\cgamma_{\rm diff}<\cgamma\leq\cgamma_{\rm typ}$?
+\end{problem}
+
+The proof of Theorem~\ref{t.one.diff} allows sampling laws~$R_n$ with~$D_{\rm KL}(R_n\|P_n)=o(n)$. For fixed~$q\neq1$ it gives no such bound in general for weights proportional to~$P_n(Q)^q$ on cells with~$P_n(Q)>0$. For~$\cgamma\leq\cgamma_{\rm diff}$ and~$\mu=\tau$, it also shows that, almost surely on~$\{\tau(A_*)>0\}$, for every attainable~$\Pi$, the normalized measure of $\Pi$-almost every state has dimension~$D_0$, but not that the attainable laws agree. Above~$\cgamma_{\rm diff}$, exact dimensionality alone would not suffice: normalized Lebesgue measures on disjoint cubes of sides~$3^{-k^2}$, with masses~$2^{-k}$, $k\geq1$, add up to a measure which is exact dimensional of dimension~$d$, while its pressure is~$d(q-1)$ on~$(0,1)$ and zero on~$[1,\infty)$. For the dissipation measure~$\mu_\theta$ of Section~\ref{s.forced}, exact dimensionality and the dimensions of the level sets are open.
+
+\begin{problem}[Regularity of the pressure]\label{pb.regular}
+Is~$T$ continuously differentiable on~$(\frac12,\infty)$, where it exists? Is it strictly concave?
+\end{problem}
+
+Fix~$q_0,q_1,J$ as in Theorem~\ref{t.levels} and~$\cgamma\leq\cgamma_0(q_0,q_1)$. By Theorem~\ref{t.typical.curvature}, for~$r\leq s$ in a compact interval~$I\subset J$, the mass of~$\mu''$ on~$[r,s]$ is~$2a(s-r)+O_I(\cgamma h^{-1/2})$, and every affine subinterval of~$[q_0,q_1]$ has length at most~$C_{q_0,q_1}/\sqrt h$; atoms of~$\mu''$ (other than at~$q=1$ for~$\cgamma\leq\cgamma_{\rm diff}$, excluded by Theorem~\ref{t.one.diff}) and shorter affine pieces are not excluded. A corner of~$T$ at~$b$ gives, by Theorem~\ref{t.levels}, a whole interval of levels with the dimensions~$bt-T(b)$.
+
+\begin{problem}[Small orders]\label{pb.small}
+Does the pressure exist on~$(0,\frac12]$? Does it exist on all of~$(\frac12,\infty)$ at one intensity?
+\end{problem}
+
+Theorem~\ref{t.pressure} gives~$T$ on each compact interval of~$(\frac12,\infty)$, below a threshold which depends on the interval, and Theorem~\ref{t.thin.envelope} gives~$T_0\pm\varepsilon\cgamma$ as envelopes on~$(0,\frac12]$. If the threshold of Theorem~\ref{t.pressure} could be taken uniform as~$p_0\downarrow1$, the interpolation~$Z_N(c)^{b/c}\leq Z_N(b)\leq n_N^{1-b/c}Z_N(c)^{b/c}$ between the partition sums~$Z_N$ of orders~$b<c$, with~$n_N$ the number of cells, would give~$T(\frac12)=\lim_{c\downarrow1/2}T(c)$. At~$\alpha=d$ the quadratic minimizer reaches~$q=\frac12$, and Theorem~\ref{t.thin.levels} gives the dimension of~$E_\mu(d;A_*)$ only up to~$\varepsilon\cgamma$.
+
+\begin{problem}[The smallest cells]\label{pb.min}
+For the Gaussian shells, is there an almost surely finite~$A$ with~$\min_{Q\in\mathcal C_{-N}(A_*)}\tau(Q)\geq3^{-AN}$ for all large~$N$, that is, $\limsup_Ns_N(\tau,A_*)<\infty$? Does the pressure exist at the negative orders?
+\end{problem}
+
+By~\eqref{e.setting.Z}, $\limsup_Ns_N<\infty$ if and only if~$\liminf_NT_N(q;\tau,A_*)>-\infty$ for one, or every, $q<0$. Theorem~\ref{t.thin.negative} gives~$\liminf_Ns_N\geq d+(1-\varepsilon)\cgamma$ and an upper bound for~$\overline T(q)$; by Proposition~\ref{p.thin.prob} no union bound over the cells with a summable tail can give the exponential lower bound at the levels~$A<d-\cgamma x$ for fixed~$x>-1$ and~$\delta>0$ when~$\cgamma\leq\cgamma_0(x,\delta)$ and~$\cgamma(J(x)+\delta)<d$. By Proposition~\ref{p.thin.quadratic}, the pressure can agree with~$T_0$ at at most one order in~$(-\infty,-\sqrt{d/a}]$. The levels~$\alpha>d+a$ are also open.
+
+\begin{problem}[Constancy and positivity]\label{pb.constancy}
+For~$\cgamma_{\rm one}<\cgamma\leq\cgamma_A$, are the four dimensions of~$\tau|_V$ almost surely constant for every law, for instance for the laws of~\Pq{Proposition~4.6(c)} with a random frame, such as disjoint bumps at the points of a Poisson process with atomless marks? Are the four constants of Theorem~\ref{t.typical.constancy} equal? For a general law and an open set~$V\subseteq D$, is~$\P[\tau(V)>0]\in\{0,1\}$?
+\end{problem}
+
+For~$\cgamma\leq\cgamma_{\rm one}$, Theorem~\ref{t.one} answers the first two questions for every law, on the event~$\{\tau(V)>0\}$. At every~$\cgamma\leq\cgamma_A$, Theorem~\ref{t.typical.constancy} covers the laws with a Gaussian component, Proposition~\ref{p.typical.ANstar} the laws satisfying~(AN*); the random frames above have~(AN) but need not have~(AN*). Under~(AN) or a Gaussian component, $\tau(V)>0$ almost surely for every nonempty open~$V\subseteq A_*$ \Pq{Theorem~4.7(c)}; for a general law, \Pq{Proposition~4.4} bounds the probability of a flat zone but does not exclude it.
+
+\begin{problem}[The critical Riesz energy]\label{pb.riesz}
+Is~$\iint|x-y|^{-\delta}\,d\mu_{\rm tr}(x)\,d\mu_{\rm tr}(y)$ infinite, for~$\delta=d-\mu_2$, almost surely on~$\{\mu_{\rm tr}(A_*)>0\}$?
+\end{problem}
+
+The energy is finite below~$\delta$ by~\Pq{Theorem~3.4(f)} and infinite above by Proposition~\ref{p.dim.energy}.
+
+\begin{problem}[Increments beyond~$\pflat$]\label{pb.inc}
+In one realization, do the moments of the increments of~$u_\xi$ have the exponent~$p-\xi_p$ for~$p\in(\pflat,p_*]$, in a fixed direction or with the direction averaged? Does Theorem~\ref{t.inc.every} hold for~$\gdir<\cgamma\leq\cgamma_{\rm q}$?
+\end{problem}
+
+For~$\cgamma\leq\cgamma_{\rm q}$ and~$p\in(\pflat,p_*]$, the lower limit is at least~$p-\xi_p$ by~\Pq{Theorem~4.13(a)}. For~$\mu_\xi(A_*)>0$, Jensen's inequality at~$\pflat$ bounds the upper limit by~$p-p\,\xi_{\pflat}/\pflat$ for direction-averaged increments, and for every fixed direction when~$\cgamma\leq\gdir$; the corresponding question for the cell averages is open in~\cite{AZq}. In the mean, a fixed pair of directions for~$\cgamma_{\rm mix}<\cgamma\leq\cgamma_B$ is open \Pq{Theorem~3.5(c)}.
+
+\begin{problem}[The path at a fixed viscosity]\label{pb.path}
+For~$p>2$, are the exponents of the path moments of Theorem~\ref{t.path.fixed} equal to~$\xi_p$ when~$\nu$ and~$n$ are fixed and~$m\to\infty$, or along general sequences under the molecular condition?
+\end{problem}
+
+What is missing is a comparison, at a cost~$e^{o(N)}$ down to the scale of the cells, of the local oscillations at a positive viscosity with the inviscid ones, or a joining inequality for the path moments at a positive viscosity. Proposition~\ref{p.path.fixed.cells} gives such a comparison from above for the cell moments.

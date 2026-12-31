@@ -1,0 +1,147 @@
+name: Build and axioms
+
+# Builds the Lean code in lean/. Mathlib is taken from its own build cache. Then it checks
+#   - the sources: no `sorry`, no axiom, no option which bypasses the kernel;
+#   - the axioms of the main theorems: propext, Classical.choice, Quot.sound.
+# A cold build is longer than GitHub's six-hour limit for one job, so it runs in up to five stages, each continuing from what
+# the previous one saved. The workflow "Comparator" starts when this one has succeeded, and uses the build which it saved.
+"on":
+  public: # the first build, when the repository becomes public
+  push:
+    branches: [main]
+    paths: ["lean/**", "scripts/**", ".github/**", "!**/*.md"]
+  pull_request:
+    paths: ["lean/**", "scripts/**", ".github/**", "!**/*.md"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A build in progress is never cancelled: what it saves is where the next run starts.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  sources:
+    name: Sources
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check-sources.py
+
+  stage-1:
+    name: Build (stage 1)
+    needs: sources
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    outputs:
+      done: ${{ steps.stage.outputs.done }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare
+      - id: stage
+        uses: ./.github/actions/build-stage
+        with:
+          stage: "1"
+
+  stage-2:
+    name: Build (stage 2)
+    needs: stage-1
+    if: needs.stage-1.outputs.done == 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    outputs:
+      done: ${{ steps.stage.outputs.done }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare
+      - id: stage
+        uses: ./.github/actions/build-stage
+        with:
+          stage: "2"
+
+  stage-3:
+    name: Build (stage 3)
+    needs: stage-2
+    if: needs.stage-2.outputs.done == 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    outputs:
+      done: ${{ steps.stage.outputs.done }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare
+      - id: stage
+        uses: ./.github/actions/build-stage
+        with:
+          stage: "3"
+
+  stage-4:
+    name: Build (stage 4)
+    needs: stage-3
+    if: needs.stage-3.outputs.done == 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    outputs:
+      done: ${{ steps.stage.outputs.done }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare
+      - id: stage
+        uses: ./.github/actions/build-stage
+        with:
+          stage: "4"
+
+  stage-5:
+    name: Build (stage 5)
+    needs: stage-4
+    if: needs.stage-4.outputs.done == 'false'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    outputs:
+      done: ${{ steps.stage.outputs.done }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare
+      - id: stage
+        uses: ./.github/actions/build-stage
+        with:
+          stage: "5"
+          final: "true"
+
+  axioms:
+    name: Axioms
+    needs: [stage-1, stage-2, stage-3, stage-4, stage-5]
+    if: >-
+      always() && !contains(needs.*.result, 'failure') && !contains(needs.*.result, 'cancelled') &&
+      (needs.stage-1.outputs.done == 'true' || needs.stage-2.outputs.done == 'true' ||
+      needs.stage-3.outputs.done == 'true' || needs.stage-4.outputs.done == 'true' ||
+      needs.stage-5.outputs.done == 'true')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/prepare
+      - uses: ./.github/actions/restore-build
+        with:
+          sha: ${{ github.sha }}
+          run-id: ${{ github.run_id }}
+          run-attempt: ${{ github.run_attempt }}
+      - name: Check the axioms of the main theorems
+        run: python3 scripts/check-axioms.py

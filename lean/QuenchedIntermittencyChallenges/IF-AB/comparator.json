@@ -1,0 +1,42 @@
+{
+  "challenge_module": "QuenchedIntermittencyChallenges.«IF-AB».Challenge",
+  "solution_module": "QuenchedIntermittencyChallenges.«IF-AB».Solution",
+  "theorem_names": [
+    "IntermittencyChallenge.exists_isShellModel",
+    "IntermittencyChallenge.ae_summable_shells",
+    "IntermittencyChallenge.solution_wellPosed",
+    "IntermittencyChallenge.existsUnique_effectiveDiffusivity",
+    "IntermittencyChallenge.sobolevPairing_wellPosed",
+    "IntermittencyChallenge.isInviscidLimit_unique",
+    "IntermittencyChallenge.inviscidSolution_eq",
+    "IntermittencyChallenge.existsUnique_isInviscidLimit",
+    "IntermittencyChallenge.existsUnique_tendsto_sigmaBar",
+    "IntermittencyChallenge.inviscid_selection",
+    "IntermittencyChallenge.tendsto_cubeMatrix_inviscidCellMatrix",
+    "IntermittencyChallenge.integral_inviscidCellMatrix",
+    "IntermittencyChallenge.inviscidSolution_scaling",
+    "IntermittencyChallenge.inviscidSolution_sobolev",
+    "IntermittencyChallenge.exists_isEnergyMeasure",
+    "IntermittencyChallenge.isEnergyMeasure_ae_eq",
+    "IntermittencyChallenge.isEnergyMeasure_properties",
+    "IntermittencyChallenge.signedGradient_rate",
+    "IntermittencyChallenge.signedGradient_curl_free",
+    "IntermittencyChallenge.integral_sobolevPairing_signedGradient",
+    "IntermittencyChallenge.sobolevNegNorm_signedGradient_eq_top",
+    "IntermittencyChallenge.energyMeasure_duchonRobert",
+    "IntermittencyChallenge.log_inviscidStructureFn_sub_le",
+    "IntermittencyChallenge.inviscidStructureFn_joining",
+    "IntermittencyChallenge.inviscidStructureFn_two",
+    "IntermittencyChallenge.exists_inviscidExponent",
+    "IntermittencyChallenge.dissipationMoment_exponent",
+    "IntermittencyChallenge.quenched_exponents",
+    "IntermittencyChallenge.dimension_energyMeasure"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

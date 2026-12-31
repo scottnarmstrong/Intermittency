@@ -1,0 +1,287 @@
+This section proves Theorem~\ref{t.increments}. Let~$3^{n-2}<r\leq3^{n-1}$. Divided by~$r$, an increment over the separation~$r$ is a slope of the solution near a cell of side~$3^n$. At the first scales it is close to the cell vector~$\mathbf Q^t_{V,y}e'$, as the excess of the solution decays on all cubes centred near the cell (Lemma~\ref{l.inc.short}). Above them, as in Section~\ref{s.p1-step}, the increment vector of the parent is that of the child after the fresh matrix, plus the coarse slope applied to that of the grandchild, plus increments of remainders. These are bounded by a maximal observable formed with increments, whose weighted moments follow as in Section~\ref{s.p2-weighted}, with a H\"older bound in the bottom windows as the only new input. So the structure function of the increments satisfies the recurrence of Proposition~\ref{p.recurrence}, and Lemma~\ref{l.induction} gives its growth.
+
+\subsection{What the earlier proofs give}\label{ss.inc.extensions}
+
+The proofs of Sections~\ref{s.p1-proof}, \ref{s.p2-weighted} and~\ref{s.p2-second}--\ref{s.p2-first} use the cell vectors~$\mathbf Q^t_{V,y}e'$ and the cell moment~$\mathcal C_v(\nabla u)$ only through a few properties: measurability with respect to the shells in the cube, boundedness, the mean and the stationarity of Lemma~\ref{l.haar}, the weighted moments of Theorem~\ref{t.wt.moments}(c) and Proposition~\ref{p.wt.children}, and, for the cell moment, the seminorm, tiling, pullback and continuity properties. Definition~\ref{d.inc.objects} names these properties; increments have them (Sections~\ref{ss.inc.vectors}--\ref{ss.inc.weighted}). Of the twelve lemmas below, Lemmas~\ref{l.inc.energy} and~\ref{l.inc.base} extend two earlier bounds, and the others state what the earlier proofs give for such objects; each proof lists the steps used, the properties they rest on, and what supplies these for the new objects. The reader may take the lemmas on trust and go on to Section~\ref{ss.inc.vectors}.
+
+\begin{definition}[Weights, observed families and observables]\label{d.inc.objects}
+Let~$C_1\geq1$; in the statements which involve~$C_1$, the constants~$C$ and the thresholds~$\cgamma_0(c)$ depend also on~$C_1$. Let~$V=(I,x,l)$ be a window (Definition~\ref{d.wt.window}) of scale~$l=m_a$ for a residue (Definition~\ref{d.residues}(b)).
+\begin{enumerate}[label=(\alph*)]
+\item A \emph{$C_1$-weight at~$V$} is an $\mathcal F_{\leq l}(W_V)$-measurable random variable~$\mathsf w\geq0$ with~$\E\mathsf w=1$ such that~$\E[\mathsf wY^p]\leq(C_1\mathfrak n_{q_*p}(Y))^p$ for every~$Y\geq0$ with an admissible expansion at a root~$(V,c)$, $c\geq l$, whose marked scales are adapted to~$V$ (Section~\ref{ss.wt.statements}), and, if~$a\geq1$, $\E[\mathsf wY^p]\leq(C_1M)^p$ for every~$M\geq0$ and every~$Y$ as in Proposition~\ref{p.wt.children} for~$V$, $c_\sharp=l$ and this~$M$.
+\item Let~$\mathscr D(l)\in(0,\infty)$. A family~$(\boldsymbol\eta_y)_{y\in3^n\Z^d\cap I_V}$ of random vectors is \emph{$C_1$-observed at~$V$ for~$\mathscr D$} if it is $\mathcal F_{\leq l}(W_V)$-measurable and~$\mathscr D(l)^{-1}\avsum_y|\boldsymbol\eta_y|^p$ is a $C_1$-weight at~$V$.
+\item An \emph{observable}~$\mathcal C'$ assigns to every window~$v$ a map~$\mathcal C'_v$ from the functions continuous in the interior of~$W_v$ to~$[0,\infty)$ such that~$(\mathcal C'_v)^{1/p}$ is a seminorm vanishing on the constants, $\mathcal C'_w=\avsum_v\mathcal C'_v$ over the children~$v$ of every window~$w$ (Definition~\ref{d.wt.tree}), $\mathcal C'_{(R,x,l)}(u)=\mathcal C'_{(I,0,l)}(u(R(x+\cdot)))$, and~$\mathcal C'_v(u)$ depends continuously on the field, the boundary values and the forcing of the solution~$u$, in the topologies of Section~\ref{ss.pre.conventions}. We form~$S'^*_v$, $S'^\circ_v$, $S'^\flat_v$, $S'^{\circ\flat}_v$, $S'^{\rm rob}_v$ and~$\bar S'^{\rm rob}_l$ from~$\mathcal C'_v(u)$ as the unprimed ones are formed from~$\mathcal C_v(\nabla u)$ in Sections~\ref{ss.wt.statements}--\ref{ss.wt.tree}, for pairs with~$\mathcal N_v(u;\mathbf g)<\infty$, so that~$u$ is continuous in the interior of~$W_v$~\cite[Theorem~8.24]{GT01}; for~$K\geq1$ and a residue, $\mathsf M'_a\coloneqq\max\{K^p,\bar S'^{\rm rob}_{m_1},\ldots,\bar S'^{\rm rob}_{m_a}\}$ for~$a\geq-1$.
+\end{enumerate}
+\end{definition}
+
+\begin{lemma}[Lemma~\ref{l.blk.defect} at~$g=0$]\label{l.inc.energy}
+In the range, let~$V=x+\cu_m$ with~$x\in3^n\Z^d$ and~$L_0\leq m\leq L_0+J_0h$, and let~$\xi$ be a unit vector. There are a constant~$C'\geq1$, depending only on the data, and a random variable~$\Theta_V\geq0$ with~$\|\Theta_V\|_{L^{512p}}\leq C$, those of the proof of Lemma~\ref{l.blk.defect}, such that~\eqref{e.blk.energy} holds for~$u=F(V,\xi,0;\mathbf a_m)$ and~$\alpha=1-(C'p\cgamma)^{1/2}$.
+\end{lemma}
+
+\begin{proof}
+For~$m>L_0$ this is shown in the proof of Lemma~\ref{l.blk.defect}. The paragraph ``Energies'' of that proof, up to~\eqref{e.blk.energy}, uses neither~$g\geq1$ nor the cell~$y$, so it applies also for~$m=L_0$.
+\end{proof}
+
+\begin{lemma}[Lemma~\ref{l.wt.recursion} for observables]\label{l.inc.level}
+Let~$\mathcal C'$ be an observable. Then Lemmas~\ref{l.wt.basic}(a),(b) and~\ref{l.wt.affine}, for pairs with finite normalized size, and Lemmas~\ref{l.wt.robust} and~\ref{l.wt.recursion} hold with~$\mathcal C'_v(u)$ and the observables formed from it in place of~$\mathcal C_v(\nabla u)$ and the observables formed from~$\mathcal C$.
+\end{lemma}
+
+\begin{proof}
+The proofs of these lemmas use of the cell moment only that~$\mathcal C_v(\nabla u)$ is defined for the pairs considered, that~$\mathcal C_v^{1/p}$ is a seminorm vanishing on the constants, \eqref{e.wt.tiling}, the pullback identity and the measurability convention. An observable has these properties (Definition~\ref{d.inc.objects}(c)).
+\end{proof}
+
+\begin{lemma}[Lemma~\ref{l.wt.base} on a larger box]\label{l.inc.base}
+In the range, let~$w=(R,x,l)$ be a window of a tree, of scale~$l\leq\bar l$ with~$l-n\leq2h+2$. There is a random variable~$M_w\geq1$ with~$\E[M_w^{2p}|\mathcal U_w]^{1/2}\leq C^p(1+x_w/\theta_1)^{Cp}$ (Section~\ref{ss.wt.tree}) such that, for~$l\leq l'\leq\bar l$, every~$(u,\mathbf g)\in\mathcal A_w(\mathbf a_{l'})$ with~$\mathcal N_w(u;\mathbf g)\leq1$ satisfies~$|u(y)-u(y')|\leq M_w3^{l/h}|y-y'|^{1-1/h}$ for~$y,y'\in R(x+[-3^{l-2},3^{l-2}]^d)$.
+\end{lemma}
+
+\begin{proof}
+In the proof of Lemma~\ref{l.wt.base}, Steps~1--3 allow every~$z\in\cu_l$, and in Step~4 we may take~$z\in3^{i_0-1}\Z^d\cap\cu_{l-1}$, as then~$z+\cu_{l-1}\subseteq\cu_l$. Every cube~$y+\cu_{i-2}$ with~$|y|_\infty\leq3^{l-2}$ and~$i\leq l-1$ lies in~$z+\cu_i$ for a nearest~$z\in3^{i-1}\Z^d$, and~$|z|_\infty\leq3^{l-2}$, so~$z\in\cu_{l-1}$. Campanato's characterization on~$[-3^{l-2},3^{l-2}]^d$ gives the bound with~$M_w=CM$, and Step~5 bounds~$M^{2p}$.
+\end{proof}
+
+\begin{lemma}[Proposition~\ref{p.wt.tree} for observables]\label{l.inc.tree}
+In the range, let~$\mathcal C'$ be an observable and~$K\geq1$, and suppose that~$\E[(S'^\flat_w)^2|\mathcal U_w]^{1/2}\leq K^p\Phi(x_w)$ for every bottom window~$w$ of every tree (Definition~\ref{d.wt.tree}; $\Phi$ of Section~\ref{ss.wt.tree.estimate}). Then Proposition~\ref{p.wt.tree} and Corollary~\ref{c.wt.root} hold with~$S'^\flat$, $S'^*$ and~$\mathsf M'$ in place of~$S^\flat$, $S^*$ and~$\mathsf M$, with the same~$C_{\rm tr}$. Moreover, for every integer~$b\geq1$, $\E[Y^pS'^*_V(\mathbf a_{m_b})]\leq(CM)^p\mathsf M'_{b-2}$ for~$V$, $c_\sharp$, $M$ and~$Y$ as in Proposition~\ref{p.wt.children}.
+\end{lemma}
+
+\begin{proof}
+The proofs of Proposition~\ref{p.wt.tree} and Corollary~\ref{c.wt.root}, and of Proposition~\ref{p.wt.children} up to the first inequality of its paragraph beginning ``With~$S^{\circ\flat}_v\leq C_\chi^pS^\flat_v$'', before~$\mathscr S_p$ enters, use the observables only through~\eqref{e.wt.recursion}, Lemmas~\ref{l.wt.basic}(b) and~\ref{l.wt.robust}(c) with~$\bar S^{\rm rob}_{m_{a-1}}\leq\mathsf M_{a-1}$, and the bound~$(3^{C_{\rm bw}}C_{\rm bw})^p\Phi(x_w)\leq C_{\rm tr}^p\mathsf M_{a-1}\Phi(x_w)$ at the bottom windows (Lemmas~\ref{l.wt.base}, \ref{l.wt.weights}(d)). For~$\mathcal C'$, Lemma~\ref{l.inc.level}, the definition of~$\mathsf M'$ and the hypothesis with~$K^p\leq\mathsf M'_{a-1}$ give these.
+\end{proof}
+
+\begin{lemma}[Lemma~\ref{l.wt.leaf} for observables]\label{l.inc.leaf}
+In the range, let~$\mathcal C'$ and~$K$ be as in Lemma~\ref{l.inc.tree}, and let~$\mathscr D$ be a function from the integers~$l\geq L_0$ to~$[0,\infty]$ with~$\E S'^\circ_v(\mathbf a_l)\leq\mathscr D(l)$ for every window~$v$ of scale~$l$. Then~$(\bar S'^{\rm rob}_{m_a})^{1/p}\leq C_\chi C_{\rm sl}\mathscr D(m_{a-1})^{1/p}+\frac12(\mathsf M'_{a-2})^{1/p}$ for every residue and every integer~$a\geq1$ ($C_\chi$ and~$C_{\rm sl}$ of Lemmas~\ref{l.wt.basic} and~\ref{l.wt.goodchild}).
+\end{lemma}
+
+\begin{proof}
+The proof of Lemma~\ref{l.wt.leaf} uses the observables only through~\eqref{e.wt.tiling}, Lemmas~\ref{l.wt.basic}(a), \ref{l.wt.robust}(b) and~\ref{l.wt.affine}, Corollary~\ref{c.wt.root}, and Lemma~\ref{l.wt.basic}(c) for the first mean. For~$\mathcal C'$ these are given by Definition~\ref{d.inc.objects}(c), Lemmas~\ref{l.inc.level} and~\ref{l.inc.tree}, with the same~$C_{\rm tr}$, so that the condition on~$C_\delta$ at the end of that proof still gives the factor~$\frac12$, and the hypothesis on~$\mathscr D$. Almost surely the counts~$\mathcal X_v$ of that proof are finite, and then its pairs~$(\hat u,\mathbf g_v)$ have finite normalized size for all~$(\xi,\mathbf K)$ at once.
+\end{proof}
+
+\begin{lemma}[Lemma~\ref{l.so.slopes} for weights]\label{l.inc.slopes}
+In Lemma~\ref{l.so.slopes}, the variable~$Z$ can be chosen such that, moreover, $\E[Z^{2p}\mathsf w]\leq C^{2p}$ for every $C_1$-weight~$\mathsf w$ at~$W$.
+\end{lemma}
+
+\begin{proof}
+We take~$Z$ as in the proof of Lemma~\ref{l.so.slopes}. The proof of~\eqref{e.so.weight} uses of~$\mathscr S_p(l)^{-1}\avsum_y|\mathbf Q^t_{W,y}e'|^p$ only its $\mathcal F_{\leq l}$-measurability, its mean one (Lemma~\ref{l.haar}) and Theorem~\ref{t.wt.moments}(c) for~$Y^8$ at the root~$(W,l+g)$; a $C_1$-weight at~$W$ has these properties, with~$C_1$ in place of the constant of that theorem.
+\end{proof}
+
+\begin{lemma}[Proposition~\ref{p.so.chain} for other vectors]\label{l.inc.chain}
+In the range, at a step~$b\geq J_0$ of a residue at which~$\mathcal H_2(b-1)$ holds, with the chain of Section~\ref{ss.so.chain}, let~$\mathscr D$ be a function from the integers~$l\geq L_0$ to~$[0,\infty)$ with~$\mathscr D(L_s)>0$ for~$0\leq s\leq\mathrm{top}$ and~$\mathscr D(L_{s-1})\leq2\mathscr D(L_s)$ for~$1\leq s\leq\mathrm{top}$, and let~$\tilde{\boldsymbol\eta}_{s,y}$, $0\leq s\leq\mathrm{top}$, be random vectors, with~$\tilde{\mathbf r}_{s,y}\coloneqq\tilde{\boldsymbol\eta}_{s,y}-(I+\mathbf T_s)^t\tilde{\boldsymbol\eta}_{s-1,y}$. Suppose that (i)~for~$s<\mathrm{top}$, the family~$(\tilde{\boldsymbol\eta}_{s,y'})_{y'}$ over the cells~$y'$ of~$V_s(y)$ is $C_1$-observed at~$V_s(y)$ for~$\mathscr D$; (ii)~Lemma~\ref{l.so.crude} holds with~$\tilde{\boldsymbol\eta}_{s,y}$, $\tilde{\mathbf r}_{s,y}$, $\mathscr D$ and~$C_1$ in place of~$\boldsymbol\eta_{s,y}$, $\mathbf r_{s,y}$, $\mathscr S_p$ and~$C$; (iii)~$\E\avsum_{i,y}\Upsilon_s^p|\tilde{\mathbf r}_{s,y}-\Sigma_s^t\tilde{\boldsymbol\eta}_{s-2,y}|^p\leq(C_1p\cgamma)^p\mathscr D(L_{s-2})$ for~$2\leq s\leq\mathrm{top}$, with~$\Sigma_s$ as in the proof of Proposition~\ref{p.so.chain}. Then Proposition~\ref{p.so.chain}, \eqref{e.so.sigma} and Theorem~\ref{t.second}(a) hold for~$\tilde{\boldsymbol\eta}_{s,y}$, $\tilde{\mathbf r}_{s,y}$, $\tilde{\boldsymbol\eta}_{{\rm top}-1,y}$, $(I+\mathbf T_z)^t\tilde{\mathbf r}_{{\rm top},y}$ and~$\mathscr D$ in place of~$\boldsymbol\eta_{s,y}$, $\mathbf r_{s,y}$, $\boldsymbol\eta'_y$, $\mathbf r^v_y$ and~$\mathscr S_p$.
+\end{lemma}
+
+\begin{proof}
+These proofs use the cell vectors only through the measurability of~$\boldsymbol\eta_{s,y}$, the mean of their $p$th powers over~$V_s(y)$ and~\eqref{e.so.weight} in~$V_s(y)$, for~$s<\mathrm{top}$, and through~\eqref{e.so.mono}, Lemma~\ref{l.so.crude}, \eqref{e.so.top}, and~\eqref{e.so.split} with Lemma~\ref{l.so.window}. For the new vectors these are given by (i), (i) with Lemma~\ref{l.inc.slopes}, the hypothesis on~$\mathscr D$, (ii), the replacement of~$\mathbf r^v_y$ and~(iii). With~$C'\geq C_1$ at least the constants of~\eqref{e.so.exp}, of the bound on the moments of~$\Upsilon_{\rm top}$ and of Lemma~\ref{l.inc.slopes}, we take~$\cgamma_0(c)$ so small that~$96eC'^4ch^{-1/2}\leq1$; then~$4eCp\sqrt\cgamma\leq1$ for~$C=24C'^4$.
+\end{proof}
+
+\begin{lemma}[Proposition~\ref{p.oneshell}(b) for weights]\label{l.inc.oneshell}
+In the range, at a step~$b\geq J_0$ of a residue at which~$\mathcal H_2(b-1)$ holds, let~$i=(z,z')$ be a pair and~$\mathsf w$ a $C_1$-weight at~$(I,z',L')$. Then Proposition~\ref{p.oneshell}(b) holds with~$1+\mathsf w$ and~$1$ in place of~$\mathscr S_p(L')+\avsum_y|\boldsymbol\eta'_y|^p$ and~$\mathscr S_p(L')$.
+\end{lemma}
+
+\begin{proof}
+Step~1 of the proof of Proposition~\ref{p.oneshell}(b) uses its weight~$\mathscr S+\Upsilon$ only through~$\E\Upsilon=\mathscr S$ and Theorem~\ref{t.wt.moments}(c) at the root~$(V_i,L')$. With~$1$ and~$\mathsf w$ in place of~$\mathscr S$ and~$\Upsilon$, these are~$\E\mathsf w=1$ and Definition~\ref{d.inc.objects}(a). Steps~2--5 do not involve the weight.
+\end{proof}
+
+\begin{lemma}[Theorem~\ref{t.stability} for weights]\label{l.inc.stability}
+In the range, at a step~$b\geq J_0$ of a residue at which~$\mathcal H_2(b-1)$ holds, the matrices~$\widetilde X_i$ of Definition~\ref{d.loc.patch} and~$X_i$ of Definition~\ref{d.block.means} satisfy~$\E[(1+\mathsf w)|X_i-\widetilde X_i|]\leq Cp\cgamma$ for every pair~$i=(z,z')$ and every $C_1$-weight~$\mathsf w$ at~$(I,z',L')$.
+\end{lemma}
+
+\begin{proof}
+Section~\ref{s.p2-local} proves Theorem~\ref{t.stability} in this form, with~$\widetilde X_i$ independent of the weight. It uses of its weight only the $\mathcal F_{\leq L'}(W'_i)$-measurability and~$\E\mathsf w=1$, in~\eqref{e.loc.indep} and in the reduction to~\eqref{e.loc.goal}, and the bound~$\E[\mathsf wY^p]\leq(C\Theta)^p$ from Proposition~\ref{p.wt.children} with~$c_\sharp=L'$ in~\eqref{e.loc.insert}. A $C_1$-weight at~$(I,z',L')$ has these properties, with~$C_1$ in place of~$C$.
+\end{proof}
+
+\begin{lemma}[Theorem~\ref{t.decoupling} for observed vectors]\label{l.inc.decoupling}
+In the range, at a step~$b\geq J_0$ of a residue at which~$\mathcal H_2(b-1)$ holds, let~$\mathscr D(L')\in(0,\infty)$ and, for every pair~$i=(z,z')$, let~$(\tilde{\boldsymbol\eta}'_y)_{y\in3^n\Z^d\cap I'_i}$ be a family of bounded random vectors which is $C_1$-observed at~$(I,z',L')$ for~$\mathscr D$. Then Theorem~\ref{t.decoupling} holds with~$\mathscr D(L')$ and~$\tilde{\boldsymbol\eta}'_y$ in place of~$\mathscr S_p(L')$ and~$\boldsymbol\eta'_y$.
+\end{lemma}
+
+\begin{proof}
+In the proof of Theorem~\ref{t.decoupling}, now~$\mathsf v_y=\mathscr D(L')+|\tilde{\boldsymbol\eta}'_y|^p$, so~$\avsum_y\mathsf v_y=\mathscr D(L')(1+\mathsf w_i)$ with the $C_1$-weight~$\mathsf w_i=\mathscr D(L')^{-1}\avsum_y|\tilde{\boldsymbol\eta}'_y|^p$. The products are integrable as the vectors are bounded. Step~1 uses the weight only through Proposition~\ref{p.oneshell}(b), which Lemma~\ref{l.inc.oneshell} replaces; Step~2 only through~$\avsum_y\E\mathsf v_y=2\mathscr S$, which~$\E\mathsf w_i=1$ gives, and Theorem~\ref{t.stability}, which Lemma~\ref{l.inc.stability} replaces.
+\end{proof}
+
+\begin{lemma}[Proposition~\ref{p.recurrence} for other vectors]\label{l.inc.recurrence}
+In the range, at a step~$b\geq J_0$ of a residue at which~$\mathcal H_2(b-1)$ holds, in the notation of Definitions~\ref{d.block} and~\ref{d.remainders}, let~$\mathscr D$ be a function from the integers~$l\geq L_0$ to~$[0,\infty)$ with~$0<\mathscr D(L')\leq2\mathscr D(L)$, and for every pair~$i$ and~$y\in3^n\Z^d\cap I'_i$ let~$\mathbf h_y$, $\tilde{\boldsymbol\eta}_y$, $\tilde{\boldsymbol\eta}'_y$, $\tilde{\mathbf r}^v_y$ and~$\tilde{\mathbf r}^w_y$ be random vectors with~$\mathbf h_y=(I+\mathbf T_z)^t\tilde{\boldsymbol\eta}_y+\Sigma_i^t\tilde{\boldsymbol\eta}'_y+\tilde{\mathbf r}^w_y$ and~$(I+\mathbf T_z)^t\tilde{\boldsymbol\eta}_y=\mathbf P_i^t\tilde{\boldsymbol\eta}'_y+\tilde{\mathbf r}^v_y$. Suppose that~$\tilde{\boldsymbol\eta}_y$ is $\mathcal F_{\leq L}$-measurable, $\E\avsum_{i,y}|\mathbf h_y|^p=\mathscr D(m)$, $\E\avsum_{i,y}|\tilde{\boldsymbol\eta}_y|^p=\mathscr D(L)$, the families~$(\tilde{\boldsymbol\eta}'_y)_{y\in I'_i}$ are as in Lemma~\ref{l.inc.decoupling}, the matrix~$\E\avsum_{y\in I'_i}|\tilde{\boldsymbol\eta}'_y|^{p-2}\tilde{\boldsymbol\eta}'_y\otimes\tilde{\boldsymbol\eta}'_y$ does not depend on~$i$, and Theorem~\ref{t.second} holds with~$\tilde{\boldsymbol\eta}'_y$, $\tilde{\mathbf r}^v_y$, $\tilde{\mathbf r}^w_y$, $\mathscr D$ and~$C_1$ in place of~$\boldsymbol\eta'_y$, $\mathbf r^v_y$, $\mathbf r^w_y$, $\mathscr S_p$ and~$C$. Then the inequality of Proposition~\ref{p.recurrence} holds for~$\mathscr D$.
+\end{lemma}
+
+\begin{proof}
+With these vectors and~$\mathscr D$ in place of~$\mathbf Q^t_{\cu_m,y}e'$, $\boldsymbol\eta_y$, $\boldsymbol\eta'_y$, $\mathbf r^v_y$, $\mathbf r^w_y$ and~$\mathscr S_p$, the proof of Proposition~\ref{p.recurrence} uses of the old vectors only the two identities (Step~1), the means of the $p$th powers and the independence of~$i$ of the matrix in Step~5 (Lemma~\ref{l.haar}), the measurability of Proposition~\ref{p.block}(a) (Steps~2, 3, 5), Theorem~\ref{t.second} (Steps~1, 3, 4), Theorem~\ref{t.decoupling} (Step~5) and~$\mathscr S_p(L')\leq2\mathscr S_p(L)$. The hypotheses give these, Theorem~\ref{t.decoupling} by Lemma~\ref{l.inc.decoupling}.
+\end{proof}
+
+\begin{lemma}[Lemma~\ref{l.induction} for other functions]\label{l.inc.induction}
+Lemma~\ref{l.induction} holds with~$\mathscr S_p$ replaced, in~(i), (iii), the conditions~$\mathcal H_K$ and the conclusion, by any function~$\mathscr D$ from the integers~$l\geq L_0$ to~$[0,\infty]$.
+\end{lemma}
+
+\begin{proof}
+The proof of Lemma~\ref{l.induction} uses~$\mathscr S_p$ only through~$\mathscr S_p(L_0)$ and the numbers~$x_a=\mathscr S_p(m_a)$, and these only through~(i), (iii) and the conditions~$\mathcal H_K$. With~$\mathscr D(L_0)$ and~$x_a=\mathscr D(m_a)$ it proves the assertion.
+\end{proof}
+
+\subsection{Increment vectors}\label{ss.inc.vectors}
+
+\paragraph{Setting.} The parameters are those of Theorem~\ref{t.increments}, and~$n\coloneqq\lceil\log_3r\rceil+1$; thus~$3^{n-2}<r\leq3^{n-1}$, and~$L_0=n+2\leq m-2$ as~$r\leq3^{m-5}$. Definition~\ref{d.range} applies with this~$n$. The hypothesis on~$\nu$ gives~$\varrho_{L_0}\leq(C_{\rm mol}/h)(r3^{-L_0})^{2\cgamma}\leq C_{\rm mol}/h$. Until Section~\ref{ss.inc.proof} the statements hold in the range, for all~$r$ and~$\vartheta$; $C$ and~$c$ depend only on the data, and in Section~\ref{ss.inc.recurrence} the letter~$m$ denotes~$m_b$, as in Definition~\ref{d.block}. We fix~$\vartheta\in\cu_0$ and write~$y_\vartheta\coloneqq y+3^n\vartheta$.
+
+\smallskip
+
+Let~$V=x+\cu_l$ with~$x\in3^n\Z^d$ and~$l\geq n+2$. As~$\mathbf a_l$ is bounded on~$V$, the solutions~$F(V,\xi,0;\mathbf a_l)$ are continuous in the interior of~$V$~\cite[Theorem~8.24]{GT01}; we use these representatives. For~$y\in3^n\Z^d\cap I_V$, the points~$y_\vartheta$ and~$y_\vartheta+re'$ lie in~$x+[-\frac563^{l-2},\frac563^{l-2}]^d\subseteq x+\cu_{l-1}$, as~$|y-x|_\infty\leq\frac12(3^{l-2}-3^n)$, $|3^n\vartheta|_\infty\leq\frac123^n$ and~$r\leq3^{n-1}\leq\frac133^{l-2}$. The \emph{increment vector}~$\mathbf h_{V,y}\in\R^d$ and the structure function of the increments are
+\begin{equation}\label{e.inc.vector}
+\mathbf h_{V,y}\cdot\xi\coloneqq\frac{F(V,\xi,0;\mathbf a_l)(y_\vartheta+re')-F(V,\xi,0;\mathbf a_l)(y_\vartheta)}r\,,\qquad
+\mathscr D(l)\coloneqq\E\avsum_{y\in3^n\Z^d\cap\cu_{l-2}}|\mathbf h_{\cu_l,y}|^p\,,
+\end{equation}
+for~$\xi\in\R^d$ and integers~$l\geq L_0$. By Lemmas~\ref{l.pre.pullback}(b) and~\ref{l.wt.basic}(b), $|\mathbf h_{V,y}|\leq1+2\sqrt d\,3^l/r$; in particular~$\mathscr D(l)<\infty$. The value of a continuous solution at a point is the limit of its averages over shrinking balls, which are continuous in the point; so~$\mathbf h_{V,y}$ is measurable jointly in~$(\omega,\vartheta)$, by the convention of Section~\ref{ss.pre.conventions}, and it is $\mathcal F_{\leq l}(V)$-measurable by Lemma~\ref{l.pre.pullback}(c), as the shells are continuous. For~$K\geq1$ and an integer~$b\geq0$ of a residue, $\mathcal H^{\mathscr D}_K(b)$ is the condition~$\mathcal H_K(b)$ of Definition~\ref{d.residues}(b) with~$\mathscr D$ in place of~$\mathscr S_p$.
+
+\begin{lemma}\label{l.inc.vectors}
+\begin{enumerate}[label=(\alph*)]
+\item For every integer~$l\geq L_0$, the right side of~\eqref{e.intro.increments} with~$l$ in place of~$m$ equals~$\int_{\cu_0}\mathscr D(l)\,d\vartheta$.
+\item For~$z\in3^n\Z^d$ and~$l\geq n+2$, the family~$(\mathbf h_{z+\cu_l,z+y})_{y\in3^n\Z^d\cap\cu_{l-2}}$ has the law of~$(\mathbf h_{\cu_l,y})_{y\in3^n\Z^d\cap\cu_{l-2}}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(b) By Lemma~\ref{l.pre.pullback}(b) with~$R=I$ and the translation~$z$, $F(z+\cu_l,\xi,0;\mathbf a_l(\omega))(x+z)=F(\cu_l,\xi,0;\mathbf a_l(\omega^{I,z}))(x)+\xi\cdot z$ for~$x\in\cu_l$, and both sides are continuous. At~$x=y_\vartheta$ and~$x=y_\vartheta+re'$ this gives~$\mathbf h_{z+\cu_l,z+y}(\omega)=\mathbf h_{\cu_l,y}(\omega^{I,z})$ for all~$y$, and~$\omega^{I,z}$ has the law of~$\omega$.
+
+(a) For~$x\in\cu_{l-2}$ let~$\mathbf w_x\cdot\xi\coloneqq F(\cu_l,\xi,0;\mathbf a_l)(x+re')-F(\cu_l,\xi,0;\mathbf a_l)(x)$. By Lemma~\ref{l.pre.pullback}(b), $u^R_l(Rx)=F(\cu_l,R^te,0;\mathbf a_l(\omega^{R,0}))(x)$, so that~$u^R_l(Rx+rRe')-u^R_l(Rx)=\mathbf w_x(\omega^{R,0})\cdot R^te$. The integrand is measurable jointly in~$(\omega,R,x)$, as above, and~$\omega^{R,0}$ has the law of~$\omega$. Tonelli's theorem and~$\int_{O(d)}|v\cdot R^te|^p\,dR=\kappa_{d,p}|v|^p$, which holds by the invariance of the Haar measure, turn the right side of~\eqref{e.intro.increments} into~$r^{-p}\fint_{\cu_{l-2}}\E|\mathbf w_x|^p\,dx$. The cells~$y+\cu_n$, $y\in3^n\Z^d\cap\cu_{l-2}$, partition~$\cu_{l-2}$ up to a null set; we put~$x=y_\vartheta$ in each and use~$\mathbf w_{y_\vartheta}=r\mathbf h_{\cu_l,y}$.
+\end{proof}
+
+\subsection{The first scales}\label{ss.inc.first}
+
+\begin{lemma}\label{l.inc.short}
+In the range, let~$z\in3^n\Z^d$, $L_0\leq M\leq L_0+J_0h$, $V=z+\cu_M$ and~$y\in3^n\Z^d\cap I_V$. Then~$\|\,|\mathbf h_{V,y}-\mathbf Q^t_{V,y}e'|\,\|_{L^q}\leq C\sqrt{q\cgamma}$ for every real~$q\in[1,16p]$.
+\end{lemma}
+
+\begin{proof}
+Let~$\xi$ be a unit vector, $u=F(V,\xi,0;\mathbf a_M)$ and~$A=\ell(u,y+\cu_{n+1})$, an affine function. By~\eqref{e.inc.vector} and Definition~\ref{d.cells},
+\begin{equation*}
+(\mathbf h_{V,y}-\mathbf Q^t_{V,y}e')\cdot\xi=r^{-1}\bigl((u-A)(y_\vartheta+re')-(u-A)(y_\vartheta)\bigr)+e'\cdot\bigl(\nabla A-(\nabla u)_{y+\cu_n}\bigr)\,.
+\end{equation*}
+As~$r>3^{n-2}$ and~$L^q$ norms increase in~$q$, it suffices to show, for~$2\leq q\leq16p$ and~$x'\in\{y_\vartheta,y_\vartheta+re'\}$,
+\begin{equation}\label{e.inc.goal}
+\|(u-A)(x')\|_{L^q}\leq C3^n\sqrt{q\cgamma}\,,\qquad\bigl\|\,|(\nabla u)_{y+\cu_n}-\nabla A|\,\bigr\|_{L^q}\leq C\sqrt{q\cgamma}\,.
+\end{equation}
+
+\emph{Step 1.} Let~$\alpha$ and~$\Theta_V$ be as in Lemma~\ref{l.inc.energy}, and~$\delta\coloneqq1-\alpha+\cgamma$. As~$p\cgamma\leq c(\cgamma/h)^{1/2}$, after decreasing~$\cgamma_0$ we have~$\delta\leq\frac12$ and~$\delta(J_0h+2)\leq1$. Let~$x''\in z+\cu_{M-1}$ and~$P_i\coloneqq x''+\cu_i$, so that~$P_i\subseteq V$ for~$i\leq M-1$. We show that, for~$i\leq M-1$,
+\begin{equation}\label{e.inc.excess}
+\|E(u,P_i)\|_{L^q}\leq C\sqrt{q\cgamma}\,3^{\delta(M-i)}\,.
+\end{equation}
+By Lemma~\ref{l.inc.energy} and~\eqref{e.pre.ratio}, $\mathfrak e_i\coloneqq\shom_i^{-1/2}\sqrt\nu\|\nabla u\|_{\underline L^2(P_i)}\leq2\cdot3^{\delta(M-i)}\Theta_V$. Let~$\mathcal E_i\coloneqq\mathcal E_{1/16}(P_i;\mathbf a_M-\mathbf H_i,\shom_i)$, with the constant antisymmetric matrix~$\mathbf H_i=(\mathbf k_M-\mathbf k_i)_{P_i}$, which does not change~$u$. Lemma~\ref{l.root.moments}, with~$L=M\geq i$ and~$\Pi_{1/16}(i-M)\leq2$, gives~$\|\mathcal E_i\|_{L^{2q}}\leq C\sqrt{q\cgamma}$, as~$32p\leq c_0/\cgamma$ for small~$\cgamma$. Let~$u_i$ be harmonic in~$P_i$ with~$u_i-u\in H^1_0(P_i)$. Lemma~\ref{l.pre.compare}(a), with~$\sigma=\shom_i$ and~$\mathbf g=0$, gives
+\begin{equation}\label{e.inc.harm}
+3^{-i}\|u-u_i\|_{\underline L^2(P_i)}+3^{-i/4}\|\nabla(u-u_i)\|_{\Hminusuls{-1/4}(P_i)}\leq C\mathcal E_i\mathfrak e_i\,.
+\end{equation}
+Interior estimates for harmonic functions give~$E(u_i,P_{i-t})\leq C_03^{-t}E(u_i,P_i)$ for integers~$t\geq1$, with~$C_0$ depending only on~$d$; we fix~$t$ with~$C_03^{-t}\leq\frac13$. The excess is subadditive and~$E(w,P_{i-t})\leq3^{(1+d/2)t}3^{-i}\|w\|_{\underline L^2(P_i)}$, so~\eqref{e.inc.harm} gives
+\begin{equation*}
+E(u,P_{i-t})\leq\tfrac13E(u,P_i)+C\mathcal E_i\mathfrak e_i\leq\tfrac13E(u,P_i)+C3^{\delta(M-i)}\mathcal E_i\Theta_V\,.
+\end{equation*}
+For~$M-t\leq i\leq M-1$, the same comparison with~$V$, and Lemma~\ref{l.pre.compare}(a) on~$V$ with~$u_0=\ell_\xi$ and its energy bound, give~$E(u,P_i)\leq C3^{-M}\|u-\ell_\xi\|_{\underline L^2(V)}\leq C\mathcal E_V(1+2\mathcal E_V)$, where~$\mathcal E_V=\mathcal E_{1/16}(V;\mathbf a_M,\shom_M)$ has~$\|\mathcal E_V\|_{L^{2q}}\leq C\sqrt{q\cgamma}$ by Lemma~\ref{l.root.moments}. As~$\|\mathcal E_i\Theta_V\|_{L^q}\leq\|\mathcal E_i\|_{L^{2q}}\|\Theta_V\|_{L^{2q}}\leq C\sqrt{q\cgamma}$, induction downwards in steps of~$t$ from these scales gives~\eqref{e.inc.excess}.
+
+\emph{Step 2.} Let~$x'\in\{y_\vartheta,y_\vartheta+re'\}$. Then~$|x'-y|_\infty\leq\frac563^n$, so~$x'\in z+\cu_{M-1}$ and~$x'+\cu_{n-1}\subseteq y+\cu_{n+1}$. As~$u$ is continuous, $u(x')=\lim_{i\to-\infty}(u)_{x'+\cu_i}$. The mean of an affine function on a cube is its value at the centre; hence~$(u)_{x'+\cu_i}-(u)_{x'+\cu_{i+1}}=(u-\ell(u,x'+\cu_{i+1}))_{x'+\cu_i}$, of absolute value at most~$3^{d/2}3^{i+1}E(u,x'+\cu_{i+1})$, and~$|(u)_{x'+\cu_{n-1}}-A(x')|=|(u-A)_{x'+\cu_{n-1}}|\leq3^d3^{n+1}E(u,y+\cu_{n+1})$. Minkowski's inequality, monotone convergence and~\eqref{e.inc.excess} for~$x''=x'$ and~$x''=y$ give
+\begin{equation*}
+\|(u-A)(x')\|_{L^q}\leq C\sqrt{q\cgamma}\sum_{i\leq n+1}3^i3^{\delta(M-i)}\leq C\sqrt{q\cgamma}\,3^n3^{\delta(M-n)}\,,
+\end{equation*}
+which is the first bound of~\eqref{e.inc.goal}, as~$\delta\leq\frac12$ and~$\delta(M-n)\leq1$.
+
+\emph{Step 3.} Let~$P=y+\cu_{n+1}$, the cube~$P_{n+1}$ of Step~1 for~$x''=y$, and~$u_P=u_{n+1}$. For a unit vector~$\zeta$, the function~$\eta\zeta$, $\eta=3^d\indc_{y+\cu_n}-1$, has mean zero on~$P$ and~$\|\eta\zeta\|_{\underline W^{1/4,2}(P)}\leq C3^{-(n+1)/4}$ by scaling. As~$(\nabla(u-u_P))_P=0$, duality and~\eqref{e.inc.harm} give~$|\zeta\cdot(\nabla(u-u_P))_{y+\cu_n}|=|\fint_P\nabla(u-u_P)\cdot\eta\zeta|\leq C\mathcal E_{n+1}\mathfrak e_{n+1}$. The cell lies at distance~$3^n$ from~$\partial P$, so interior estimates for the harmonic function~$u_P-A$ give~$|(\nabla u_P)_{y+\cu_n}-\nabla A|\leq C3^{-n}\|u_P-A\|_{\underline L^2(P)}\leq C(\mathcal E_{n+1}\mathfrak e_{n+1}+E(u,P))$. With~\eqref{e.inc.excess} and the bounds on~$\mathcal E_{n+1}$ and~$\mathfrak e_{n+1}$, this gives the second bound of~\eqref{e.inc.goal}.
+\end{proof}
+
+\begin{lemma}\label{l.inc.first}
+In the range, the following hold.
+\begin{enumerate}[label=(\alph*)]
+\item For~$L_0\leq M\leq L_0+J_0h$, $0<\mathscr D(M)<\infty$ and~$|\log\mathscr D(M)-\log\mathscr S_p(M)|\leq Cp\sqrt\cgamma$. Hence~$\mathscr D$ satisfies the conclusion of Proposition~\ref{p.start}, $|\log\mathscr D(L_0)|\leq Cp\sqrt\cgamma$ and~$\mathscr D(L_0)\geq\frac12$.
+\item Let~$V=x+\cu_{L_0+g}$ with~$x\in3^n\Z^d$ and~$1\leq g\leq J_0h$, $y\in3^n\Z^d\cap I_V$, $W=y+\cu_{L_0}$ and~$\mathbf T_y=\mathbf T_{V,g}(y+\cu_n)$. Then~$\E|\mathbf h_{W,y}|^{4p}\leq C$, and~$\|\,|\mathbf h_{V,y}-(I+\mathbf T_y)^t\mathbf h_{W,y}|\,\|_{L^q}\leq C\sqrt{q\cgamma}$ for~$q\in[1,8p]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let~$V$ be~$\cu_M$ with~$L_0\leq M\leq L_0+J_0h$, or as in~(b) with~$M=L_0+g$; let~$y\in3^n\Z^d\cap I_V$, $\mathbf H=\mathbf h_{V,y}$, $\mathbf G=\mathbf Q^t_{V,y}e'$ and~$\mathbf Q_c=\mathbf Q_{y+\cu_{L_0}}$. If~$M>L_0$, Lemma~\ref{l.blk.defect} gives~$\mathbf Q_{V,y}=\mathbf Q_c(I+\mathbf T_y)+\mathbf D_y$ with~$\|\,|\mathbf D_y|\,\|_{L^q}\leq C\sqrt{q\cgamma}$ for~$q\leq16p$; if~$M=L_0$, then~$V=y+\cu_{L_0}$ has the single cell~$y$, $\mathbf Q_{V,y}=\mathbf Q_c$, and we put~$\mathbf T_y=\mathbf D_y=0$. As~$|\mathbf Q_c|\leq e^{|\mathbf Q_c-I|}$,
+\begin{equation*}
+\max\{|\mathbf H|,|\mathbf G|\}\leq|\mathbf G|+|\mathbf H-\mathbf G|\leq e^{|\mathbf Q_c-I|+|\mathbf T_y|}(1+Z)\,,\qquad Z\coloneqq|\mathbf D_y|+|\mathbf H-\mathbf G|\,,
+\end{equation*}
+and~$\|Z\|_{L^q}\leq C\sqrt{q\cgamma}$ for~$1\leq q\leq16p$ by Lemma~\ref{l.inc.short}. As~$\mathbf Q_c$ has the law of~$\mathbf Q_{\cu_{L_0}}$ (Lemma~\ref{l.haar}), Proposition~\ref{p.inner}(a) and Lemma~\ref{l.pre.subgauss}(a),(c) give~$\E e^{16p|\mathbf Q_c-I|}\leq2e^{Cp^2\cgamma}\leq C$, and Theorem~\ref{t.fresh}(a) and Lemma~\ref{l.pre.subgauss}(c) give~$\E e^{16p|\mathbf T_y|}\leq2e^{Cp^2\cgamma J_0h}\leq C$. With~$K=\lceil8p\rceil\leq9p$, the binomial formula and~$\imath!\geq(\imath/e)^\imath$ give
+\begin{equation*}
+\E(1+Z)^{8p}\leq\sum_{\imath=0}^K\binom K\imath\bigl(C\sqrt{\imath\cgamma}\bigr)^\imath\leq\sum_{\imath\geq0}\bigl(9eCp\sqrt\cgamma\bigr)^\imath\imath^{-\imath/2}\leq C\,,
+\end{equation*}
+since~$p\sqrt\cgamma\leq ch^{-1/2}$ is small.
+
+(a) Let~$V=\cu_M$. By the mean value theorem, $||\mathbf H|^p-|\mathbf G|^p|\leq p|\mathbf H-\mathbf G|\max\{|\mathbf H|,|\mathbf G|\}^{p-1}$, and H\"older's inequality with four exponents~$4$ gives~$\E||\mathbf H|^p-|\mathbf G|^p|\leq Cp\sqrt\cgamma$. Averaging over the cells, Lemma~\ref{l.haar} gives~$|\mathscr D(M)-\mathscr S_p(M)|\leq Cp\sqrt\cgamma$. By Propositions~\ref{p.start} and~\ref{p.inner}(c) and~$\tau\geq0$ (Lemma~\ref{l.tau}), $\infty>\mathscr S_p(M)\geq e^{-2Cp\sqrt\cgamma}$. So~$|\mathscr D(M)/\mathscr S_p(M)-1|\leq2Cp\sqrt\cgamma\leq\frac12$, and~$|\log(1+x)|\leq2|x|$ for~$|x|\leq\frac12$ gives the first assertion; with Propositions~\ref{p.start} and~\ref{p.inner}(c) it gives the others.
+
+(b) As~$\mathbf Q_{W,y}=\mathbf Q_c$,
+\begin{equation*}
+\mathbf h_{V,y}-(I+\mathbf T_y)^t\mathbf h_{W,y}=(\mathbf h_{V,y}-\mathbf Q^t_{V,y}e')+\mathbf D_y^te'+(I+\mathbf T_y)^t(\mathbf Q_c^te'-\mathbf h_{W,y})\,,
+\end{equation*}
+and Lemma~\ref{l.inc.short} for~$V$ and~$W$, Lemma~\ref{l.blk.defect} and H\"older's inequality give the second bound. The first follows from~$|\mathbf h_{W,y}|\leq e^{|\mathbf Q_c-I|}(1+|\mathbf h_{W,y}-\mathbf Q_c^te'|)$, the Cauchy--Schwarz inequality and the bounds above for~$W$ in place of~$V$.
+\end{proof}
+
+\subsection{Observables of increments}\label{ss.inc.weighted}
+
+For a window~$V=(R,x,l)$ and a function~$u$ continuous in the interior of~$W_V$ let
+\begin{equation*}
+\mathcal C'_V(u)\coloneqq\avsum_{y\in3^n\Z^d\cap\cu_{l-2}}r^{-p}\bigl|u\bigl(R(x+y_\vartheta+re')\bigr)-u\bigl(R(x+y_\vartheta)\bigr)\bigr|^p\,.
+\end{equation*}
+By Section~\ref{ss.inc.vectors}, its points lie in~$R(x+[-\frac563^{l-2},\frac563^{l-2}]^d)$. The map~$(\mathcal C'_V)^{1/p}$ is a seminorm vanishing on the constants; $\mathcal C'_w=\avsum_v\mathcal C'_v$ over the children~$v$ of a window~$w$, since the cells of~$I_w$ are those of the inner cubes of the children (Section~\ref{ss.wt.tree}), with the same points; and~$\mathcal C'_{(R,x,l)}(u)=\mathcal C'_{(I,0,l)}(u(R(x+\cdot)))$. Along a sequence of fields converging uniformly, boundary values converging in~$H^1(W_V)$ and forcings converging uniformly with bounded $C^{0,1/2}$ seminorms, the solutions converge in~$H^1(W_V)$ by the energy estimate, and they are H\"older continuous in~$R(x+\cu_{l-1})$ with a common bound~\cite[Theorem~8.24]{GT01}; so their values at the points converge. Hence~$\mathcal C'$ is an observable (Definition~\ref{d.inc.objects}(c)). Lemma~\ref{l.pre.pullback}(b) pulls~$F(W_V,\xi,0;\mathbf a)$ back to~$F(\cu_l,R^t\xi,0;\mathbf a^V)$, and~$\mathbf a^V_l$ has the law of~$\mathbf a_l$ on~$\cu_l$ (Lemma~\ref{l.wt.basic}(c)); so, for every window~$V$ of scale~$l$,
+\begin{equation}\label{e.inc.affine}
+\E S'^\circ_V(\mathbf a_l)=\E\sup_{|\xi|=1}\avsum_{y\in3^n\Z^d\cap\cu_{l-2}}|\mathbf h_{\cu_l,y}\cdot\xi|^p\leq\mathscr D(l)\,.
+\end{equation}
+For an unrotated window~$V=(I,x,l)$ let~$\mathsf Q'_V\coloneqq\avsum_{y\in3^n\Z^d\cap I_V}|\mathbf h_{W_V,y}|^p$. As~$|v|^p\leq d^{p/2-1}\sum_i|v\cdot e_i|^p$, $\mathbf h_{W_V,y}\cdot e_i$ is an increment of~$F_i\coloneqq F(W_V,e_i,0;\mathbf a_l)$, and~$\mathcal N_V(F_i;0)\leq C_\chi$ (Lemma~\ref{l.wt.basic}(b)), the homogeneity bound (Lemma~\ref{l.inc.level}) gives~$\mathsf Q'_V\leq(dC_\chi)^pS'^*_V(\mathbf a_l)$; and~$\E\mathsf Q'_V=\mathscr D(l)$ by Lemma~\ref{l.inc.vectors}(b), as~$x\in3^n\Z^d$.
+
+\begin{lemma}\label{l.inc.moments}
+In the range, let~$a\geq0$ be an integer of a residue at which~$\mathcal H^{\mathscr D}_2(a)$ holds, and~$V=(I,x,l)$ a window of scale~$l=m_a$.
+\begin{enumerate}[label=(\alph*)]
+\item $\E[Y^pS'^*_V(\mathbf a_l)]\leq(C\mathfrak n_{q_*p}(Y))^p\mathscr D(l)$ for every~$Y\geq0$ with an admissible expansion at a root~$(V,c_V)$, $c_V\geq l$, whose marked scales are adapted to~$V$.
+\item The family~$(\mathbf h_{W_V,y})_{y\in3^n\Z^d\cap I_V}$ is $C$-observed at~$V$ for~$\mathscr D$.
+\item \emph{(Lemma~\ref{l.so.window} for increments.)} Let~$\xi\mapsto(\phi[\xi],\mathbf g[\xi])$ be linear, with~$-\nabla\cdot\mathbf a_l\nabla\phi[\xi]=\nabla\cdot\mathbf g[\xi]$ in~$W_V$ and~$\mathcal N_V(\phi[\xi];\mathbf g[\xi])\leq Y|\xi|$ for all~$\xi$, with~$Y$ as in~(a) and~$\mathfrak n_{2q_*p}(Y)<\infty$, and let~$\mathbf r_y\cdot\xi\coloneqq r^{-1}(\phi[\xi](y_\vartheta+re')-\phi[\xi](y_\vartheta))$ for~$y\in3^n\Z^d\cap I_V$. If~$X\geq0$ is measurable with respect to the shells of the scales larger than~$l$, then
+\begin{equation*}
+\E\Bigl[X^p\avsum_{y\in3^n\Z^d\cap I_V}|\mathbf r_y|^p\Bigr]\leq\bigl(C\|X\|_{L^{2q_*p}}\mathfrak n_{2q_*p}(Y)\bigr)^p\mathscr D(l)\,.
+\end{equation*}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~$a'\geq-1$ let~$\mathsf S'_{a'}\coloneqq\max\{\mathscr D(L_0),\mathscr D(m_{a''}):0\leq a''<a'\}$. We verify the hypothesis of Lemma~\ref{l.inc.tree} for~$\mathcal C'$. Let~$w=(R,z,k)$ be a bottom window of a tree; then~$k-n\leq2h+1$. Let~$k\leq l'\leq\bar l$ and~$(u,\mathbf g)\in\mathcal A_w(\mathbf a_{l'})$ with~$\mathcal N_w(u;\mathbf g)\leq1$. The points of~$\mathcal C'_w$ lie in~$R(z+[-3^{k-2},3^{k-2}]^d)$, in pairs at distance~$r$. As~$3^k/r<3^{k-n+2}\leq3^{2h+3}$ and~$h\geq4$, Lemma~\ref{l.inc.base} bounds the increments of~$u$ divided by~$r$ by~$M_w(3^k/r)^{1/h}\leq27M_w$. Hence~$S'^\flat_w\leq(27M_w)^p$, and Lemma~\ref{l.inc.base} gives~$\E[(S'^\flat_w)^2|\mathcal U_w]^{1/2}\leq(27C)^p(1+x_w/\theta_1)^{Cp}$. This is at most~$K^p\Phi(x_w)$ with~$K\coloneqq27\cdot3^CC$: if~$x_w\leq2\theta_1$, as~$\Phi\geq1$; and if~$x_w>2\theta_1$, as~$\log(1+x_w/\theta_1)\leq x_w^2/(2\theta_1^2)$, $x_w^2-\theta_1^2\geq\frac34x_w^2$ and~$Cp\leq\frac32c_\Psi\theta_1^2$, because~$\theta_1^2/p\geq c\cgamma^{-1/2}h^{-3/2}$ in the range. By~\eqref{e.inc.affine}, Lemma~\ref{l.inc.leaf} applies, and by induction on~$a'$, $(\mathsf M'_{a'})^{1/p}\leq2K+2C_\chi C_{\rm sl}(\mathsf S'_{a'})^{1/p}$: this holds for~$a'\leq0$, and for~$a'\geq1$, $(\mathsf M'_{a'})^{1/p}$ is the larger of~$(\mathsf M'_{a'-1})^{1/p}$ and~$(\bar S'^{\rm rob}_{m_{a'}})^{1/p}\leq C_\chi C_{\rm sl}(\mathsf S'_{a'})^{1/p}+K+C_\chi C_{\rm sl}(\mathsf S'_{a'-2})^{1/p}$. As~$\mathsf S'_{a'}\geq\mathscr D(L_0)\geq\frac12$ (Lemma~\ref{l.inc.first}(a)), $\mathsf M'_{a'}\leq C^p\mathsf S'_{a'}$; and~$\mathsf S'_a\leq2\mathscr D(l)$ by~$\mathcal H^{\mathscr D}_2(a)$.
+
+(a) By Lemma~\ref{l.inc.tree}, Corollary~\ref{c.wt.root} gives~$\E[Y^pS'^*_V(\mathbf a_l)]\leq(\sqrt8C_{\rm tr}\mathfrak n_{2p}(Y))^p\mathsf M'_{a-1}$; moreover~$\mathfrak n_{2p}\leq\mathfrak n_{q_*p}$ and~$\mathsf M'_{a-1}\leq C^p\mathsf S'_a$. (b)~The family is $\mathcal F_{\leq l}(W_V)$-measurable (Section~\ref{ss.inc.vectors}), and~$\mathsf w\coloneqq\mathscr D(l)^{-1}\mathsf Q'_V$ has mean one. By~$\mathsf Q'_V\leq(dC_\chi)^pS'^*_V(\mathbf a_l)$, (a) and, if~$a\geq1$, the last assertion of Lemma~\ref{l.inc.tree} with~$\mathsf M'_{a-2}\leq C^p\mathsf S'_a$, $\mathsf w$ is a $C$-weight.
+
+(c) Almost surely~$Y<\infty$; then~$\phi[\xi]$ is continuous in the interior of~$W_V$, and for the vectors~$\zeta$ of the standard basis the homogeneity bound gives~$\avsum_y|\mathbf r_y\cdot\zeta|^p=\mathcal C'_V(\phi[\zeta])\leq Y^pS'^*_V(\mathbf a_l)$; so~$\avsum_y|\mathbf r_y|^p\leq d^{p/2}Y^pS'^*_V(\mathbf a_l)$. As~$X$ is an expansion of degree zero, Lemma~\ref{l.root.calculus}(a) gives an admissible expansion of~$XY$ with~$\mathfrak n_{q_*p}(XY)\leq\|X\|_{L^{2q_*p}}\mathfrak n_{2q_*p}(Y)$, and~(a) concludes.
+\end{proof}
+
+\subsection{The recurrence}\label{ss.inc.recurrence}
+
+\begin{proposition}\label{p.inc.recurrence}
+In the range, at every step~$b\geq J_0$ of a residue at which~$\mathcal H_2(b-1)$ and~$\mathcal H^{\mathscr D}_2(b-1)$ hold, with~$m=m_b$, $L=m_{b-1}$ and~$L'=m_{b-1-j}$,
+\begin{equation*}
+\bigl|\mathscr D(m)-e^{A_d(p)\tau_L(h)}\mathscr D(L)-p\mu_b\,\mathscr D(L')\bigr|\leq Cp^2\cgamma\,\mathscr D(L)\,.
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+We use the notation of Definitions~\ref{d.block}--\ref{d.block.means} and of Section~\ref{ss.so.chain}, with the chain~$L_s$, $\mathrm{top}$, $V_s(y)$, $\mathbf T_s$ and~$\Upsilon_s$, and verify the hypotheses of Lemma~\ref{l.inc.recurrence} for
+\begin{gather*}
+\tilde{\boldsymbol\eta}_{s,y}\coloneqq\mathbf h_{V_s(y),y}\,,\quad\tilde{\mathbf r}_{s,y}\coloneqq\tilde{\boldsymbol\eta}_{s,y}-(I+\mathbf T_s)^t\tilde{\boldsymbol\eta}_{s-1,y}\,,\quad\tilde{\boldsymbol\eta}_y\coloneqq\tilde{\boldsymbol\eta}_{{\rm top},y}\,,\quad\tilde{\boldsymbol\eta}'_y\coloneqq\tilde{\boldsymbol\eta}_{{\rm top}-1,y}\,,\\
+\mathbf h_y\coloneqq\mathbf h_{\cu_m,y}\,,\qquad\tilde{\mathbf r}^v_y\coloneqq(I+\mathbf T_z)^t\tilde{\mathbf r}_{{\rm top},y}\,,\qquad\tilde{\mathbf r}^w_y\coloneqq\mathbf h_y-(I+\mathbf T_z)^t\tilde{\boldsymbol\eta}_y-\Sigma_i^t\tilde{\boldsymbol\eta}'_y\,.
+\end{gather*}
+As~$\mathbf P_i=(I+\mathbf T_{\rm top})(I+\mathbf T_z)$, the two identities of Lemma~\ref{l.inc.recurrence} hold. The constants~$C_1$ below depend only on the data.
+
+\emph{Step 1.} Let~$2\leq s\leq\mathrm{top}$, and let~$w[\xi]$, $\mathbf g[\xi]$, $\Sigma_s$, $w'[\xi]$ and~$\mathbf g'[\xi]$ be the objects of Definition~\ref{d.two.level}(b) for the configuration formed by~$V_s(y)$, $V_{s-1}(y)$ and~$V_{s-2}(y)$. As~$F$ is linear in the slope and~$V_{s'}(y')=V_{s'}(y)$ for~$s'\geq s-1$ and the cells~$y'$ of~$V_{s-1}(y)$, \eqref{e.inc.vector} shows that~$\tilde{\mathbf r}_{s,y'}\cdot\xi$ is the increment~$r^{-1}(w[\xi](y'_\vartheta+re')-w[\xi](y'_\vartheta))$ for these cells, and that~$(\tilde{\mathbf r}_{s,y'}-\Sigma_s^t\tilde{\boldsymbol\eta}_{s-2,y'})\cdot\xi$ is the increment of~$w'[\xi]$ for the cells~$y'$ of~$V_{s-2}(y)$. Likewise~$\tilde{\mathbf r}^w_y\cdot\xi$ is the increment of~$w'[\xi]$ for the configuration of~$\cu_m$, $W_z$ and~$W'_i$.
+
+\emph{Step 2.} We verify the hypotheses of Lemma~\ref{l.inc.chain}.
+
+(i) As in Section~\ref{ss.so.chain}, $\mathcal H^{\mathscr D}_2(b-1)$ gives~$\mathcal H^{\mathscr D}_2(a)$ at every~$L_s=m_a$ with~$1\leq s<\mathrm{top}$, and~$\mathscr D(L_{s-1})\leq2\mathscr D(L_s)$ for~$1\leq s\leq\mathrm{top}$; and~$\mathcal H^{\mathscr D}_2(0)$ holds for the residue zero, of which~$L_0=m_0$, as~$0<\mathscr D(L_0)<\infty$ (Lemma~\ref{l.inc.first}(a)). As~$V_s(y')=V_s(y)$ for the cells~$y'$ of~$V_s(y)$, Lemma~\ref{l.inc.moments}(b) at~$V_s(y)$ gives~(i).
+
+(ii) The window~$V_1(y)$ is a translate of~$\cu_{L_0+g}$ by a vector of~$3^n\Z^d$, with~$g=L_1-L_0\in[Jh,2Jh)$, and~$V_0(y)=y+\cu_{L_0}$, $\mathbf T_1=\mathbf T_{V_1(y),g}(y+\cu_n)$. Lemma~\ref{l.inc.first}, H\"older's inequality with the exponents~$4$, $4$ and~$2$, and~\eqref{e.so.exp} give, for~$q\in[1,p]$,
+\begin{equation*}
+\E\bigl[e^{2p|\mathbf T_1|}|\tilde{\boldsymbol\eta}_{0,y}|^{p-q}|\tilde{\mathbf r}_{1,y}|^q\bigr]\leq\bigl(\E e^{8p|\mathbf T_1|}\bigr)^{\frac14}\bigl(\E|\tilde{\boldsymbol\eta}_{0,y}|^{4p}\bigr)^{\frac{p-q}{4p}}\bigl(\E|\tilde{\mathbf r}_{1,y}|^{2q}\bigr)^{\frac12}\leq\bigl(C\sqrt{q\cgamma}\bigr)^q\mathscr D(L_0)\,,
+\end{equation*}
+as~$\mathscr D(L_0)\geq\frac12$; this is Lemma~\ref{l.so.crude}(a) for the new vectors. For~(b), let~$2\leq s<\mathrm{top}$. By Theorem~\ref{t.two.level}(a),(c), $-\nabla\cdot\mathbf a_{L_{s-1}}\nabla w[\xi]=\nabla\cdot\mathbf g[\xi]$ in~$V_{s-1}(y)$ and~$\mathcal N_{V_{s-1}(y)}(w[\xi];\mathbf g[\xi])\leq Y_1|\xi|$, where~$Y_1$ has an admissible expansion at the root~$(V_{s-1}(y),L_s)$ with~$\mathfrak n_{2q_*p}(Y_1)\leq C\sqrt{p\cgamma}$. The matrix~$\mathbf T_s$ is $\mathcal F_{(L_{s-1},L_s]}$-measurable (Theorem~\ref{t.fresh}(a)), and~$\|e^{2|\mathbf T_s|}\|_{L^{2q_*p}}\leq C$ by~\eqref{e.so.exp}. Step~1 and Lemma~\ref{l.inc.moments}(c) at the scale~$L_{s-1}$, with~$X=e^{2|\mathbf T_s|}$, averaged over the windows, give Lemma~\ref{l.so.crude}(b).
+
+(iii) By Step~1 and Theorem~\ref{t.two.level}(c), the vectors~$\tilde{\mathbf r}_{s,y'}-\Sigma_s^t\tilde{\boldsymbol\eta}_{s-2,y'}$ are those of Lemma~\ref{l.inc.moments}(c) for~$V_{s-2}(y)$ and the pairs~$(w'[\xi],\mathbf g'[\xi])$, with~$Y'$ admissible at the root~$(V_{s-2}(y),L_{s-1})$ and~$\mathfrak n_{2q_*p}(Y')\leq Cp\cgamma$. The factor~$\Upsilon_s$ is a function of the shells of the scales larger than~$L'\geq L_{s-1}$, and~$\|\Upsilon_s\|_{L^{2q_*p}}\leq C$ by~\eqref{e.so.exp}. Lemma~\ref{l.inc.moments}(c) at the scale~$L_{s-2}$, with~$X=\Upsilon_s$, averaged over the windows, gives~(iii).
+
+So Lemma~\ref{l.inc.chain} gives Theorem~\ref{t.second}(a) for~$\tilde{\boldsymbol\eta}'_y$, $\tilde{\mathbf r}^v_y$ and~$\mathscr D$. By Step~1, Theorem~\ref{t.two.level}(c) for the configuration of~$\cu_m$, $W_z$ and~$W'_i$, and Lemma~\ref{l.inc.moments}(c) with~$X=1$ at~$W'_i$, of scale~$L'=m_{b-1-j}$, we get~$\E\avsum_{i,y}|\tilde{\mathbf r}^w_y|^p\leq(Cp\cgamma)^p\mathscr D(L')$, which is Theorem~\ref{t.second}(b).
+
+\emph{Step 3.} By Lemma~\ref{l.pre.pullback}(c), $\tilde{\boldsymbol\eta}_y$ is $\mathcal F_{\leq L}$-measurable. The cubes~$I'_i$ partition~$\cu_{m-2}$ into cubes with equally many cells, and for fixed~$z$ the pairs~$(z,z')$ and their cells exhaust the cells of~$I_z$. As~$z,z'\in3^n\Z^d$, Lemma~\ref{l.inc.vectors}(b) gives~$\mathscr D(m)=\E\avsum_{i,y}|\mathbf h_y|^p$ and~$\mathscr D(L)=\E\avsum_{i,y}|\tilde{\boldsymbol\eta}_y|^p$, and shows that the matrix~$\E\avsum_{y\in I'_i}|\tilde{\boldsymbol\eta}'_y|^{p-2}\tilde{\boldsymbol\eta}'_y\otimes\tilde{\boldsymbol\eta}'_y$ does not depend on~$i$. The vectors~$\tilde{\boldsymbol\eta}'_y$ are bounded (Section~\ref{ss.inc.vectors}), and as~$\mathcal H^{\mathscr D}_2(b-1-j)$ holds, Lemma~\ref{l.inc.moments}(b) at~$W'_i=(I,z',L')$ shows that~$(\tilde{\boldsymbol\eta}'_y)_{y\in I'_i}$ is $C$-observed there; moreover~$\mathscr D(L')\leq2\mathscr D(L)$. With Step~2, Lemma~\ref{l.inc.recurrence} gives the assertion.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{t.increments}}\label{ss.inc.proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.increments}]
+Let~$C$, $c_0$, $C'$, $c$ and~$\cgamma_0$ be chosen as in the proof of Theorem~\ref{t.fixed.p.growth} (Section~\ref{ss.pf.theorem}), with Proposition~\ref{p.inc.recurrence} and Lemma~\ref{l.inc.first} added to the statements whose constants, numbers~$c_0$ and thresholds enter there; $C$, $c_0$, $C'$ and~$c$ depend only on the data, and~$\cgamma_0$ also on~$C_{\rm mol}$. Let the parameters be as in the theorem, with~$n$ and~$\vartheta$ as in Section~\ref{ss.inc.vectors}. Then~$(\cgamma,p)\in\mathcal R(c,\cgamma_0)$, $C'p^2\cgamma h\leq1$ and~$h\geq C'(1+\varrho_{L_0})$, and Lemma~\ref{l.induction}, with Propositions~\ref{p.start}, \ref{p.inner}(a) and~\ref{p.recurrence} and Theorem~\ref{t.mean} as its inputs, gives~$\mathcal H_{3/2}(b)$ for every residue and every~$b\geq0$. Hence Proposition~\ref{p.inc.recurrence} holds at every step at which~$\mathcal H^{\mathscr D}_2(b-1)$ holds, and Lemma~\ref{l.inc.induction}, with Lemma~\ref{l.inc.first}(a), Proposition~\ref{p.inner}(a), Theorem~\ref{t.mean} and Proposition~\ref{p.inc.recurrence} as its inputs, applies to~$\mathscr D$ along the residue of~$m-L_0$. So~$0<\mathscr D(m)<\infty$. Let~$m=m_b$. If~$b<J_0$, Lemma~\ref{l.inc.first}(a) bounds the difference of~$\log(\mathscr D(m)/\mathscr D(L_0))$ and~$A_d(p)\tau_{L_0}(m-L_0)$ by~$Cp\sqrt\cgamma$. If~$b\geq J_0$, Lemma~\ref{l.inc.first}(a) at the scale~$m_{J_0-1}$, Lemma~\ref{l.inc.induction} and the additivity in Lemma~\ref{l.tau} bound it by~$(C+C')p\sqrt\cgamma+C'(b-J_0+1)p^2\cgamma$, where~$(b-J_0+1)h\leq m-L_0$. As~$|\log\mathscr D(L_0)|\leq Cp\sqrt\cgamma$, in both cases
+\begin{equation*}
+\bigl|\log\mathscr D(m)-A_d(p)\tau_{L_0}(m-L_0)\bigr|\leq(2C+C')p\sqrt\cgamma+\frac{C'}h\,p^2\cgamma(m-L_0)\,.
+\end{equation*}
+By Lemma~\ref{l.tau} and~$\varrho_{L_0}\leq C_{\rm mol}/h$, $0\leq(\log3)\cgamma(m-L_0)-\tau_{L_0}(m-L_0)\leq(C_{\rm mol}/h)(\log3)\cgamma(m-L_0)$. Moreover~$p^2\leq2(d+2)A_d(p)$, and~$\log(3^m/r)=(m-L_0)\log3+\log(3^{L_0}/r)$, where~$27\leq3^{L_0}/r<81$ and~$A_d(p)\cgamma\log81\leq p^2\cgamma\log3\leq2p\sqrt\cgamma$. With~$C_2\coloneqq\max\{2C+C'+2,2(d+2)C'+C_{\rm mol}\}$ this gives
+\begin{equation*}
+\Bigl|\log\mathscr D(m)-A_d(p)\cgamma\log\frac{3^m}r\Bigr|\leq C_2p\sqrt\cgamma+\frac{C_2}h\,A_d(p)\cgamma\log\frac{3^m}r\,.
+\end{equation*}
+This holds for every~$\vartheta\in\cu_0$ with the same~$C_2$, and the two bounds on~$\mathscr D(m)$ which it gives pass to~$\int_{\cu_0}\mathscr D(m)\,d\vartheta=\mathscr D_p(m,r)$ (Lemma~\ref{l.inc.vectors}(a)). This proves~$0<\mathscr D_p(m,r)<\infty$ and~\eqref{e.intro.increment.growth} with~$C_2$.
+
+For the last assertion, let~$m_0\leq m$ be an integer with~$r\leq3^{m_0-5}$ and~$\log(3^{m_0}/r)\leq6\log3$. We subtract~\eqref{e.intro.increment.growth} at~$m_0$ from~\eqref{e.intro.increment.growth} at~$m$, write~$\log(3^m/r)+\log(3^{m_0}/r)=\log(3^m/3^{m_0})+2\log(3^{m_0}/r)$, and use~$A_d(p)\cgamma\leq p^2\cgamma/4\leq p\sqrt\cgamma/4$: the extra term is at most~$3(\log3)C_2p\sqrt\cgamma$. So both assertions hold with~$C=(2+3\log3)C_2$, which, like~$\cgamma_0$, depends only on~$d$, $\cstar$, $\kappa$ and~$C_{\rm mol}$.
+\end{proof}

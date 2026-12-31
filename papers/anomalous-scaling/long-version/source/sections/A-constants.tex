@@ -1,0 +1,60 @@
+Some constants of Parts~I and~II are chosen in terms of others: the power~$N$ of Lemma~\ref{l.root.threshold} after the exponents of the caps of~(Q3), the range constant~$c$ after the constants of all the statements, and the threshold~$\cgamma_0$ after~$c$. We fix the order~(Q1)--(Q6) of these choices. Each is subject to conditions involving only earlier constants, and none depends on~$\cgamma$, $p$, $n$, $\nu$, the law, a residue or a step; hence the constants~$C$ and~$c_0$ of all the statements depend only on the data, as Definition~\ref{d.range} requires.
+
+\begin{table}[!ht]
+\centering\small
+\begin{tabular}{@{}p{0.55\textwidth}p{0.4\textwidth}@{}}
+\hline\noalign{\smallskip}
+Condition & Used in\\
+\noalign{\smallskip}\hline\noalign{\smallskip}
+\multicolumn{2}{@{}l}{\emph{On the range constant~$c$; in the range,~$p^2\cgamma h\leq c^2$}}\\[2pt]
+$J_0c^2\leq1$, so that~$p^2\cgamma g\leq1$ for~$g\leq J_0h$ & Theorem~\ref{t.fresh}\\
+
+$256q_*^2(j+1)c^2\leq c_0$ of Proposition~\ref{p.block}(b), for~$p'\leq16q_*p$ & Proposition~\ref{p.recurrence}, Theorems~\ref{t.second} and~\ref{t.decoupling}\\
+
+$C'c^2\leq1$, so that~$C'p^2\cgamma h\leq1$ & Theorem~\ref{t.fixed.p.growth}\\[2pt]
+\multicolumn{2}{@{}l}{\emph{On the threshold~$\cgamma_0$; each follows from finitely many inequalities~$h\geq C$ and~$\cgamma^ah^b\leq c'$ with~$a>0$}}\\[2pt]
+$\cgamma\leq C_d^{-10}\cstar^{10}$, with~$C_d$ of~\eqref{e.intro.sigma} & \eqref{e.intro.sigma}; Lemma~\ref{l.pre.homog}(a)\\
+
+$h\geq32$, and the lower bounds on~$h$ of the constructions & Sections~\ref{s.p2-root}, \ref{s.p2-weighted} and~\ref{s.p2-local}\\
+
+$\cgamma h^9\leq1$ & Lemma~\ref{l.induction}, Proposition~\ref{p.recurrence}, Theorems~\ref{t.fixed.p.growth}, \ref{t.second} and~\ref{t.mean}\\
+
+\raggedright orders~$M(p+h)$, $M$ fixed, within Lemmas~\ref{l.pre.homog}(b), \ref{l.root.count} and Theorem~\ref{t.root.expansion}, as~$\cgamma h^2(p+h)\leq\sqrt\cgamma\,h^{3/2}+\cgamma h^3$ & Sections~\ref{s.p2-root}--\ref{s.p2-first}\\
+
+$C_\circ^{N+1}e^{E_*}h^{C_\circ N}\cgamma^{N/4-E_*\kappa/\log3}\leq\cgamma^{10}$ & Lemma~\ref{l.root.threshold}\\
+
+$h\geq C'(1+C_{\rm mol})$, the only condition involving~$C_{\rm mol}$ & Theorem~\ref{t.fixed.p.growth}\\[2pt]
+\multicolumn{2}{@{}l}{\emph{Consequences of~$\kappa>\nf23$}}\\[2pt]
+$|\log\cgamma|\leq2h$ & Sections~\ref{s.p1-step}, \ref{s.p2-root} and~\ref{s.p2-weighted}\\
+
+$2\kappa(1-\cgamma)>1$: the base radius of root expansions tends to~$0$ & Sections~\ref{s.p2-root} and~\ref{s.p2-weighted}\\
+
+$\kappa\min\{\nf9{10},\nf78-\cgamma\}>\nf12$: decay across gaps of at least~$h$ & Theorem~\ref{t.two.level}(c)\\
+\noalign{\smallskip}\hline
+\end{tabular}
+\caption{The main conditions on~$c$ and~$\cgamma_0$, and the consequences of~$\kappa>\nf23$.}
+\label{tab.par.conditions}
+\end{table}
+
+\begin{enumerate}[label=\textup{(Q\arabic*)},leftmargin=3em]
+\item \emph{Data and deterministic constants.} The data~$d$, $\cstar$ and~$\kappa$; then the constants of Section~\ref{s.p2-pre} and of the maximal observable of Section~\ref{s.p2-weighted} which involve no later constant, among them~$C_{\rm hom}\geq8$ of Lemma~\ref{l.pre.homog}(c) and those of Lemmas~\ref{l.pre.regularity} and~\ref{l.pre.count}; then~$C_\delta\geq1$ of Definition~\ref{d.pre.size}, as large as Section~\ref{s.p2-weighted} requires, namely~$C_\delta\geq\max\{48C_{\rm ex},8\sqrt8\,C_\chi C_{\rm tr}C_{\rm ex}\}$ with constants of that section which depend only on~$d$ and~$\cstar$; and~$c_T\in(0,c_{\rm b}]$ of the profiles of Definition~\ref{d.root.expansion}, with~$c_{\rm b}$ of Section~\ref{s.p2-weighted}.
+
+\item \emph{Geometry.} Let~$c_H\coloneqq(2C_{\rm hom}\log3)^{-1}<\nf1{16}$, a rate of decay above the cutoff at the indices in~$[\nf1{16},\nf14]$ (Lemma~\ref{l.pre.homog}(c), Theorem~\ref{t.root.expansion}(a)). Choose integers
+\begin{equation*}
+J\geq1\quad\mbox{with}\quad J\kappa c_H>\frac14\,,\qquad j\geq2J+2\,,\qquad J_0\coloneqq j+J+1\,,\qquad N_*\coloneqq j+3J+3\,.
+\end{equation*}
+Then~$j\geq4$ and~$J_0\geq j+2$, as Definition~\ref{d.range} requires, and~$j\kappa c_H>\nf12$, so that~$3^{-c_Hjh}\leq\cgamma^{c_Hj\kappa}\leq\sqrt\cgamma$ and~$j\kappa>8$. The grandchildren of Definition~\ref{d.block} lie~$jh$ scales below the children, the gaps of the chains of Section~\ref{s.p2-second} are at least~$Jh$, and the scales in one configuration of Sections~\ref{s.p2-root}--\ref{s.p2-local}, or in an aligned chain of Lemma~\ref{l.root.count}, span at most~$N_*h$. Next come the indices~$s_{\rm f}\in(0,(128N_*)^{-1}]$ of the forcings and~$s_0\in(0,\min\{\nf1{32},\nf{s_{\rm f}}8\})$ of the canonical errors, so that~$3^{2s_{\rm f}N_*h}\leq3\cgamma^{-1/64}$, as~$h\leq|\log_3\cgamma|+1$. Last come the other constants of Sections~\ref{s.p2-root}--\ref{s.p2-first} which do not involve the caps, such as the rate bound~$a_*\coloneqq32$ of root expansions and the constants of the graded modification and the integer~$M_0$ of Section~\ref{s.p2-local}.
+
+\item \emph{Caps.} A \emph{cap} is a deterministic bound~$e^{Eh}$ for a quantity on an exceptional event. The exponents~$E$ of the caps of Sections~\ref{s.p2-root}--\ref{s.p2-first}, including those of products of capped quantities, depend only on~(Q1) and~(Q2), not on~$N$; $E_*$ is the largest of them.
+
+\item \emph{Power and degree.} The integer~$N$ of the bound~$\mathbf 1_{\{Y>t\}}\leq(Y/t)^N$ in Lemma~\ref{l.root.threshold} satisfies
+\begin{gather*}
+Ns_0\log3>E_*+\max\Bigl\{1,\frac{20\log3}\kappa\Bigr\}\,,\qquad
+\frac N4>\max\Bigl\{\frac{E_*\kappa}{\log3}+20,\frac{E_*}{\log3}+2\Bigr\}\,.
+\end{gather*}
+Both conditions are used in the proof of Lemma~\ref{l.root.threshold}, and the first also in Section~\ref{s.p2-weighted}. Then come the degree bound~$D\geq2^{12}N+8(M_0+1)$ of Definition~\ref{d.root.expansion}, with the integer~$M_0$ of Section~\ref{s.p2-local}, fixed in~(Q2), and the order~$q_*\coloneqq16(D+3)$ of Theorem~\ref{t.wt.moments}.
+
+\item \emph{Profiles and orders.} The constant~$C_{\mathfrak t}\geq1$ of the profiles, which may depend on~$q_*$, with~$C_{\mathfrak t}\geq C_{\rm fr}$ of Section~\ref{s.p2-weighted}; the fixed multiples of~$p$ and of~$p+h$ used as moment orders, among them the largest order~$M_*p$ of Theorem~\ref{t.two.level}, with~$M_*\coloneqq2^{14}Nq_*$, and the orders up to~$2^7NM_*p$ of its proof, where Lemmas~\ref{l.root.count} and~\ref{l.root.threshold} are applied with~$C_\circ\geq2^6M_*$; then the constants~$C$ and~$c_0$ of all the statements, and~$C'$ of Lemma~\ref{l.induction} for the largest~$C$.
+
+\item \emph{Range.} The range constant~$c$, at most the~$c_0$ of the statements used, and then the threshold~$\cgamma_0\in(0,\nf1{256}]$, at most their thresholds at this~$c$, subject to the conditions of Table~\ref{tab.par.conditions}, as in the proof of Theorem~\ref{t.fixed.p.growth}; the other conditions of a proof are met by its own~$c_0$ and~$\cgamma_0(c)$. Every condition on~$c$, including those in the proof of Proposition~\ref{p.recurrence}, comes before~$\cgamma_0$, and~$C_{\rm mol}$ enters only~$\cgamma_0$ and the final~$C$; so~$c$ depends only on the data.
+\end{enumerate}

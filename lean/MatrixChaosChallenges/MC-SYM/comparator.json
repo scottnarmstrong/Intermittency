@@ -1,0 +1,32 @@
+{
+  "challenge_module": "MatrixChaosChallenges.«MC-SYM».Challenge",
+  "solution_module": "MatrixChaosChallenges.«MC-SYM».Solution",
+  "theorem_names": [
+    "MatrixChaosChallenge.MatrixChaos.existsUnique_tendstoInL2_sepChaos",
+    "MatrixChaosChallenge.MatrixChaos.integral_matPairing_skew_sq_pos",
+    "MatrixChaosChallenge.MatrixChaos.exists_measure_matPairing_skew_compLimit_ne_zero_pos",
+    "MatrixChaosChallenge.MatrixChaos.matPairing_smul_skew_eq_zero",
+    "MatrixChaosChallenge.MatrixChaos.exists_not_identDistrib_matPairing_of_symm",
+    "MatrixChaosChallenge.MatrixChaos.exists_not_identDistrib_matPairing_of_symPosRadon",
+    "MatrixChaosChallenge.MatrixChaos.exists_not_identDistrib_compLimit_of_symm",
+    "MatrixChaosChallenge.MatrixChaos.exists_not_identDistrib_compLimit_of_symPosRadon",
+    "MatrixChaosChallenge.MatrixChaos.energyLimit_ball_moment_bounds",
+    "MatrixChaosChallenge.MatrixChaos.lintegral_energyLimit_ball_sq_eq_top",
+    "MatrixChaosChallenge.MatrixChaos.lintegral_trace_energyLimit_sq_ne_crv_of_crv13",
+    "MatrixChaosChallenge.MatrixChaos.not_identDistrib_crv_energyLimit_of_crv13",
+    "MatrixChaosChallenge.MatrixChaos.exists_isSepNoise",
+    "MatrixChaosChallenge.MatrixChaos.exists_isEnergyLimit",
+    "MatrixChaosChallenge.MatrixChaos.exists_isIsotropicDivFreeCov",
+    "MatrixChaosChallenge.MatrixChaos.exists_isCompNoise",
+    "MatrixChaosChallenge.MatrixChaos.exists_isCompFlow",
+    "MatrixChaosChallenge.MatrixChaos.exists_isCompLimit",
+    "MatrixChaosChallenge.MatrixChaos.exists_isCRVField"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

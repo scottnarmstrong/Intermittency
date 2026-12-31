@@ -1,0 +1,172 @@
+The spatial average~$\Xs_{m,n}(p;\xi)$ has the mean~$\cS_p(m;n)$ up to the factors~$d^{\pm p/2}$ of~\eqref{e.spatial.directions}. In this section we bound its second moment by~$C^p$ times the square of its mean (Theorem~\ref{t.mom.second}). For this we prove that, in one window, the expected maximum of the window observables is at most~$C^p$ times the structure function at the scale of the window (Proposition~\ref{p.mom.window}(a), used again in Sections~\ref{s.window} and~\ref{s.lower}), and that the mean of the average over the cells of the inner cube is at most~$C^p$ times this structure function times a moment of the oscillation of the solution on a larger cube (Proposition~\ref{p.mom.window}(b)); and we compare the structure functions at two outer scales (Lemma~\ref{l.mom.scales}).
+
+\subsection{The range}\label{ss.mom.range}
+
+\begin{definition}[Constants and range]\label{d.mom.range}
+Let~$C_{\rm mol}\geq0$. Let~$c_{\rm AZ}$ be a common lower choice of the constants of the range of orders of~\cite[Theorem~1.3]{AZ} and of the finitely many statements of~\cite[Sections~4 and~8]{AZ} used below, and~$\cgamma_{\rm AZ}$ a common threshold for them at this choice~\cite[Definition~3.1]{AZ}; $\cgamma_{\rm hom}$ the threshold of~\cite[Lemma~5.2]{AZ}; $c_\times$, $H_\times$ and~$\cgamma_\times$ the constants of~\Ptwo{Proposition~4.3}; $\hat c$, $\hat H_*$ and~$\hat\cgamma$ those of~\Pthree{Proposition~4.1}; $k_{\rm b}\geq4$ the integer of~\Pthree{Lemma~4.5}; and~$\rho_c$ the constant of~\cite[Section~7.1]{AZ}. Let~$j_d\geq4$ be the least integer with~$\nf12 3^{j_d}\geq1+(\rho_c+4)\sqrt d$, let~$H_*\coloneqq\max\{H_\times,\hat H_*,2\}$, and let
+\begin{equation}\label{e.mom.cflat}
+c_{\rm w}\coloneqq\min\bigl\{\tfrac12c_{\rm AZ},\tfrac7{20}c_\times,\tfrac12\hat c,c_{\rm rg}\bigr\}\,,\qquad p_{\rm w}\coloneqq c_{\rm w}(\cgamma h)^{-1/2}\,.
+\end{equation}
+The threshold~$\cgamma_\flat\in(0,\min\{\cgamma_{\rm AZ},\cgamma_{\rm hom},\cgamma_\times,\hat\cgamma,\cgamma_{\rm SS},\cgamma_B,\nf1{256}\}]$ depends only on the data and~$C_{\rm mol}$ and is such that, for every~$\cgamma\in(0,\cgamma_\flat]$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $h\geq\max\{H_*(1+\max\{C_{\rm mol},1\}),\,j_d+k_{\rm b}+10,\,32\}$;
+\item $\cgamma h^9\leq1$, and the conditions of~\cite[Appendix~A]{AZ} hold;
+\item $120\,p_{\rm w}\leq(C\cgamma)^{-1}$ with the constant~$C$ of~\cite[Lemma~5.2(b)]{AZ}, so that part~(b) of that lemma applies at every real order~$q$ with~$1\leq q\leq120\,p_{\rm w}$;
+\item $C_\Phi^{20p_{\rm w}}\exp(-\nf12c_{\rm sg}\theta_1^2)\leq1$, where~$C_\Phi$, $\theta_1$ and~$c_{\rm sg}$ are the constants of~\cite[Sections~8.2 and~8.6]{AZ};
+\item $\exp(Cp_{\rm w}\sqrt\cgamma)\leq\nf32$ with the constant~$C$ of~\Pthree{Proposition~4.1(1)}, so that the comparison of the structure functions in that proposition holds with the factor~$\nf32$ at every order~$p\in[2,p_{\rm w}]$.
+\end{enumerate}
+The constant~$c_\flat\in(0,c_{\rm w}]$ depends only on the data, and~$\pflat\coloneqq c_\flat(\cgamma h)^{-1/2}\leq p_{\rm w}$. Proposition~\ref{p.mom.window} and Lemma~\ref{l.mom.scales} are proved for every value of~$c_\flat$ in~$(0,c_{\rm w}]$, with constants which do not depend on this value; the value is fixed in the last step of the proof of Theorem~\ref{t.mom.second} and is not changed afterwards. It is the constant~$c_\flat$ of Theorems~\ref{t.lower} and~\ref{t.exponents}. The parameters~$(\cgamma,p,n,\nu)$ are \emph{in the range} if~$\cgamma\in(0,\cgamma_\flat]$, $p\in[2,\pflat]$ is real, $n\in\Z$, $\nu>0$ and~$\varrho_{n+2}\leq C_{\rm mol}/h$. The thresholds fixed after~$c_\flat$ are so small that~$\pflat\geq2$; the threshold~$\cgamma_*$ of Theorem~\ref{t.lower} is at most~$\cgamma_\flat$ for the given~$C_{\rm mol}$, and the threshold~$\cgamma_{\rm q}$ of Theorem~\ref{t.exponents} is at most the value of~$\cgamma_\flat$ for~$C_{\rm mol}=1$. The law is always as in Definition~\ref{d.model}.
+\end{definition}
+
+For parameters in the range, $(\cgamma,p)$ is in the range of~\cite[Definition~3.1]{AZ}, the hypotheses of~\Pthree{Proposition~4.1} hold with the ceiling~$R=C_{\rm mol}$, and the hypotheses of~\Ptwo{Proposition~4.3} on~$\cgamma$, $h$, $\varrho_{n+2}$ and the order hold with~$R=C_{\rm mol}$ for every order in~$[2,\nf{20}7p]$.
+
+\subsection{Energy comparison across annuli}\label{ss.mom.annuli}
+
+The first lemma is deterministic. Two fields which differ only inside finitely many separated cubes have solutions whose energies inside these cubes, and whose difference outside their enlargements, are controlled by the energy of one of the two solutions in annuli around the cubes. For one cube, the bound of the first term is~Lemma~\ref{l.ex.replace}.
+
+\begin{lemma}[Energy comparison across annuli]\label{l.mom.annuli}
+Let~$\nu>0$, let~$i$ and~$m$ be integers with~$i+2\leq m$, let~$r\geq1$ be an integer and~$V\coloneqq z+\cu_m$ with~$z\in\R^d$. Let~$Q_a\coloneqq x_a+\cu_i$, $a=1,\dots,r$, be cubes such that the cubes~$U_a\coloneqq x_a+\cu_{i+2}$ are pairwise disjoint and contained in~$V$, and put
+\begin{equation}\label{e.mom.annuli.sets}
+\begin{aligned}
+\mathcal A_a&\coloneqq\bigl\{x\in\R^d:\tfrac9{10}3^i<|x-x_a|_\infty<\tfrac{21}{10}3^i\bigr\}\,,\\
+\mathcal T_a&\coloneqq\bigl\{x_a+3^{i-3}k+\cu_{i-2}:k\in\Z^d,\ 27\leq|k|_\infty\leq54\bigr\}\,.
+\end{aligned}
+\end{equation}
+Let~$\mathbf a_u$ and~$\mathbf a_v$ be bounded measurable matrix fields on~$V$ with symmetric part~$\nu\Id$ which coincide on~$V\setminus\bigcup_aQ_a$, and let~$\mathbf a$ be their common restriction to this set. Let~$u,v\in H^1(V)$ satisfy~$-\nabla\cdot\mathbf a_u\nabla u=0$ and~$-\nabla\cdot\mathbf a_v\nabla v=0$ in~$V$ and~$u-v\in H^1_0(V)$. For each~$a$ let~$\mathbf H_a$ be a constant antisymmetric matrix, $\sigma_a>0$ and~$Z_a\coloneqq1+\max_{T\in\mathcal T_a}\mathcal E_{1/32}(T;\mathbf a-\mathbf H_a,\sigma_a)$. Then, with~$C$ depending only on~$d$,
+\begin{equation}\label{e.mom.annuli}
+\sum_{a=1}^r\int_{Q_a}\nu|\nabla u|^2+\int_{V\setminus\bigcup_aU_a}\nu|\nabla(u-v)|^2\leq C\sum_{a=1}^rZ_a^4\int_{\mathcal A_a}\nu|\nabla v|^2\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let~$\eta_a$ be the cutoff of the proof of~Lemma~\ref{l.ex.replace} for~$Q_0=Q_a$, and~$\eta\coloneqq\sum_a\eta_a$. As~$\eta_a=1$ near~$\overline{Q_a}$, $\eta_a$ has compact support in~$U_a$ and~$\nabla\eta_a$ is supported in~$\mathcal A_a\subseteq U_a\setminus\overline{Q_a}$, $0\leq\eta\leq1$ and both fields equal~$\mathbf a$ on the supports of~$1-\eta$ and~$\nabla\eta$. Let~$w\coloneqq u-v$, and~$c_{v,a}$, $c_{w,a}$ the means of~$v$, $w$ on a cube of~$\mathcal T_a$. As in Step~2 there, testing the equation of~$u$ with~$w+\sum_a\eta_a(v-c_{v,a})$ and that of~$v$ with~$(1-\eta)w$ and with each~$\eta_a$ gives
+\begin{equation*}
+\mathcal I\coloneqq\int_V\bigl((1-\eta)\,\nu|\nabla w|^2+\eta\,\nu|\nabla u|^2\bigr)=-\sum_a\int_{\mathcal A_a}\nabla\eta_a\cdot\bigl((v-c_{v,a})\,\mathbf a\nabla u+(w-c_{w,a})\,\mathbf a\nabla v\bigr)\,.
+\end{equation*}
+In term~$a$ we replace~$\mathbf a$ by~$\mathbf a-\mathbf H_a$, as~$(v-c_{v,a})\nabla u+(w-c_{w,a})\nabla v$ is the gradient of~$uv-\frac12v^2-c_{v,a}u-c_{w,a}v\in W^{1,1}(V)$ and~$\mathbf H_a^t\nabla\eta_a$ is smooth, compactly supported in~$V$ and divergence-free. The estimate~\eqref{e.ex.bilinear} of that proof, for the field~$\mathbf a-\mathbf H_a$, which~$u$, $v$, $w$ solve in~$\mathcal A_a$, with~$\sigma_a$ and~$Z_a$, applies to the pairs~$(f,g)=(u,v),(v,w)$. As there, the energies of~$u$ and~$w$ in~$\mathcal A_a$ are at most~$2\mathcal I_a+2\mathcal V_a$, with~$\mathcal I_a$ the part of~$\mathcal I$ in~$\mathcal A_a$ and~$\mathcal V_a\coloneqq\int_{\mathcal A_a}\nu|\nabla v|^2$; so term~$a$ is at most~$CZ_a^2(\mathcal I_a+\mathcal V_a)^{1/2}\mathcal V_a^{1/2}$. By the Cauchy--Schwarz inequality over~$a$ (the~$\mathcal A_a$ disjoint, $Z_a\geq1$), $\mathcal I\leq C(\mathcal I+W)^{1/2}W^{1/2}$ with~$W\coloneqq\sum_aZ_a^4\mathcal V_a$, so~$\mathcal I\leq CW$, giving~\eqref{e.mom.annuli} as~$\eta=1$ on~$Q_a$ and~$\eta=0$ off~$\bigcup_aU_a$.
+\end{proof}
+
+\subsection{Upper estimates in a window}\label{ss.mom.window}
+
+We use the windows, the maximal observables and the trees of windows of~\cite[Definitions~8.1 and~8.4]{AZ}, with the cells of scale~$n$. The second lemma bounds the conditional size of a root of a tree given the shells away from it; \cite[Lemma~8.16]{AZ} is the corresponding bound for a child given the outside $\sigma$-algebra of its parent.
+
+\begin{lemma}[Conditional size at the root]\label{l.mom.root}
+In the range of~\cite[Definition~3.1]{AZ}, let~$\mathsf T$ be a tree as in~\cite[Definition~8.4]{AZ}, with root~$V$ of scale~$l=m_b$, root cutoff~$c_V\in[l,l+N_*h]$, top~$\bar l\geq l$ and adapted marked scales. Let~$\iota$ be an index of~$V$ of degree at most~$D$ and rate at most~$a_*$, and let~$\Xi_V(\iota)$ be the conditional size defined before~\cite[Lemma~8.16]{AZ}. If~$\mathcal G$ is a $\sigma$-algebra such that~$\mathcal G\subseteq\mathcal U_V$ and~$\mathcal L_V$ is independent of~$\mathcal G$, then
+\begin{equation}\label{e.mom.root}
+\E\bigl[\Xi_V(\iota)^2\,\big|\,\mathcal G\bigr]\leq8\qquad\text{almost surely.}
+\end{equation}
+In the notation of~\cite[Definitions~3.3 and~7.1 and Section~8.2]{AZ}, this applies if~$c_V=l$ and~$\mathcal G=\mathcal F_{>l}\vee\mathcal F_{\leq l}(E)$ for a Borel set~$E\subseteq\R^d$ with~$\dist(\Omega_V,E)\geq\sqrt d\,3^l$, where~$\Omega_V=N_{\rho_c+3}(V)$.
+\end{lemma}
+
+\begin{proof}
+We follow the proof of~\cite[Lemma~8.16]{AZ}, which uses the outside $\sigma$-algebra of the parent only through the two properties assumed of~$\mathcal G$. For $\mathcal L_V$-measurable~$\Theta\geq0$ and~$s\in\{\nf12,1\}$, conditional Jensen, the tower property and the independence give~$\E[\E[\Theta|\mathcal U_V]^s|\mathcal G]\leq\E[\Theta|\mathcal G]^s=(\E\Theta)^s$. With~$s=1$ and~$\Theta=(Y^\iota_V)^{2p}$ (the pure factor is $\mathcal L_V$-measurable), the square of the first number of~$\Xi_V(\iota)$ has conditional mean at most~$\|Y^\iota_V\|^{2p}_{L^{2p}}/\mathfrak t(\iota)^{2p}\leq1$ given~$\mathcal G$, also at a bottom window, where~$\Xi_V(\iota)$ is this number: $\|Y^\iota_V\|_{L^{4p}}\leq\mathfrak t(\iota)$ by the first line of the proof of~\cite[Lemma~8.15]{AZ} (H\"older's inequality, \cite[Lemma~8.14(a)]{AZ} and the moment bound of the count stated before that lemma, at orders at most~$8q_*p$), which involves only the root and its cutoff.
+
+At a child~$v$ of~$V$, the variables~$U$ and~$M_{\mathsf b}$ of the three decompositions of~\cite[Section~8.5]{AZ} are $\mathcal L_V$-measurable and the selected profiles $\mathcal U_V\cap\mathcal L_V$-measurable, so the profiles move inside the conditional norms given~$\mathcal U_V$. The case~$s=\nf12$ bounds the conditional second moment given~$\mathcal G$ of each number of~$\Xi_{V,v}(\iota)$ formed with~$U$, and the conditional norm in~$L^{2p}$ given~$\mathcal G$ of each normalized branch term, by the power~$2p$, respectively~$1$, of its normalized norm in~$L^{4p}$; Minkowski's inequality in~$L^{2p}$ of the conditional law given~$\mathcal G$ sums the branches. By~\cite[Lemma~8.15]{AZ} the six numbers have conditional second moments at most one, so~$\E[\Xi_{V,v}(\iota)^2|\mathcal G]\leq1+3+3$, a maximum having square at most the sum of the squares. As~$\Xi_V(\iota)^2$ is at most the square of its first number plus the average of~$\Xi_{V,v}(\iota)^2$ over the children (Jensen), \eqref{e.mom.root} follows.
+
+If~$c_V=l$, then~$\mathcal L_V=\mathcal F_{\leq l}(\Omega_V)$, and~$E$ does not meet~$\Omega_V\supseteq\overline{N_{\rho_2}(V)}$, so~$\mathcal G\subseteq\mathcal U_V$; and~$\mathcal L_V$ is independent of~$\mathcal G$ by~\cite[Lemma~5.1(a)]{AZ} for~$\Omega_V$ and~$E$, and the independence of the shells.
+\end{proof}
+
+\begin{proposition}[One window]\label{p.mom.window}
+There exists~$C<\infty$, depending only on the data, such that the following holds for parameters in the range. Let~$w=(\Id,x_w,l)$ be a window of scale~$l\geq n+2$, with~$x_w\in3^{l-2}\Z^d$, cube~$W_w=x_w+\cu_l$ and inner cube~$I_w=x_w+\cu_{l-2}$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For an integer~$\bar l\geq l$ and~$e''\in\Sph$, let~$S^\flat_{w,e''}\coloneqq\max_{l\leq l'\leq\bar l}S^*_{w,e''}(\mathbf a_{l'})$, where~$S^*_{w,e''}$ is the maximal observable of~\cite[Definition~8.1]{AZ} with~$e''$ in place of~$e'$. Then
+\begin{equation}\label{e.mom.window.max}
+\E\bigl[S^\flat_{w,e''}\bigr]\leq C^p\,\cS_p(l;n)\,.
+\end{equation}
+\item Let~$m\geq l$ be an integer, let~$x_1\in3^l\Z^d$ be a point nearest to~$x_w$ in the norm~$|\cdot|_\infty$, and suppose that the closure of~$U_*\coloneqq x_1+\cu_{l+j_d+4}$ is contained in~$\cu_m$. Then, for every~$\xi\in\Sph$,
+\begin{equation}\label{e.mom.window}
+\E\Bigl[\avsum_{Q\in\mathcal C_n(I_w)}\bigl|\bB_{\cu_m,Q}\,\xi\bigr|^p\Bigr]\leq C^p\,\cS_p(l;n)\,\Bigl(\E\Bigl[M\bigl(U_*;u_m[\xi]\bigr)^{\frac{10}7p}\Bigr]\Bigr)^{7/10}\,.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let~$m_a\coloneqq m_0+ah$, with~$n+2\leq m_0<n+2+h$, be the scales of the residue of~$l=m_{b_0}$. We use~\cite[Definition~3.1]{AZ} and~\Pthree{Proposition~4.1} with~$e''$ in place of the arbitrary~$e'$, and~$\cS_p[e'']$ for the structure function so formed. In the tree of~$w$ with the root cutoff~$l$, the top~$\bar l$ and the marked scales~$m_0,\dots,m_{b_0}$, the number~$\mathsf M_{b_0-1}$ of~\cite[Section~8.2]{AZ} is at most~$C^p$ times the maximum of~$\cS_p[e''](n+2;n)$ and the~$\cS_p[e''](m_a;n)$, $0\leq a<b_0-1$ (first paragraph of the proof of~\cite[Theorem~8.2]{AZ}), hence at most~$2C^pd^{p/2}\cS_p(l;n)$ by~\Pthree{Proposition~4.1(1)} and~\eqref{e.ex.frob}. So~\cite[Proposition~8.18]{AZ} at the root gives, for every index~$\iota$ of~$w$ of degree at most~$D$ and rate at most~$a_*$, almost surely
+\begin{equation}\label{e.mom.tree}
+\E\bigl[(Y^\iota_w)^pS^\flat_{w,e''}\bigm|\mathcal U_w\bigr]\leq\bigl(C\mathfrak t(\iota)\bigr)^p\,\cS_p(l;n)\,\Xi_w(\iota)\,\Phi(\psi_w)\,,\qquad\psi_w\coloneqq\sum_{k=l+1}^{\bar l}3^{-(1-\cgamma)(k-l)}\zeta_k(w)\,,
+\end{equation}
+with~$\Phi$ defined before~\cite[Lemma~8.17]{AZ}; $\psi_w$ is~$x_w$ of~\cite[Section~8.2]{AZ}. (a)~We take the expectation of~\eqref{e.mom.tree} for the empty index, of factor and profile one~\cite[Definition~7.1]{AZ}, by the Cauchy--Schwarz inequality, $\E[\Xi_w(\varnothing)^2]\leq8$ and~$\|\Phi(\psi_w)\|_{L^8}\leq3$~\cite[Lemmas~8.16, 8.17(a)]{AZ}.
+
+(b)~Let~$r\in\{1,2\}$ and~$w_1,\dots,w_r$ windows of scale~$l$ as in the statement, with~$|x_{w_1}-x_{w_2}|_\infty>3^{l+j_d+5}$ if~$r=2$. Let~$x_a\in3^l\Z^d$ be nearest to~$x_{w_a}$, $i\coloneqq l+j_d$, $Q_a\coloneqq x_a+\cu_i$, $U_a\coloneqq x_a+\cu_{i+2}$ and~$U_{*,a}\coloneqq x_a+\cu_{i+4}$, and suppose that~$\overline{U_{*,a}}\subseteq\cu_m$ for each~$a$. With~$A_w$ the average of~$|\bB_{\cu_m,Q}\,\xi|^p$ over~$\mathcal C_n(I_w)$, we show that
+\begin{equation}\label{e.mom.multi}
+\E\Bigl[\,\prod_{a=1}^rA_{w_a}\Bigr]\leq C^p\,\cS_p(l;n)^r\,\sum_{b=1}^r\Bigl(\E\Bigl[M\bigl(U_{*,b};u_m[\xi]\bigr)^{\frac{10}7rp}\Bigr]\Bigr)^{7/10}\,,
+\end{equation}
+which for~$r=1$ is~\eqref{e.mom.window}. As~$|x_a-x_{w_a}|_\infty\leq\nf12 3^l$, the points at distance less than~$\sqrt d\,3^l$ from~$\Omega_{w_a}$ are within~$(1+(\rho_c+4)\sqrt d)3^l\leq\nf12 3^i$ of~$x_a$ in~$|\cdot|_\infty$ (choice of~$j_d$), and~$|x_1-x_2|_\infty>3^{i+5}-3^l>3^{i+4}$ if~$r=2$. So the~$U_{*,a}$ are disjoint, $W_{w_a}\subseteq\Omega_{w_a}\subseteq Q_a$, and the sets~$\Omega_{w_a}$ and~$E\coloneqq\R^d\setminus\bigcup_aQ_a$ are at mutual distances at least~$\sqrt d\,3^l$.
+
+\emph{Step 1: the resampled field.} Let~$\mathcal G\coloneqq\mathcal F_{>l}\vee\mathcal F_{\leq l}(E)$, and let~$\omega'$ be a second sequence of shells which, given~$\mathcal G$, is independent of the sequence~$\omega$ of the shells and has the same conditional law (Step~1 of the proof of~\eqref{e.B.joining}). Then~$\omega'$ has the law~$\P$, almost surely~$\mathbf a_m(\omega)=\mathbf a_m(\omega')$ off~$\bigcup_aQ_a$, and~$u\coloneqq u_m[\xi](\omega)$, $v\coloneqq u_m[\xi](\omega')$ satisfy~$u-v\in H^1_0(\cu_m)$. Let~$Z_{w_a}$, $Z_a$ and~$Z'_a$ be the variables~$Z$ of~\eqref{e.ex.Z} formed with~$W_{w_a}$ and with the cubes~$\mathcal T_a$ of~\eqref{e.mom.annuli.sets} for~$\omega$, and with~$U_{*,a}$ for~$\omega'$ (scales~$l$, $i-2$, $i+4$); the~$Z_a$ are the numbers of Lemma~\ref{l.mom.annuli} for~$V=\cu_m$, $\sigma_a=\shom_{i-2}$ and the matrices of~\eqref{e.ex.Z}. By~\eqref{e.ex.osc} on~$W_{w_a}\subseteq Q_a$, Lemma~\ref{l.mom.annuli}, and~\eqref{e.ex.cacc} for~$v$ on~$U_{*,b}$ and its subcube~$U_b\supseteq\mathcal A_b$, with~$|U_b|=3^{d(j_d+2)}|W_{w_a}|$ and~$\shom_{i+4}\leq2\cdot3^{\cgamma(j_d+4)}\shom_l$~\cite[(5.2)]{AZ}, $M(W_{w_a};u)^2\leq CZ_{w_a}^2\sum_bR_b$, where~$R_b\coloneqq(Z_bZ'_b)^4M(U_{*,b};v)^2$. The homogeneity bound of~\cite[Definition~8.1]{AZ} for~$\mathbf a_m$, the top~$\bar l=m$ and the pair~$(u,0)$, of normalized size~$M(W_{w_a};u)$, bounds the average of~$|e_j\cdot(\nabla u)_Q|^p$ over~$\mathcal C_n(I_{w_a})$ by~$M(W_{w_a};u)^pS^\flat_{w_a,e_j}$. As~$|y|^p\leq d^{p/2}\sum_j|y_j|^p$ and~$(t_1+t_2)^p\leq2^p(t_1^p+t_2^p)$,
+\begin{equation}\label{e.mom.det}
+\prod_{a=1}^rA_{w_a}\leq C^p\,\prod_{a=1}^rF_{w_a}\,\sum_{b=1}^rR_b^{rp/2}\,,\qquad\text{where}\quad F_w\coloneqq Z_w^p\sum_{j=1}^dS^\flat_{w,e_j}\,.
+\end{equation}
+
+\emph{Step 2: the errors.} Each of these errors is a variable~$Z$ as in~Lemma~\ref{l.ex.coef}\textup{(a)}, with at most~$C$ cubes~$T_j$ of a scale~$i'\leq m$ in a convex open set~$U$ of diameter at most~$C3^{i'}$ ($W_{w_a}$, $U_a$ or~$U_{*,a}$). By its proof, $Z\leq1+C(1+\mathcal E_Z+\sqrt\cgamma\,\psi_Z)^3$ and~$\E\exp(c\psi_Z^2)\leq2$, where~$\mathcal E_Z^2\coloneqq\sum_j\mathcal E_{1/32}(T_j;\mathbf a_{i'},\shom_{i'})^2$ and~$\psi_Z\coloneqq\sum_{k=i'+1}^m3^{-(1-\cgamma)(k-i')}\zeta_k$ with the shell sizes~$\zeta_k$ on~$U$ defined there, all formed with the sequence, of law~$\P$, which forms~$Z$. By~\cite[Lemma~5.2(b)]{AZ} on each~$T_j$ at the index~$\nf1{32}\geq8\cgamma$ and Definition~\ref{d.mom.range}(iii), $\|\mathcal E_Z\|_{L^q}\leq C\sqrt{q\cgamma}$ for~$q\leq120\,p_{\rm w}$; as~$p_{\rm w}\cgamma\leq1$, $\|Z\|_{L^q}\leq C$ for~$q\leq40\,p_{\rm w}$.
+
+\emph{Step 3: one window.} Let~$w=w_a$, with~$\psi_w$ formed with the top~$m$, let~$c_1\coloneqq c_{\rm sg}/1024$ with~$c_{\rm sg}$ of~\cite[Lemma~8.6(c)]{AZ}, and~$G_w\coloneqq e^{c_1\psi_w^2}\Phi(\psi_w)$. We show that~$\E[F_w|\mathcal G]\leq C^p\,\cS_p(l;n)\,G_w$ almost surely and~$\|G_w\|_{L^{20}}\leq3$. For~$Z=Z_w$, $\psi_Z\leq\psi_w$ as~$W_w\subseteq\Omega_w$, and~$\mathcal E_Z=\mathcal E_{1/32}(W_w;\mathbf a_l,\shom_l)$ is at most the canonical error~$\mathfrak E^{{\rm cor},1/32}_w(\mathfrak r_*)$ of the root~\cite[(7.5)]{AZ} (with~$\mathbf K=0$); so~$\mathcal E_Z^3\leq Y^{\iota_3}_w$ for the index~$\iota_3$ of rate zero which lists~$({\rm cor},\nf1{32},\mathfrak r_*)$ three times, of degree at most~$D$~\cite[Appendix~A]{AZ} and with~$\mathfrak t(\iota_3)\leq C$~\cite[(7.7)]{AZ}. As~$p\cgamma\leq1$, $(\sqrt\cgamma\,\psi_w)^{3p}\leq C^pe^{c_1\psi_w^2}$, so~$Z_w^p\leq C^p(1+(Y^{\iota_3}_w)^p+e^{c_1\psi_w^2})$. By Lemma~\ref{l.mom.root} for~$E$, $\mathcal G\subseteq\mathcal U_w$ and~$\E[\Xi_w(\iota)^2|\mathcal G]\leq8$ for~$\iota\in\{\varnothing,\iota_3\}$, and~$\psi_w$, a function of the shells of scale larger than~$l$, is $\mathcal G$-measurable; so~\eqref{e.mom.tree} for these two indices, the tower property and the conditional Cauchy--Schwarz inequality give the first bound. For the second, $\Phi(x)\leq e^{c_\Psi x^2}+C_\Phi^p\indc_{\{x>\theta_1\}}$ with~$c_\Psi=c_{\rm sg}/128$, $20(c_1+c_\Psi)\leq c_{\rm sg}$ and~$\E\exp(c_{\rm sg}\psi_w^2)\leq2$~\cite[Lemma~8.6(c)]{AZ}: by Jensen's inequality the first part has norm at most~$2^{1/20}$, and by the Cauchy--Schwarz and Chebyshev inequalities and Definition~\ref{d.mom.range}(iv) the second at most~$2^{1/20}(C_\Phi^{20p}e^{-c_{\rm sg}\theta_1^2/2})^{1/20}\leq2^{1/20}$.
+
+\emph{Step 4: conclusion.} Each~$Z_b$ is $\mathcal G$-measurable: its subtracted matrix is an average of~$\mathbf k_m-\mathbf k_{i-2}$, $i-2>l$, and on~$\overline T$, $T\in\mathcal T_b$, $\mathbf a_m$ is~$\mathbf k_m-\mathbf k_l$ plus the restriction of~$\mathbf a_l$, which is $\mathcal F_{\leq l}(E)$-measurable by~\cite[Lemma~5.1(c)]{AZ}, as~$\overline T\subseteq\mathcal A_b\subseteq U_b\setminus\overline{Q_b}\subseteq E$ (the~$U_a$ disjoint). By the same lemma, $F_{w_a}$ is a function of the shells of scale larger than~$l$ and of the restriction of~$\mathbf a_l$ to~$\overline{W_{w_a}}\subseteq\Omega_{w_a}$. The $\sigma$-algebras~$\mathcal F_{\leq l}(\Omega_{w_a})$, $\mathcal F_{\leq l}(E)$ and~$\mathcal F_{>l}$ are independent, by~\cite[Lemma~5.1(a)]{AZ} for each of these sets and the union of the others, and the independence of the shells. So, given~$\mathcal G$, the~$F_{w_a}$ and the family~$(Z'_b,M(U_{*,b};v))_b$, a function of~$\omega'$, are independent. We take the conditional expectation of~\eqref{e.mom.det} given~$\mathcal G$, bound each~$\E[F_{w_a}|\mathcal G]$ by Step~3, take the expectation, and for each~$b$ use H\"older's inequality with exponents~$(10,5,\nf{10}7)$ for~$\prod_aG_{w_a}$, $(Z_bZ'_b)^{2rp}$ and~$M(U_{*,b};v)^{rp}$, of norms at most~$3^r$, at most~$C^p$ (Step~2 at the order~$20rp\leq40\,p_{\rm w}$), and the factor in~\eqref{e.mom.multi}, as~$v$ has the law of~$u_m[\xi]$.
+\end{proof}
+
+\subsection{Comparison of scales}\label{ss.mom.scales}
+
+For integers~$l$ and~$g\geq0$ let
+\begin{equation}\label{e.mom.tau}
+\tau_l(g)\coloneqq\frac12\log\frac{\varrho_l+3^{2\cgamma g}}{1+\varrho_l}=\log\frac{S_{l+g}}{S_l}\in\bigl[0,\cgamma g\log3\bigr]\,,
+\end{equation}
+as in~\cite[Definition~3.5(a)]{AZ}; it is additive, $\tau_l(g+g')=\tau_l(g)+\tau_{l+g}(g')$ \cite[Lemma~3.6]{AZ}.
+
+\begin{lemma}[Comparison of scales]\label{l.mom.scales}
+There exists~$C<\infty$, depending only on the data, such that the following holds for parameters in the range.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For integers~$r\in\{0,\dots,h-1\}$ and~$0\leq b_1\leq b$, with~$m_a\coloneqq n+2+r+ah$,
+\begin{equation}\label{e.mom.residue}
+\Bigl|\log\frac{\cS_p(m_b;n)}{\cS_p(m_{b_1};n)}-A_d(p)\,\tau_{m_{b_1}}\bigl(m_b-m_{b_1}\bigr)\Bigr|\leq Cp\sqrt\cgamma+C(b-b_1)\,p^2\cgamma\,.
+\end{equation}
+\item For integers~$s,s'\geq n+2$ with~$|s-s'|\leq h$,
+\begin{equation}\label{e.mom.near}
+C^{-p}\,\cS_p(s';n)\leq\cS_p(s;n)\leq C^p\,\cS_p(s';n)\,.
+\end{equation}
+\item For integers~$n+2\leq s_1\leq s_2$,
+\begin{equation}\label{e.mom.monotone}
+\cS_p(s_1;n)\leq2C^p\,\cS_p(s_2;n)\,.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a)~In the notation of the proof of~\cite[Lemma~4.2]{AZ} for the residue~$r$ and the smallest scale~$n+2$, let~$x_a\coloneqq\cS_p(m_a;n)$, $y_a\coloneqq(1+\beta_a)^{-p}x_a$ with~$|\beta_a|\leq C\sqrt\cgamma\leq\nf18$, and~$E_a\coloneqq\exp(A_d(p)\tau_{m_{a-1}}(h))\geq1$. The hypotheses of that lemma hold by Step~2 of the proof of~\Pthree{Proposition~4.1(1)} with~$R=C_{\rm mol}$, and~$\mathcal H_{3/2}(b)$~\cite[Definition~3.3]{AZ} holds for every~$b\geq0$ by~\Pthree{Proposition~4.1(1)} and Definition~\ref{d.mom.range}(v). So, for~$a\geq J_0$~\cite[Definition~3.1]{AZ}, the induction step of that proof gives its estimate~(4.8), $|y_a/y_{a-1}-E_a|\leq Cp^2\cgamma$, and~$y_a\geq y_{a-1}>0$, hence~$|\log(y_a/y_{a-1})-A_d(p)\tau_{m_{a-1}}(h)|\leq Cp^2\cgamma$, the logarithm being $1$-Lipschitz on~$[1,\infty)$. Let~$b_*\coloneqq\max\{b_1,\min\{b,J_0-1\}\}$. The bound~\eqref{e.mom.residue} for~$(b_1,b_*)$, without its last term, is immediate if~$b_*=b_1$; otherwise it follows from~\cite[Proposition~3.9]{AZ} at~$m_{b_1}$ and~$m_{b_*}$, as~$m_{b_*}-n-2<J_0h$, and the additivity of~$\tau$. For~$(b_*,b)$ it follows by summing the last bound over~$b_*<a\leq b$ (so~$a\geq J_0$) and passing from~$y$ to~$x$ at the cost~$p|\log((1+\beta_b)/(1+\beta_{b_*}))|\leq Cp\sqrt\cgamma$. We add the two bounds.
+
+(b)~By symmetry we prove the second inequality. Let~$\bar s\coloneqq s+2h$, so that~$h\leq\bar s-s'\leq3h$, and~$j\coloneqq s'+j_d+5$. The inner cubes of the windows~$w$ of scale~$s'$ with centres in~$3^{s'-2}\Z^d\cap\cu_{\bar s-2}$ are the cells of scale~$s'-2$ in~$\cu_{\bar s-2}$, and Proposition~\ref{p.mom.window}(b) applies to them with~$l=s'$ and~$m=\bar s$, as~$\overline{U_*}=x_1+\overline{\cu_{j-1}}\subseteq\cu_{\bar s}$ by~$\bar s-s'\geq h\geq j_d+k_{\rm b}+10$ (Definition~\ref{d.mom.range}(i)). A cell~$Q=y+\cu_n$ of~$I_w$ has~$|y-x_1|_\infty<3^{s'}$, so~$U_*\subseteq y+\cu_j$ and~$M(U_*;u_{\bar s}[\xi])\leq3^{1+d/2}M_j(Q)$, where~$M_j(Q)\coloneqq M(y+\cu_j;u_{\bar s}[\xi])$. Averaging~\eqref{e.mom.window} over these windows, with this bound averaged over the cells of~$I_w$ and Jensen's inequality for~$t\mapsto t^{7/10}$, we get~$\E[\Xs_{\bar s,n}(p;\xi)]\leq C^p\,\cS_p(s';n)\,\mu^{7/10}$, where~$\mu$ is the expectation of the average of~$M_j(Q)^{10p/7}$ over~$\mathcal C_n(\cu_{\bar s-2})$. By~\Ptwo{Proposition~4.3} with the outer scale~$\bar s$, $R=C_{\rm mol}$, the order~$\nf{10}7p$ and the scale~$j\in[n+3,\bar s-k_{\rm b}-3]$, whose height~$H=H_{\bar s}(j-2)$ is at most~$3\cgamma h\log3$~\Pthree{Lemma~2.4(1)}, and with~$B_R(H)\leq(1+R)H\leq hH$ (\Ptwo{(2.7)} and Definition~\ref{d.mom.range}(i)), $A_d(\nf{10}7p)\leq p^2$ and~$p^2\cgamma h\leq1$, we get~$\mu^{7/10}\leq C^p\exp(Cp^2\cgamma h)\leq C^p$. Finally~$\cS_p(\bar s;n)\leq d^{p/2}\,\E[\Xs_{\bar s,n}(p;\xi)]$ by~\eqref{e.spatial.directions}, and~$\cS_p(s;n)\leq2\cS_p(\bar s;n)$ by~\Pthree{Proposition~4.1(1)}, as~$\bar s-s=2h$.
+
+(c)~Let~$s_1'\coloneqq s_1+\lfloor(s_2-s_1)/h\rfloor h$. Then~$\cS_p(s_1;n)\leq2\cS_p(s_1';n)$ by~\Pthree{Proposition~4.1(1)}, and~$\cS_p(s_1';n)\leq C^p\cS_p(s_2;n)$ by~(b), as~$0\leq s_2-s_1'<h$.
+\end{proof}
+
+\subsection{The second moment}\label{ss.mom.second}
+
+\begin{theorem}[Second moment of the spatial average]\label{t.mom.second}
+There exists~$C<\infty$, depending only on the data, such that, for parameters in the range, every integer~$m\geq n+2$ and every~$\xi\in\Sph$,
+\begin{equation}\label{e.mom.second}
+\E\bigl[\Xs_{m,n}(p;\xi)^2\bigr]\leq C^p\,\cS_p(m;n)^2\,.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The constants of Steps~1--3 do not depend on~$c_\flat\in(0,c_{\rm w}]$, which is fixed in Step~4. Let~$u\coloneqq u_m[\xi]$, $\bB_Q\coloneqq\bB_{\cu_m,Q}$ and~$M_j(Q)\coloneqq M(y+\cu_j;u)$ for a cell~$Q=y+\cu_n$.
+
+\emph{Step 1: small depth.} By Jensen's inequality over the cells, \eqref{e.spatial.directions} at the order~$2p$, and~\Pthree{Proposition~4.1(2)} at the order~$2p\leq\hat c(\cgamma h)^{-1/2}$ with~\Pthree{Lemma~2.4(1)}, for~$m\geq n+2$,
+\begin{equation}\label{e.mom.twop}
+\E\bigl[\Xs_{m,n}(p;\xi)^2\bigr]\leq\E\bigl[\Xs_{m,n}(2p;\xi)\bigr]\leq d^p\exp\bigl(2Cp\sqrt\cgamma+\tfrac32A_d(2p)\,\cgamma(m-n)\log3\bigr)\,.
+\end{equation}
+As~$A_d(2p)\leq p^2$ and~$p^2\cgamma h\leq1$, the right side is at most~$C^p$ if~$m-n<4h$, and~$\cS_p(m;n)\geq(\nf34)^p$~\cite[Proposition~3.8(b)]{AZ}; this is~\eqref{e.mom.second} for these~$m$. Let now~$m-n\geq4h$.
+
+\emph{Step 2: two windows.} Let~$l_k\coloneqq m-(k+1)h$, $j_k\coloneqq l_k+j_d+5$, and~$K\geq2$ the largest integer with~$l_K\geq n+2$; thus~$l_K<n+2+h$. For~$0\leq k\leq K$, the inner cubes of the~$N_k\coloneqq3^{d(k+1)h}$ windows of scale~$l_k$ with centres in~$3^{l_k-2}\Z^d\cap\cu_{m-2}$ are the cells of scale~$l_k-2$ in~$\cu_{m-2}$; two of them are \emph{separated} if their centres are at distance larger than~$3^{j_k}$ in~$|\cdot|_\infty$. For separated windows~$w_1,w_2$ of scale~$l=l_k$, the cubes~$U_{*,a}=x_a+\cu_{j_k-1}$ of the proof of Proposition~\ref{p.mom.window}(b) lie in~$\cu_{m-1}$, as~$|x_a|_\infty\leq\nf12 3^{m-2}+\nf12 3^l$ and~$m-l\geq h\geq j_d+10$; so~\eqref{e.mom.multi} holds for~$r=2$. As in the proof of Lemma~\ref{l.mom.scales}(b), $M(U_{*,b};u)\leq3^{1+d/2}M_{j_k}(Q)$ for the cells~$Q$ of~$I_{w_b}$. Averaging the power~$\nf{20}7p$ of this bound over these cells,
+\begin{equation}\label{e.mom.two}
+\E\bigl[A_{w_1}A_{w_2}\bigr]\leq C^p\,\cS_p(l;n)^2\bigl(\mu_{w_1}^{7/10}+\mu_{w_2}^{7/10}\bigr)\,,\qquad\mu_w\coloneqq\E\Bigl[\avsum_{Q\in\mathcal C_n(I_w)}M_{j_k}(Q)^{\frac{20}7p}\Bigr]\,.
+\end{equation}
+
+\emph{Step 3: the classes of pairs.} Let~$w_k(Q)$ be the window of scale~$l_k$ of Step~2 whose inner cube contains the cell~$Q\in\mathcal C_n(\cu_{m-2})$. A pair~$(Q_1,Q_2)$ of cells is of \emph{class~$k$} if~$k$ is the least integer in~$[0,K]$ for which~$w_k(Q_1)$ and~$w_k(Q_2)$ are separated, and of \emph{class~$\infty$} if there is none. If~$k\geq1$, then~$w_{k-1}(Q_1)$ and~$w_{k-1}(Q_2)$ are not separated, so the centres of~$w_k(Q_1)$ and~$w_k(Q_2)$, points of~$3^{l_k-2}\Z^d$, are within~$3^{j_k+h+1}$ of each other. Hence the pairs of class~$k$ lie in the products of the inner cubes of pairs~$(w_1,w_2)$ of separated windows of scale~$l_k$ in which each window occurs, in each of the two places, at most~$M_k$ times, where~$M_0\coloneqq N_0$ and~$M_k\coloneqq C3^{dh}=C3^{-dkh}N_k$ for~$k\geq1$. By~\eqref{e.mom.two}, this multiplicity and Jensen's inequality for~$t\mapsto t^{7/10}$, the pairs of class~$k$ contribute to~$\E[\Xs_{m,n}(p;\xi)^2]$ at most
+\begin{equation*}
+\frac{C^p\,\cS_p(l_k;n)^2}{N_k^2}\sum_{(w_1,w_2)}\bigl(\mu_{w_1}^{7/10}+\mu_{w_2}^{7/10}\bigr)\leq C^p\,\cS_p(l_k;n)^2\,\frac{2M_k}{N_k}\Bigl(\frac1{N_k}\sum_w\mu_w\Bigr)^{7/10}\,.
+\end{equation*}
+As the inner cubes contain equally many cells, $N_k^{-1}\sum_w\mu_w$ is the expectation of the average of~$M_{j_k}(Q)^{20p/7}$ over~$\mathcal C_n(\cu_{m-2})$. As in the proof of Lemma~\ref{l.mom.scales}(b), \Ptwo{Proposition~4.3} at the order~$\nf{20}7p$ and the scale~$j_k\in[n+3,m-k_{\rm b}-3]$, of height at most~$\cgamma(k+1)h\log3$, bounds the last factor by~$C^p\exp(Cp^2\cgamma{(k+1)}h)$. By Lemma~\ref{l.mom.scales}(a) in the residue of~$m$ and~$\tau\geq0$, $\cS_p(l_k;n)\leq C\exp(C(k+1)p^2\cgamma)\,\cS_p(m;n)$. So the pairs of class~$k$ contribute at most~$C^p3^{-dkh}\exp(C_0{(k+1)}p^2\cgamma h)\,\cS_p(m;n)^2$ for a constant~$C_0$. For a pair of class~$\infty$, $w_K(Q_1)$ and~$w_K(Q_2)$ are not separated; so each cell belongs, in each of the two places, to at most~$C3^{d(l_K-n)}$ such pairs, a fraction at most~$C3^{dh-d(m-n)}$ of the number of cells. By~$2|\bB_{Q_1}\xi|^p|\bB_{Q_2}\xi|^p\leq|\bB_{Q_1}\xi|^{2p}+|\bB_{Q_2}\xi|^{2p}$ and~\eqref{e.mom.twop}, where~$\frac32A_d(2p)\cgamma\leq\frac32p^2\cgamma\leq\nf d4$, these pairs contribute at most~$C^p3^{dh-d(m-n)}3^{d(m-n)/4}\leq C^p\leq C^p\cS_p(m;n)^2$, as~$m-n\geq4h$.
+
+\emph{Step 4: the choice of~$c_\flat$.} Let~$c_\flat\coloneqq\min\{c_{\rm w},(d\log3/(4C_0))^{1/2}\}$. For~$p\leq\pflat$, $C_0p^2\cgamma h\leq\nf d4\log3$, so the pairs of class~$k$ contribute at most~$C^p3^{-dkh+d(k+1)/4}\cS_p(m;n)^2$. Their sum over~$k\geq0$ is at most~$C^p\cS_p(m;n)^2$; adding the pairs of class~$\infty$ gives~\eqref{e.mom.second}.
+\end{proof}

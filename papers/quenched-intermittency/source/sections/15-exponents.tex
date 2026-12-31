@@ -1,0 +1,427 @@
+This section proves Theorem~\ref{t.B}; Section~\ref{ss.ex.increments} proves Theorem~\ref{t.inc.annealed}. Part~(a) of Theorem~\ref{t.B} is~\cite[Theorem~1.3]{AZ} at a fixed depth, taken to zero viscosity. Part~(b) rests on~\eqref{e.B.joining}, which we prove by conditioning on the shells outside a cube; Lemmas~\ref{l.ex.proj}--\ref{l.ex.osc} prepare it. Parts~(c) and~(d) compare the cell matrices with the energy tensors of the same cells, and~(e) and~(f) follow from the bounds in mean.
+
+\subsection{Conventions, elementary bounds and the moments}\label{ss.ex.conv}
+
+Throughout the section~$p\in[2,p_*]$, and~$C_{p,\cgamma}$ and~$c_{p,\cgamma}>0$ depend only on the data, $p$ and~$\cgamma$. For~$\nu>0$ we write~$\cS^\nu_p(m;n)$ for~\eqref{e.cells.S}, which by~\cite[Lemma~3.4]{AZ} is the structure function~\cite[(1.3)]{AZ} for the cells of scale~$n$, and~$\bY^\nu_Q\coloneqq(\nu/\shom_0(\nu))\fint_Q(J^\nu_0)^tJ^\nu_0$ for a cube~$Q\subseteq D$. We put~$\tfrac12D\coloneqq(-\nf14,\nf14)^d$.
+
+For a cube~$T=x+\cu_i$ of scale~$i$, $\mathcal Q_k(T)$ is the set of its subcubes~$x+z+\cu_k$, $z\in3^k\Z^d\cap\cu_i$, and~$M(T;f)$ is as in~Section~\ref{ss.setting.model}. For an integer depth~$j\geq0$, $P_j$ is the orthogonal projection of~$L^2(T)$ onto the functions which are constant on each cube of~$\mathcal Q_{i-j}(T)$, the subcubes of relative side~$3^{-j}$. For~$f\in C(\overline T)$, $P_j\nabla f$ is the function equal to~$|T'|^{-1}\int_{\partial T'}f\,n_{T'}\,dS$ on each~$T'\in\mathcal Q_{i-j}(T)$; for~$f\in H^1(T)$ it is the projection of the weak gradient, given by the same formula with the traces of~$f$. By~\eqref{e.A.cells}, the values of~$P_j\nabla u^0_0[\xi]$ on cells~$T'\subseteq D$ are the vectors~$\bB_{T'}\xi$. The errors~$\mathcal E_s(T;\mathbf a,\sigma_0)$ and the ellipticity constants~$\lambda_{s,q}(T;\mathbf a)$ and~$\Lambda_{s,q}(T;\mathbf a)$ are those of~\cite[Section~5.1]{AZ}, that is, of~\cite[Definition~2.4 and~(2.48)]{ABK26} with the comparison matrix~$\sigma_0\Id$.
+
+\emph{The constants and the molecular condition.} By the order of the constants in~\cite[Definition~3.1]{AZ}, we may fix~$c_{\rm rg}\in(0,1]$ and~$\cgamma_B\in(0,\cgamma_A]$ such that, for~$\cgamma\leq\cgamma_B$ and~$p\leq p_*$, the following apply:~\cite[Theorem~1.3]{AZ} with~$C_{\rm mol}=1$,~\cite[Theorems~3.7 and~3.14]{AZ}, the statements of~\cite[Sections~4 and~8]{AZ} cited below,~\cite[Proposition~3.8 and Lemma~5.2]{AZ} and~\Pthree{(2.3)}; and such that~$\cgamma_B\leq\nf1{256}$, $p_*\geq4$ and the inequality in~\eqref{e.ex.short} below holds. By~\cite[(5.2)]{AZ} and~\Pthree{(2.3)}, for integers~$l'\leq l$,
+\begin{equation}\label{e.ex.ratio}
+\shom_l\leq2\cdot3^{\cgamma(l-l')}\shom_{l'}\quad\text{for every }\nu>0\,,\qquad\shom_{l'}\leq4\cdot3^{-\cgamma(l-l')}\shom_l\quad\text{for }\nu\leq\nu_0(l,l')\,,
+\end{equation}
+the second because~$S_{l'}/S_l\to3^{-\cgamma(l-l')}$ as~$\nu\downarrow0$. A viscosity~$\nu>0$ satisfies the \emph{molecular condition at~$n$} if~$\varrho_{n+2}\leq\nf1h$; for a fixed~$n$ this holds for all small~$\nu$. Under it we have, for the scales~$m_b\coloneqq n+2+r+bh$ of a residue~$r\in\{0,\dots,h-1\}$: the bound~\cite[(1.4)]{AZ} for every~$m\geq n+2$; the condition~$\mathcal H_{3/2}(b)$ of~\cite[Definition~3.3]{AZ} for every~$b\geq0$, by which~$\cS^\nu_p(n+2;n)$ and~$\cS^\nu_p(m_a;n)$, $a\leq b$, are at most~$\frac32\cS^\nu_p(m_b;n)$~\cite[Lemma~4.2]{AZ}; and, at every step~$b\geq j_1$, the inequality~\cite[(4.8)]{AZ} from the proof of that lemma,
+\begin{equation}\label{e.ex.step}
+\frac{\cS^\nu_p(m_b;n)}{(1+\beta_b)^p}\leq\bigl(3^{\cgamma A_d(p)h}+Cp^2\cgamma\bigr)\frac{\cS^\nu_p(m_{b-1};n)}{(1+\beta_{b-1})^p}\,,\qquad(1+\beta_b)\Id\coloneqq\E\,\bB^{(m_b,\nu)}_{\cu_{m_b-2}}\,,
+\end{equation}
+in which we bounded the multiplier by~\cite[Lemma~3.6]{AZ}; the integer~$j_1=J_0$ of~\cite[Definition~3.1]{AZ} depends only on the data. The hypotheses of~\cite[Lemma~4.2]{AZ} are verified in the proof of~\cite[Theorem~1.3]{AZ}. As~$\nu\downarrow0$ at fixed scales, by Theorem~\ref{t.A}(b) for the finitely many cells involved and by~\eqref{e.A.scaling},
+\begin{equation}\label{e.ex.limit}
+\cS^\nu_p(m;n)\longrightarrow\cS^0_p(m-n)\,,\qquad\E\,\bB^{(m,\nu)}_{\cu_{m-2}}\longrightarrow b_\cgamma\Id\,.
+\end{equation}
+
+\emph{Elementary bounds.} Let~$\nu\geq0$ and let~$Q$ be a cell of scale~$n$ in~$\cu_m$. First, $\bB^{(m,\nu)}_Q\xi=|Q|^{-1}\int_{\partial Q}u^\nu_m[\xi]\,n_Q\,dS$, and~$|u^\nu_m[\xi]|\leq\frac32\sqrt d\,3^m|\xi|$ by the maximum principle~\cite[Lemma~8.3(b)]{AZ}. Second, the matrix of a cell is the average of the matrices of the cells of the next scale which it contains. By Jensen's inequality, $\cS^\nu_p(m;n)$ is nonincreasing in~$n$, so that~$\cS^0_p(N)$ is nondecreasing in~$N$; and, averaging over all the cells and then over the environment, $\cS^0_p(N)\geq|\E\,\bB^t_{A_*}e'|^p=b_\cgamma^p$ by Theorem~\ref{t.A}(b). With~\cite[Proposition~3.8(b)]{AZ} for~$\nu>0$, we have
+\begin{equation}\label{e.ex.face}
+\bigl|\bB^{(m,\nu)}_Q\bigr|\leq C_d\,3^{m-n}\,,\qquad\cS^0_p(N)\geq(\nf34)^p\,,\qquad\cS^\nu_p(m;n)\geq(\nf34)^p\,.
+\end{equation}
+Third, let~$\Pi$ be a signed permutation matrix. By the pullback~\cite[Lemma~5.1(b)]{AZ}, the family~$(\bB_{\Pi Q})_Q$ has the law of~$(\Pi\bB_Q\Pi^t)_Q$, so the structure function is the same for~$e'$ and for~$\Pi e'$. The average of~$(\Pi e')(\Pi e')^t$ over the group of these matrices is~$d^{-1}\Id$, so by Jensen's inequality the average of~$|B^t\Pi e'|^p$ over the group is at least~$d^{-p/2}|B|_{\rm F}^p$ for every matrix~$B$; and~$|B^te''|\leq|B|_{\rm F}$ for unit vectors~$e''$. Hence, writing~$\cS_p[e'']$ for the structure function formed with~$e''$, for every~$\nu\geq0$,
+\begin{equation}\label{e.ex.frob}
+\cS_p[e'']\leq\E\Bigl[\avsum_Q|\bB_Q|_{\rm F}^p\Bigr]\leq d^{p/2}\cS_p[e']\qquad\text{for all unit vectors }e',e''\text{ and all scales}\,.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{t.B}\textup{(a)}]
+Let~$m=n+N$ and let~$\nu$ satisfy the molecular condition at~$n$. By~\cite[(1.4)]{AZ} and by~\cite[Proposition~3.8(c)]{AZ}, which applies because~$p_*\leq\cgamma^{-1/2}$, the bound~\eqref{e.B.moments} holds with~$\cS^\nu_p(m;n)$ in place of~$\cS^0_p(N)$. We let~$\nu\downarrow0$ and use~\eqref{e.ex.limit}.
+\end{proof}
+
+We also need a bound over short increments of the depth: for all integers~$J\geq2$ and~$t\geq0$,
+\begin{equation}\label{e.ex.short}
+\cS^0_p(J+t)\leq C_{p,\cgamma}\,3^{\bar\xi_pt}\,\cS^0_p(J)\,,\qquad\text{where}\quad\bar\xi_p\coloneqq\cgamma A_d(p)\Bigl(1+\frac Ch\Bigr)<\frac p2\,.
+\end{equation}
+The last inequality holds for~$\cgamma\leq\cgamma_B$ because~$A_d(p)\leq p(p_*+d)$ and~$\cgamma p_*\leq\sqrt\cgamma$. As~$p^2\leq2(d+2)A_d(p)$, the factor in~\eqref{e.ex.step} is at most~$3^{\bar\xi_ph}$ if the constant in~$\bar\xi_p$ is large. Letting~$\nu\downarrow0$ in~\eqref{e.ex.step}, with~\eqref{e.ex.limit} on both sides, we get~$\cS^0_p(K+h)\leq3^{\bar\xi_ph}\cS^0_p(K)$ for every integer~$K\geq K_0\coloneqq2+(j_1-1)h$. We go from~$J$ to~$J+\lceil t/h\rceil h$ in steps of~$h$. If some steps start below~$K_0$, the last of them ends at a depth~$K<K_0+h$, where~$\cS^0_p(K)\leq C_{p,\cgamma}\leq C_{p,\cgamma}\cS^0_p(J)$ by~\eqref{e.B.moments} and~\eqref{e.ex.face}. Each other step costs the factor~$3^{\bar\xi_ph}$, and~$\cS^0_p(J+t)\leq\cS^0_p(J+\lceil t/h\rceil h)$ by monotonicity.
+
+\subsection{Five lemmas}\label{ss.ex.lemmas}
+
+The first lemma is a Poincar\'e inequality in terms of the projections of the gradient; for continuous functions these are face integrals, the form needed for~$u^0_0[\xi]$.
+
+\begin{lemma}[Projections]\label{l.ex.proj}
+Let~$T$ be a cube of scale~$i$, $f\in H^1(T)\cup C(\overline T)$ and~$j_0\in\N_0$. Then
+\begin{equation}\label{e.ex.proj}
+\bigl\|(1-P_{j_0})f\bigr\|_{\ULtwo(T)}\leq C_d\,3^i\sum_{j\geq j_0}3^{-j}\bigl\|P_j\nabla f\bigr\|_{\ULtwo(T)}\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By scaling we take~$T=(0,1)^d$. Let first~$j_0=0$, and let~$g$ be a finite linear combination of the functions~$\prod_{a\leq d}\cos(\pi k_ax_a)$, $k\in\N_0^d\setminus\{0\}$, with~$\|g\|_{L^2(T)}=1$, and~$v$ the combination with the coefficients divided by~$\pi^2|k|^2$. Then~$-\Delta v=g$, the normal derivative of~$v$ vanishes on~$\partial T$, and~$\|\nabla v\|_{H^1(T)}\leq C_d$ by the orthogonality of the products of sines and cosines. We claim that
+\begin{equation}\label{e.ex.claim}
+\int_Tfg=\lim_{J\to\infty}\int_TP_J\nabla f\cdot\nabla v\,.
+\end{equation}
+For~$f\in H^1(T)$ this follows from~$\int_Tfg=\int_T\nabla f\cdot\nabla v$. For~$f\in C(\overline T)$, the integral on the right is the sum over the faces~$F$ of the cubes of~$\mathcal Q_{-J}(T)$ of~$\int_Ff\,dS$ times the difference of the averages of the normal derivative of~$v$ over the two cubes adjacent to~$F$, or times one such average if~$F\subseteq\partial T$. Let~$\ell=3^{-J}$. For a face normal to~$e_a$ the difference is~$-\ell\,\partial_a^2v$ at the centre of the face, up to~$O(\ell^2)$; the averages next to~$\partial T$ are~$O(\ell)$; and the total area of the faces is~$O(\ell^{-1})$, that of the faces in~$\partial T$ being~$O(1)$. As~$f$ is uniformly continuous, the sum converges to~$-\int_Tf\Delta v=\int_Tfg$.
+
+By the additivity of the face integrals, $P_jP_{j+1}\nabla f=P_j\nabla f$. Hence
+\begin{equation*}
+\int_TP_J\nabla f\cdot\nabla v=\int_TP_0\nabla f\cdot P_0\nabla v+\sum_{j<J}\int_T(P_{j+1}-P_j)\nabla f\cdot(P_{j+1}-P_j)\nabla v\leq C_d\sum_{j\leq J}3^{-j}\|P_j\nabla f\|_{L^2(T)}\,,
+\end{equation*}
+because~$\|(P_{j+1}-P_j)\nabla f\|\leq\|P_{j+1}\nabla f\|$ and, by the Poincar\'e inequality on the cubes of~$\mathcal Q_{-j}(T)$, $\|(P_{j+1}-P_j)\nabla v\|\leq C_d3^{-j}\|\nabla^2v\|$. The functions~$g$ are dense in the unit sphere of the functions of~$L^2(T)$ with mean zero, so~\eqref{e.ex.claim} gives~\eqref{e.ex.proj} for~$j_0=0$. For~$j_0>0$ we apply this in each cube of~$\mathcal Q_{-j_0}(T)$ and sum the squares, by Minkowski's inequality.
+\end{proof}
+
+The second lemma bounds the coarse-grained errors of~$\mathbf a_m$ on cubes of a smaller scale, after the subtraction of a constant skew matrix, and lists what follows from such a bound.
+
+\begin{lemma}[Coefficients on small cubes]\label{l.ex.coef}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Let~$\nu>0$, $\theta\geq1$ and~$C_0\geq1$, let~$i\leq m$ be integers, and let~$T_1,\dots,T_M$ be cubes of scale~$i$ contained in a convex open set~$U$ of diameter at most~$C_03^i$. Put
+\begin{equation}\label{e.ex.Z}
+\mathbf H\coloneqq(\mathbf k_m-\mathbf k_i)_{T_1}\,,\qquad Z\coloneqq1+\max_{j\leq M}\mathcal E_{1/32}\bigl(T_j;\mathbf a_m-\mathbf H,\shom_i\bigr)\,.
+\end{equation}
+Then~$\P[Z>C(1+t)^6]\leq Ce^{-\theta t}$ for every~$t\geq1$, with~$C$ depending only on~$d$, $\cstar$, $\theta$, $M$ and~$C_0$.
+
+\item Let~$T$ be a cube of scale~$i$ with centre~$x_T$, let~$\mathbf a$ be a field on~$T$ with symmetric part~$\nu\Id$, $\nu>0$, and bounded skew part, $\mathbf H$ a constant skew matrix, $\sigma_0>0$ and~$Z\geq1+\mathcal E_{1/32}(T;\mathbf a-\mathbf H,\sigma_0)$. Let~$u\in H^1(T)$ satisfy~$-\nabla\cdot\mathbf a\nabla u=0$ in~$T$, and put~$\mathcal D\coloneqq\nu\|\nabla u\|^2_{\ULtwo(T)}$. Then, with~$C=C(d)$,
+\begin{align}
+\sum_{j\geq0}3^{-j/2}\Bigl(\sigma_0\bigl\|P_j\nabla u\bigr\|^2_{\ULtwo(T)}+\sigma_0^{-1}\bigl\|P_j\bigl((\mathbf a-\mathbf H)\nabla u\bigr)\bigr\|^2_{\ULtwo(T)}\Bigr)&\leq CZ^2\mathcal D\,,\label{e.ex.besov}\\
+\sigma_0\bigl|(\nabla u)_T\bigr|^2&\leq2Z^2\mathcal D\,,\label{e.ex.mean}\\
+\sigma_0M(T;u)^2&\leq CZ^2\mathcal D\,,\label{e.ex.osc}\\
+\nu\|\nabla u\|^2_{\ULtwo(T')}&\leq CZ^4\sigma_0M(T;u)^2\label{e.ex.cacc}
+\end{align}
+for every cube~$T'=x+\cu_{i-2}$ with~$|x-x_T|_\infty\leq3^{i-1}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(b) Let~$\tilde{\mathbf a}\coloneqq\mathbf a-\mathbf H$ and~$\mathcal E\coloneqq\mathcal E_{1/32}(T;\tilde{\mathbf a},\sigma_0)$. By~\cite[(2.63) and~(2.51)]{ABK26}, for every~$s\geq\nf1{32}$ both~$\sigma_0^{-1}\Lambda_{s,2}(T;\tilde{\mathbf a})$ and~$\sigma_0\lambda_{s,2}^{-1}(T;\tilde{\mathbf a})$ are at most~$1+2\mathcal E^2+\sqrt2\,\mathcal E\leq2Z^2$. Since~$\int_T\nabla\phi\cdot\mathbf H\nabla u=0$ for~$\phi\in H^1_0(T)$, $u$ solves the equation also with the field~$\tilde{\mathbf a}$. Hence~\eqref{e.ex.besov} is~\cite[(2.68)--(2.69)]{ABK26} with~$q=2$ and~$s=\nf14$, where~$j$ indexes the scales~$i-j$ of the seminorms. The bound~\eqref{e.ex.mean} follows from~\cite[(2.18)]{ABK26} and~$|\mathbf s_*^{-1}(T)|\leq\lambda_{1/32,2}^{-1}(T)$~\cite[(2.51)]{ABK26}, and~\eqref{e.ex.osc} from~\eqref{e.ex.proj} with~$j_0=0$, the Cauchy--Schwarz inequality with~$3^{-j}=3^{-3j/4}3^{-j/4}$, and~\eqref{e.ex.besov}. For~\eqref{e.ex.cacc} we apply~\cite[Proposition~2.9]{ABK26} with~$s=t=\nf14$, rescaled to~$T$, to~$u-(u)_T$; no boundary condition is involved because~$x+\cu_{i-1}\subseteq T$. Its constants~$\Lambda_{1/4,1}$ and~$\lambda^{-1}_{1/4,1}$ are at most~$\Lambda_{1/8,2}$ and~$\lambda^{-1}_{1/8,2}$, by the Cauchy--Schwarz inequality over the scales, so its right side is at most~$CZ^4\sigma_0M(T;u)^2$.
+
+(a) We apply~\cite[Lemma~5.3(b.1)]{AZ} with~$l=i$, the field~$\mathbf a_i$ on~$U$, $\mathbf K=\mathbf k_m-\mathbf k_i$, $G=T_1$, $s=\nf1{32}$, $\sigma=\shom_i$, and the family of the cubes~$T_j$ and of all their triadic subcubes, which is closed under subdivision, with the weights~$w_k=(1-3^{-1/16})3^{-(i-k)/16}$. The error of this family is at least each~$\mathcal E_{1/32}(T_j;\cdot)$, and its square is at most the sum of their squares, because each maximum in its definition, over its cubes of one scale, is at most the sum of the maxima over the subcubes of each~$T_j$. Since~$\mathbf a_i+\mathbf K-(\mathbf K)_{T_1}=\mathbf a_m-\mathbf H$, the lemma gives~$Z-1\leq C(1+E+\|\mathbf K\|_{(i)})^2(E+\|\mathbf K\|_{(i)})$, where~$E^2$ is the sum of the~$\mathcal E_{1/32}(T_j;\mathbf a_i,\shom_i)^2$ and~$\|\mathbf K\|_{(i)}=\shom_i^{-1}(3^i\|\nabla\mathbf K\|_{L^\infty(U)}+3^{2i}\|\nabla^2\mathbf K\|_{L^\infty(U)})$. By~\cite[Lemma~5.2(a)]{AZ}, whose bound holds on every cube of scale~$i$ and for~$s=\nf1{32}\geq8\cgamma$, each~$\mathcal E_{1/32}(T_j;\mathbf a_i,\shom_i)$ is at most~$X_1+X_2$ with~$\P[X_1>C\tau]\leq e^{-\tau^2}$ and~$\P[X_2>\tau]\leq e^{-\tau^{1/2}}$ for~$\tau\geq1$~\cite[Appendix~A]{ABK26}; with~$\tau=(\theta t)^{1/2}$ and~$\tau=(\theta t)^2$ this gives~$E\leq C(1+t)^2$ outside an event of probability~$2Me^{-\theta t}$. For~$k>i$ let~$\zeta_k\coloneqq3^{-\cgamma k}(3^k\|\nabla\mathbf j_k\|_{L^\infty(U)}+3^{2k}\|\nabla^2\mathbf j_k\|_{L^\infty(U)})$. By~\cite[(5.2)]{AZ},
+\begin{equation*}
+\|\mathbf K\|_{(i)}\leq\shom_i^{-1}3^{\cgamma i}\sum_{k=i+1}^m3^{-(1-\cgamma)(k-i)}\zeta_k\leq\tfrac32\cstar^{-1/2}\sqrt\cgamma\,X\,,\qquad X\coloneqq\sum_{k>i}3^{-(1-\cgamma)(k-i)}\zeta_k\,,
+\end{equation*}
+and the weights of~$X$ have sum less than one. The set~$3^{-k}U$ has diameter at most~$C_0$ for~$k>i$, so the proof of~\cite[Lemma~8.6(c)]{AZ} gives~$\E\exp(cX^2)\leq2$ with~$c=c(d,C_0)>0$, and~$\|\mathbf K\|_{(i)}\leq C(1+t)^{1/2}$ outside an event of probability~$2e^{-\theta t}$. The two bounds give~$Z\leq C(1+t)^6$.
+\end{proof}
+
+The third lemma compares the solutions in two fields which agree outside a cube.
+
+\begin{lemma}[Replacement in a cube]\label{l.ex.replace}
+Let~$\nu>0$ and~$Q_0=x_0+\cu_i$ with~$x_0+\cu_{i+2}\subseteq D$, and let
+\begin{equation*}
+\mathcal A\coloneqq\bigl\{x:\tfrac9{10}3^i<|x-x_0|_\infty<\tfrac{21}{10}3^i\bigr\}\,,\qquad\mathcal T\coloneqq\bigl\{x_0+3^{i-3}k+\cu_{i-2}:k\in\Z^d,\ 27\leq|k|_\infty\leq54\bigr\}\,.
+\end{equation*}
+Let~$\mathbf a$ and~$\mathbf a'$ be bounded fields on~$D$ with symmetric part~$\nu\Id$ which agree on~$D\setminus Q_0$, and let~$u,v\in H^1(D)$ satisfy~$-\nabla\cdot\mathbf a\nabla u=0$ and~$-\nabla\cdot\mathbf a'\nabla v=0$ in~$D$ and~$u-v\in H^1_0(D)$. Let~$\mathbf H$ be a constant skew matrix, $\sigma_0>0$ and~$Z\geq1+\max_{T\in\mathcal T}\mathcal E_{1/32}(T;\mathbf a-\mathbf H,\sigma_0)$. Then
+\begin{equation}\label{e.ex.replace}
+\int_{Q_0}\nu|\nabla u|^2\leq C_dZ^4\int_{\mathcal A}\nu|\nabla v|^2\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Subtracting~$\mathbf H$ from both fields changes neither the two equations nor the hypotheses, so we assume that~$\mathbf H=0$. Let~$\chi\in C^\infty_c((-\nf74,\nf74))$ with~$0\leq\chi\leq1$ and~$\chi=1$ on~$[-\nf54,\nf54]$, and let~$\eta(x)\coloneqq\prod_{a\leq d}\chi(3^{-i}(x-x_0)_a)$. Then~$\eta=1$ near~$\overline{Q_0}$, and~$\nabla\eta$ is supported where~$\nf54\leq3^{-i}|x-x_0|_\infty\leq\nf74$. The closures of the cubes of~$\mathcal T$ lie in~$\mathcal A$, the concentric cubes of half their side cover the support of~$\nabla\eta$, and their number depends only on~$d$. With a partition of unity we write~$\nabla\eta=\sum_{T\in\mathcal T}\mathbf b_T$ with~$\mathbf b_T\in C^\infty_c(T;\R^d)$, $\|\mathbf b_T\|_{L^\infty}\leq C3^{-i}$ and~$\|\nabla\mathbf b_T\|_{L^\infty}\leq C3^{-2i}$. Two cubes of~$\mathcal T$ whose indices~$k$ differ by a coordinate vector intersect in a set of measure at least~$\nf23|T|$, and any two cubes of~$\mathcal T$ are joined by a chain of such pairs, as~$d\geq2$.
+
+\emph{Step 1: a bilinear bound.} If~$f,g\in H^1(\mathcal A)$ solve the equation with~$\mathbf a$ in~$\mathcal A$, then, for a constant~$c_g$,
+\begin{equation}\label{e.ex.bilinear}
+\Bigl|\int\nabla\eta\cdot\mathbf a\nabla f\,(g-c_g)\Bigr|\leq CZ^2\,\bigl\|\sqrt\nu\,\nabla f\bigr\|_{L^2(\mathcal A)}\bigl\|\sqrt\nu\,\nabla g\bigr\|_{L^2(\mathcal A)}\,.
+\end{equation}
+Fix~$T\in\mathcal T$, a cube of scale~$i-2$, with its projections~$P_j$, and write~$\|\cdot\|$ for the norm of~$\ULtwo(T)$, $\mathbf F\coloneqq\mathbf a\nabla f$, $\psi\coloneqq g-c_g$ and~$\mathbf b\coloneqq\mathbf b_T$. Decomposing~$\mathbf b\psi$ and~$\mathbf F$ along the orthogonal projections~$P_0$ and~$P_{j+1}-P_j$, $j\geq0$,
+\begin{equation*}
+\Bigl|\fint_T\mathbf b\psi\cdot\mathbf F\Bigr|\leq\|\mathbf b\psi\|\,\|P_0\mathbf F\|+\sum_{j\geq0}\bigl\|(1-P_j)(\mathbf b\psi)\bigr\|\,\|P_{j+1}\mathbf F\|\,.
+\end{equation*}
+By~\eqref{e.ex.besov}, $\|P_j\mathbf F\|\leq C3^{j/4}Z\sigma_0^{1/2}\|\sqrt\nu\,\nabla f\|$. As~$P_j$ minimizes the distance to the functions which are constant on the cubes of~$\mathcal Q_{i-2-j}(T)$, and by~\eqref{e.ex.proj}, the Cauchy--Schwarz inequality and~\eqref{e.ex.besov},
+\begin{align*}
+\bigl\|(1-P_j)(\mathbf b\psi)\bigr\|&\leq\|\mathbf b\|_{L^\infty}\bigl\|(1-P_j)\psi\bigr\|+C3^{i-j}\|\nabla\mathbf b\|_{L^\infty}\|\psi\|\\
+&\leq C3^{-3j/4}Z\sigma_0^{-1/2}\|\sqrt\nu\,\nabla g\|+C3^{-i-j}\|\psi\|\,.
+\end{align*}
+The sums over~$j$ converge, and we obtain
+\begin{equation*}
+\Bigl|\fint_T\mathbf b\psi\cdot\mathbf F\Bigr|\leq CZ\sigma_0^{1/2}\|\sqrt\nu\,\nabla f\|\,\bigl(Z\sigma_0^{-1/2}\|\sqrt\nu\,\nabla g\|+3^{-i}\|\psi\|\bigr)\,.
+\end{equation*}
+Let~$c_g\coloneqq(g)_{T_1}$ for some~$T_1\in\mathcal T$. By~\eqref{e.ex.osc}, $\|g-(g)_T\|_{\ULtwo(T)}\leq C3^iZ\sigma_0^{-1/2}\|\sqrt\nu\,\nabla g\|_{\ULtwo(T)}$, and for two cubes~$T,T'$ of a pair as above, $|(g)_T-(g)_{T'}|$ is at most the sum of the averages over~$T\cap T'$ of~$|g-(g)_T|$ and~$|g-(g)_{T'}|$. Following chains, $\|g-c_g\|_{\ULtwo(T)}\leq C3^iZ\sigma_0^{-1/2}|T|^{-1/2}\|\sqrt\nu\,\nabla g\|_{L^2(\mathcal A)}$ for every~$T\in\mathcal T$. Multiplying the last display by~$|T|$ and summing over~$\mathcal T$ gives~\eqref{e.ex.bilinear}.
+
+\emph{Step 2: the energy identity.} Let~$w\coloneqq u-v\in H^1_0(D)$, and let~$c_v$ and~$c_w$ be constants. We test the equation of~$u$ with~$w+\eta(v-c_v)$ and the equation of~$v$ with~$(1-\eta)w$, in which~$\mathbf a'$ may be replaced by~$\mathbf a$ because~$1-\eta$ vanishes near~$\overline{Q_0}$, and subtract. Since~$\nabla w\cdot\mathbf a\nabla w=\nu|\nabla w|^2$, likewise for~$u$, and~$\int\nabla\eta\cdot\mathbf a\nabla v=\int\nabla\eta\cdot\mathbf a'\nabla v=0$, we obtain
+\begin{equation*}
+\mathcal I\coloneqq\int_D\bigl((1-\eta)\,\nu|\nabla w|^2+\eta\,\nu|\nabla u|^2\bigr)=-\int\nabla\eta\cdot\bigl((v-c_v)\,\mathbf a\nabla u+(w-c_w)\,\mathbf a\nabla v\bigr)\,.
+\end{equation*}
+The functions~$u$, $v$ and~$w$ solve the equation with the field~$\mathbf a$ in~$\mathcal A$, which does not meet~$\overline{Q_0}$; we choose~$c_v$ and~$c_w$ by Step~1. Let~$\mathcal V\coloneqq\int_{\mathcal A}\nu|\nabla v|^2$. Writing~$u=w+v$ where the weight is~$1-\eta$ and~$w=u-v$ where it is~$\eta$, we see that the energies of~$u$ and of~$w$ in~$\mathcal A$ are at most~$2\mathcal I+2\mathcal V$. Hence~$\mathcal I\leq CZ^2(\mathcal I+\mathcal V)^{1/2}\mathcal V^{1/2}$, so that~$\mathcal I\leq CZ^4\mathcal V$, and~\eqref{e.ex.replace} follows because~$\eta=1$ on~$Q_0$.
+\end{proof}
+
+\emph{The maximal observable.} Let~$n\in\Z$ and let~$\nu$ satisfy the molecular condition at~$n$. We use the windows of~\cite[Definitions~8.1 and~8.4]{AZ} without rotation. A window~$w=(\Id,x,l)$, with~$l\geq n+2$ and~$x\in3^{l-2}\Z^d$, has the cube~$W_w=x+\cu_l$ and the inner cube~$I_w=x+\cu_{l-2}$. For an integer~$\bar l\geq l$, the top, let~$S^\flat_w\coloneqq\max_{l\leq l'\leq\bar l}S^*_w(\mathbf a_{l'})$, where~$S^*_w(\mathbf a)$ is the maximal observable of~$w$ for the cells of scale~$n$. Let~$N_a(w)$ be the set of points at distance less than~$a\sqrt d\,3^l$ from~$W_w$, let~$2\leq\rho_2<\rho_c$ be the dimensional constants fixed in~\cite[Section~7.1]{AZ}, $\Omega_w\coloneqq N_{\rho_c+3}(w)$, and let~$\mathcal U_w$ be the completed $\sigma$-algebra generated by the shells of scale larger than~$l$ and by the restrictions of the other shells to~$\R^d\setminus\overline{N_{\rho_2}(w)}$. We use three facts.
+\begin{enumerate}[label=\textup{(M\arabic*)}]
+\item If~$l\leq l'\leq\bar l$ and~$u\in H^1(W_w)$ satisfies~$-\nabla\cdot\mathbf a_{l'}\nabla u=0$ in~$W_w$, then the average of~$|e'\cdot(\nabla u)_Q|^p$ over~$Q\in\mathcal C_n(I_w)$ is at most~$M(W_w;u)^pS^\flat_w$.
+\item $\E S^\flat_w\leq C^p\,\cS^\nu_p(l;n)$.
+\item Let~$l-n-2\geq h$ and~$l+h\leq\bar l$, and let~$V$ be the window of scale~$l+h$ with~$I_w\subseteq I_V$. Then~$\mathcal U_V\subseteq\mathcal U_w$, and there is a random variable~$\Xi_w\geq0$ with
+\begin{equation*}
+\E\bigl[S^\flat_w\bigm|\mathcal U_w\bigr]\leq C^p\,\cS^\nu_p(l;n)\,\Xi_w\,\Phi(x_w)\,,\qquad\E\bigl[\Xi_w^2\bigm|\mathcal U_V\bigr]\leq8\,,
+\end{equation*}
+where, with~$\zeta_k(w)\coloneqq3^{-\cgamma k}(3^k\|\nabla\mathbf j_k\|_{L^\infty(\Omega_w)}+3^{2k}\|\nabla^2\mathbf j_k\|_{L^\infty(\Omega_w)})$,
+\begin{equation*}
+x_w\coloneqq\sum_{k=l+1}^{\bar l}3^{-(1-\cgamma)(k-l)}\zeta_k(w)\,,\qquad\Phi(x)\leq\bigl(1+C_\Phi^p\bigr)\exp\bigl(\tfrac1{128}c_{\rm sg}x^2\bigr)\,,\qquad C_\Phi\leq C3^{(1+d/2)h}\,.
+\end{equation*}
+Here~$c_{\rm sg}\in(0,1]$ depends only on~$d$, and~$\E\exp(c_{\rm sg}X^2)\leq2$ for every~$X=\sum_{k>l}\alpha_k\zeta_k(w)$ with~$\alpha_k\geq0$ and~$\sum_k\alpha_k\leq1$~\cite[Lemma~8.6(c)]{AZ}.
+\end{enumerate}
+Fact~(M1) is the homogeneity bound of~\cite[Definition~8.1]{AZ}, the normalized size of the pair~$(u,0)$ being~$M(W_w;u)$. For the others, let~$l=m_b$ in its residue. The number~$\mathsf M_{b-1}$ of~\cite[Section~8.2]{AZ} is at most~$C^p\cS^\nu_p(l;n)$, by the first paragraph of the proof of~\cite[Theorem~8.2]{AZ} and~$\mathcal H_{3/2}(b)$. For~(M2) we take the tree of~$w$ with the root cutoff~$l$, the top~$\bar l$ and the marked scales~$m_0,\dots,m_b$. By~\cite[Proposition~8.18]{AZ} at the root, with the empty index of~\cite[Definition~7.1]{AZ}, whose factor and profile are one, $\E[S^\flat_w|\mathcal U_w]\leq C^p\mathsf M_{b-1}\Xi_w\Phi(x_w)$; and~$\E\Xi_w^2\leq8$ and~$\|\Phi(x_w)\|_{L^8}\leq3$ by~\cite[Lemmas~8.16 and~8.17(a)]{AZ}. In~(M3) we have~$b\geq1$, and~$w$ is a child of~$V$ in the tree of~$V$ with the root cutoff~$l+h$, the top~$\bar l$ and the marked scales~$m_0,\dots,m_{b+1}$, in which~$V$ is not a bottom window. The first bound is~\cite[Proposition~8.18]{AZ} at~$w$ with the empty index, the second is~\cite[Lemma~8.16]{AZ}, the inclusion is~\cite[Lemma~8.5(b)]{AZ}, and the bound for~$\Phi$ follows from its definition before~\cite[Lemma~8.17]{AZ}. As the unit vector~$e'$ is arbitrary in~\cite[Definition~3.1]{AZ}, we use~(M1)--(M3) also with a coordinate vector~$e_a$ in its place and in~$\cS^\nu_p$.
+
+\begin{lemma}[A conditional moment]\label{l.ex.cond}
+There are integers~$j_d\geq1$ and~$c_d\geq2$, depending only on~$d$, with the following property. Let~$N_1,N_2\geq2$ be integers, $N\coloneqq N_1+N_2$, $L\coloneqq-N_1$, $n\coloneqq-N$ and
+\begin{equation}\label{e.ex.g}
+g\coloneqq h+\lceil2\log_3(N+2)\rceil\,,\qquad l_*\coloneqq L+g\,,\qquad R_0\coloneqq3^{l_*}\,,
+\end{equation}
+and assume that~$N_2\geq h+2$ and~$N_1\geq g+c_d$. Let~$\nu$ satisfy the molecular condition at~$n$, let~$w=(\Id,z,L)$ be a window with~$I_w\subseteq A_*$, let~$z_*$ be a point of~$R_0\Z^d$ nearest to~$z$ in the norm~$|\cdot|_\infty$, and let~$Q_*\coloneqq z_*+\cu_{l_*+j_d}$ and~$U_*\coloneqq z_*+\cu_{l_*+j_d+4}$. Let~$\mathcal G$ be the completed $\sigma$-algebra generated by the shells of scale larger than~$l_*$ and by the restrictions of the other shells to~$\R^d\setminus Q_*$. Then~$W_w\subseteq Q_*$, $U_*\subseteq\tfrac12D$, and, for the top~$\bar l=0$, there is an event~$G\in\mathcal G$ with
+\begin{equation}\label{e.ex.cond}
+\P[G^c]\leq2\exp\bigl(-c_{\rm sg}3^{2(1-\cgamma)g}\bigr)\,,\qquad\mathbf 1_G\,\E\bigl[S^\flat_w\bigm|\mathcal G\bigr]\leq C_{p,\cgamma}\,\cS^\nu_p(L;n)\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let~$V$ be the window of~(M3), of scale~$L+h$; its hypotheses hold because~$L-n-2=N_2-2\geq h$ and~$L+h<l_*\leq0$. We have~$3^{L+h}\leq3^{-4}R_0$, $|z-z_*|_\infty\leq\nf12R_0$ and~$|x_V-z|_\infty\leq\nf12 3^{L+h-2}$. Hence every point of~$\overline{N_{\rho_2}(V)}$ and every point at distance at most~$\sqrt d\,R_0$ from~$\Omega_w$ lies at a distance less than~$C_dR_0$ from~$z_*$ in the norm~$|\cdot|_\infty$, and we choose~$j_d$ with~$3^{j_d}\geq2C_d$; then both sets, and~$W_w$, lie in~$Q_*$. As~$|z|_\infty\leq\nf1{18}$ and~$R_0\leq3^{-c_d}$, we have~$U_*\subseteq\tfrac12D$ if~$c_d$ is large.
+
+Since~$\overline{N_{\rho_2}(V)}\subseteq Q_*$ and~$L+h<l_*$, the generators of~$\mathcal G$ are~$\mathcal U_V$-measurable, so~$\mathcal G\subseteq\mathcal U_V\subseteq\mathcal U_w$. We split~$x_w=x'+x''$, where~$x'$ is the sum over~$L<k\leq l_*$. The variable~$x''$ is~$\mathcal G$-measurable, and~$3^{(1-\cgamma)g}x''$ is a sum as in~(M3) with weights of sum less than one; so the event~$G\coloneqq\{x''\leq1\}$ satisfies the first bound of~\eqref{e.ex.cond}. The variable~$x'$ is measurable with respect to the restrictions to~$\Omega_w$ of the shells of scale at most~$l_*$. These are independent of their restrictions to~$\R^d\setminus Q_*$, a set at distance at least~$\sqrt d\,3^{l_*}$ from~$\Omega_w$~\cite[Lemma~5.1(a)]{AZ}, and of the shells of larger scale; so~$x'$ is independent of~$\mathcal G$. On~$G$ we have~$x_w^2\leq2x'^2+2$, and therefore, by~(M3) for~$x'$ and Jensen's inequality, $\mathbf 1_G\E[\Phi(x_w)^2|\mathcal G]\leq(1+C_\Phi^p)^2e^{c_{\rm sg}/32}\,\E\exp(\frac1{32}c_{\rm sg}x'^2)\leq4(1+C_\Phi^p)^2$. Also~$\E[\Xi_w^2|\mathcal G]\leq8$, by~(M3) and~$\mathcal G\subseteq\mathcal U_V$. The tower property for~$\mathcal G\subseteq\mathcal U_w$, the first bound of~(M3) and the conditional Cauchy--Schwarz inequality give the second bound of~\eqref{e.ex.cond}.
+\end{proof}
+
+The last lemma bounds the oscillation of~$u^0_0[\xi]$ on small cubes by a structure function.
+
+\begin{lemma}[Oscillation]\label{l.ex.osc}
+Let~$J\geq2$ and~$j_0\geq0$ be integers, $C_0\geq1$ and~$r\coloneqq3^{-J}$. Let~$\mathcal Z\subseteq r\Z^d$ be finite, with~$U_z\coloneqq z+\cu_{j_0-J}\subseteq\tfrac12D$ and~$w_z\in[0,C_0r^d]$ for~$z\in\mathcal Z$. Then, for every unit vector~$\xi$,
+\begin{equation}\label{e.ex.oscsum}
+\sum_{z\in\mathcal Z}w_z\,\E\bigl[M\bigl(U_z;u^0_0[\xi]\bigr)^p\bigr]\leq C\,\cS^0_p(J)\,,
+\end{equation}
+with~$C$ depending only on the data, $p$, $\cgamma$, $j_0$ and~$C_0$; the sum is the limit as~$\nu\downarrow0$ of that for~$u^\nu_0[\xi]$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1.} We show that, for every integer~$k\geq2$,
+\begin{equation}\label{e.ex.fixed}
+\E\Bigl[\sum_{Q\in\mathcal C_{-k}(D),\,Q\cap\frac12D\neq\emptyset}|Q|\,\bigl|\bB_Q\xi\bigr|^p\Bigr]\leq C_{p,\cgamma}\,\cS^0_p(k)\,.
+\end{equation}
+For~$k<5$ this follows from~\eqref{e.ex.face}. Let~$k\geq5$, $n=-k$, and let~$\nu$ satisfy the molecular condition at~$n$. The windows~$v=(\Id,x,-3)$, $x\in3^{-5}\Z^d$, whose inner cubes meet~$\tfrac12D$ are at most~$C_d$ in number, their cubes~$W_v$ lie in~$D$, and every cell of~\eqref{e.ex.fixed} lies in one of their inner cubes. On~$W_v$, $u\coloneqq u^\nu_0[\xi]$ solves the equation with the field~$\mathbf a_0$, and~$M(W_v;u)\leq C_d$ by the maximum principle. By~(M1) and~(M2) with the top~$\bar l=0$ and the observation vector~$e_a$, the mean of the average of~$|e_a\cdot\bB^{(0,\nu)}_Q\xi|^p$ over~$Q\in\mathcal C_n(I_v)$ is at most~$C^p\cS^\nu_p(-3;n)[e_a]$. As~$\nu\downarrow0$, the former converges by Theorem~\ref{t.A}(b), and the latter to~$C^p\cS^0_p(k-3)[e_a]\leq C^pd^{p/2}\cS^0_p(k)$, by~\eqref{e.ex.limit},~\eqref{e.ex.frob} and monotonicity. Summing over~$a$ with~$|y|^p\leq d^{p/2-1}\sum_a|y\cdot e_a|^p$, and over the windows with the weights~$|I_v|$, we get~\eqref{e.ex.fixed}.
+
+\emph{Step 2.} Let~$u\coloneqq u^0_0[\xi]$. By~\eqref{e.ex.proj} with~$j_0=0$ on~$U_z$ and Minkowski's inequality in~$L^p(\sum_zw_z\delta_z\otimes\P)$,
+\begin{equation*}
+\Bigl(\sum_zw_z\,\E\bigl[M(U_z;u)^p\bigr]\Bigr)^{1/p}\leq C_d\sum_{j\geq0}3^{-j}\Bigl(\sum_zw_z\,\E\bigl[\|P_j\nabla u\|^p_{\ULtwo(U_z)}\bigr]\Bigr)^{1/p}\,.
+\end{equation*}
+For~$j=j_0+t$ with~$t\geq0$, the cubes of~$\mathcal Q_{-J-t}(U_z)$, on which~$P_j\nabla u$ is constant, are cells of scale~$-J-t$, because~$z\in r\Z^d$; hence~$\|P_j\nabla u\|^p_{\ULtwo(U_z)}\leq\avsum_{Q\in\mathcal Q_{-J-t}(U_z)}|\bB_Q\xi|^p$, as~$p\geq2$. For~$j<j_0$ the same bound holds with~$t=0$, by Jensen's inequality, each cube of~$\mathcal Q_{j_0-J-j}(U_z)$ being a union of cells of scale~$-J$. A cell lies in at most~$3^{dj_0}$ of the cubes~$U_z$, and~$w_z/|U_z|\leq C_0$. So, by~\eqref{e.ex.fixed}, the~$j$th term is at most~$C3^{-j}\cS^0_p(J+t)^{1/p}$ with~$t=(j-j_0)_+$, and~\eqref{e.ex.oscsum} follows from~\eqref{e.ex.short}. The last assertion holds by Theorem~\ref{t.A}(a), $|u^\nu_0[\xi]|\leq\frac32\sqrt d$ and bounded convergence.
+\end{proof}
+
+\subsection{Existence of the exponents}\label{ss.ex.join}
+
+\begin{proof}[Proof of~\eqref{e.B.joining}]
+\emph{Step 1: one window.} Assume first that~$N_2\geq h+2$ and~$N_1\geq g+c_d$, with the notation of Lemma~\ref{l.ex.cond}; let~$\nu$ satisfy the molecular condition at~$n=-N$, and fix a window~$w$ as in that lemma and~$\xi\in\{e_1,\dots,e_d\}$. Let~$\omega$ be the sequence of the shells and~$\omega'$ a second sequence which, given~$\mathcal G$, is independent of~$\omega$ with the same conditional law; it exists by a regular conditional probability, the shells taking values in a Polish space. Then~$\omega'$ has the law~$\P$. As~$\mathcal G$ is generated, up to null events, by countably many values of the shells, almost surely the shells of~$\omega'$ of scale larger than~$l_*$ are those of~$\omega$, and the others agree with those of~$\omega$ on~$\R^d\setminus Q_*$. Thus the fields~$\mathbf a\coloneqq\mathbf a_0(\omega)$ and~$\mathbf a'\coloneqq\mathbf a_0(\omega')$ agree on~$D\setminus Q_*$. Then~$u\coloneqq u^\nu_0[\xi](\omega)$ and~$v\coloneqq u^\nu_0[\xi](\omega')$ satisfy~$u-v\in H^1_0(D)$.
+
+Let~$Z$ be the largest of three variables~\eqref{e.ex.Z} with~$m=0$: for the cube~$W_w$ and~$\omega$; for the cubes of the family~$\mathcal T$ of Lemma~\ref{l.ex.replace} with~$Q_0=Q_*$, and~$\omega$; and for the cube~$U_*$ and~$\omega'$. By Lemma~\ref{l.ex.coef}(a) with~$t=N+2$ and~$\theta\coloneqq(p+1)\log3$, the event~$\mathsf E\coloneqq\{Z\leq C_p(N+3)^6\}$ satisfies~$\P[\mathsf E^c]\leq C_pe^{-\theta(N+2)}$. By~\eqref{e.ex.osc} on~$W_w\subseteq Q_*$, by~\eqref{e.ex.replace}, and by~\eqref{e.ex.cacc} for~$v$ on~$U_*$, as~$\mathcal A\subseteq z_*+\cu_{l_*+j_d+2}$,
+\begin{equation*}
+M(W_w;u)^2\leq\frac{CZ^2}{\shom_L|W_w|}\int_{Q_*}\!\nu|\nabla u|^2\leq\frac{CZ^6}{\shom_L|W_w|}\int_{\mathcal A}\nu|\nabla v|^2\leq\frac{CZ^{10}R_0^d\,\shom_{l_*}}{\shom_L|W_w|}\,M(U_*;v)^2\,,
+\end{equation*}
+where we used~\eqref{e.ex.ratio} for~$\shom_{l_*+j_d+4}\leq C\shom_{l_*}$. Since~$|W_w|=3^{-dg}R_0^d$ and~$\shom_{l_*}\leq2\cdot3^{\cgamma g}\shom_L$,
+\begin{equation}\label{e.ex.chain}
+M(W_w;u)\leq CZ^5\,3^{(d+\cgamma)g/2}\,M(U_*;v)\,.
+\end{equation}
+By~(M1) for~$u$ on~$W_w$, with~$l'=\bar l=0$, the average of~$|e'\cdot\bB^{(0,\nu)}_Q\xi|^p$ over~$Q\in\mathcal C_n(I_w)$ is at most~$M(W_w;u)^pS^\flat_w$, and at most~$(C_d3^N)^p$ by~\eqref{e.ex.face}. Given~$\mathcal G$, the variables~$S^\flat_w(\omega)$ and~$M(U_*;v)$ are independent, so by~\eqref{e.ex.cond}
+\begin{equation*}
+\E\bigl[\mathbf 1_GS^\flat_w\,M(U_*;v)^p\bigr]=\E\bigl[\mathbf 1_G\,\E[S^\flat_w|\mathcal G]\,\E[M(U_*;v)^p|\mathcal G]\bigr]\leq C_{p,\cgamma}\,\cS^\nu_p(L;n)\,\E\bigl[M\bigl(U_*;u^\nu_0[\xi]\bigr)^p\bigr]\,.
+\end{equation*}
+Using the first bound and~\eqref{e.ex.chain} on~$G\cap\mathsf E$, and the second elsewhere, we get
+\begin{multline}\label{e.ex.window}
+\E\Bigl[\avsum_{Q\in\mathcal C_n(I_w)}\bigl|e'\cdot\bB^{(0,\nu)}_Q\xi\bigr|^p\Bigr]\leq C_{p,\cgamma}(N+3)^{30p}\,3^{(d+\cgamma)gp/2}\,\cS^\nu_p(L;n)\,\E\bigl[M\bigl(U_*;u^\nu_0[\xi]\bigr)^p\bigr]\\
++(C_d3^N)^p\bigl(C_pe^{-\theta(N+2)}+2\exp(-c_{\rm sg}3^{2(1-\cgamma)g})\bigr)\,,
+\end{multline}
+and the last term is at most~$C_{p,\cgamma}$, by the choice of~$\theta$ and because~$3^{2(1-\cgamma)g}\geq(N+2)^3$.
+
+\emph{Step 2: the average over the windows.} The inner cubes of the windows~$w$ of Step~1 are the cells of~$\mathcal C_{L-2}(A_*)$. We average~\eqref{e.ex.window} over them and sum over~$\xi=e_a$, using~$|\bB^te'|^p\leq d^{p/2-1}\sum_a|e'\cdot\bB e_a|^p$; the left side becomes at least~$d^{1-p/2}\cS^\nu_p(0;n)$. At most~$(2R_0/3^{L-2})^d$ windows have the same point~$z_*$, so each~$z_*$ carries a weight at most~$C_dR_0^d$. We let~$\nu\downarrow0$, with~\eqref{e.ex.limit} and Lemma~\ref{l.ex.osc} for~$J=-l_*=N_1-g$, $j_0=j_d+4$ and the points~$z_*$:
+\begin{equation*}
+\cS^0_p(N)\leq C_{p,\cgamma}(N+3)^{30p}\,3^{(d+\cgamma)gp/2}\,\cS^0_p(N_2)\,\cS^0_p(N_1-g)+C_{p,\cgamma}\,.
+\end{equation*}
+As~$3^g\leq3^{h+1}(N+2)^2$, $\cS^0_p(N_1-g)\leq\cS^0_p(N_1)$ and~$\cS^0_p(N_i)\geq(\nf34)^p$, we get~\eqref{e.B.joining}, with~$30$ for~$40$.
+
+\emph{Step 3: the other depths.} If~$N_2<h+2$ or~$N_1<g+c_d$, then~$N'\coloneqq\min\{N_1,N_2\}\leq C_\cgamma+2\log_3(N+2)$. By~\eqref{e.ex.short} with~$J=N-N'$ and~$t=N'$, by~$2\bar\xi_p<p$ and by~\eqref{e.ex.face}, we have~$\cS^0_p(N)\leq C_{p,\cgamma}(N+2)^p\,\cS^0_p(N-N')\leq C_{p,\cgamma}(N+2)^p\,\cS^0_p(N_1)\,\cS^0_p(N_2)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.B}\textup{(b)}, existence and the lower bound]
+Let~$f(N)\coloneqq\log\cS^0_p(N)$ and~$\phi(N)\coloneqq C_{p,\cgamma}\log(N+3)$, so that~$f(N_1+N_2)\leq f(N_1)+f(N_2)+\phi(N_1+N_2)$ by~\eqref{e.B.joining}; by part~(a) and~\eqref{e.ex.face}, $|f(N)|\leq C_{p,\cgamma}N$. Let~$k\geq2$ and~$q\geq1$. We join~$q$ blocks of depth~$k$ along a binary tree, dividing each number of blocks into its two nearest halves. With~$M\coloneqq\lceil\log_2q\rceil$, at the distance~$i<M$ from the root there are at most~$2^i$ joinings, of depths at most~$k2^{M-i}$, and~$2^M<2q$; so
+\begin{equation*}
+f(qk)\leq q\,f(k)+q\,\bar\phi(k)\,,\qquad\bar\phi(k)\coloneqq2\sum_{j\geq1}2^{-j}\phi(2^jk)\leq C_{p,\cgamma}\log(k+3)\,.
+\end{equation*}
+For~$N\geq3k$ write~$N=qk+r$ with~$k\leq r<2k$. Then~$f(N)\leq q(f(k)+\bar\phi(k))+f(r)+\phi(N)$, and dividing by~$N$ and letting~$N\to\infty$ we get~$\limsup_Nf(N)/N\leq(f(k)+\bar\phi(k))/k$. The lower limit of the right side as~$k\to\infty$ is~$\liminf_kf(k)/k$. So~$f(N)/N$ converges, to a finite limit~$\xi_p\log3$, and~$f(k)\geq k\,\xi_p\log3-\bar\phi(k)$ for every~$k\geq2$. By~\eqref{e.ex.frob} the limit does not depend on~$e'$.
+\end{proof}
+
+\subsection{Second order and dissipation}\label{ss.ex.diss}
+
+Let~$q\in[1,\nf{p_*}2]$ and~$p=2q$. We prove that, for every~$N\geq2$ and every unit vector~$\xi$,
+\begin{equation}\label{e.ex.two}
+c_{p,\cgamma}(N+3)^{-12q}\cS^0_p(N)\leq3^{\cgamma qN}\mathscr D_q(N)\,,\qquad
+3^{\cgamma qN}\,\E\Bigl[\avsum_{Q\in\mathcal C_{-N}(A_*)}\bigl(\xi\cdot\bY_Q\xi\bigr)^q\Bigr]\leq C_{p,\cgamma}(N+3)^{24q}\cS^0_p(N)\,.
+\end{equation}
+
+\begin{proof}[Proof of~\eqref{e.ex.two}, of Theorem~\ref{t.B}\textup{(c)} and of~\eqref{e.B.dissipation}]
+\emph{Step 1: the total energy.} We show that
+\begin{equation}\label{e.ex.total}
+\sup_{\nu>0}\E\bigl[(\tr\bY^\nu_D)^r\bigr]\leq C_r\quad(r<\infty)\,,\qquad\mathscr D_1(N)=\frac{\E\tr\Mg(A_*)}{d\,|A_*|}\in[c,C]\,.
+\end{equation}
+By the last assertion of~\cite[Lemma~5.7(a)]{AZ}, $\xi\cdot\bY^\nu_D\xi\leq(1+2\mathcal E_{1/8}(D;\mathbf a_0,\shom_0))^2$ for unit vectors~$\xi$, and the tail bounds of~\cite[Lemma~5.2(a)]{AZ} give the first bound. The cells of~$\mathcal C_{-N}(A_*)$ tile~$A_*$ and their boundaries are~$\Mg$-null almost surely (Theorem~\ref{t.A}(d)), which gives the identity, and~\eqref{e.A.mean} the upper bound. For the lower bound let~$\nu>0$ and apply~\eqref{e.ex.mean} to~$u^\nu_0[e_a]$ on~$T=A_*$, with~$Z$ as in~\eqref{e.ex.Z} for~$m=0$, $i=-2$ and~$T_1=A_*$: by~\eqref{e.ex.ratio}, $|\bB^{(0,\nu)}_{A_*}e_a|^2\leq CZ^2\,e_a\cdot\bY^\nu_{A_*}e_a$. As~$\E\,\bB^{(0,\nu)}_{A_*}=(1+\beta)\Id$ with~$1+\beta\geq\nf34$~\cite[Proposition~3.8]{AZ} and~$\E Z^2\leq C$ by Lemma~\ref{l.ex.coef}(a), the Cauchy--Schwarz inequality gives~$\nf34\leq C(\E[e_a\cdot\bY^\nu_{A_*}e_a])^{1/2}$; we let~$\nu\downarrow0$ with~\eqref{e.A.measure}.
+
+\emph{Step 2: one cell.} Let~$N\geq4$, $Q\in\mathcal C_{-N}(A_*)$, and let~$U_Q\subseteq\tfrac12D$ be the cube of scale~$2-N$ with the centre of~$Q$. For~$\nu>0$ and~$\theta\geq1$, let~$Z_Q$ and~$Z'_Q$ be the variables~\eqref{e.ex.Z} with~$m=0$ for the cubes~$Q$ and~$U_Q$. By Lemma~\ref{l.ex.coef}(a) with~$t=N+2$, both are at most~$C_\theta(N+3)^6$ on an event~$\mathsf E$ with~$\P[\mathsf E^c]\leq C_\theta e^{-\theta(N+2)}$. By~\eqref{e.ex.mean} on~$Q$ and~\eqref{e.ex.cacc} on~$U_Q$, with~$T'=Q$, for~$u\coloneqq u^\nu_0[\xi]$,
+\begin{equation}\label{e.ex.cell}
+\bigl|\bB^{(0,\nu)}_Q\xi\bigr|^2\leq2Z_Q^2\,\frac{\shom_0}{\shom_{-N}}\,\xi\cdot\bY^\nu_Q\xi\,,\qquad
+\xi\cdot\bY^\nu_Q\xi\leq CZ_Q'^4\,\frac{\shom_{2-N}}{\shom_0}\,M(U_Q;u)^2\,.
+\end{equation}
+We use these on~$\mathsf E$, and on~$\mathsf E^c$ we use~\eqref{e.ex.face} and~$\xi\cdot\bY^\nu_Q\xi\leq3^{dN}\tr\bY^\nu_D$, with~\eqref{e.ex.total} and the Cauchy--Schwarz inequality. We raise to the power~$q$, take expectations and let~$\nu\downarrow0$, using~\eqref{e.ex.ratio}, Theorem~\ref{t.A}(b) and~(d), and bounded convergence for~$M(U_Q;u)$:
+\begin{align*}
+\E\bigl[|\bB_Q\xi|^p\bigr]&\leq C_{p,\theta}(N+3)^{12q}3^{\cgamma qN}\,\E\bigl[(\xi\cdot\bY_Q\xi)^q\bigr]+C_{p,\theta}3^{pN}e^{-\theta(N+2)}\,,\\
+\E\bigl[(\xi\cdot\bY_Q\xi)^q\bigr]&\leq C_{p,\theta}(N+3)^{24q}3^{-\cgamma qN}\,\E\bigl[M\bigl(U_Q;u^0_0[\xi]\bigr)^p\bigr]+C_{p,\theta}3^{dqN}e^{-\theta(N+2)/2}\,.
+\end{align*}
+
+\emph{Step 3: conclusion.} We average the two bounds over~$Q\in\mathcal C_{-N}(A_*)$. In the first we integrate over~$\xi$ with respect to~$\sigma$ and use~$\int|\bB_Q\xi|^p\,d\sigma(\xi)\geq\kappa_{d,p}|\bB_Q^te'|^p$, where~$\kappa_{d,p}\coloneqq\int|\xi\cdot e_1|^p\,d\sigma(\xi)>0$. In the second, Lemma~\ref{l.ex.osc} with~$J=N$, $j_0=2$ and the weights~$w_z=1/\#\mathcal C_{-N}(A_*)$ at the centres of the cells bounds the average of~$\E[M(U_Q;u^0_0[\xi])^p]$ by~$C_{p,\cgamma}\cS^0_p(N)$. We fix~$\theta$ so large, depending on~$p$ and~$d$, that by~\eqref{e.ex.face} the additive terms are at most~$\frac12\kappa_{d,p}\cS^0_p(N)$ and~$3^{-\cgamma qN}\cS^0_p(N)$ for~$N\geq N_0(p,\cgamma)$; then~$C_{p,\theta}$ is a constant~$C_p$. This proves~\eqref{e.ex.two} for these~$N$. For~$N<N_0$ it follows from~\eqref{e.ex.face},~\eqref{e.ex.total} and~$\mathscr D_q(N)\geq\mathscr D_1(N)^q\geq c^q$, which holds by Jensen's inequality.
+
+Integrating the second bound of~\eqref{e.ex.two} over~$\xi$ and taking logarithms gives~\eqref{e.B.dissipation}, since~$\log(N+2)\geq1$. For~$q=1$,~\eqref{e.ex.two} and~\eqref{e.ex.total} give~\eqref{e.B.second}, and hence~$\xi_2=\cgamma$.
+\end{proof}
+
+\subsection{Convexity, one environment and dimension}\label{ss.ex.rest}
+
+\begin{proof}[Proof of Theorem~\ref{t.B}\textup{(b)}, remaining assertions, and of~\textup{(d)}]
+Let~$Q$ be a cell chosen uniformly in~$\mathcal C_{-N}(A_*)$, independently of the shells; then~$\cS^0_p(N)$ is the~$p$th moment of~$|\bB_Q^te'|$. By H\"older's inequality, $p\mapsto\log\cS^0_p(N)$ is convex and~$p\mapsto p^{-1}\log\cS^0_p(N)$ is nondecreasing. Dividing by~$N\log3$ and letting~$N\to\infty$, we see that~$\xi_p$ is convex and~$\xi_p/p$ is nondecreasing; with~$\xi_2=\cgamma$ this gives~$\xi_p\geq\nf{p\cgamma}2$. The other bounds of~\eqref{e.B.bounds} follow from~\eqref{e.B.moments} divided by~$N\log3$.
+
+Let~$t\coloneqq h^{-1/2}$ and~$0<x\leq t$; then~$2+t\leq p_*$. By convexity, $\xi_2=\cgamma A_d(2)$ and~\eqref{e.B.bounds},
+\begin{equation*}
+\xi_{2+x}\leq\Bigl(1-\frac xt\Bigr)\cgamma A_d(2)+\frac xt\,\cgamma A_d(2+t)+\frac{Cx}{ht}\,\cgamma A_d(3)\,.
+\end{equation*}
+The chord of the quadratic function~$A_d$ between~$2$ and~$2+t$ exceeds~$A_d(2+x)$ by~$x(t-x)/(2(d+2))\leq xt$. Hence~$\xi_{2+x}-\cgamma A_d(2+x)\leq\cgamma xt+C\cgamma x/(ht)\leq C\cgamma xh^{-1/2}$.
+
+For~(d),~\eqref{e.B.dissipation} and the existence of~$\xi_{2q}$ give~$\mu_q=\xi_{2q}-\cgamma q$, and~$\mu_1=0$ because~$\xi_2=\cgamma$. Since~$A_d(2q)-q=2q(q-1)/(d+2)$,~\eqref{e.B.mu} is~\eqref{e.B.bounds} at the order~$2q$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.B}\textup{(e)}]
+\emph{Step 1: the bounds~\eqref{e.B.quenched}.} The averages are over~$\mathcal C_{-N}(A_*)$. By~\eqref{e.ex.frob}, $\E\avsum_Q|\bB_Q|^p_{\rm F}\leq d^{p/2}\cS^0_p(N)$; and by~$(\tr\bY_Q)^q\leq d^{q-1}\sum_a(e_a\cdot\bY_Qe_a)^q$ and~\eqref{e.ex.two}, $\E\avsum_Q(\tr\bY_Q)^q\leq C_{2q,\cgamma}(N+3)^{24q}3^{-\cgamma qN}\cS^0_{2q}(N)$. Fix~$p$, $q$ and~$\varepsilon>0$. For large~$N$ these means are at most~$3^{N(\xi_p+\varepsilon/2)}$ and~$3^{N(\mu_q+\varepsilon/2)}$, so by Markov's inequality and the Borel--Cantelli lemma the upper limits in~\eqref{e.B.quenched} are at most~$\xi_p+\varepsilon$ and~$\mu_q+\varepsilon$, almost surely. We intersect these events over the rational~$\varepsilon>0$, the rational~$p\in[2,p_*]$ and~$q\in[1,\nf{p_*}2]$, and the endpoints. For another~$p$ and a rational~$r\in(p,p_*]$, the norms of~$L^p$ and~$L^r$ for the uniform measure on the cells are ordered, so the upper limit at~$p$ is at most~$(p/r)\xi_r$; and~$\limsup_{r\downarrow p}\xi_r\leq\xi_p$ because~$\xi$ is convex and finite on~$[2,p_*]$. Likewise for~$q$ and~$\mu_q$.
+
+\emph{Step 2: two inequalities for all slopes.} For~$Q\in\mathcal C_{-j}(D)$ let~$U_Q$ be the cube of scale~$2-j$ with the centre of~$Q$. We claim that, almost surely, for all large~$j$ and all~$\xi\in\R^d$,
+\begin{equation}\label{e.ex.as}
+\begin{aligned}
+|\bB_Q\xi|^2&\leq C(j+3)^{12}3^{\cgamma j}\,\xi\cdot\bY_Q\xi&&\text{for }Q\in\mathcal C_{-j}(D)\,,\\
+\xi\cdot\bY_Q\xi&\leq C(j+3)^{24}3^{-\cgamma j}M\bigl(U_Q;u^0_0[\xi]\bigr)^2&&\text{for }Q\in\mathcal C_{-j}(D)\text{ with }U_Q\subseteq D\,.
+\end{aligned}
+\end{equation}
+Fix~$j\geq2$ and let~$\nu>0$. We apply Lemma~\ref{l.ex.coef}(a) with~$m=0$, $t=j+2$ and~$\theta=d\log3+1$ to each cube~$Q$ and each cube~$U_Q\subseteq D$: outside an event of probability at most~$C3^{dj}e^{-\theta(j+2)}\leq Ce^{-j}$ all the variables~\eqref{e.ex.Z} are at most~$C(j+3)^6$. Then~\eqref{e.ex.mean} on each~$Q$ and~\eqref{e.ex.cacc} on each~$U_Q\subseteq D$, with~$T'=Q$, give the two bounds~\eqref{e.ex.cell} with~$N=j$, and then~\eqref{e.ex.ratio} gives~\eqref{e.ex.as} at the viscosity~$\nu$, for~$\nu\leq\nu_0(0,2-j)$. The inequalities~\eqref{e.ex.as} say that finitely many symmetric matrices, which depend continuously on~$\bB_Q$, $\bY_Q$ and the quadratic forms~$\xi\mapsto M(U_Q;u[\xi])^2$, are nonnegative: a closed condition. As~$\nu\downarrow0$ these data converge in probability (Theorem~\ref{t.A}(a), (b) and~(d)), so~\eqref{e.ex.as} fails at~$j$ with probability at most~$Ce^{-j}$, and the Borel--Cantelli lemma gives the claim.
+
+\emph{Step 3: the upper bound.} Let~$U=D$ or~$U=A_*$, and~$\mathcal L_j(\xi)^2\coloneqq\avsum_{Q\in\mathcal C_{-j}(U)}|\bB_Q\xi|^2$, which is nondecreasing in~$j$ by Jensen's inequality. Almost surely the boundaries of all cells are~$\Mg$-null. Averaging the first line of~\eqref{e.ex.as} over the cells, we get, for all large~$j$ and all unit vectors~$\xi$,
+\begin{equation}\label{e.ex.upper}
+\mathcal L_j(\xi)^2\leq C(j+3)^{12}3^{\cgamma j}\,|U|^{-1}\,\xi\cdot\Mg(U)\xi\leq C(j+3)^{12}3^{\cgamma j}\,|U|^{-1}\tr\Mg(D)\,.
+\end{equation}
+
+\emph{Step 4: the lower bound.} Fix a realization in the events of Steps~2 and~3 and a unit vector~$\xi$ with~$\xi\cdot\Mg(U)\xi>0$. As~$\Mg(\partial U)=0$, there is a compact set~$F\subseteq U$ with~$\mu_F\coloneqq\xi\cdot\Mg(F)\xi>0$. For large~$j$, the cells~$Q\in\mathcal C_{-j}(U)$ with~$\overline Q\cap F\neq\emptyset$ satisfy~$U_Q\subseteq U$, and by the second line of~\eqref{e.ex.as}
+\begin{equation*}
+\mu_F\leq\sum_Q|Q|\,\xi\cdot\bY_Q\xi\leq C(j+3)^{24}3^{-\cgamma j}\sum_Q|Q|\,M\bigl(U_Q;u^0_0[\xi]\bigr)^2\,.
+\end{equation*}
+By~\eqref{e.ex.proj} on each~$U_Q$, Jensen's inequality for~$P_0$ and~$P_1$, and Minkowski's inequality, as in Step~2 of the proof of Lemma~\ref{l.ex.osc} with~$p=2$, the square root of the last sum is at most~$C\sum_{t\geq0}3^{-t}\mathcal L_{j+t}(\xi)$. Let~$N>j$. The terms with~$t\leq N-j$ contribute at most~$\frac32\mathcal L_N(\xi)$, and by~\eqref{e.ex.upper} the others contribute at most~$C_\omega3^{\cgamma j/2}(N+3)^63^{-(1-\cgamma/2)(N-j)}$. With~$j\coloneqq N-\lceil21\log_3(N+3)\rceil$ this is at most~$C_\omega3^{\cgamma j/2}(N+3)^{-14}$, since~$21(1-\nf\cgamma2)\geq20$. Hence, for large~$N$,
+\begin{equation*}
+\mathcal L_N(\xi)\geq c\,\mu_F^{1/2}(N+3)^{-12}3^{\cgamma j/2}-C_\omega(N+3)^{-14}3^{\cgamma j/2}\geq c_{\omega,\xi}(N+3)^{-12-21\cgamma/2}\,3^{\cgamma N/2}\,.
+\end{equation*}
+With~\eqref{e.ex.upper}, $N^{-1}\log_3\mathcal L_N(\xi)^2\to\cgamma$. For~$U=D$ every unit vector is admitted, $\Mg(D)$ being positive definite almost surely (Theorem~\ref{t.A}(d)); this is~\eqref{e.B.unrotated}, and~$U=A_*$ gives the rest of~(e).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.B}\textup{(f)}]
+Almost surely the boundaries of all cells are~$\Mg$-null, so~$\mu_{\tr}(Q)=|Q|\tr\bY_Q$ for the cells~$Q\subseteq A_*$. By Step~1 of the last proof with~$q=2\leq\nf{p_*}2$,
+\begin{equation}\label{e.ex.sq}
+\E\Bigl[\sum_{Q\in\mathcal C_{-N}(A_*)}\mu_{\tr}(Q)^2\Bigr]=|A_*|\,3^{-dN}\,\E\Bigl[\avsum_{Q}(\tr\bY_Q)^2\Bigr]\leq C_\cgamma(N+3)^{48}\,3^{-(d+2\cgamma)N}\cS^0_4(N)\,.
+\end{equation}
+By~\eqref{e.ex.short}, $\xi_4\leq\bar\xi_4<2$, so~$\delta>0$. Let~$0<\alpha<\delta$. Since~$\cS^0_4(N)\leq3^{(\xi_4+\varepsilon)N}$ for large~$N$ and every~$\varepsilon>0$, the right side of~\eqref{e.ex.sq} times~$3^{\alpha N}$ is summable in~$N$. If~$|x-y|_\infty\leq3^{-N}$, then~$x$ and~$y$ lie in the closures of equal or adjacent cells of~$\mathcal C_{-N}(A_*)$, and a cell has at most~$3^d$ such neighbours; so, by~$2ab\leq a^2+b^2$, the set~$\{|x-y|_\infty\leq3^{-N}\}$ has~$\mu_{\tr}\otimes\mu_{\tr}$-measure at most~$3^d\sum_Q\mu_{\tr}(Q)^2$, the sum of~\eqref{e.ex.sq}. On~$\overline{A_*}\times\overline{A_*}$, $|x-y|^{-\alpha}\leq3^{2\alpha}+3^\alpha\sum_{N\geq2}3^{\alpha N}\mathbf 1_{\{|x-y|_\infty\leq3^{-N}\}}$, both sides being infinite on the diagonal. Integrating, with~\eqref{e.ex.sq} and~$\E[\mu_{\tr}(\overline{A_*})^2]<\infty$, we get~$\E\iint|x-y|^{-\alpha}\,d\mu_{\tr}\,d\mu_{\tr}<\infty$. Hence, almost surely, the energies are finite for a sequence of~$\alpha\uparrow\delta$, and then for all~$\alpha\in(0,\delta)$, the diameter being bounded; an atom would make them infinite.
+
+Let~$E$ be a Borel set with~$\mu_{\tr}(E)>0$ and let~$0<\alpha<\delta$. The potential~$\Pi_\alpha(x)\coloneqq\int|x-y|^{-\alpha}\,d\mu_{\tr}(y)$ is finite~$\mu_{\tr}$-almost everywhere, so~$E_\tau\coloneqq E\cap\{\Pi_\alpha\leq\tau\}$ has positive measure for some~$\tau<\infty$. A Borel set~$B$ of diameter~$\rho$ which contains a point~$x\in E_\tau$ satisfies~$\mu_{\tr}(B)\leq\rho^\alpha\Pi_\alpha(x)\leq\tau\rho^\alpha$. Thus every countable cover of~$E_\tau$ by Borel sets~$B_k$ of diameters~$\rho_k$ has~$\sum_k\rho_k^\alpha\geq\mu_{\tr}(E_\tau)/\tau$. Such covers suffice in the definition of the Hausdorff measures, so~$E$ has dimension at least~$\alpha$, and at least~$\delta$ as~$\alpha\uparrow\delta$. Finally~$A_d(4)=2+\frac4{d+2}$, so~\eqref{e.B.bounds} gives~$\delta\geq d-\frac{4\cgamma}{d+2}-\frac{C\cgamma}h$.
+\end{proof}
+
+\subsection{Increments}\label{ss.ex.increments}
+
+This subsection proves Theorem~\ref{t.inc.annealed}. On a cell~$Q$ of side comparable to~$3^kr$, the cutoff-weighted mean of~$(u(x+rv)-u(x))/r$ is~$v\cdot(\nabla u)_Q$, with the face integral~$(\nabla u)_Q$ defined below, up to an error from a boundary layer of relative volume of order~$3^{-k}$, which the face integrals over the subcells of side at most~$3r$ control. For~$r$ of order~$3^{-N}$ we take~$k=\lfloor\varepsilon N\rfloor$, with a fixed~$\varepsilon\in(0,\frac12]$. In the annealed~$L^p$ norm, the bound for the layer has the factor~$3^{-k(1-1/p)}$, whereas the face integrals over the coarse cells are smaller than those over the fine cells only by the factor~$3^{-k\xi_p/p+o(N)}$. As~$\xi_p/p<\frac12\leq1-\frac1p$, the layer is negligible as~$N\to\infty$; then we let~$\varepsilon\downarrow0$.
+
+\emph{Setting.} Let~$\cgamma\leq\cgamma_B$ and~$m=0$; the cell matrices~$\bB_Q$ are those of Definition~\ref{d.inviscid}, at~$\nu=0$, except in the proof of Proposition~\ref{p.ex.mix}. For a cube~$Q$ with outer normal~$n_Q$ and~$u\in C(\overline Q)$ let~$(\nabla u)_Q\coloneqq|Q|^{-1}\int_{\partial Q}u\,n_Q\,dS$, the value of~$P_0\nabla u$ on~$Q$. It is the mean of~$\nabla u$ if~$u\in H^1(Q)$; if~$Q$ is a union of cells of one scale, it is the average of their face integrals, as the interior faces cancel; and~$(\nabla u^0_0[\xi])_Q=\bB_Q\xi$ for cells~$Q\subseteq D$, by~\eqref{e.A.cells}. By~\eqref{e.ex.short} and~\eqref{e.B.xi}, $\xi_p\leq\bar\xi_p<\frac p2$. By~\Pthree{Lemma~6.1(3)} and~\eqref{e.ex.frob}, with Theorem~\ref{t.A}(b) and~\eqref{e.ex.limit} for the passage to~$\nu=0$, for all unit vectors~$e$, $v$ and integers~$N\geq2$,
+\begin{equation}\label{e.ex.inc.vectors}
+d^{-p/2}\cS^0_p(N)\leq\E\Bigl[\avsum_{Q\in\mathcal C_{-N}(A_*)}|\bB_Q^tv|^p\Bigr]\leq d^{p/2}\cS^0_p(N)\,,
+\end{equation}
+and the same bounds hold with~$|\bB_Qe|$ in place of~$|\bB_Q^tv|$. By Jensen's inequality, $\kappa_{d,p}=\int|\xi\cdot e_1|^p\,d\sigma(\xi)\geq d^{-p/2}$.
+
+\begin{lemma}[Upper bound]\label{l.ex.inc.upper}
+Let~$u\in C(\overline D)$, let~$N\geq4$ be an integer, $r\in[3^{-N-1},3^{-N})$, $v$ a unit vector and~$p\geq2$. Then
+\begin{equation}\label{e.ex.inc.upper}
+\Bigl(\fint_{A_*}|u(x+rv)-u(x)|^p\,dx\Bigr)^{1/p}\leq C_d\,r\sum_{s\geq0}(s+1)3^{-s}\Bigl(\avsum_{K\in\mathcal C_{-N-s}(\cu_{-1})}|(\nabla u)_K|^p\Bigr)^{1/p}\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let~$\Upsilon_s$ be the~$s$th term of the sum without its factor~$(s+1)3^{-s}$. For a cube~$T$ of scale~$i$, by~\eqref{e.ex.proj} with~$j_0=0$ and Jensen's inequality,
+\begin{equation}\label{e.ex.inc.poinc}
+\|u-(u)_T\|_{\ULtwo(T)}\leq C_d3^i\sum_{j\geq0}3^{-j}\Bigl(\avsum_{T'\in\mathcal Q_{i-j}(T)}|(\nabla u)_{T'}|^p\Bigr)^{1/p}\,.
+\end{equation}
+If~$T$ is a cell, or a union of~$3^d$ cells of scale~$i-1$, the cubes~$T'$ with~$j\geq1$ are cells, and the term~$j=0$, $|(\nabla u)_T|$, is at most the term~$j=1$ without its factor. For~$x$ outside the faces of the mesh let~$Q^x_i$ be the cell of scale~$-N-i$ which contains~$x$. Since~$u$ is continuous, $|u(x)-(u)_{Q^x_0}|\leq\sum_{i\geq0}|(u)_{Q^x_{i+1}}-(u)_{Q^x_i}|\leq3^{d/2}\sum_{i\geq0}\|u-(u)_{Q^x_i}\|_{\ULtwo(Q^x_i)}$. By Minkowski's inequality and~\eqref{e.ex.inc.poinc},
+\begin{equation*}
+\Bigl(\fint_{\cu_{-1}}|u(x)-(u)_{Q^x_0}|^p\,dx\Bigr)^{1/p}\leq C_d\sum_{i,j\geq0}3^{-N-i-j}\Upsilon_{i+j}=C_d3^{-N}\sum_{s\geq0}(s+1)3^{-s}\Upsilon_s\,.
+\end{equation*}
+As~$A_*$ and~$A_*+rv$ are contained in~$\cu_{-1}$, this bounds both~$u(x)-(u)_{Q^x_0}$ and~$u(x+rv)-(u)_{Q^{x+rv}_0}$ in the norm of~$L^p(A_*)$. It remains to bound~$(u)_{Q^x_0}-(u)_{Q^{x+rv}_0}$. If~$x\in Q=y+\cu_{-N}\in\mathcal C_{-N}(A_*)$, then both cells are contained in~$Q^+\coloneqq y+\cu_{1-N}\subseteq\cu_{-1}$, as~$r<3^{-N}$; so the difference is at most~$2\cdot3^{d/2}\|u-(u)_{Q^+}\|_{\ULtwo(Q^+)}$, which~\eqref{e.ex.inc.poinc} bounds. The cubes~$Q^+$ cover each point at most~$3^d$ times, so the~$L^p$ average over~$A_*$ is at most~$C_d3^{-N}\sum_s3^{-s}\Upsilon_s$. Finally~$3^{-N}\leq3r$.
+\end{proof}
+
+\begin{lemma}[Lower bound]\label{l.ex.inc.lower}
+Let~$u\in C(\overline D)$, let~$n$ and~$k$ be integers with~$k\geq3$ and~$n+k\leq-2$, let~$r\in[3^n,3^{n+1})$, $v$ a unit vector and~$p\geq2$. Then
+\begin{multline}\label{e.ex.inc.lower}
+\Bigl(\fint_{A_*}\Bigl|\frac{u(x+rv)-u(x)}r\Bigr|^p\,dx\Bigr)^{1/p}\geq\Bigl(\avsum_{Q\in\mathcal C_{n+k}(A_*)}|v\cdot(\nabla u)_Q|^p\Bigr)^{1/p}\\
+-C_d3^{-(k-1)(1-\frac1p)}\sum_{s\geq0}3^{-s}\Bigl(\avsum_{K\in\mathcal C_{n+1-s}(A_*)}|(\nabla u)_K|^p\Bigr)^{1/p}\,.
+\end{multline}
+\end{lemma}
+
+\begin{proof}
+Let~$Q\in\mathcal C_{n+k}(A_*)$, and let~$\mathring Q_i$ be~$Q$ without its~$i$ outer layers of cells of scale~$n+1$. Let~$\varphi\in C^\infty_c(\mathring Q_1;[0,1])$ be equal to one on~$\mathring Q_2$, with~$|\nabla\varphi|\leq C_d3^{-n-1}$, and
+\begin{equation*}
+\psi(y)\coloneqq\frac1r\int_0^r\varphi(y-tv)\,dt\,,\qquad\text{so that}\qquad v\cdot\nabla\psi(y)=\frac{\varphi(y)-\varphi(y-rv)}r\,.
+\end{equation*}
+As~$r<3^{n+1}$, $\psi\in C^\infty_c(Q;[0,1])$, $\psi=1$ on~$\mathring Q_3$ and~$|\nabla\psi|\leq C_d3^{-n-1}$; and
+\begin{equation}\label{e.ex.inc.dual}
+\frac1r\int_Q\varphi(x)\bigl(u(x+rv)-u(x)\bigr)\,dx=-\int_Qu\,v\cdot\nabla\psi\,.
+\end{equation}
+Let~$P_j$ be the projections of~$L^2(Q)$; for~$J\geq0$, $P_{k-1+J}\nabla u$ takes the value~$(\nabla u)_K$ on each cell~$K\in\mathcal C_{n+1-J}(Q)$.
+
+\emph{The limit.} We claim that~$\int_Q\psi\,v\cdot P_{k-1+J}\nabla u\to-\int_Qu\,v\cdot\nabla\psi$ as~$J\to\infty$. This holds for~$u\in C^1(\overline Q)$, since then~$P_{k-1+J}\nabla u\to\nabla u$ uniformly. Let~$J$ be so large that~$(\psi)_K=0$ for the cells~$K$ which touch~$\partial Q$. The integral is~$\sum_K(\psi)_K\int_{\partial K}u\,v\cdot n_K\,dS$. Summing over the faces common to two cells~$K$, $K'$, for which~$|(\psi)_K-(\psi)_{K'}|\leq C_d3^{-J}$, we bound its absolute value by~$C\|u\|_{L^\infty(Q)}$, with~$C$ depending only on~$n$, $k$ and~$d$: there are at most~$C_d3^{d(k-1+J)}$ such faces, of area~$3^{(d-1)(n+1-J)}$. So the claim extends to~$u\in C(\overline Q)$ by density.
+
+\emph{The layer.} As~$|Q|\,(\nabla u)_Q=\int_QP_{k-1+J}\nabla u$ for every~$J$, the claim and~\eqref{e.ex.inc.dual} give
+\begin{equation}\label{e.ex.inc.layer}
+|Q|\,v\cdot(\nabla u)_Q-\frac1r\int_Q\varphi(x)\bigl(u(x+rv)-u(x)\bigr)\,dx=\lim_{J\to\infty}\int_Q(1-\psi)\,v\cdot P_{k-1+J}\nabla u\,.
+\end{equation}
+The integrand vanishes outside the cells of scale~$n+1$ of~$Q$ which are not in~$\mathring Q_3$; they form a set~$\mathcal K$ of at most~$6d\,3^{(d-1)(k-1)}$ cells. On~$T\in\mathcal K$ we decompose both factors into their martingale differences with respect to the cells of the scales~$n+1-s$, $0\leq s\leq J$. Those of~$1-\psi$ are at most~$C_d3^{-s}$, and those of~$P_{k-1+J}\nabla u$ are~$P_{k-1}\nabla u$ and the~$(P_{k-1+s}-P_{k-2+s})\nabla u$, $s\geq1$; by orthogonality, the integral over~$T$ is at most~$C_d|T|\sum_{s\geq0}3^{-s}\avsum_{K\in\mathcal C_{n+1-s}(T)}|(\nabla u)_K|$. Let~$Y_s$ be the average of~$|(\nabla u)_K|^p$ over~$K\in\mathcal C_{n+1-s}(Q)$. Summing over~$\mathcal K$, dividing by~$|Q|=3^{d(k-1)}|T|$ and applying the inequalities of H\"older, on~$\mathcal K$, and Jensen, we bound the absolute value of~\eqref{e.ex.inc.layer} divided by~$|Q|$ by~$C_d\sum_s3^{-s}3^{-d(k-1)}|\mathcal K|^{1-1/p}(3^{d(k-1)}Y_s)^{1/p}\leq C_d3^{-(k-1)(1-1/p)}\sum_s3^{-s}Y_s^{1/p}$. Since~$0\leq\varphi\leq1$, the mean over~$Q$ of~$\varphi(x)(u(x+rv)-u(x))/r$ is at most~$(\fint_Q|(u(x+rv)-u(x))/r|^p\,dx)^{1/p}$ in absolute value. Averaging over~$Q$ and Minkowski's inequality give~\eqref{e.ex.inc.lower}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.inc.annealed}\textup{(a)} and~\textup{(b)}]
+(a) As~$u^0_0[e]=\sum_ae\cdot e_a\,u^0_0[e_a]$, it suffices to consider~$e=e_a$, and the bound of Lemma~\ref{l.ex.inc.upper} is uniform in~$v$. We take its norm in~$L^p(\P)$. By~\eqref{e.ex.fixed}, as~$\cu_{-1}\subseteq\frac12D$, and by~\eqref{e.ex.short},
+\begin{equation*}
+\E\Bigl[\avsum_{K\in\mathcal C_{-N-s}(\cu_{-1})}|\bB_Ke_a|^p\Bigr]\leq C_{p,\cgamma}\cS^0_p(N+s)\leq C_{p,\cgamma}3^{\bar\xi_ps}\cS^0_p(N)\,,
+\end{equation*}
+and~$\sum_s(s+1)3^{-s(1-\bar\xi_p/p)}<\infty$, as~$\bar\xi_p<\frac p2$.
+
+(b) By~(a) and~\eqref{e.B.xi}, each average is at most~$r^{p-\xi_p+o(1)}$. For the lower bound let~$r\in[3^{-N-1},3^{-N})$, $n\coloneqq-N-1$, $\varepsilon\in(0,\frac12]$ and~$k\coloneqq\lfloor\varepsilon N\rfloor$, with~$N$ large. We apply Lemma~\ref{l.ex.inc.lower} to~$u^0_0[e]$ and take its norm in~$L^p$ of~$\P\times\sigma(dv)$, or of~$\P\times\sigma(de)$. With this norm, the first term on the right of~\eqref{e.ex.inc.lower} is at least~$c\,\cS^0_p(N+1-k)^{1/p}$, with~$c=c(d)>0$: this follows from~\eqref{e.ex.inc.vectors}, $\int|v\cdot\bB_Qe|^p\,d\sigma(v)=\kappa_{d,p}|\bB_Qe|^p$ and~$\int|v\cdot\bB_Qe|^p\,d\sigma(e)=\kappa_{d,p}|\bB_Q^tv|^p$. The second term is at most~$C_{p,\cgamma}3^{-k(1-1/p)}\cS^0_p(N)^{1/p}$, as in~(a). By~\eqref{e.B.xi}, the logarithm to the base~$3$ of the ratio of the second term to the first is at most
+\begin{equation*}
+-k\Bigl(1-\frac1p\Bigr)+\frac{\xi_p}pk+o(N)\leq-\varepsilon N\Bigl(1-\frac1p-\frac{\xi_p}p\Bigr)+o(N)\to-\infty\,,
+\end{equation*}
+since~$\xi_p<\frac p2$ and~$p\geq2$. So each average is at least~$(cr)^p\cS^0_p(N+1-k)=r^{p-(1-\varepsilon)\xi_p+o(1)}$, and~$\varepsilon$ is arbitrary.
+\end{proof}
+
+For a fixed pair of directions we need in addition a lower bound for the mean of~$|v\cdot\bB_Qe|^p$. In the viscous block below, let~$\boldsymbol\eta=\bB^t_{V'_i,Q}v$ be the vector of a smaller cube. In mean square with the weight~$|\boldsymbol\eta|^{p-2}$, and relative to~$\boldsymbol\eta$, the block gives a component along~$e$ of size at least~$c(\cgamma h)^{1/2}$, and its remainders are at most~$C\cgamma^{1/2}$, which is smaller when~$h$ is large. The weight matters: in~$L^p$ our bound for the remainders is only~$C(p\cgamma)^{1/2}$, which is not small with respect to~$(\cgamma h)^{1/2}$ at the orders~$p\sim(\cgamma h)^{-1/2}$.
+
+\begin{proposition}[One block mixes]\label{p.ex.mix}
+There are~$\cgamma_{\rm mix}\in(0,\cgamma_B]$ and~$c>0$, depending only on the data, such that, for~$\cgamma\leq\cgamma_{\rm mix}$, every law as in Definition~\ref{d.model}, $p\in[2,p_*]$, all unit vectors~$e$, $v$ and every integer~$N\geq(j_1+1)h+2$, with the integers~$j_0$ and~$j_1$ of~\Pthree{Definition~4.2},
+\begin{equation}\label{e.ex.mix}
+\E\Bigl[\avsum_{Q\in\mathcal C_{-N}(A_*)}|v\cdot\bB_Qe|^p\Bigr]^{1/p}\geq c\,(\cgamma h)^{1/2}\,\cS^0_p\bigl(N-(j_0+1)h\bigr)^{1/p}\,.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let~$n\coloneqq-N$, let~$\nu>0$ satisfy the molecular condition at~$n$, and let~$\bB_Q\coloneqq\bB^{(0,\nu)}_Q$ in this proof; the limit~$\nu\downarrow0$ is taken at the end. As~$N\geq2+j_1h$, by~\Pthree{Section~6.4} with~$m=0$ the scale~$0$ is the scale~$m_b$ of a residue at a step~$b\geq j_1$, with~$L=-h$ and~$L'=-(j_0+1)h$, and we use the block of~\cite[Definitions~3.10 and~3.11]{AZ} at this step, in the notation of~\Pthree{Section~6.4}, with~$v$ in place of~$e'$. The cubes~$I'_i$ tile~$A_*$ and contain equally many cells. For~$Q\in\mathcal C_n(I'_i)$ let~$\boldsymbol\eta\coloneqq\bB^t_{V'_i,Q}v$. With~$\mathbf T'_i\coloneqq\mathbf T_{V_z,j_0h}(I'_i)$, the lagged factor is~$(\Id+\mathbf T'_i)(\Id+\mathbf T_z)$ \cite[Definition~3.10(b)]{AZ}, so that, by~\Pthree{(4.6)},
+\begin{equation}\label{e.ex.inc.block}
+v\cdot\bB_Qe=\boldsymbol\eta\cdot(\Id+\mathbf T'_i)(\Id+\mathbf T_z)e+\bigl((R^v_{i,Q})^tv+\Sigma_i^t\boldsymbol\eta+(R^d_{i,Q})^tv\bigr)\cdot e\,.
+\end{equation}
+The vector~$\boldsymbol\eta$ is $\mathcal F_{\leq L'}$-measurable by~\Pthree{Lemma~6.1(1)}, and~$\mathbf T'_i$ and~$\mathbf T_z$ are $\mathcal F_{(L',L]}$- and $\mathcal F_{(L,0]}$-measurable~\cite[Theorem~3.7(a)]{AZ}; so they are independent, and~$\E\mathbf T'_i=\E\mathbf T_z=0$ because their laws are symmetric~\cite[Theorem~3.7(a)]{AZ}.
+
+Let~$\overline\E[X]$ be the expectation of the average of~$X$ over the pairs~$i$ and the cells~$Q\in\mathcal C_n(I'_i)$, and~$\mathsf m\coloneqq\overline\E[|\boldsymbol\eta|^p]$, which is~$\cS^\nu_p(L';n)[v]$~\cite[Lemma~3.4]{AZ}, and is positive. For random variables or vectors~$X$ indexed by~$i$ and~$Q$ let~$\|X\|_{\boldsymbol\eta}^2\coloneqq\mathsf m^{-1}\,\overline\E[|\boldsymbol\eta|^{p-2}|X|^2]$, so that~$\|X\|_{\boldsymbol\eta}\leq\mathsf m^{-1/p}\,\overline\E[|X|^p]^{1/p}$ by H\"older's inequality; the weight is~$1$ if~$p=2$.
+
+\emph{The main term.} Let~$\boldsymbol\zeta\coloneqq(\Id+\mathbf T'_i)^t\boldsymbol\eta$ and~$\tau\coloneqq\tau_L(h)$. By~\cite[Theorem~3.7(b) and Definition~3.5]{AZ} with~$V=\cu_0$, $g=h$ and~$Q=I_z$,
+\begin{equation*}
+\E\bigl[(\boldsymbol\zeta\cdot(\Id+\mathbf T_z)e)^2\,\big|\,\mathcal F_{\leq L}\bigr]\geq(\boldsymbol\zeta\cdot e)^2+\tau\,\frac{(d+1)|\boldsymbol\zeta|^2-2(\boldsymbol\zeta\cdot e)^2}{(d-1)(d+2)}-C\cgamma|\boldsymbol\zeta|^2\,.
+\end{equation*}
+By~\Pthree{(6.2)}, $\tau=H_0(L-2)$; as~$\varrho_L\leq\varrho_{n+2}\leq\nf1h$, \Pthree{Lemma~2.4(1)} gives~$\frac12(\log3)\cgamma h\leq\tau\leq\cgamma h\log3\leq1$ for~$\cgamma$ small. As~$\tau\leq1$, the coefficient of~$(\boldsymbol\zeta\cdot e)^2$ is positive, and the right side is at least~$(\frac{\log3}{2(d+2)}\cgamma h-C\cgamma)|\boldsymbol\zeta|^2\geq4\bar c^2\cgamma h|\boldsymbol\zeta|^2$ with~$\bar c^2\coloneqq\frac{\log3}{16(d+2)}$, if~$h$ is large. Moreover~$\E[|\boldsymbol\zeta|^2\,|\,\boldsymbol\eta]=|\boldsymbol\eta|^2+\E[|(\mathbf T'_i)^t\boldsymbol\eta|^2\,|\,\boldsymbol\eta]\geq|\boldsymbol\eta|^2$. Hence~$\|\boldsymbol\eta\cdot(\Id+\mathbf T'_i)(\Id+\mathbf T_z)e\|_{\boldsymbol\eta}\geq2\bar c(\cgamma h)^{1/2}$.
+
+\emph{The remainders.} By~\cite[Theorem~3.14(a)]{AZ} with~$q=2$, $\overline\E[|\boldsymbol\eta|^{p-2}(|(R^v_{i,Q})^tv|+|\Sigma_i||\boldsymbol\eta|)^2]\leq C\cgamma\,\mathsf m$; by~\cite[Theorem~3.14(b)]{AZ}, $\|(R^d_{i,Q})^tv\|_{\boldsymbol\eta}\leq\mathsf m^{-1/p}\,\overline\E[|(R^d_{i,Q})^tv|^p]^{1/p}\leq Cp\cgamma\leq C\cgamma^{1/2}$. So, by~\eqref{e.ex.inc.block},
+\begin{equation*}
+\overline\E\bigl[|v\cdot\bB_Qe|^p\bigr]^{1/p}\geq\mathsf m^{1/p}\,\|v\cdot\bB_Qe\|_{\boldsymbol\eta}\geq\mathsf m^{1/p}\bigl(2\bar c(\cgamma h)^{1/2}-C\cgamma^{1/2}\bigr)\geq\mathsf m^{1/p}\,\bar c\,(\cgamma h)^{1/2}
+\end{equation*}
+for~$\cgamma\leq\cgamma_{\rm mix}$, as~$h\to\infty$ when~$\cgamma\to0$.
+
+\emph{Hypotheses and the limit.} By Section~\ref{ss.ex.conv}, \cite[Theorems~3.7 and~3.14]{AZ} apply for~$\cgamma\leq\cgamma_B$ and~$p\leq p_*$, and the hypothesis~$\mathcal H_2(b-1)$ of~\cite[Theorem~3.14]{AZ} holds, since~$\mathcal H_{3/2}(b')$ holds for every~$b'\geq0$. As~$\nu\downarrow0$, the cell matrices of the finitely many cells converge in~$L^p(\P)$ by Theorem~\ref{t.A}(b), and~$\mathsf m$ converges to the average in~\eqref{e.ex.inc.vectors} at the depth~$N-(j_0+1)h$, by~\eqref{e.ex.limit}. This and~\eqref{e.ex.inc.vectors} give~\eqref{e.ex.mix} with~$c=\bar c/\sqrt d$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t.inc.annealed}\textup{(c)}]
+Let~$\cgamma_{\rm mix}$ be as in Proposition~\ref{p.ex.mix}. The upper bound is~(a). For the lower bound, let~$N$, $n$, $\varepsilon$ and~$k$ be as in the proof of~(b). In~\eqref{e.ex.inc.lower} for~$u^0_0[e]$, in the norm of~$L^p(\P)$, the first term on the right is at least~$c(\cgamma h)^{1/2}\cS^0_p(N+1-k-(j_0+1)h)^{1/p}$ by Proposition~\ref{p.ex.mix}, and the second is as before. As~$\cgamma$ and~$h$ are fixed, the proof concludes as there.
+\end{proof}

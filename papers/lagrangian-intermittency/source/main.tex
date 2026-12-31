@@ -1,0 +1,37 @@
+\input{preamble}
+\newcommand{\sectionfile}[1]{\IfFileExists{sections/#1.tex}{\input{sections/#1}}{}}
+\begin{document}
+\maketitle
+\begin{abstract}\sectionfile{00-abstract}\end{abstract}
+\tableofcontents
+\part{Results and strategy}
+\section{Introduction}\label{s.intro}
+\sectionfile{00-introduction}
+\input{sections/01-statements}
+\section{Outline of the proofs}\label{s.outline}
+\sectionfile{02-outline}
+\part{Proofs}
+\section{Dissipation and oscillation on cubes}\label{s.cubes}
+\sectionfile{03-cubes}
+\section{The dissipation of a cell at fixed intensity}\label{s.similarity}
+\sectionfile{04-similarity}
+\section{Pointwise gradients}\label{s.peclet}
+\sectionfile{05-peclet}
+\section{Exponents in one environment}\label{s.floor}
+\sectionfile{06-floor}
+\section{The cutoff diffusion}\label{s.diffusion}
+\sectionfile{07-diffusion}
+\section{The mean dissipation along the path}\label{s.two}
+\sectionfile{08-two}
+\section{Moments along the path}\label{s.path}
+\sectionfile{09-path}
+\section{The invariance principle at the scale of the cells}\label{s.clt}
+\sectionfile{10-clt}
+\section{The law along the path}\label{s.law}
+\sectionfile{11-law}
+\section{Decay on functions of the cells}\label{s.decay}
+\sectionfile{12-decay}
+\section{Increments at several times}\label{s.tree}
+\sectionfile{13-tree}
+{\footnotesize\bibliographystyle{alpha}\bibliography{refs}}
+\end{document}

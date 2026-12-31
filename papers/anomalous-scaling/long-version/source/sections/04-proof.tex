@@ -1,0 +1,231 @@
+We prove Theorem~\ref{t.fixed.p.growth} and Corollary~\ref{c.as.upper}. Taylor's formula turns the renormalization step of Section~\ref{s.p1-step} into a recurrence between three scales of a residue (Proposition~\ref{p.recurrence}); an elementary induction along the residue (Lemma~\ref{l.induction}) turns the recurrence into the theorem, and the Borel--Cantelli lemma gives the corollary. The heuristics are in Section~\ref{s.p1-ideas}.
+
+\subsection{The recurrence}\label{ss.pf.recurrence}
+
+Up to a relative error~$p^2\cgamma$, the structure function at the scale of the parent is that of the child times the multiplier of one block, plus~$p\mu_b$ times that of the grandchild.
+
+\begin{proposition}[The recurrence]\label{p.recurrence}
+In the range, at every step~$b\geq J_0$ of a residue at which~$\mathcal H_2(b-1)$ holds, with~$m=m_b$, $L=m_{b-1}$ and~$L'=m_{b-1-j}$,
+\begin{equation*}
+\bigl|\mathscr S_p(m)-e^{A_d(p)\tau_L(h)}\mathscr S_p(L)-p\mu_b\,\mathscr S_p(L')\bigr|\leq Cp^2\cgamma\,\mathscr S_p(L)\,.
+\end{equation*}
+\end{proposition}
+
+\begin{proof}
+We expand the~$p$th power of the cell vector of the parent at the cell vector of the child after the fresh matrix. The main term then factorizes by independence, and the terms of second order are mixed moments bounded by Theorem~\ref{t.second}. The heart of the proof is the linear term (Step~5), whose coarse slope Theorem~\ref{t.decoupling} replaces by its mean, computed by Theorem~\ref{t.mean}.
+
+Let~$c_0$ be at most the constants~$c_0$ of Theorems~\ref{t.fresh}, \ref{t.second} and~\ref{t.decoupling}, and so small that~$(j+1)c_0^2$ is at most the constant~$c_0$ of Proposition~\ref{p.block}(b). For~$c\in(0,c_0]$, let~$\cgamma_0(c)$ be at most the thresholds~$\cgamma_0(c)$ of these three theorems and~$\cgamma_0$ of Proposition~\ref{p.block} and Theorem~\ref{t.mean}, and so small that~$\cgamma h^9\leq1$ for~$\cgamma\leq\cgamma_0(c)$. Let~$(\cgamma,p)\in\mathcal R(c,\cgamma_0(c))$. Then~$p^2\cgamma h\leq c^2$, so Proposition~\ref{p.block}(b) applies with~$p'=p$, and
+\begin{equation*}
+p\sqrt\cgamma\leq1\,,\qquad p\cgamma h^5=p\sqrt{\cgamma h}\,(\cgamma h^9)^{1/2}\leq1\,,\qquad A_d(p)\tau_L(h)\leq1\,,
+\end{equation*}
+the last by Lemma~\ref{l.tau} and~$A_d(p)\leq p^2/4$.
+
+Fix a residue and a step~$b\geq J_0$ at which~$\mathcal H_2(b-1)$ holds, with the notation of Definitions~\ref{d.block}, \ref{d.remainders} and~\ref{d.block.means}. For~$x\in\R^d$ and~$q\geq1$ let~$x^{\langle q\rangle}\coloneqq|x|^{q-1}x$; the derivative of~$x\mapsto x^{\langle p-1\rangle}$ has operator norm~$(p-1)|x|^{p-2}$. For a function~$f$ of the environment, the pair and the cell, let~$\|f\|_p\coloneqq\E[\avsum_{i,y}|f|^p]^{1/p}$.
+
+\smallskip
+
+\emph{Step 1.} We expand. The cubes~$I'_i$ partition~$\cu_{m-2}$ into cubes with equally many cells, so Lemma~\ref{l.haar} gives~$\mathscr S_p(m)=\E[\avsum_{i,y}|\mathbf Q^t_{\cu_m,y}e'|^p]$. By Definition~\ref{d.remainders}(b), $\mathbf Q^t_{\cu_m,y}e'=\xi_y+\mathbf r^w_y$, where
+\begin{equation*}
+\xi_y\coloneqq\zeta_y+\Sigma_i^t\boldsymbol\eta'_y\,,\qquad
+\zeta_y\coloneqq(I+\mathbf T_z)^t\boldsymbol\eta_y=\mathbf P_i^t\boldsymbol\eta'_y+\mathbf r^v_y\,.
+\end{equation*}
+The gradient of~$x\mapsto|x|^p$ is~$p\,x^{\langle p-1\rangle}$, and its Hessian has norm~$p(p-1)|x|^{p-2}$. By the mean value theorem and Taylor's formula, therefore,
+\begin{equation*}
+\bigl||\xi_y+\mathbf r^w_y|^p-|\xi_y|^p\bigr|\leq p\,|\mathbf r^w_y|\bigl(|\xi_y|+|\mathbf r^w_y|\bigr)^{p-1}\,,\qquad
+|\xi_y|^p=|\zeta_y|^p+p\,\zeta_y^{\langle p-1\rangle}\cdot\Sigma_i^t\boldsymbol\eta'_y+T_y\,,
+\end{equation*}
+with~$2|T_y|\leq p(p-1)(|\zeta_y|+|\Sigma_i^t\boldsymbol\eta'_y|)^{p-2}|\Sigma_i^t\boldsymbol\eta'_y|^2$. We split the linear term and obtain
+\begin{multline}\label{e.pf.five}
+\mathscr S_p(m)=\E\Bigl[\avsum_{i,y}|\zeta_y|^p\Bigr]
++p\,\E\Bigl[\avsum_{i,y}(\mathbf P_i^t\boldsymbol\eta'_y)^{\langle p-1\rangle}\cdot\Sigma_i^t\boldsymbol\eta'_y\Bigr]
++p\,\E\Bigl[\avsum_{i,y}\bigl(\zeta_y^{\langle p-1\rangle}-(\mathbf P_i^t\boldsymbol\eta'_y)^{\langle p-1\rangle}\bigr)\cdot\Sigma_i^t\boldsymbol\eta'_y\Bigr]\\
++\E\Bigl[\avsum_{i,y}T_y\Bigr]+\E\Bigl[\avsum_{i,y}\bigl(|\xi_y+\mathbf r^w_y|^p-|\xi_y|^p\bigr)\Bigr]\,.
+\end{multline}
+We bound these terms through
+\begin{equation*}
+s_y\coloneqq e^{|\mathbf P_i-I|}|\boldsymbol\eta'_y|\,,\qquad t_y\coloneqq|\mathbf r^v_y|+|\Sigma_i||\boldsymbol\eta'_y|\,.
+\end{equation*}
+As matrix norms are operator norms, $|\mathbf P_i^t\boldsymbol\eta'_y|\leq(1+|\mathbf P_i-I|)|\boldsymbol\eta'_y|\leq s_y$ and~$|\Sigma_i^t\boldsymbol\eta'_y|\leq t_y$, hence~$|\zeta_y|\leq s_y+t_y$ and~$|\xi_y|\leq s_y+2t_y$. By Step~3 and Theorem~\ref{t.second}(b), all terms of~\eqref{e.pf.five} are finite.
+
+\smallskip
+
+\emph{Step 2.} We show that the first term is the main term:
+\begin{equation}\label{e.pf.main}
+\Bigl|\E\Bigl[\avsum_{i,y}|\zeta_y|^p\Bigr]-e^{A_d(p)\tau_L(h)}\mathscr S_p(L)\Bigr|\leq Cp^2\cgamma\,\mathscr S_p(L)\,.
+\end{equation}
+By Proposition~\ref{p.block}(a), $\mathbf T_z$ is independent of~$\mathcal F_{\leq L}$, with respect to which~$\boldsymbol\eta_y$ is measurable. Theorem~\ref{t.fresh}(c), with~$V=\cu_m$, $g=h$ and~$Q=I_z$ (a cube in~$\cu_{m-2}$ of side length~$3^{L-2}\leq3^{m-h}$), gives, as~$m-h=L$,
+\begin{equation*}
+\Bigl|\E\bigl[|\zeta_y|^p\bigm|\mathcal F_{\leq L}\bigr]-e^{A_d(p)\tau_L(h)}|\boldsymbol\eta_y|^p\Bigr|\leq Cp^2\cgamma\,|\boldsymbol\eta_y|^p\,.
+\end{equation*}
+For fixed~$z$, the pairs~$(z,z')$ and their cells exhaust the cells of~$I_z$, each pair with equally many; and~$z\in3^{L-2}\Z^d\subseteq3^n\Z^d$. By Lemma~\ref{l.haar}, therefore, $\E[\avsum_{i,y}|\boldsymbol\eta_y|^p]=\mathscr S_p(L)$, which gives~\eqref{e.pf.main}.
+
+\smallskip
+
+\emph{Step 3.} We show that the majorants satisfy
+\begin{equation}\label{e.pf.sums}
+\E\Bigl[\avsum_{i,y}(s_y+2t_y)^p\Bigr]\leq C\mathscr S_p(L')
+\qquad\text{and}\qquad
+\E\Bigl[\avsum_{i,y}(s_y+2t_y)^{p-2}t_y^2\Bigr]\leq C\cgamma\,\mathscr S_p(L')\,.
+\end{equation}
+By Proposition~\ref{p.block}(a), $\mathbf P_i$ is independent of~$\mathcal F_{\leq L'}$, with respect to which~$(\boldsymbol\eta'_y)_y$ is measurable. Proposition~\ref{p.block}(b) and Lemma~\ref{l.haar}, applied with the shift~$z'\in3^{L'-2}\Z^d\subseteq3^n\Z^d$, give~$\|s\|_p^p=\avsum_i\E[e^{p|\mathbf P_i-I|}]\,\E[\avsum_y|\boldsymbol\eta'_y|^p]\leq A_1\mathscr S_p(L')$. For real~$q\in[2,p]$, $s_y^{p-q}\leq e^{2p|\mathbf P_i-I|}|\boldsymbol\eta'_y|^{p-q}$, and Theorem~\ref{t.second}(a) applies. For~$0<q<2$, H\"older's inequality with respect to the measure~$\E[\avsum_{i,y}s_y^p(\cdot)]$ bounds~$\E[\avsum_{i,y}s_y^{p-q}t_y^q]$ by~$\E[\avsum_{i,y}s_y^{p-2}t_y^2]^{q/2}\|s\|_p^{p(1-q/2)}$. Together,
+\begin{equation}\label{e.pf.mixed}
+\E\Bigl[\avsum_{i,y}s_y^{p-q}t_y^q\Bigr]\leq A_1\bigl(C\sqrt{(q+2)\cgamma}\bigr)^q\,\mathscr S_p(L')\qquad\text{for every real }q\in[0,p]\,.
+\end{equation}
+To avoid a factor~$2^p$, we expand~$(s_y+2t_y)^p$. For real~$\alpha\geq0$ and~$u,v\geq0$, let~$\alpha_0$ be the integer part of~$\alpha$. Expanding~$(u+v)^{\alpha_0}$ and using~$(u+v)^{\alpha-\alpha_0}\leq u^{\alpha-\alpha_0}+v^{\alpha-\alpha_0}$, we obtain the real binomial inequality
+\begin{equation*}
+(u+v)^\alpha\leq\sum_{\imath=0}^{\alpha_0}\binom{\alpha_0}\imath\bigl(u^{\alpha-\imath}v^\imath+u^{\alpha_0-\imath}v^{\imath+\alpha-\alpha_0}\bigr)\,.
+\end{equation*}
+We apply it with~$u=s_y$ and~$v=2t_y$, with~$\alpha=p$, and with~$\alpha=p-2$ after multiplication by~$t_y^2$. Each term is then at most~$2^q\binom{\alpha_0}\imath$ times a mixed moment of~\eqref{e.pf.mixed}, of an order~$q\in[\imath,\imath+1]$ in the first case and~$q\in[\imath+2,\imath+3]$ in the second. In the second case we first take out the factor~$(C\sqrt{(q+2)\cgamma})^2\leq C^2(\imath+5)\cgamma$. Since~$(p+5)\cgamma\leq1$ and~$\binom{\alpha_0}\imath\leq p^\imath/\imath!$, each term is at most
+\begin{equation*}
+C\,\frac{(2Cp\sqrt\cgamma)^\imath(\imath+5)^{(\imath+2)/2}}{\imath!}\,\mathscr S_p(L')\,,
+\end{equation*}
+times~$\cgamma$ in the second case. As~$p\sqrt\cgamma\leq1$, the sum of these bounds over~$\imath\geq0$ is finite and depends only on the data, which proves~\eqref{e.pf.sums}.
+
+\smallskip
+
+\emph{Step 4.} We bound the last three terms of~\eqref{e.pf.five} by~$Cp^2\cgamma\,\mathscr S_p(L')$. The points of the segment from~$\mathbf P_i^t\boldsymbol\eta'_y$ to~$\zeta_y=\mathbf P_i^t\boldsymbol\eta'_y+\mathbf r^v_y$ have norm at most~$s_y+t_y$, so by the mean value theorem the difference in the third term has norm at most~$(p-1)(s_y+t_y)^{p-2}|\mathbf r^v_y|$. As~$|\mathbf r^v_y||\Sigma_i^t\boldsymbol\eta'_y|\leq t_y^2$ and~$|T_y|\leq p^2(s_y+2t_y)^{p-2}t_y^2$, the third and the fourth term are at most~$2p^2\E[\avsum_{i,y}(s_y+2t_y)^{p-2}t_y^2]$, which~\eqref{e.pf.sums} bounds. By H\"older's and Minkowski's inequalities, the fifth term is at most~$p\|\mathbf r^w\|_p(\|s+2t\|_p+\|\mathbf r^w\|_p)^{p-1}$. Here~$\|s+2t\|_p^p\leq C\mathscr S_p(L')$ by~\eqref{e.pf.sums}, and~$\|\mathbf r^w\|_p^p\leq(Cp\cgamma)^p\mathscr S_p(L')$ by Theorem~\ref{t.second}(b). So the fifth term is at most~$Cp^2\cgamma(1+Cp\cgamma)^{p-1}\mathscr S_p(L')$, and~$(1+Cp\cgamma)^{p-1}\leq e^C$ as~$p^2\cgamma\leq1$.
+
+\smallskip
+
+\emph{Step 5.} We compute the linear term, the second term of~\eqref{e.pf.five}. For~$A\in\R^{d\times d}$ let
+\begin{equation*}
+\Phi_{i,y}(A)\coloneqq\boldsymbol\eta'_y\otimes(A^t\boldsymbol\eta'_y)^{\langle p-1\rangle}\,,
+\end{equation*}
+so that the integrand of the linear term is~$\langle\Phi_{i,y}(\mathbf P_i),\Sigma_i\rangle$. By Proposition~\ref{p.block}(a), $\Phi_{i,y}(A)$ is $\mathcal F_{\leq L'}(W'_i)$-measurable, and~$|\Phi_{i,y}(A)|\leq|A|^{p-1}|\boldsymbol\eta'_y|^p\leq e^{(p-1)|A-I|}|\boldsymbol\eta'_y|^p$. By the mean value theorem, with~$|A|\leq e^{|A-I|}$ and~$|A'|\leq e^{|A-I|+|A-A'|}$,
+\begin{equation*}
+|\Phi_{i,y}(A)-\Phi_{i,y}(A')|\leq(p-1)\,e^{(p-2)(|A-I|+|A-A'|)}|A-A'|\,|\boldsymbol\eta'_y|^p\,.
+\end{equation*}
+By Theorem~\ref{t.decoupling}, the linear term is~$p\,\E[\avsum_{i,y}\langle\Phi_{i,y}(\mathbf P_i),\E[\Sigma_i]\rangle]$ up to~$Cp^2\cgamma\,\mathscr S_p(L')$.
+
+It remains to compute~$\E[\Phi_{i,y}(\mathbf P_i)]$. As~$\mathbf P_i$ is independent of~$\mathcal F_{\leq L'}$, it suffices to show that, for every nonzero~$\zeta\in\R^d$,
+\begin{equation}\label{e.pf.G}
+\Bigl|\E\bigl[(\mathbf P_i^t\zeta)^{\langle p-1\rangle}\bigr]-\zeta^{\langle p-1\rangle}\Bigr|\leq Cp^2\cgamma h\,|\zeta|^{p-1}\,.
+\end{equation}
+Let~$D_\zeta$ be the derivative of~$x\mapsto x^{\langle p-1\rangle}$ at~$\zeta$. For~$v\in\R^d$,
+\begin{equation*}
+\bigl|(\zeta+v)^{\langle p-1\rangle}-\zeta^{\langle p-1\rangle}-D_\zeta v\bigr|\leq Cp^2\bigl(|\zeta|+|v|\bigr)^{p-3}|v|^2\,.
+\end{equation*}
+Indeed, the derivative of~$x\mapsto x^{\langle p-1\rangle}$ is continuous, and away from the origin its second derivative has norm at most~$Cp^2|x|^{p-3}$. As the segment from~$\zeta$ to~$\zeta+v$ meets the origin at most once, Taylor's formula with integral remainder holds on it. It gives the bound if~$p\geq3$, and also if~$|v|\leq|\zeta|/2$, since the segment then stays at distance at least~$|\zeta|/2$ from the origin. If~$p<3$ and~$|v|>|\zeta|/2$, each of the three terms on the left is at most~$C|v|^{p-1}$, which gives the bound as~$|\zeta|+|v|<3|v|$.
+
+We take~$v=(\mathbf P_i-I)^t\zeta$. Then~$|v|\leq|\mathbf P_i-I||\zeta|$ and~$|\zeta|\leq|\zeta|+|v|\leq e^{|\mathbf P_i-I|}|\zeta|$, so the right side is at most~$Cp^2|\mathbf P_i-I|^2e^{p|\mathbf P_i-I|}|\zeta|^{p-1}$. The term~$D_\zeta v$ has mean zero, as~$\E[\mathbf P_i]=I$. By the Cauchy--Schwarz inequality and Proposition~\ref{p.block}(b), $\E[|\mathbf P_i-I|^2e^{p|\mathbf P_i-I|}]\leq\||\mathbf P_i-I|\|_{L^4}^2\E[e^{2p|\mathbf P_i-I|}]^{1/2}\leq C\cgamma(j+1)h\,A_1^{1/2}$, which proves~\eqref{e.pf.G}.
+
+By~\eqref{e.pf.G}, the matrix~$\E[\avsum_y\Phi_{i,y}(\mathbf P_i)]$ differs by at most~$Cp^2\cgamma h\,\mathscr S_p(L')$ in norm from the matrix~$\E[\avsum_y\boldsymbol\eta'_y\otimes(\boldsymbol\eta'_y)^{\langle p-1\rangle}]$. By Lemma~\ref{l.haar}, the latter does not depend on~$i$, and its trace is~$\E[\avsum_y|\boldsymbol\eta'_y|^p]=\mathscr S_p(L')$; so its pairing with~$\avsum_i\E[\Sigma_i]=\mu_bI$ (Theorem~\ref{t.mean}) is~$\mu_b\mathscr S_p(L')$. Since~$|\langle M,M'\rangle|\leq d|M||M'|$ and~$|\E[\Sigma_i]|\leq C\cgamma h^4$ by Theorem~\ref{t.mean}, the difference contributes at most~$Cp^3\cgamma^2h^5\mathscr S_p(L')\leq Cp^2\cgamma\,\mathscr S_p(L')$, so the linear term is~$p\mu_b\mathscr S_p(L')$ up to~$Cp^2\cgamma\,\mathscr S_p(L')$.
+
+\smallskip
+
+\emph{Conclusion.} We add~\eqref{e.pf.main} and the bounds of Steps~4 and~5, and use~$\mathscr S_p(L')\leq2\mathscr S_p(L)$, which is~$\mathcal H_2(b-1)$ with~$a=b-1-j$ and~$a'=b-1$.
+\end{proof}
+
+\subsection{Induction along a residue}\label{ss.pf.induction}
+
+The next lemma is an implication between numerical inequalities: the first scales, three bounds on the means and the recurrence determine the growth of the structure function along a residue.
+
+\begin{lemma}[Induction along a residue]\label{l.induction}
+For every~$C\geq1$ there is~$C'$, depending only on the data and~$C$, with the following property. Let~$p\geq2$ and a residue~$r$ satisfy~$\cgamma h^9\leq1$, $C'p^2\cgamma h\leq1$ and~$h\geq C'(1+\varrho_{L_0})$. Suppose that, with constant~$C$:
+\begin{enumerate}[label=(\roman*)]
+\item the conclusion of Proposition~\ref{p.start} holds;
+
+\item $\beta_a,\mu_b\in\R$ ($a\geq0$, $b\geq J_0$) satisfy~$|\beta_a|\leq C\sqrt\cgamma$, $|\mu_b|\leq C\cgamma h^4$ and~$|(1+\beta_{b-1-j})\mu_b-\beta_b+\beta_{b-1}|\leq C\cgamma$;
+
+\item the inequality of Proposition~\ref{p.recurrence} holds with these~$\mu_b$ at every~$b\geq J_0$ at which~$\mathcal H_2(b-1)$ holds.
+\end{enumerate}
+Then~$\mathcal H_{3/2}(b)$ holds for all~$b\geq0$, and for~$b\geq J_0$
+\begin{equation*}
+\Bigl|\log\frac{\mathscr S_p(m_b)}{\mathscr S_p(m_{J_0-1})}-A_d(p)\sum_{a=J_0}^b\tau_{m_{a-1}}(h)\Bigr|\leq C'p\sqrt\cgamma+C'(b-J_0+1)\,p^2\cgamma\,.
+\end{equation*}
+\end{lemma}
+
+\begin{proof}
+By~(ii), $\mu_b$ is the relative increment of the means~$1+\beta_a$ up to~$O(\cgamma)$, so dividing the structure function by~$(1+\beta_a)^p$ removes the term~$p\mu_b$ of the recurrence up to~$O(p^2\cgamma)$. The normalized sequence then increases, because the gain of a block exceeds its error.
+
+For~$a\geq0$ let~$x_a\coloneqq\mathscr S_p(m_a)$ and~$y_a\coloneqq(1+\beta_a)^{-p}x_a$, and for~$a\geq1$ let~$E_a\coloneqq e^{A_d(p)\tau_{m_{a-1}}(h)}$, the multiplier of the block that ends at~$m_a$. Below, $C''$ stands for constants that depend only on the data and~$C$; we take~$C'\geq8C$ larger than finitely many of them. As~$h\geq C'$ and~$C'p^2\cgamma h\leq1$,
+\begin{equation*}
+p\sqrt\cgamma\leq1/C'\,,\qquad\sqrt\cgamma h^4\leq1\,,\qquad p\cgamma h^5=p\sqrt{\cgamma h}\,(\cgamma h^9)^{1/2}\leq1\,,\qquad A_d(p)\cgamma h\leq\nf14\,;
+\end{equation*}
+hence~$C\sqrt\cgamma\leq\nf18$, so that~$\nf78\leq1+\beta_a\leq\nf98$, and~$1\leq E_a\leq2$ by Lemma~\ref{l.tau}.
+
+\smallskip
+
+\emph{The first scales.} For~$0\leq a\leq a'<J_0$ we have~$0\leq m_a-L_0\leq m_{a'}-L_0<J_0h$. By~(i), the additivity in Lemma~\ref{l.tau} and~$0\leq\tau_l(g)\leq(\log3)\cgamma g$, these structure functions are positive and finite, and
+\begin{equation}\label{e.pf.first}
+-2Cp\sqrt\cgamma\leq\log\frac{x_{a'}}{x_a}\leq(a'-a)(\log3)A_d(p)\cgamma h+2Cp\sqrt\cgamma\,,\qquad\log\frac{x_{a'}}{\mathscr S_p(L_0)}\geq-Cp\sqrt\cgamma\,.
+\end{equation}
+As~$e^{2Cp\sqrt\cgamma}\leq e^{2C/C'}\leq\nf32$, the condition~$\mathcal H_{3/2}(J_0-1)$ holds.
+
+\smallskip
+
+\emph{The induction step.} Let~$b\geq J_0$, and suppose that~$\mathcal H_{3/2}(b-1)$ holds. Then~$\mathcal H_2(a-1)$ holds for~$J_0\leq a\leq b$, and by~(iii)
+\begin{equation}\label{e.pf.rec}
+|x_a-E_ax_{a-1}-p\mu_ax_{a-1-j}|\leq Cp^2\cgamma\,x_{a-1}\qquad\text{for }J_0\leq a\leq b\,;
+\end{equation}
+in particular~$x_b<\infty$. We first compare~$x_{b-1-j}$ with~$x_{b-1}$. For~$1\leq a\leq b-1$,
+\begin{equation*}
+|\log(x_a/x_{a-1})|\leq(\log3)A_d(p)\cgamma h+6Cp\sqrt\cgamma\,.
+\end{equation*}
+For~$a<J_0$ this follows from~\eqref{e.pf.first}. For~$a\geq J_0$, we divide~\eqref{e.pf.rec} by~$x_{a-1}$ and use~$x_{a-1-j}\leq\nf32x_{a-1}$, from~$\mathcal H_{3/2}(b-1)$, and~$p|\mu_a|\leq Cp\cgamma h^4\leq Cp\sqrt\cgamma$: the ratio~$x_a/x_{a-1}$ lies between~$1-3Cp\sqrt\cgamma\geq\nf12$ and~$E_a(1+3Cp\sqrt\cgamma)$. As~$b-1-j\geq1$, we may add these bounds over~$b-j\leq a\leq b-1$; the sum is at most~$1$, so~$|x_{b-1-j}/x_{b-1}-1|\leq C''(A_d(p)\cgamma h+p\sqrt\cgamma)$.
+
+Next we compare~$\mu_b$ with the relative increment~$\delta_b\coloneqq(\beta_b-\beta_{b-1})/(1+\beta_{b-1})$ of the means, for which~$(1+\beta_b)/(1+\beta_{b-1})=1+\delta_b$. By~(ii), $(1+\beta_{b-1-j})\mu_b$ differs from~$(1+\beta_{b-1})\delta_b=\beta_b-\beta_{b-1}$ by at most~$C\cgamma$. Hence~$|\beta_b-\beta_{b-1}|\leq3C\cgamma h^4$, so~$|\delta_b|\leq4C\cgamma h^4$, and as~$|\beta_{b-1}-\beta_{b-1-j}|\leq2C\sqrt\cgamma$, we get~$|\mu_b-\delta_b|\leq C''(\cgamma^{3/2}h^4+\cgamma)\leq C''\cgamma$.
+
+By~\eqref{e.pf.rec} at~$a=b$, the comparison of~$x_{b-1-j}$ with~$x_{b-1}$, and~$Cp\cgamma h^4(A_d(p)\cgamma h+p\sqrt\cgamma)\leq Cp^2\cgamma\,(p\cgamma h^5+\sqrt\cgamma h^4)$, we obtain~$|x_b/x_{b-1}-E_b-p\delta_b|\leq C''p^2\cgamma$. As~$p|\delta_b|\leq4Cp\sqrt\cgamma\leq\nf12$ and~$\cgamma h^8\leq1$, we have~$|(1+\delta_b)^{-p}-1+p\delta_b|\leq3p^2\delta_b^2\leq C''p^2\cgamma$. Moreover, $(E_b-1)p|\delta_b|\leq p^2\cgamma h\cdot4Cp\cgamma h^4\leq4Cp^2\cgamma$. Multiplying, we find that the normalized ratio~$y_b/y_{b-1}=(x_b/x_{b-1})(1+\delta_b)^{-p}$ satisfies
+\begin{equation}\label{e.pf.normalized}
+\Bigl|\frac{y_b}{y_{b-1}}-E_b\Bigr|\leq C''p^2\cgamma\,.
+\end{equation}
+
+By Lemma~\ref{l.tau}, the monotonicity of~$\varrho_l$ and~$A_d(p)\geq p^2/(2(d+2))$, the gain of the block is
+\begin{equation*}
+E_b-1\geq A_d(p)\tau_{m_{b-1}}(h)\geq\frac{(\log3)\,p^2\cgamma h}{2(d+2)(1+\varrho_{L_0})}\geq\frac{(\log3)\,C'}{2(d+2)}\,p^2\cgamma\,,
+\end{equation*}
+which exceeds the right side of~\eqref{e.pf.normalized} for~$C'$ large. Hence~$y_b\geq y_{b-1}>0$, and~$x_b$ is positive. The same argument applies at every~$a$ with~$J_0\leq a\leq b$, so~$y_{J_0-1}\leq y_{J_0}\leq\cdots\leq y_b$. As~$(1+C\sqrt\cgamma)/(1-C\sqrt\cgamma)\leq e^{3C\sqrt\cgamma}$, it follows that~$x_a\leq e^{3Cp\sqrt\cgamma}x_{a'}$ for~$J_0-1\leq a\leq a'\leq b$. With~\eqref{e.pf.first} for the scales below~$m_{J_0-1}$, the condition~$\mathcal H_K(b)$ holds with~$K=e^{5Cp\sqrt\cgamma}\leq\nf32$. By induction, $\mathcal H_{3/2}(b)$ holds for every~$b\geq0$.
+
+\smallskip
+
+\emph{Summation.} Let~$b\geq J_0$. At every step~$a$ with~$J_0\leq a\leq b$, \eqref{e.pf.normalized} holds, $y_a/y_{a-1}$ and~$E_a$ are at least~$1$, and~$\log E_a=A_d(p)\tau_{m_{a-1}}(h)$. As the logarithm is $1$-Lipschitz on~$[1,\infty)$,
+\begin{equation*}
+\Bigl|\log\frac{y_b}{y_{J_0-1}}-A_d(p)\sum_{a=J_0}^b\tau_{m_{a-1}}(h)\Bigr|\leq C''(b-J_0+1)\,p^2\cgamma\,.
+\end{equation*}
+Since~$\log(x_b/x_{J_0-1})$ differs from~$\log(y_b/y_{J_0-1})$ by~$p\log((1+\beta_b)/(1+\beta_{J_0-1}))$, at most~$3Cp\sqrt\cgamma$ in absolute value, the lemma holds once~$C'\geq\max\{C'',3C\}$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{t.fixed.p.growth}}\label{ss.pf.theorem}
+
+\begin{proof}[Proof of Theorem~\ref{t.fixed.p.growth}]
+We apply Lemma~\ref{l.induction} along the residue of~$m$, with Propositions~\ref{p.start} and~\ref{p.recurrence} as its inputs, and then convert~$\tau$ into the depth by the molecular condition.
+
+Let~$C\geq1$ be the largest of the constants of Propositions~\ref{p.start}, \ref{p.recurrence} and~\ref{p.inner} and Theorem~\ref{t.mean}, and~$c_0$ the smaller of the numbers~$c_0$ of the first two. Let~$C'$ be the constant of Lemma~\ref{l.induction} for this~$C$, and~$c$ the smaller of~$c_0$ and~$C'^{-1/2}$; these depend only on the data. Let~$\cgamma_0\in(0,\nf1{256}]$ be at most the thresholds~$\cgamma_0(c)$ of Propositions~\ref{p.start} and~\ref{p.recurrence} and the thresholds~$\cgamma_0$ of Proposition~\ref{p.inner} and Theorem~\ref{t.mean}, and so small that~$\cgamma h^9\leq1$ and~$h\geq C'(1+C_{\rm mol})$ for~$\cgamma\leq\cgamma_0$.
+
+Let the parameters be as in the theorem. Since~\eqref{e.intro.structure} is homogeneous of degree zero in~$e'$, we may assume that~$|e'|=1$; we are then in the setting of Definition~\ref{d.range}, with~$(\cgamma,p)\in\mathcal R(c,\cgamma_0)$. Let~$r$ be the residue of~$m-L_0$ modulo~$h$, and~$b$ the integer with~$m=m_b$. The hypotheses of Lemma~\ref{l.induction} hold for this residue: $C'p^2\cgamma h\leq C'c^2\leq1$, and~$h\geq C'(1+\varrho_{L_0})$ as~$\varrho_{L_0}\leq C_{\rm mol}/h\leq C_{\rm mol}$. Hypothesis~(i) is Proposition~\ref{p.start}; (ii) holds for the numbers of Definition~\ref{d.block.means}, by Proposition~\ref{p.inner}(a) and Theorem~\ref{t.mean}; and (iii) is Proposition~\ref{p.recurrence}. By the lemma, $\mathcal H_{3/2}(b)$ holds, so~$0<\mathscr S_p(m)<\infty$.
+
+If~$b<J_0$, then~$m-L_0<J_0h$, and Proposition~\ref{p.start} with~$g=m-L_0$ bounds the difference of~$\log(\mathscr S_p(m)/\mathscr S_p(L_0))$ and~$A_d(p)\tau_{L_0}(m-L_0)$ by~$Cp\sqrt\cgamma$. If~$b\geq J_0$, the additivity in Lemma~\ref{l.tau} writes~$\tau_{L_0}(m-L_0)$ as~$\tau_{L_0}(m_{J_0-1}-L_0)$ plus the sum of~$\tau_{m_{a-1}}(h)$ over~$J_0\leq a\leq b$. So Proposition~\ref{p.start} with~$g=m_{J_0-1}-L_0<J_0h$, together with Lemma~\ref{l.induction}, bounds the same difference by~$(C+C')p\sqrt\cgamma+C'(b-J_0+1)p^2\cgamma$. As~$(b-J_0+1)h\leq m-L_0$, in both cases
+\begin{equation}\label{e.pf.tau}
+\Bigl|\log\frac{\mathscr S_p(m)}{\mathscr S_p(L_0)}-A_d(p)\tau_{L_0}(m-L_0)\Bigr|\leq(C+C')p\sqrt\cgamma+\frac{C'}h\,p^2\cgamma(m-L_0)\,.
+\end{equation}
+Finally, $p^2\leq2(d+2)A_d(p)$, and by Lemma~\ref{l.tau} and the molecular condition
+\begin{equation*}
+0\leq(\log3)\cgamma(m-L_0)-\tau_{L_0}(m-L_0)\leq\varrho_{L_0}(\log3)\cgamma(m-L_0)\leq\frac{C_{\rm mol}\log3}h\,\cgamma(m-L_0)\,.
+\end{equation*}
+With~\eqref{e.pf.tau}, this proves~\eqref{e.intro.growth} with the constant~$\max\{C+C',2(d+2)C'+C_{\rm mol}\log3\}$.
+\end{proof}
+
+\begin{remark}[Use of the molecular condition]\label{r.pf.crossover}
+The molecular condition enters this proof only through the hypothesis~$h\geq C'(1+\varrho_{L_0})$ of Lemma~\ref{l.induction} and the comparison after~\eqref{e.pf.tau}.
+\end{remark}
+
+\subsection{Proof of Corollary~\ref{c.as.upper}}\label{ss.pf.corollary}
+
+\begin{proof}[Proof of Corollary~\ref{c.as.upper}]
+We use Markov's inequality and the Borel--Cantelli lemma at fixed~$p$, $n$ and~$\varepsilon$, and the monotonicity of~$L^p$ norms for all orders at once.
+
+Since~$S_m(p)$ and~$S_{m,R}(p)$ are homogeneous of degree zero in~$e'$, we may assume that~$|e'|=1$; and if~$p_*<2$ there is nothing to prove. Fix an integer~$n$ with~$\varrho_{n+2}\leq C_{\rm mol}/h$, a real~$p\in[2,p_*]$ and a rational~$\varepsilon>0$. By Theorem~\ref{t.fixed.p.growth}, $\E[S_m(p)]=\mathscr S_p(m)\in(0,\infty)$ for~$m\geq n+2$, so Markov's inequality gives
+\begin{equation*}
+\P\bigl[S_m(p)\geq3^{\varepsilon(m-n)}\mathscr S_p(m)\bigr]\leq3^{-\varepsilon(m-n)}\,,
+\end{equation*}
+which is summable in~$m$. By the Borel--Cantelli lemma, almost surely~$\log_3S_m(p)\leq\varepsilon(m-n)+\log_3\mathscr S_p(m)$ for all large~$m$. We divide~\eqref{e.intro.growth} by~$(\log3)(m-n)$ and let~$m\to\infty$: the terms~$\log\mathscr S_p(L_0)$ and~$Cp\sqrt\cgamma$ disappear, and~$(m-L_0)/(m-n)\to1$. Hence, almost surely,
+\begin{equation*}
+\limsup_{m\to\infty}\frac{\log_3S_m(p)}{m-n}\leq\varepsilon+\cgamma A_d(p)\Bigl(1+\frac C{h\log3}\Bigr)\,.
+\end{equation*}
+We intersect these events over the countably many~$n$ and~$\varepsilon$ and over the rational~$p$ in~$[2,p_*]$ and~$p=p_*$. On the intersection, \eqref{e.intro.as.upper} holds for all these~$p$ and every admissible~$n$.
+
+For another~$p\in[2,p_*)$ and a rational~$q\in(p,p_*]$, $L^p$ norms increase with the order on the product of the Haar measure on~$O(d)$ and the uniform measure on the cells, so~$(B_pS_m(p))^{1/p}\leq(B_qS_m(q))^{1/q}$. As~$B_p$ and~$B_q$ do not depend on~$m$, the upper limit in~\eqref{e.intro.as.upper} at the order~$p$ is at most~$(p/q)\cgamma A_d(q)(1+C/(h\log3))$, and we let~$q$ decrease to~$p$.
+
+For a fixed~$R_0\in O(d)$ the same argument applies, with norms with respect to the uniform measure on the cells, once we know that~$\E[S_{m,R_0}(p)]\leq\kappa_{d,p}^{-1}\mathscr S_p(m)$. As in Section~\ref{s.p1-intro}, the pullback by~$R_0$ preserves the law of the coefficient, by Assumption~\ref{a.rotation}, and replaces the boundary slope by~$R_0^te$. Hence~$\E[S_{m,R_0}(p)]=B_p^{-1}\E[\avsum_y|\mathbf Q^t_{\cu_m,y}e'\cdot R_0^te|^p]$, and the bound follows from Lemma~\ref{l.haar}, as~$|R_0^te|=1$ and~$B_p=\kappa_{d,p}$.
+\end{proof}

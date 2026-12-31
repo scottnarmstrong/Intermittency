@@ -1,0 +1,126 @@
+
+This section proves Theorem~\ref{t.G} and Proposition~\ref{p.faces}. The gradient of~$u_m[\xi]$ at a point feels every scale between the cutoff~$3^m$ and the \emph{molecular scale}, the largest scale~$3^l$ with~$\varrho_l\geq1$, below which molecular diffusion dominates the shells. As~$\Pe_m$ is comparable to~$S_m/\nu=(1+\varrho_m^{-1})^{1/2}$ (Definition~\ref{d.model}), $\log\Pe_m$ is about~$\cgamma\log3$ times the number of these scales. The least scale~$3^n$ of the cells allowed in~\cite[Theorem~1.3]{AZ} with~$C_{\rm mol}=1$ exceeds the molecular scale by a factor less than~$h^{1/(2\cgamma)}$, which affects only the prefactors in~\eqref{e.G}. The lower bound follows from~\cite[Theorem~1.3]{AZ} by Jensen's inequality on the cells. For the upper bound, an interior estimate bounds the gradient by the oscillation of~$u_m[\xi]$ at the molecular scale (Lemma~\ref{l.pe.gradient}), the H\"older estimate of~\cite{SS} bounds this by the oscillation at the scale of the cells, and Proposition~\ref{p.osc} bounds the moments of the latter. The first two steps cost constants which grow quickly as~$\cgamma\to0$, but only in the prefactor.
+
+\subsection{Local estimates}\label{ss.pe.local}
+
+On a cube of the molecular scale, rescaled to unit size, the operator divided by~$\nu$ is~$\nabla\cdot(\Id+\mathbf b)\nabla$ with an antisymmetric field~$\mathbf b$, H\"older continuous of order~$\nf\cgamma2$. A Campanato iteration bounds the gradient at a point in terms of the seminorm of~$\mathbf b$.
+
+\begin{lemma}[Interior gradient estimate]\label{l.pe.gradient}
+There is~$C(d)<\infty$ such that the following holds for every~$\alpha\in(0,1]$. Let~$\mathbf b:\cu_1\to\R^{d\times d}$ take antisymmetric values, with~$\mathbf b(0)=0$ and finite H\"older seminorm~$[\mathbf b]_\alpha$ of order~$\alpha$ on~$\cu_1$, and let~$v\in H^1(\cu_1)$ solve~$-\nabla\cdot(\Id+\mathbf b)\nabla v=0$ in~$\cu_1$. Then, for almost every~$x\in\cu_0$,
+\begin{equation}\label{e.pe.gradient}
+|\nabla v(x)|\leq Ce^{C/\alpha}\bigl(1+[\mathbf b]_\alpha\bigr)^{1+\frac d{2\alpha}}\,\|v-(v)_{\cu_1}\|_{\ULtwo(\cu_1)}\,.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write~$\theta\coloneqq[\mathbf b]_\alpha$; since~$\mathbf b(0)=0$, $|\mathbf b|\leq C\theta$ on~$\cu_1$. A constant antisymmetric matrix~$B$ satisfies~$\nabla\cdot B\nabla w=0$ in the sense of distributions for every~$w\in H^1$, and~$\mathbf b\zeta\cdot\zeta=0$ for~$\zeta\in\R^d$. Let~$\varphi\in C^\infty_c(\cu_1)$ be equal to one at distance less than~$\nf12$ from~$\cu_0$, with~$|\nabla\varphi|\leq C$. Testing the equation with~$\varphi^2(v-(v)_{\cu_1})$, the term with~$\varphi^2\mathbf b\nabla v\cdot\nabla v$ vanishes, and the Cauchy--Schwarz inequality gives the Caccioppoli inequality~$\|\nabla v\|_{L^2(B_{1/2}(x_0))}\leq C(1+\theta)\|v-(v)_{\cu_1}\|_{\ULtwo(\cu_1)}$ for every~$x_0\in\cu_0$.
+
+Fix~$x_0\in\cu_0$ and~$t\in(0,\nf12]$, write~$B_t\coloneqq B_t(x_0)$, and let~$w$ be the harmonic function in~$B_t$ with~$w-v\in H^1_0(B_t)$. Since~$-\Delta v=\nabla\cdot((\mathbf b-\mathbf b(x_0))\nabla v)$ in~$B_t$ and~$|\mathbf b-\mathbf b(x_0)|\leq\theta t^\alpha$ there, testing the equation of~$v-w$ with~$v-w$ gives~$\|\nabla(v-w)\|_{L^2(B_t)}\leq\theta t^\alpha\|\nabla v\|_{L^2(B_t)}$. The averages of the subharmonic function~$|\nabla w|^2$ over the balls centred at~$x_0$ increase with the radius, and~$\|\nabla w\|_{L^2(B_t)}\leq\|\nabla v\|_{L^2(B_t)}$ by Dirichlet's principle. Writing~$\nabla v=\nabla w+\nabla(v-w)$ on~$B_{t/2}$, we deduce that~$E(t)\coloneqq(\fint_{B_t}|\nabla v|^2)^{1/2}$ satisfies~$E(t/2)\leq(1+2^{d/2}\theta t^\alpha)E(t)$. Let~$t_0\coloneqq\nf12(1+\theta)^{-1/\alpha}$, so that~$\theta t_0^\alpha\leq1$. We apply this at~$t=2^{-l}t_0$, $l=0,1,2,\ldots$; as~$\prod_{l\geq0}(1+2^{d/2-l\alpha})\leq\exp(2^{d/2}/(1-2^{-\alpha}))\leq e^{C/\alpha}$, we obtain~$E(2^{-l}t_0)\leq e^{C/\alpha}E(t_0)\leq Ce^{C/\alpha}t_0^{-d/2}\|\nabla v\|_{L^2(B_{1/2})}$ for every~$l$. At a Lebesgue point~$x_0$ of~$\nabla v$, $|\nabla v(x_0)|\leq\liminf_{l\to\infty}E(2^{-l}t_0)$. Since~$t_0^{-d/2}=2^{d/2}(1+\theta)^{d/(2\alpha)}$, the Caccioppoli inequality gives~\eqref{e.pe.gradient}.
+\end{proof}
+
+The seminorm enters through the rescaled stream. Let~$\nu>0$. Since~$\varrho_{l+1}=3^{-2\cgamma}\varrho_l$ for every~$l\in\Z$, the sequence~$(\varrho_l)_{l\in\Z}$ decreases from~$+\infty$ to~$0$, and we let~$n_\nu$ be the largest integer~$l$ with~$\varrho_l\geq1$.
+
+\begin{lemma}[H\"older moments of the rescaled stream]\label{l.pe.stream}
+There is~$C(d,\cstar)<\infty$ such that the following holds for every law as in Definition~\ref{d.model}, every~$\nu>0$ and every~$m\in\Z$. For~$z\in\R^d$ let~$\theta_z\coloneqq\nu^{-1}3^{\cgamma n_\nu/2}[\mathbf k_m]_{C^{0,\cgamma/2}(z+\cu_{n_\nu+1})}$. Then~$\E[\theta_z^q]^{1/q}\leq C\cgamma^{-1}\sqrt q$ for all~$z\in\R^d$ and~$q\geq1$.
+\end{lemma}
+
+\begin{proof}
+Almost surely the series defining~$\mathbf k_m$ converges locally uniformly~\cite[Section~1.2]{AZ}, so that the seminorm of~$\mathbf k_m$ on an open set is at most the sum over~$k\leq m$ of the seminorms of the shells~$\mathbf j_k$. By~\cite[Assumption~1.1(i),(ii)]{AZ}, the field~$\mathbf j_k(z+3^{n_\nu}\cdot)$ has the law of~$3^{\cgamma n_\nu}\mathbf j_{k-n_\nu}$, and~$\nu^{-1}3^{\cgamma n_\nu}\leq(\cgamma/\cstar)^{1/2}$ because~$\varrho_{n_\nu}\geq1$. After the change of variables~$x\mapsto z+3^{n_\nu}x$, which multiplies the seminorm by~$3^{\cgamma n_\nu/2}$, Minkowski's inequality therefore gives
+\begin{equation*}
+\E[\theta_z^q]^{1/q}\leq\Bigl(\frac\cgamma\cstar\Bigr)^{1/2}\sum_{k\in\Z}\E\Bigl[[\mathbf j_k]^q_{C^{0,\cgamma/2}(\cu_1)}\Bigr]^{1/q}\,.
+\end{equation*}
+Fix~$k\in\Z$ and let~$Z_k\coloneqq3^{-\cgamma k}\sup_{\cu_1}(|\mathbf j_k|+3^k|\nabla\mathbf j_k|)$. By~\cite[Assumption~1.1(i)]{AZ}, $Z_k$ has the law of the supremum of~$|\mathbf j_0|+|\nabla\mathbf j_0|$ over~$\cu_{1-k}$, a cube covered by at most~$3^{d(1+|k|)}$ translates of~$\overline{\cu_0}$ by vectors of~$\Z^d$. By stationarity, \cite[Assumption~1.1(iii)]{AZ} and a union bound, $\P[Z_k>t]\leq3^{d(1+|k|)}e^{-t^2}$ for~$t\geq1$, and integrating this tail gives~$\E[Z_k^q]^{1/q}\leq C(\sqrt q+\sqrt{1+|k|})$. On the convex set~$\cu_1$, of diameter~$3\sqrt d$, a function~$f$ of class~$C^1$ satisfies~$[f]_{C^{0,\cgamma/2}}\leq2(\sup|f|)^{1-\cgamma/2}(\sup|\nabla f|)^{\cgamma/2}$ and~$[f]_{C^{0,\cgamma/2}}\leq3\sqrt d\sup|\nabla f|$. We use the first bound if~$k\leq0$ and the second if~$k\geq1$; in both cases~$[\mathbf j_k]_{C^{0,\cgamma/2}(\cu_1)}\leq3\sqrt d\,3^{-\cgamma|k|/2}Z_k$. The sum over~$k\in\Z$ of~$3^{-\cgamma|k|/2}(\sqrt q+\sqrt{1+|k|})$ is at most~$C(\cgamma^{-1}\sqrt q+\cgamma^{-3/2})$, and the lemma follows since~$q\geq1$ and~$\cgamma\leq1$.
+\end{proof}
+
+\emph{H\"older regularity up to the scale of the cells.} \cite[Assumption~1.1]{AZ} is the shell model of~\cite[Section~1.5]{ABK26}, with~$C^2$ regularity in place of~$C^{1,1}_{\rm loc}$ \cite[Section~1.2]{AZ}, and~\cite[Section~1.2]{SS} makes the assumptions of~\cite{ABK26}; so the results of~\cite{SS} apply to the laws of Definition~\ref{d.model}. Let~$C_{\rm reg}$ be the constant of~\cite[Proposition~2.2]{SS}, which depends only on~$d$ and~$\cstar$. Let~$\cgamma\leq\cgamma_{\rm SS}$ with~$C_{\rm reg}\cgamma^{1/2}\leq\nf12$, let~$\nu>0$, let~$j\leq m$ be integers and~$y\in\R^d$, and let~$X\coloneqq X_j(y,\nf12;\nu)$ be the minimal scale separation of~\cite[Proposition~2.2]{SS} for the cube~$y+\cu_j$ and the exponent~$\nf12$. By~\cite[Propositions~2.2 and~3.11]{SS}, with the cutoff~$m\geq j$ and zero load, $\P[X\geq k]\leq C_{\rm reg}\exp(-(k-C_{\rm reg})/(4C_{\rm reg}\cgamma))$ for every~$k\in\N$, and almost surely every~$u\in H^1(y+\cu_j)$ with~$-\nabla\cdot\mathbf a_m\nabla u=0$ in~$y+\cu_j$ satisfies
+\begin{equation}\label{e.pe.holder}
+3^{j/2}\,[u]_{C^{0,1/2}(y+\cu_{j-1})}\leq C_{\rm reg}\,3^{X/4}\,\|u-(u)_{y+\cu_j}\|_{\ULtwo(y+\cu_j)}\,.
+\end{equation}
+Let~$k_{\rm reg}\coloneqq\lceil C_{\rm reg}\rceil+1$. Since~$X$ takes integer values, the tail bound gives~$\P[X>k_{\rm reg}+t]\leq C_{\rm reg}e^{-t/(4C_{\rm reg}\cgamma)}$ for~$t\geq0$, and hence, for every~$\lambda\in[0,(8C_{\rm reg}\cgamma)^{-1}]$,
+\begin{equation}\label{e.pe.expmoment}
+\E\bigl[e^{\lambda X}\bigr]\leq e^{\lambda k_{\rm reg}}\Bigl(1+\int_0^\infty\lambda e^{\lambda t}\,C_{\rm reg}e^{-t/(4C_{\rm reg}\cgamma)}\,dt\Bigr)\leq(1+C_{\rm reg})\,e^{\lambda k_{\rm reg}}\,.
+\end{equation}
+We use~\eqref{e.pe.holder} with~$j=n+3$ on the cube~$y+\cu_{n+3}\subseteq\cu_m$ centred at a cell~$Q=y+\cu_n$. Let~$X_y$ be its scale separation and~$M_{n+3}(Q;\xi)$ the quantity~$M_{n+3}(Q)$ of Proposition~\ref{p.osc} for the slope~$\xi$. For~$u=u_m[\xi]$ the norm in~\eqref{e.pe.holder} is~$3^{n+3}M_{n+3}(Q;\xi)$, so, almost surely, for every unit vector~$\xi$,
+\begin{equation}\label{e.pe.cell}
+[u_m[\xi]]_{C^{0,1/2}(y+\cu_{n+2})}\leq C_{\rm reg}\,3^{X_y/4}\,3^{(n+3)/2}\,M_{n+3}(Q;\xi)\,.
+\end{equation}
+
+\emph{Measurability.} At fixed~$\nu>0$, solutions depend continuously on the field in the uniform topology~\cite[Section~5.1]{AZ}. So~$u_m[e_i]$ is a random element of~$H^1(\cu_m)$, and its averages and those of~$\nabla u_m[e_i]$ over~$B_r(x)\cap\cu_m$, $r>0$, are continuous in~$x$ and measurable in the shells. Their limits as~$r\to0$ along the rationals (upper limits for the gradient) are~$u_m[e_i](x)$ at every~$x\in\cu_m$, by continuity, and a version of~$\nabla u_m[e_i]$, by Lebesgue's differentiation theorem. As~$u_m[\xi]=\sum_i\xi_iu_m[e_i]$, the integrands below and the increments in Proposition~\ref{p.faces} are thus jointly measurable in the shells, $\xi$ and~$x$; $G_p(m)$ does not depend on the version of the gradient.
+
+\subsection{Proof of Theorem~\ref{t.G}}\label{ss.pe.G}
+
+\begin{proof}[Proof of Theorem~\ref{t.G}]
+We use~\cite[Theorem~1.3]{AZ} with~$C_{\rm mol}=1$; its constant~$c$ does not depend on~$C_{\rm mol}$, and its other constants then depend only on the data. Let~$C_1\geq1$ be at least its constant~$C$ and the constant~$C$ of~\cite[Proposition~3.8]{AZ}. Let~$C_\times\geq1$ be the constant~$C$ of Proposition~\ref{p.osc}, and~$c_\times$, $\cgamma_\times$, $H_\times$ and~$k_{\rm b}$ as there. We prove the theorem with
+\begin{equation*}
+c_{\rm G}\coloneqq\min\bigl\{c,\nf12c_\times\bigr\}\,,\qquad C\coloneqq\max\{C_1,2+4C_\times\}\,,\qquad C_0\coloneqq4\,,
+\end{equation*}
+and with~$\cgamma_1\in(0,\nf1{256}]$ so small that every~$\cgamma\leq\cgamma_1$ satisfies the following: $\cgamma$ is at most the thresholds of~\cite[Theorem~1.3]{AZ} (with~$C_{\rm mol}=1$), of~\cite[Proposition~3.8]{AZ}, of Definition~\ref{d.model} and of Proposition~\ref{p.osc}, and at most~$\cgamma_{\rm SS}$; the right side of the estimate of~$|\shom_m-S_m|$ in Definition~\ref{d.model} is at most~$\nf12\shom_m$; $C_1\sqrt\cgamma\leq\nf14$; $h\geq\max\{3,C,2H_\times\}$; and~$\cgamma h\leq(4C_{\rm reg}\log3)^{-2}$. These conditions hold for all small~$\cgamma$, since~$h\to\infty$ and~$\cgamma h\to0$ as~$\cgamma\to0$; the last one gives~$C_{\rm reg}\cgamma^{1/2}\leq\nf12$. Fix~$\cgamma\leq\cgamma_1$, a real~$p$ with~$2\leq p\leq c_{\rm G}(\cgamma h)^{-1/2}$, a law as in Definition~\ref{d.model}, $m\in\Z$ and~$\nu>0$ with~$\Pe_m\geq4$, and write~$u_\xi\coloneqq u_m[\xi]$.
+
+\emph{Step 1: the scales.} Let~$n_\nu$ be as in Lemma~\ref{l.pe.stream}, and let~$n$ be the least integer with~$\varrho_{n+2}\leq1/h$. Then~$1\leq\varrho_{n_\nu}<3^{2\cgamma}$ and~$3^{-2\cgamma}/h<\varrho_{n+2}\leq1/h$. Hence~$\varrho_{n_\nu+2}\geq3^{-4\cgamma}>1/h$, so that~$n>n_\nu$, and~$1/h<\varrho_{n+1}<3^{-2\cgamma(n-n_\nu)}$, so that
+\begin{equation}\label{e.pe.scales}
+3^{n-n_\nu}<h^{1/(2\cgamma)}\,.
+\end{equation}
+Since~$S_m=\nu(1+\varrho_m^{-1})^{1/2}$, the choice of~$\cgamma_1$ gives~$\nf23(1+\varrho_m^{-1})^{1/2}\leq\Pe_m\leq2(1+\varrho_m^{-1})^{1/2}$. As~$\Pe_m\geq4$, it follows that~$\varrho_m\leq\nf13$, and hence that~$(1+\varrho_m^{-1})^{1/2}$ lies between~$\varrho_m^{-1/2}$ and~$(\nf43)^{1/2}\varrho_m^{-1/2}$. Since~$\varrho_m=3^{-2\cgamma(m-n-2)}\varrho_{n+2}$ and~$2(\nf43)^{1/2}3^\cgamma\leq3$, the bounds on~$\varrho_{n+2}$ give
+\begin{equation}\label{e.pe.peclet}
+\frac23\sqrt h\,3^{\cgamma(m-n-2)}\leq\Pe_m\leq3\sqrt h\,3^{\cgamma(m-n-2)}\,.
+\end{equation}
+Similarly, $3^{-2\cgamma(m-n_\nu)}\leq\varrho_m\leq\nf13$, so that~$m-n_\nu\geq1/(2\cgamma)\geq128$.
+
+\emph{Step 2: the lower bound.} Let first~$m\geq n+2$; the hypotheses of~\cite[Theorem~1.3]{AZ} hold with~$C_{\rm mol}=1$, this~$n$ and~$p\leq c(\cgamma h)^{-1/2}$. The cells~$Q\in\mathcal C_n(\cu_{m-2})$ partition~$\cu_{m-2}$ up to a null set, and~$(\nabla u_\xi)_Q=\bB_Q\xi$, so Jensen's inequality on each cell gives~$G_p(m)\geq\E\avsum_Q\int|\bB_Q\xi|^p\,d\sigma(\xi)$. By the invariance of~$\sigma$ under rotations, $\int|w\cdot v|^p\,d\sigma(v)=\kappa_{d,p}|w|^p$ for~$w\in\R^d$, with~$\kappa_{d,p}\coloneqq\int|v_1|^p\,d\sigma(v)>0$. Integrating~$|e'\cdot B\xi|^p$ against~$d\sigma(\xi)\,d\sigma(e')$ in both orders thus gives~$\int|B\xi|^p\,d\sigma(\xi)=\int|B^te'|^p\,d\sigma(e')$ for every matrix~$B$. Hence~$G_p(m)$ is at least the average, over~$e'$ with the law~$\sigma$, of~$\cS_p(m;n)$ defined in~\eqref{e.cells.S} with the unit vector~$e'$. For every such~$e'$, \cite[Theorem~1.3]{AZ} and~\cite[Proposition~3.8(c)]{AZ}, which applies since~$p\leq\cgamma^{-1/2}$, give, as~$\log3>1$,
+\begin{equation*}
+\log\cS_p(m;n)\geq(\log3)A_d(p)\cgamma(m-n-2)\Bigl(1-\frac{C_1}h\Bigr)-2C_1p\sqrt\cgamma\,.
+\end{equation*}
+As~$3^{\cgamma(m-n-2)}\geq\Pe_m/(3\sqrt h)$ by~\eqref{e.pe.peclet}, and~$0\leq1-C_1/h\leq1$, it follows that~$G_p(m)\geq e^{-2C_1p\sqrt\cgamma}(3\sqrt h)^{-A_d(p)}\Pe_m^{A_d(p)(1-C_1/h)}$.
+If~$m\leq n+1$, then~$\Pe_m\leq3\sqrt h$ by~\eqref{e.pe.peclet}. By Definition~\ref{d.cells}, $\bB_{\cu_{m-2}}$ is the inner matrix~$\mathbf Q_{\cu_m}$ of~\cite[Definition~3.2]{AZ}, and~$\E\mathbf Q_{\cu_m}=(1+\beta)\Id$ with~$|\beta|\leq C_1\sqrt\cgamma\leq\nf14$ by~\cite[Proposition~3.8(a)]{AZ}. Jensen's inequality in space and in the environment gives~$G_p(m)\geq\int|\E[\mathbf Q_{\cu_m}]\xi|^p\,d\sigma(\xi)\geq(\nf34)^p$, and~$(\nf34)^p\geq(\nf34)^p(3\sqrt h)^{-A_d(p)}\Pe_m^{A_d(p)(1-C_1/h)}$ since~$1\leq\Pe_m\leq3\sqrt h$. As~$C\geq C_1$ and~$\Pe_m\geq1$, in both cases the lower bound in~\eqref{e.G} holds with~$c_{\cgamma,p}\coloneqq(\nf34)^pe^{-2C_1p\sqrt\cgamma}(3\sqrt h)^{-A_d(p)}$.
+
+\emph{Step 3: the gradient and the oscillation at the molecular scale.} Let~$z\in3^{n_\nu}\Z^d\cap\cu_{m-2}$. As~$m-n_\nu\geq128$, the cubes~$z+\cu_{n_\nu}$ partition~$\cu_{m-2}$ up to a null set, and~$z+\cu_{n_\nu+1}\subseteq\cu_m$. A constant antisymmetric matrix does not change the operator, so the function~$v(x)\coloneqq3^{-n_\nu}u_\xi(z+3^{n_\nu}x)$ solves the equation of Lemma~\ref{l.pe.gradient} in~$\cu_1$ with~$\mathbf b(x)\coloneqq\nu^{-1}(\mathbf k_m(z+3^{n_\nu}x)-\mathbf k_m(z))$. Then~$\mathbf b(0)=0$, and the H\"older seminorm of order~$\nf\cgamma2$ of~$\mathbf b$ on~$\cu_1$ is the variable~$\theta_z$ of Lemma~\ref{l.pe.stream}, which is finite almost surely. Lemma~\ref{l.pe.gradient} with~$\alpha=\nf\cgamma2$, whose constant we denote by~$C_d$, therefore gives, almost surely, for every unit vector~$\xi$ and almost every~$x\in z+\cu_{n_\nu}$,
+\begin{equation}\label{e.pe.local}
+|\nabla u_\xi(x)|\leq C_de^{2C_d/\cgamma}(1+\theta_z)^{1+d/\cgamma}\,3^{-n_\nu}\,\|u_\xi-(u_\xi)_{z+\cu_{n_\nu+1}}\|_{\ULtwo(z+\cu_{n_\nu+1})}\,.
+\end{equation}
+
+\emph{Step 4: the upper bound for~$m\geq n+k_{\rm b}+6$.} For~$Q=y+\cu_n\in\mathcal C_n(\cu_{m-2})$ the cube~$y+\cu_{n+3}$ lies in~$\cu_m$, so~\eqref{e.pe.cell} holds. Let~$z\in3^{n_\nu}\Z^d\cap\cu_{m-2}$, and let~$Q_z=y_z+\cu_n$ be the cell which contains~$z+\cu_{n_\nu}$. As~$n>n_\nu$, the cube~$z+\cu_{n_\nu+1}$ lies in~$y_z+\cu_{n+1}$, and the oscillation of~$u_\xi$ on it, which bounds the norm in~\eqref{e.pe.local}, is at most~$(\sqrt d\,3^{n_\nu+1})^{1/2}[u_\xi]_{C^{0,1/2}(y_z+\cu_{n+2})}$. Since~$3^{-n_\nu}3^{(n_\nu+1)/2}3^{(n+3)/2}=9\cdot3^{(n-n_\nu)/2}$, this, \eqref{e.pe.cell}, \eqref{e.pe.local} and~\eqref{e.pe.scales} give, almost surely, for every unit vector~$\xi$ and almost every~$x\in z+\cu_{n_\nu}$,
+\begin{equation}\label{e.pe.deep}
+|\nabla u_\xi(x)|\leq C_\cgamma\,(1+\theta_z)^{1+d/\cgamma}\,3^{X_{y_z}/4}\,M_{n+3}(Q_z;\xi)\,,\qquad C_\cgamma\coloneqq9d^{1/4}C_{\rm reg}C_de^{2C_d/\cgamma}h^{1/(4\cgamma)}\,.
+\end{equation}
+We raise~\eqref{e.pe.deep} to the power~$p$, average over~$\cu_{m-2}$, integrate in~$\xi$ and take expectations. Each cell~$Q$ is~$Q_z$ for the same number of points~$z$. H\"older's inequality for the probability measure~$\P\otimes\sigma\otimes(\text{uniform law on the points }z)$, with exponents~$2h$, $2h$ and~$q/p$, where~$q\coloneqq ph/(h-1)$, therefore gives, with the average over~$Q\in\mathcal C_n(\cu_{m-2})$,
+\begin{equation*}
+G_p(m)\leq C_\cgamma^p\,\sup_z\E\bigl[(1+\theta_z)^{2hp(1+d/\cgamma)}\bigr]^{\frac1{2h}}\,\sup_y\E\bigl[3^{hpX_y/2}\bigr]^{\frac1{2h}}\,\Bigl(\int\E\Bigl[\avsum_QM_{n+3}(Q;\xi)^q\Bigr]\,d\sigma(\xi)\Bigr)^{\frac pq}\,.
+\end{equation*}
+By Lemma~\ref{l.pe.stream}, the first factor is bounded in terms of the data, $\cgamma$ and~$p$. For the second, $3^{hpX_y/2}=e^{\lambda X_y}$ with~$\lambda\coloneqq\nf12hp\log3\leq\nf12(\cgamma h)^{1/2}\cgamma^{-1}\log3\leq(8C_{\rm reg}\cgamma)^{-1}$, since~$p\leq(\cgamma h)^{-1/2}$ and by the choice of~$\cgamma_1$; so~\eqref{e.pe.expmoment} bounds the second factor by~$(1+C_{\rm reg})3^{pk_{\rm reg}/4}$. For the third, $2\leq q\leq2p\leq c_\times(\cgamma h)^{-1/2}$ because~$h\geq2$, and the other hypotheses of Proposition~\ref{p.osc} hold with~$R=1$ and~$j=n+3\leq m-k_{\rm b}-3$. Moreover~$H_m(n+1)\leq\cgamma(m-n-3)\log3$ by~\eqref{e.height.id}, and~$B_1(H)\leq2H$. Proposition~\ref{p.osc} therefore bounds the third factor, uniformly in~$\xi$, by
+\begin{equation*}
+C_\times^p\,3^{\cgamma(m-n-3)\frac{pA_d(q)}q(1+\frac{2C_\times}h)}\,,\qquad\text{where}\quad\frac{pA_d(q)}q=\frac{p(q+d)}{2(d+2)}\leq\frac h{h-1}A_d(p)\leq\Bigl(1+\frac2h\Bigr)A_d(p)\,.
+\end{equation*}
+As~$(1+\nf2h)(1+2C_\times/h)\leq1+C/h$, and as~$3^{\cgamma(m-n-2)}\leq\Pe_m$ by~\eqref{e.pe.peclet} and~$h\geq3$, we conclude that~$G_p(m)\leq C_{\cgamma,p}\Pe_m^{A_d(p)(1+C/h)}$, with~$C_{\cgamma,p}\geq1$ depending only on the data, $\cgamma$ and~$p$.
+
+\emph{Step 5: the upper bound for~$m<n+k_{\rm b}+6$.} The weak maximum principle~\cite[Theorem~8.1]{GT01}, applied to~$u_\xi$ minus constants, bounds the oscillation of~$u_\xi$ on~$\cu_m$ by that of~$\ell_\xi$ on~$\partial\cu_m$, which is at most~$\sqrt d\,3^m$. So the norm in~\eqref{e.pe.local} is at most~$\sqrt d\,3^m$, and~$3^{m-n_\nu}<3^{k_{\rm b}+6}h^{1/(2\cgamma)}$ by~\eqref{e.pe.scales}. By~\eqref{e.pe.local} and Lemma~\ref{l.pe.stream} with~$q=p(1+d/\cgamma)$,
+\begin{equation*}
+G_p(m)\leq\Bigl(\sqrt d\,C_de^{2C_d/\cgamma}3^{k_{\rm b}+6}h^{1/(2\cgamma)}\Bigr)^p\,\sup_z\E\bigl[(1+\theta_z)^{p(1+d/\cgamma)}\bigr]\,,
+\end{equation*}
+a bound which depends only on the data, $\cgamma$ and~$p$. As~$\Pe_m\geq1$, the upper bound in~\eqref{e.G} follows after increasing~$C_{\cgamma,p}$.
+\end{proof}
+
+\emph{The pointwise dissipation.} The moment of order~$q$ of~$\nu|\nabla u_m[\xi]|^2/\shom_m$, averaged as in~\eqref{e.G}, is~$\Pe_m^{-q}G_{2q}(m)$. For~$1\leq q\leq\nf12c_{\rm G}(\cgamma h)^{-1/2}$, Theorem~\ref{t.G} at~$p=2q$ bounds it from below by~$c_{\cgamma,2q}\Pe_m^{\eta_-}$ and from above by~$C_{\cgamma,2q}\Pe_m^{\eta_+}$, where~$\eta_\pm\coloneqq A_d(2q)-q\pm CA_d(2q)/h$. For~$q=1$ there is no loss in the exponent: by Definition~\ref{d.cells}, $\Pe_m^{-1}G_2(m)=\int\E[D_{\cu_{m-2}}[\xi]/\shom_m]\,d\sigma(\xi)$, and~$\cu_{m-2}$ is the cube~$P$ with~$z=0$ in Lemma~\ref{l.equi} for~$K=2$. Hence~$|\Pe_m^{-1}G_2(m)-1|\leq C\cgamma^{1/4}|\log\cgamma|^{1/2}$ for~$\cgamma\leq c$, every~$m\in\Z$ and every~$\nu>0$.
+
+\subsection{Proof of Proposition~\ref{p.faces}}\label{ss.pe.faces}
+
+Averaged over the face, the signed increment~$3^{-n}(u_m[\xi](x+3^ne_1)-u_m[\xi](x))$ is the first component~$e_1\cdot\bB_Q\xi$ of the gradient of the cell. So Jensen's inequality and~\cite[Theorem~1.3]{AZ} bound its moments from below, and~\eqref{e.pe.cell} and Proposition~\ref{p.osc} from above, with constants independent of~$\cgamma$.
+
+\begin{proof}[Proof of Proposition~\ref{p.faces}]
+Let~$c$ and~$C_1\geq1$ be the constants of~\cite[Theorem~1.3]{AZ} for the given~$C_{\rm mol}$, with~$C_1$ at least that of~\cite[Proposition~3.8]{AZ}, and~$c_\times$, $\cgamma_\times$, $H_\times$, $C_\times$, $k_{\rm b}$ as in Step~4. We prove the proposition with~$\min\{c,\nf12c_\times\}$ in place of~$c$, and with~$\cgamma_1\leq\cgamma_{\rm SS}$ below the thresholds of~\cite[Theorem~1.3]{AZ} (for~$C_{\rm mol}$), of~\cite[Proposition~3.8]{AZ} and of Proposition~\ref{p.osc}, and so small that~$h\geq\max\{2,H_\times(1+C_{\rm mol})\}$ and~$\cgamma h\leq(4C_{\rm reg}\log3)^{-2}$ for~$\cgamma\leq\cgamma_1$; then~$C_{\rm reg}\cgamma^{1/2}\leq\nf12$. Let~$\xi$, $Q=y+\cu_n$ and~$x$ be as in the statement, $F\coloneqq\{x'\in\overline Q:x'_1=y_1-\nf123^n\}$, $u\coloneqq u_m[\xi]$ and~$\Delta\coloneqq3^{-n}(u(x+3^ne_1)-u(x))$.
+
+\emph{The lower bound.} The function~$u$ belongs to~$H^1(Q)$ and is continuous on~$\overline Q$. Hence, for almost every~$x'\in F$, it is absolutely continuous on the segment from~$x'$ to~$x'+3^ne_1$, with derivative~$\partial_1u$ almost everywhere on it, and~$u(x'+3^ne_1)-u(x')=\int_0^{3^n}\partial_1u(x'+se_1)\,ds$. Averaging over~$x'\in F$, the conditional expectation of~$\Delta$ given the shells, $\xi$ and~$Q$ is~$e_1\cdot\bB_Q\xi$. By Jensen's inequality and~$\int|e_1\cdot\bB_Q\xi|^p\,d\sigma(\xi)=\kappa_{d,p}|\bB_Q^te_1|^p$, we obtain~$\E|\Delta|^p\geq\kappa_{d,p}\cS_p(m;n)$, with~$e'=e_1$ in~\eqref{e.cells.S}. The set~$\{v:|v_1|\geq\nf12\}$ gives~$\kappa_{d,p}\geq c(d)2^{-p}$. As in Step~2, \cite[Theorem~1.3 and Proposition~3.8(c)]{AZ} give
+\begin{equation*}
+\log\E|\Delta|^p\geq(\log3)A_d(p)\cgamma(m-n-2)-\frac{C_1}hA_d(p)\cgamma(m-n-2)-2C_1p\sqrt\cgamma-Cp\,.
+\end{equation*}
+As~$A_d(p)\leq\nf{p^2}4$ for~$p\geq2$ and~$p\sqrt\cgamma\leq1$, $2(\log3)\cgamma A_d(p)\leq p$, and the lower bound in~\eqref{e.faces} follows.
+
+\emph{The upper bound.} Let first~$m\geq n+k_{\rm b}+6$. The points~$x$ and~$x+3^ne_1$ lie in~$\overline Q\subseteq y+\cu_{n+2}$ at distance~$3^n$, so~\eqref{e.pe.cell} gives, almost surely, $|\Delta|\leq3^{-n/2}[u]_{C^{0,1/2}(y+\cu_{n+2})}\leq3^{3/2}C_{\rm reg}3^{X_y/4}M_{n+3}(Q;\xi)$. H\"older's inequality with exponents~$h$ and~$h/(h-1)$ and the independence of~$\xi$, $Q$ and the shells give, with~$q\coloneqq ph/(h-1)$,
+\begin{equation*}
+\E\bigl[|\Delta|^p\bigr]^{\frac1p}\leq3^{3/2}C_{\rm reg}\,\sup_y\E\bigl[3^{phX_y/4}\bigr]^{\frac1{ph}}\,\Bigl(\int\E\Bigl[\avsum_{Q'\in\mathcal C_n(\cu_{m-2})}M_{n+3}(Q';\xi)^q\Bigr]\,d\sigma(\xi)\Bigr)^{\frac1q}\,.
+\end{equation*}
+By~\eqref{e.pe.expmoment} with~$\lambda\coloneqq\nf14ph\log3\leq(8C_{\rm reg}\cgamma)^{-1}$, the middle factor is at most~$(1+C_{\rm reg})3^{k_{\rm reg}/4}$. Proposition~\ref{p.osc}, with~$R=C_{\rm mol}$, $j=n+3$ and~$r=q\leq2p$, together with~$H_m(n+1)\leq\cgamma(m-n)\log3$ and~$B_R(H)\leq(1+R)H$, bounds the last factor by
+\begin{equation*}
+C_\times\exp\Bigl(\frac{A_d(q)}q\,\cgamma(m-n)\log3\,\Bigl(1+\frac{C_\times(1+C_{\rm mol})}h\Bigr)\Bigr)\,.
+\end{equation*}
+As~$pA_d(q)/q\leq(1+\nf2h)A_d(p)$, it follows that~$\log\E|\Delta|^p\leq Cp+(1+C/h)A_d(p)\cgamma(m-n)\log3$. If~$2\leq m-n<k_{\rm b}+6$, the maximum principle, as in Step~5, gives~$|\Delta|\leq3^{-n}\sqrt d\,3^m\leq\sqrt d\,3^{k_{\rm b}+6}$, and so~$\log\E|\Delta|^p\leq Cp$. In both cases the upper bound in~\eqref{e.faces} holds.
+\end{proof}

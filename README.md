@@ -229,4 +229,4 @@ To cite the main paper:
 }
 ```
 
-The file [`CITATION.cff`](CITATION.cff) has the details for the other papers and for the code. The Lean code and the scripts which check it are licensed under the Apache License 2.0. The papers, the guides and the figures are not; all rights to them are reserved. See [`LICENSE.md`](LICENSE.md).
+The file [`CITATION.cff`](CITATION.cff) has the details for the other papers and for the code. The Lean code and all programs in this repository are licensed under the [Apache License 2.0](LICENSE). The papers with their LaTeX files, the guides, and the figures and animations are licensed under the [Creative Commons Attribution 4.0 International License](papers/LICENSE) (CC BY 4.0). *Anomalous scaling of structure functions in self-similar random incompressible flows* and *The intermittent field of a self-similar random incompressible flow* are © Scott Armstrong and Shayan Zahedi.

@@ -28,12 +28,13 @@ classification:
 sources:
   - title: "Anomalous scaling of structure functions in self-similar random incompressible flows"
     authors: ["Scott Armstrong", "Shayan Zahedi"]
+    id: "https://arxiv.org/abs/2612.50939"
     type: "article"
     location: >-
       papers/anomalous-scaling/anomalous-scaling.pdf: Theorems 1.1 and 1.2 and Corollary 1.3, which are Theorems 9.2 and 9.3 and Corollary 9.4 of the text
     relationship: "formalizes"
     note: "The page lean/docs/anomalous-scaling.md has the correspondence with the paper and the differences."
-    license: "all rights reserved; included for reference, not covered by the Apache-2.0 license of the code"
+    license: "CC-BY-4.0"
     author_endorsement: "participated"
   - title: "Anomalous scaling of structure functions in self-similar random incompressible flows (long version)"
     authors: ["Scott Armstrong", "Shayan Zahedi"]
@@ -42,7 +43,7 @@ sources:
       papers/anomalous-scaling/long-version/anomalous-scaling-long-version.pdf: Theorems 1.3 and 1.5 and Corollary 1.4
     relationship: "formalizes"
     note: "The page lean/docs/anomalous-scaling-long-version.md has the correspondence with the paper and the differences."
-    license: "all rights reserved; included for reference, not covered by the Apache-2.0 license of the code"
+    license: "CC-BY-4.0"
     author_endorsement: "participated"
   - title: "The intermittent field of a self-similar random incompressible flow"
     authors: ["Scott Armstrong", "Shayan Zahedi"]
@@ -51,7 +52,7 @@ sources:
       papers/intermittent-field/intermittent-field.pdf: Theorems 3.2 and 3.11, Corollaries 3.3 to 3.8, and the other numbered results listed in the table
     relationship: "formalizes"
     note: "The page lean/docs/intermittent-field.md has the correspondence with the paper and the differences."
-    license: "all rights reserved; included for reference, not covered by the Apache-2.0 license of the code"
+    license: "CC-BY-4.0"
     author_endorsement: "participated"
   - title: "Lagrangian intermittency and refined similarity in self-similar random incompressible flows"
     authors: ["AI agents"]
@@ -60,7 +61,7 @@ sources:
       papers/lagrangian-intermittency/lagrangian-intermittency.pdf: the theorems, corollaries and propositions of Section 3, and the other numbered results listed in the table
     relationship: "formalizes"
     note: "The page lean/docs/lagrangian-intermittency.md has the correspondence with the paper and the differences."
-    license: "all rights reserved; included for reference, not covered by the Apache-2.0 license of the code"
+    license: "CC-BY-4.0"
     author_endorsement: "n/a"
   - title: "Non-symmetric matrix multiplicative chaos and isotropic stochastic flows"
     authors: ["AI agents"]
@@ -69,7 +70,7 @@ sources:
       papers/matrix-chaos/matrix-chaos.pdf: the theorems and propositions of Sections 3 to 5, and the other numbered results listed in the table
     relationship: "formalizes"
     note: "The page lean/docs/matrix-chaos.md has the correspondence with the paper and the differences."
-    license: "all rights reserved; included for reference, not covered by the Apache-2.0 license of the code"
+    license: "CC-BY-4.0"
     author_endorsement: "n/a"
   - title: "Quenched intermittency"
     authors: ["AI agents"]
@@ -78,7 +79,7 @@ sources:
       papers/quenched-intermittency/quenched-intermittency.pdf: the theorems, corollaries and propositions of Sections 3 and 4, and the other numbered results listed in the table
     relationship: "formalizes"
     note: "The page lean/docs/quenched-intermittency.md has the correspondence with the paper and the differences."
-    license: "all rights reserved; included for reference, not covered by the Apache-2.0 license of the code"
+    license: "CC-BY-4.0"
     author_endorsement: "n/a"
   - title: "The multifractal structure of a scalar in a self-similar random incompressible flow"
     authors: ["AI agents"]
@@ -87,7 +88,7 @@ sources:
       papers/multifractal-structure/multifractal-structure.pdf: the theorems and corollaries of Section 3, and the other numbered results listed in the table
     relationship: "formalizes"
     note: "The page lean/docs/multifractal-structure.md has the correspondence with the paper and the differences."
-    license: "all rights reserved; included for reference, not covered by the Apache-2.0 license of the code"
+    license: "CC-BY-4.0"
     author_endorsement: "n/a"
 
 related_formalizations:
@@ -106,13 +107,28 @@ related_formalizations:
   - id: "https://github.com/scottnarmstrong/SpontaneousStochasticity"
     relationship: "builds-on"
     note: "The part which the companion papers need is included in the folder lean/SpontaneousStochasticity."
+  - id: "https://github.com/nitromannitol/subdiffusive-process"
+    relationship: "builds-on"
+    note: "Not a dependency. A few files of the folder lean/SpontaneousStochasticity (in Contain, Fractional and FractionalNecas) adapt code from it; each names its source."
+  - id: "https://github.com/scottnarmstrong/RegularityStructures"
+    relationship: "builds-on"
+    note: "Not a dependency. Three files on Gaussian noise, in lean/SpontaneousStochasticity/Gaussian/Noise, adapt code from it."
+  - id: "https://github.com/scottnarmstrong/drift-lean"
+    relationship: "builds-on"
+    note: "Not a dependency. Three files on sine series in a cube, in lean/SpontaneousStochasticity/Cellpair, adapt code from it."
 
 status:
   scope: >-
-    Complete. The main paper is formalized with its entire proof, and every numbered statement of it is proved. The theorems
-    of the five companion papers are proved, and so are their other numbered results, with the exception of a few remarks,
-    one choice of constants and the open problems. The pages in lean/docs lead from each statement to its Lean counterpart
-    and describe the differences in form.
+    The main paper is formalized with its entire proof: every numbered definition, lemma, proposition, theorem and corollary
+    has a Lean counterpart, and the results are proved. The three main results of its long
+    version are proved as well. The theorems, corollaries, propositions and lemmas of the five companion papers are proved.
+    The following parts of the companion papers are not formalized, or not stated separately: in "The intermittent field",
+    Remark 3.12 and the last part of Remark 3.10; in "Lagrangian intermittency", Remarks 3.4, 3.6, 3.22 and 3.23, and the
+    extension of Theorem 3.18 to a random slope; in "Non-symmetric matrix multiplicative chaos", Remarks 3.7, 4.8, 5.5 and
+    12.11 and the first claim of Remark 5.6; in "Quenched intermittency", Remarks 4.9, 4.16, 12.2 and 13.5, the choice of
+    constants in Definition 9.1, the open problems 17.1 to 17.4, and the last step of Corollary 3.6, for sequences in which
+    only some of the viscosities vanish; in "The multifractal structure", Remark 14.1 and the open problems 15.1 to 15.8.
+    The pages in lean/docs lead from each statement to its Lean counterpart and describe the differences in form.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -1237,3 +1253,67 @@ status:
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
       literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-sonnet-5-5"
+        - "claude-opus-5-5"
+        - "claude-opus-5-6"
+        - "gpt-6.2-sol"
+      framework: "Claude Code and Codex, directed by the authors."
+      tool_setup: >-
+        Lean 4 and Mathlib, with the libraries listed above. The Lean statements of the main theorems and their definitions
+        were compared with the papers by agents which had not written them, and then fixed.
+      cost:
+        spend_usd: "not separately tracked (subscription-based usage)"
+        hardware: "one shared Linux machine"
+  notes: >-
+    The Lean code was written by AI agents. Some files are adapted from earlier projects, as listed above. Every proof is
+    checked by the Lean kernel. The use of AI in the papers is described in the section "Use of AI" of README.md.
+
+fidelity:
+  divergences: >-
+    See the notes at the end of each page in lean/docs, and lean/docs/anomalous-scaling.md for the main paper. In its
+    theorems: the upper bound for gamma is a separate number; the expectations are integrals with values in [0, infinity];
+    Theorem 1.2 and Corollary 1.3 are stated together with Theorem 1.1, whose constants they use; and the two upper limits
+    in Corollary 1.3 are bounded separately, which is the same as the bound for their maximum.
+
+review:
+  status: "ai-reviewed"
+  notes: >-
+    Lean checks each proof against its formal statement. The statements were compared with the papers by AI agents which had
+    not written them. This is not external peer review.
+
+alignment:
+  namespace: "AZCondensed"
+  correspondence_table: "lean/docs/README.md"
+  statements:
+    - source: "Theorem 1.1 (Uniform growth of cell moments), again as Theorem 9.2"
+      lean: "AZCondensed.fixed_p_growth"
+      module: "AZCondensed.Frozen.fixed_p_growth"
+      status: "proved"
+    - source: "Theorem 1.2 (Uniform growth of increments), again as Theorem 9.3"
+      lean: "AZCondensed.increments"
+      module: "AZCondensed.Frozen.increments"
+      status: "proved"
+    - source: "Corollary 1.3 (Almost-sure upper bound), again as Corollary 9.4"
+      lean: "AZCondensed.as_upper"
+      module: "AZCondensed.Frozen.as_upper"
+      status: "proved"
+    - source: "Long version, Theorem 1.3 (Uniform growth of the structure function)"
+      lean: "AnomalousScaling.fixed_p_growth"
+      module: "AnomalousScaling.Frozen.fixed_p_growth"
+      status: "proved"
+    - source: "Long version, Corollary 1.4 (Almost-sure upper bound)"
+      lean: "AnomalousScaling.as_upper"
+      module: "AnomalousScaling.Frozen.as_upper"
+      status: "proved"
+    - source: "Long version, Theorem 1.5 (Increments)"
+      lean: "AnomalousScaling.increments"
+      module: "AnomalousScaling.Frozen.increments"
+      status: "proved"
+
+acknowledgements: >-
+  Built on Lean 4 and Mathlib.

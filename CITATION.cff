@@ -43,7 +43,12 @@ preferred-citation:
     - family-names: Zahedi
       given-names: Shayan
   year: 2026
-  url: "https://github.com/scottnarmstrong/Intermittency"
+  url: "https://arxiv.org/abs/2612.50939"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.50939"
+      description: "The arXiv preprint"
+  notes: "Included as papers/anomalous-scaling/anomalous-scaling.pdf. The papers are licensed under CC BY 4.0."
 references:
   - type: article
     title: "The intermittent field of a self-similar random incompressible flow"

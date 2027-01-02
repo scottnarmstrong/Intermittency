@@ -13,7 +13,7 @@ In 1962, Kolmogorov and Obukhov proposed a law for the intermittency of a turbul
 
 *A solution of the equation in one simulated flow in the plane. Left: the scalar. Middle: the square of its gradient, averaged over smaller and smaller cells. Right: the flatness of the averaged gradient grows as the cells become smaller, and the flatness of the velocity does not. The Hurst exponent is 1/3 in this simulation, and the theorems below are for small exponents.*
 
-The main paper is [*Anomalous scaling of structure functions in self-similar random incompressible flows*](papers/anomalous-scaling/anomalous-scaling.pdf) (77 pages). It computes the exponents. Five companion papers follow the scalar further: along the path of a particle, into the limit of zero viscosity, in a single realization of the flow, and onto the set where the dissipation concentrates. The main paper is fully formalized in Lean 4, with its entire proof, and the theorems of the five companion papers are proved in Lean as well.
+The main paper is [*Anomalous scaling of structure functions in self-similar random incompressible flows*](https://arxiv.org/abs/2612.50939) (arXiv:2612.50939, 77 pages; a [PDF](papers/anomalous-scaling/anomalous-scaling.pdf) is also in this repository). It computes the exponents. Five companion papers follow the scalar further: along the path of a particle, into the limit of zero viscosity, in a single realization of the flow, and onto the set where the dissipation concentrates. The main paper is fully formalized in Lean 4, with its entire proof, and the theorems of the five companion papers are proved in Lean as well.
 
 | | Paper | The question |
 |---|---|---|
@@ -193,7 +193,7 @@ But it does show that the ideas of the phenomenological theory, namely independe
 
 **In mathematics.** For the Kraichnan model, anomalous regularization and dissipation were proved by [Galeati, Grotto and Maurelli](https://arxiv.org/abs/2407.16668), [Drivas, Galeati and Pappalettera](https://arxiv.org/abs/2509.10211) and [Rowan](https://arxiv.org/abs/2512.02853). The closest results to ours concern the critical case $\gamma=0$, in which the effective diffusivity grows like a power of a logarithm. There, the connection to Brownian motion on $\mathbf{SL}(d)$ was found by [Morfe, Otto and Wagner](https://arxiv.org/abs/2511.15473), after the work of [Otto and Wagner](https://arxiv.org/abs/2404.13641) on intermittency in two dimensions, and its moments were studied by [Kuzgun, Otto and Wagner](https://arxiv.org/abs/2602.07167). The exponent $A_d$ appears much earlier in the study of isotropic stochastic flows by [Le Jan](https://doi.org/10.1007/BF00531870) and [Baxendale and Harris](https://doi.org/10.1214/aop/1176992360).
 
-The analysis of the main paper builds on that of [Armstrong, Bou-Rabee and Kuusi](https://arxiv.org/abs/2601.22142), from which it takes the estimates for the effective diffusivity and for the homogenization errors at each scale. A longer discussion is in Section 1.5 of the [paper](papers/anomalous-scaling/anomalous-scaling.pdf).
+The analysis of the main paper builds on that of [Armstrong, Bou-Rabee and Kuusi](https://arxiv.org/abs/2601.22142), from which it takes the estimates for the effective diffusivity and for the homogenization errors at each scale. A longer discussion is in Section 1.5 of the [paper](https://arxiv.org/abs/2612.50939).
 
 ## The proofs in Lean
 
@@ -222,7 +222,10 @@ To cite the main paper:
   author = {Scott Armstrong and Shayan Zahedi},
   title  = {Anomalous scaling of structure functions in self-similar random incompressible flows},
   year   = {2026},
-  note   = {Preprint, December 2026. \url{https://github.com/scottnarmstrong/Intermittency}}
+  eprint = {2612.50939},
+  archivePrefix = {arXiv},
+  primaryClass  = {math-ph},
+  note   = {Lean formalization: \url{https://github.com/scottnarmstrong/Intermittency}}
 }
 ```
 
